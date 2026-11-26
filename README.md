@@ -30,5 +30,9 @@ implementation, and `tools/gen-*-tables.mjs` regenerate the Unicode and LaTeX ta
 
 The TUI library is ported and green: width, ANSI, text transform, keys, keybindings, colours,
 oklab, fuzzy, word navigation, editor, input, select list, settings list, scroll view, terminal
-images, both renderers, and 226 tests. The markdown parser (`marked`) and the LaTeX and autocomplete
-renderers are in progress; see `docs/PLAN.md`.
+images, LaTeX, autocomplete, and both renderers -- 267 tests across 15 oracle suites, clippy and
+rustfmt clean. The markdown parser (`marked` 18 plus `marked-cjk-friendly`) matches the original's
+token tree on 1,062 documents.
+
+Not yet ported: the `Markdown` component that renders a token tree to lines, and the remaining
+packages of the wider repo. See `docs/PLAN.md`.

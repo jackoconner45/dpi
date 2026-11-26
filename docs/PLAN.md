@@ -35,11 +35,16 @@ Never hand-write an expected string in a fixture. Generate it.
 | `components_oracle` | Input, SelectList, SettingsList, ScrollView rendering | generated matrix |
 | `render_oracle` | **both renderers, full byte streams** | 32 scenarios, all matching |
 | `latex_oracle` | LaTeX rendering, inline and display | 82 expressions x 2 |
+| `autocomplete_oracle` | token extraction, path ops, ordering, queries | ~1,000 cases |
+| `markdown_oracle` (marked crate) | full token tree vs marked 18 | 1,062 documents x 2 tokenizers |
 
 `render_oracle` is the top-level proof: it replays scripted scenarios through both renderers
 (first paint at many sizes, styled content with SGR and OSC 8 links, differential repaint, resize,
 typed input) and compares the emitted byte stream. It was verified by mutating one character of the
 fixture and observing the test fail.
+
+Every suite was checked for being a real comparison rather than a vacuous pass: a value in each
+fixture was corrupted and the corresponding test was confirmed to fail.
 
 Coverage gaps the fixtures do not reach yet: alt-screen scrolling, text selection, and overlays
 inside the fullscreen renderer. The paint loop itself is byte-identical.
