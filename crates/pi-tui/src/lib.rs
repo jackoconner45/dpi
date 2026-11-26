@@ -18,6 +18,7 @@ pub mod js_number;
 pub mod js_string;
 pub mod keybindings;
 pub mod keys;
+pub mod latex;
 pub mod layout;
 pub mod layout_node;
 pub mod oklab;
