@@ -335,6 +335,33 @@ impl Token {
         }
     }
 
+    /// The `raw` source string, for the lexer's post-processing (a trailing newline is moved onto
+    /// the previous token, an indented code block is appended to the paragraph before it).
+    pub(crate) fn raw_mut(&mut self) -> &mut String {
+        match self {
+            Token::Space(token) => &mut token.raw,
+            Token::Code(token) => &mut token.raw,
+            Token::Heading(token) => &mut token.raw,
+            Token::Hr(token) => &mut token.raw,
+            Token::Blockquote(token) => &mut token.raw,
+            Token::List(token) => &mut token.raw,
+            Token::ListItem(token) => &mut token.raw,
+            Token::Html(token) => &mut token.raw,
+            Token::Paragraph(token) => &mut token.raw,
+            Token::Text(token) => &mut token.raw,
+            Token::Def(token) => &mut token.raw,
+            Token::Table(token) => &mut token.raw,
+            Token::Checkbox(token) => &mut token.raw,
+            Token::Escape(token) => &mut token.raw,
+            Token::Link(token) => &mut token.raw,
+            Token::Image(token) => &mut token.raw,
+            Token::Strong(token) | Token::Em(token) | Token::Del(token) => &mut token.raw,
+            Token::Codespan(token) => &mut token.raw,
+            Token::Br(token) => &mut token.raw,
+            Token::Extension(token) => &mut token.raw,
+        }
+    }
+
     /// Child tokens, in the order marked nests them.
     pub fn children(&self) -> &[Token] {
         match self {

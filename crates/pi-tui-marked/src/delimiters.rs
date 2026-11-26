@@ -67,6 +67,12 @@ pub(crate) fn is_not_punct_space(ch: char, class: Class) -> bool {
     true
 }
 
+/// `rules.inline.punctuation = /^((?![*_])[\s\p{P}\p{S}])/`: the test a surrounding character
+/// must pass for a delimiter to be able to open or close.
+pub(crate) fn is_inline_punctuation(ch: char) -> bool {
+    !matches!(ch, '*' | '_') && (is_space(ch) || is_punct_or_symbol(ch))
+}
+
 /// The `punct` class the CJK plugin uses for its own `(?![*_])` flavours, which is the `Cjk` one.
 pub(crate) fn is_cjk_punct_for_prev(ch: char) -> bool {
     // `punctuationCjk = /^((?![*_])[\s\p{P}\p{S}CJK])/`.

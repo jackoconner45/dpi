@@ -107,8 +107,8 @@ export async function generate() {
 	const display = [];
 	for (const source of EXPRESSIONS) {
 		// Either form can return undefined when the expression is not renderable; record that too.
-		inline.push({ source, result: renderLatex(source, { displayMode: false }) ?? null });
-		display.push({ source, result: renderLatex(source, { displayMode: true }) ?? null });
+		inline.push({ source, result: renderLatex(source, { display: false }) ?? null });
+		display.push({ source, result: renderLatex(source, { display: true }) ?? null });
 	}
 	return { inline, display };
 }

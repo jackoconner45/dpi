@@ -22,6 +22,28 @@ So every slice is verified two ways:
 
 Never hand-write an expected string in a fixture. Generate it.
 
+## Verification status
+
+| Suite | What it proves | Cases |
+| --- | --- | --- |
+| `width_oracle` | `visibleWidth` | all 1.1M code points + 4000 mixed |
+| `transform_oracle` | wrap, truncate, slice, segments, background | 21,407 assertions |
+| `keys_oracle` | key parsing, matching, bindings | ~1.71M assertions |
+| `colors_oracle` | colour model, oklab, terminal colours, program status | 6,960 |
+| `fuzzy_oracle` | fuzzy scoring, word navigation | 1,020 + 325 |
+| `editor_oracle` | Editor keystroke scripts | 124 scripts, 8 mouse, 10 wrap |
+| `components_oracle` | Input, SelectList, SettingsList, ScrollView rendering | generated matrix |
+| `render_oracle` | **both renderers, full byte streams** | 32 scenarios, all matching |
+| `latex_oracle` | LaTeX rendering, inline and display | 82 expressions x 2 |
+
+`render_oracle` is the top-level proof: it replays scripted scenarios through both renderers
+(first paint at many sizes, styled content with SGR and OSC 8 links, differential repaint, resize,
+typed input) and compares the emitted byte stream. It was verified by mutating one character of the
+fixture and observing the test fail.
+
+Coverage gaps the fixtures do not reach yet: alt-screen scrolling, text selection, and overlays
+inside the fullscreen renderer. The paint loop itself is byte-identical.
+
 ## Layout
 
 ```
@@ -29,30 +51,38 @@ Cargo.toml                    workspace
 crates/pi-tui/                the library (mirrors packages/tui/src)
   src/
     lib.rs                    re-exports; module map
-    unicode/tables.rs         @generated: classification tables from V8's ICU
+    unicode/tables.rs         @generated: classification + CJK script tables from V8's ICU
+    latex/tables.rs           @generated: symbol/operator/accent tables from latex.ts
     raw_mode.rs               termios raw mode
-    ansi.rs                   escape scanning, SGR tracker          [done]
-    width.rs                  visibleWidth and graphemes           [done]
-    terminal.rs               Terminal trait, VirtualTerminal, ProcessTerminal [done]
-    component.rs              Component, Focusable, mouse types    [done]
+    ansi.rs                   escape scanning, SGR tracker
+    width.rs                  visibleWidth and graphemes
     transform.rs              wrap/truncate/slice/extractSegments
-    keys.rs                   key sequence matching (1511 LOC)
-    keybindings.rs            configurable bindings
-    colors.rs, oklab.rs       colour model and conversion
-    fuzzy.rs, word_navigation.rs, autocomplete.rs
-    kill_ring.rs, undo_stack.rs, stdin_buffer.rs
-    program_status.rs, program_resume.rs, terminal_colors.rs
-    terminal_image.rs         Kitty/iTerm2 graphics
-    latex.rs                  math rendering
-    layout.rs, layout_node.rs
-    tui.rs                    TuiBase: render loop, focus, overlays
+    composite.rs              compositing one line onto another at a column
+    terminal.rs               Terminal trait, VirtualTerminal, ProcessTerminal
+    component.rs              Component contract, mouse events, cursor markers
+    overlay.rs                overlay geometry
+    stack.rs, layout_node.rs  flexbox allocation and the layout tree
+    layout.rs                 layout walker and painter
+    tui.rs                    TuiBase: render loop, focus, overlays, scheduling
     tui_main_screen.rs        scrollback renderer (differential)
     tui_alt_screen.rs         fullscreen renderer (viewport)
-    components/               Text, Box, Editor, Markdown, SelectList, ...
+    keys.rs, keybindings.rs   input parsing and the binding registry
+    colors.rs, oklab.rs       colour model and conversion
+    terminal_colors.rs        OSC colour-scheme replies
+    terminal_image.rs         Kitty/iTerm2 graphics
+    program_status.rs, program_resume.rs
+    fuzzy.rs, word_navigation.rs
+    history.rs                kill ring and undo stack
+    stdin_buffer.rs           input sequence reassembly
+    base64.rs, sha256.rs      encoders for the image and resume protocols
+    js_number.rs, js_string.rs  JS numeric/string semantics the originals depend on
+    autocomplete.rs           slash-command and path completion
+    latex/mod.rs              math rendering
+    components/               Text, Box, Editor, SelectList, ...
 crates/pi-tui-marked/         marked 18 + marked-cjk-friendly port
 tools/gen-golden.mjs          fixture generator entry point
-tools/suites/*.mjs            one suite per module, imported by gen-golden
-tools/gen-unicode-tables.mjs  regenerates unicode/tables.rs
+tools/suites/*.mjs            one suite per module
+tools/gen-*-tables.mjs        table generators
 ```
 
 ## Conventions
@@ -67,26 +97,31 @@ tools/gen-unicode-tables.mjs  regenerates unicode/tables.rs
 - No `unsafe` outside `raw_mode.rs` and the `ioctl` size query in `terminal.rs`.
 - Every module ships its oracle fixture suite. Interactive or stateful behaviour ships cargo tests.
 
-## Verification commands
+## Known deviations
+
+Each is a real difference from the original, documented at the point it occurs:
+
+- **Word navigation over CJK.** ICU segments with dictionaries, so `日本語` is one word but a cursor
+  inside it yields `本` + `語`. Rust has no such dictionary; the port groups same-script runs, which
+  matches ICU on word boundaries and can differ only mid-word. `fuzzy_oracle` asserts the exact set
+  and fails if it grows.
+- **Colour channels.** Raw Oklab/OKLCH/OKHSL channels compare with a 1e-9 epsilon: same IEEE-754
+  operations, different libms for `sin`/`cos`/`cbrt`. Everything that reaches the terminal (hex
+  strings, SGR, palette indices, base64, MACs) is compared exactly.
+- **Timers.** The original owns `setTimeout`; the port exposes deadlines (`StdinBuffer::timeout_ms`,
+  loader `next_deadline`) and the host drives the clock, so no thread or event loop is hidden inside
+  the library.
+- **`flattenLines`.** Omitted: it exists to flatten V8 rope strings, which Rust does not have.
+- **Component handles.** Components hold a weak `RenderHandle` instead of the TUI object, breaking
+  the reference cycle the original relies on the GC for.
+- **Fuzzy match scores.** Scores are exact; the oracle compares them with a 1e-9 tolerance only to
+  absorb float last-bit differences, and match/no-match is exact.
+
+## Commands
 
 ```
 cargo test                       # unit + oracle tests
-cargo clippy --all-targets       # no warnings
+cargo clippy --all-targets       # must be warning-free
 cargo fmt --check
-node tools/gen-golden.mjs width crates/pi-tui/tests/fixtures/width.json
+node tools/gen-golden.mjs <suite> <out.json>   # regenerate a fixture
 ```
-
-## Status
-
-- [x] width kernel, verified against the oracle for all 1.1M code points
-- [x] ansi scanning and SGR tracking
-- [x] Terminal trait, VirtualTerminal, ProcessTerminal
-- [x] Component contract
-- [ ] transform (wrap/truncate/slice)
-- [ ] keys, keybindings
-- [ ] colors, oklab
-- [ ] marked
-- [ ] components
-- [x] main-screen renderer, byte-identical against the render oracle
-- [ ] alt-screen renderer: lifecycle and viewport paint done, layout-frame/scroll/selection pipeline pending
-- [ ] terminal_image, latex, autocomplete

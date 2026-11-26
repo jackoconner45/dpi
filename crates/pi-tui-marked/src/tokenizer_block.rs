@@ -222,18 +222,18 @@ impl Lexer<'_> {
     /// `heading`: an ATX heading.
     pub(crate) fn heading(&mut self, src: &str) -> Option<Token> {
         let atx = scanners_block::heading(src)?;
-        let mut text = trim(atx.text);
+        let mut text = trim(atx.text).to_string();
         if text.ends_with('#') {
-            let trimmed = rtrim(text, '#', false);
+            let trimmed = rtrim(&text, '#', false);
             // CommonMark requires a space before the closing hashes.
             if trimmed.is_empty() || trimmed.ends_with(' ') {
-                text = trim(&trimmed);
+                text = trim(&trimmed).to_string();
             }
         }
         Some(Token::Heading(Heading {
             raw: rtrim(&src[..atx.end], '\n', false),
             depth: atx.hashes as u8,
-            text: text.to_string(),
+            text,
             tokens: Vec::new(),
         }))
     }
@@ -260,21 +260,22 @@ impl Lexer<'_> {
     /// `blockquote`: a blockquote, whose own tokens are lexed as top-level blocks.
     pub(crate) fn blockquote(&mut self, src: &str) -> Option<Token> {
         let end = blockquote_scan(src, self.options.gfm)?;
-        let mut lines: Vec<&str> = rtrim(&src[..end], '\n', false).split('\n').collect();
+        let content = rtrim(&src[..end], '\n', false);
+        let mut lines: Vec<String> = content.split('\n').map(str::to_string).collect();
         let mut raw = String::new();
         let mut text = String::new();
         let mut tokens: Vec<Token> = Vec::new();
 
         while !lines.is_empty() {
             let mut in_blockquote = false;
-            let mut current: Vec<&str> = Vec::new();
+            let mut current: Vec<String> = Vec::new();
             let mut consumed = 0;
             for (index, line) in lines.iter().enumerate() {
                 if blockquote_start(line) {
-                    current.push(line);
+                    current.push(line.clone());
                     in_blockquote = true;
                 } else if !in_blockquote {
-                    current.push(line);
+                    current.push(line.clone());
                 } else {
                     consumed = index;
                     break;
@@ -342,7 +343,7 @@ impl Lexer<'_> {
                     raw.push_str(&new_raw);
                     text.truncate(text.len() - old.raw.len());
                     text.push_str(&new_raw);
-                    lines = new_text[new_raw.len()..].split('\n').collect();
+                    lines = new_text[new_raw.len()..].split('\n').map(str::to_string).collect();
                     continue;
                 }
                 _ => {}
@@ -962,7 +963,7 @@ fn first_line(src: &str) -> &str {
 }
 
 /// `src.substring(line.length + 1)`: drop one line and its newline.
-fn skip_line(src: &str, line: &str) -> &str {
+fn skip_line<'a>(src: &'a str, line: &str) -> &'a str {
     let skip = (line.len() + 1).min(src.len());
     &src[skip..]
 }

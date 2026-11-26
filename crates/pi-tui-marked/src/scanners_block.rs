@@ -11,7 +11,6 @@
 // contains non-ASCII characters.
 
 use crate::chars::is_space;
-use crate::helpers::is_blank_line;
 
 /// The HTML block tag names from `rules.ts`'s `_tag`, shared by the html and paragraph rules.
 pub(crate) const BLOCK_TAGS: &[&str] = &[
@@ -1202,11 +1201,6 @@ fn paragraph_list_interrupts(rest: &str, blockquote: bool) -> bool {
 pub(crate) fn text(src: &str) -> Option<usize> {
     let end = src.find('\n').unwrap_or(src.len());
     if end == 0 { None } else { Some(end) }
-}
-
-/// Whether `line` is blank, `/^[ \t]*$/`.
-pub(crate) fn blank(line: &str) -> bool {
-    is_blank_line(line)
 }
 
 #[cfg(test)]

@@ -63,40 +63,6 @@ pub(crate) fn expand_tabs(line: &str, indent: usize) -> String {
     expanded
 }
 
-/// Index of the unmatched closing bracket of `open`/`close` in `text`, or a negative marker.
-///
-/// Mirrors `findClosingBracket`: `-1` when `text` has no closing bracket at all or the brackets
-/// balance, `-2` when more opened than closed, else the index of the bracket that closes the first
-/// open one. A backslash escapes the next character, as in the original's `if (str[i] === '\\') i++`.
-pub(crate) fn find_closing_bracket(text: &str, open: char, close: char) -> isize {
-    if !text.contains(close) {
-        return -1;
-    }
-    let mut level: isize = 0;
-    let mut index = 0;
-    while index < text.len() {
-        let ch = text[index..].chars().next().expect("index is a char boundary");
-        if ch == '\\' {
-            index += text[index..]
-                .chars()
-                .take(2)
-                .map(char::len_utf8)
-                .sum::<usize>();
-            continue;
-        }
-        if ch == open {
-            level += 1;
-        } else if ch == close {
-            level -= 1;
-            if level < 0 {
-                return index as isize;
-            }
-        }
-        index += ch.len_utf8();
-    }
-    if level > 0 { -2 } else { -1 }
-}
-
 /// Split a GFM table row into trimmed cells, padding or truncating to `count`.
 ///
 /// An escaped `\|` is a literal pipe, so every cell-delimiting pipe is normalised to ` |` first, as
@@ -173,14 +139,28 @@ pub(crate) fn collapse_spaces(text: &str) -> String {
     out
 }
 
+/// `replace(anyPunctuation, '$1')`: drop a backslash that escapes a punctuation or symbol
+/// character, leaving every other backslash alone.
+pub(crate) fn unescape_punctuation(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars();
+    while let Some(ch) = chars.next() {
+        if ch == '\\'
+            && let Some(next) = chars.clone().next()
+            && crate::chars::is_punct_or_symbol(next)
+        {
+            chars.next();
+            out.push(next);
+            continue;
+        }
+        out.push(ch);
+    }
+    out
+}
+
 /// Trim JS whitespace from both ends, the `String.prototype.trim` marked relies on.
 pub(crate) fn trim(text: &str) -> &str {
     text.trim_matches(|ch: char| crate::chars::is_space(ch))
-}
-
-/// Trim leading JS whitespace.
-pub(crate) fn trim_start(text: &str) -> &str {
-    text.trim_start_matches(|ch: char| crate::chars::is_space(ch))
 }
 
 /// Trim trailing JS whitespace.
@@ -204,14 +184,6 @@ mod tests {
         assert_eq!(trim_trailing_blank_lines("x\n\n\n"), "x\n");
         assert_eq!(trim_trailing_blank_lines("x\n"), "x\n");
         assert_eq!(trim_trailing_blank_lines("x"), "x");
-    }
-
-    #[test]
-    fn find_closing_bracket_matches_the_original_markers() {
-        assert_eq!(find_closing_bracket("a(b)c", '(', ')'), 3);
-        assert_eq!(find_closing_bracket("a(b", '(', ')'), -2);
-        assert_eq!(find_closing_bracket("ab", '(', ')'), -1);
-        assert_eq!(find_closing_bracket("a\\)b)", '(', ')'), 4);
     }
 
     #[test]

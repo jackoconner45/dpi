@@ -10,7 +10,7 @@
 // `_backpedal` loop are here because they are the ones with a lazy quantifier that decides where a
 // token ends.
 
-use crate::chars::{is_punct_or_symbol, is_space};
+use crate::chars::is_space;
 
 /// The ASCII punctuation `escape` accepts: `[!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~]`.
 const ESCAPABLE: &str = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
@@ -1007,13 +1007,4 @@ fn inline_attribute(src: &[char], start: usize) -> Option<usize> {
         }
         None => None,
     }
-}
-
-/// `anyPunctuation`: `\\([\p{P}\p{S}])`.
-pub(crate) fn any_punctuation(src: &[char]) -> Option<usize> {
-    if src.first() != Some(&'\\') {
-        return None;
-    }
-    let next = *src.get(1)?;
-    if is_punct_or_symbol(next) { Some(2) } else { None }
 }
