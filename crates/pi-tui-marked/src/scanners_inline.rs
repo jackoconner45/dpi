@@ -96,18 +96,34 @@ fn email_end(src: &[char], start: usize, rule: EmailRule) -> Option<usize> {
                 ch.is_ascii_alphanumeric()
                     || matches!(
                         ch,
-                        '.' | '!' | '#' | '$' | '%' | '&' | '\'' | '*' | '+' | '/' | '=' | '?'
-                            | '^' | '_' | '`' | '{' | '|' | '}' | '~' | '-'
+                        '.' | '!'
+                            | '#'
+                            | '$'
+                            | '%'
+                            | '&'
+                            | '\''
+                            | '*'
+                            | '+'
+                            | '/'
+                            | '='
+                            | '?'
+                            | '^'
+                            | '_'
+                            | '`'
+                            | '{'
+                            | '|'
+                            | '}'
+                            | '~'
+                            | '-'
                     )
             }) {
                 index += 1;
             }
         }
         EmailRule::Url => {
-            while src
-                .get(index)
-                .is_some_and(|&ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '+' | '-'))
-            {
+            while src.get(index).is_some_and(|&ch| {
+                ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '+' | '-')
+            }) {
                 index += 1;
             }
         }
@@ -151,7 +167,11 @@ fn domain_label_end(src: &[char], start: usize, rule: EmailRule) -> Option<usize
             }
             let mut index = start + 1;
             let mut inner = 0;
-            while inner < 61 && src.get(index).is_some_and(|&ch| ch.is_ascii_alphanumeric() || ch == '-') {
+            while inner < 61
+                && src
+                    .get(index)
+                    .is_some_and(|&ch| ch.is_ascii_alphanumeric() || ch == '-')
+            {
                 index += 1;
                 inner += 1;
             }
@@ -279,12 +299,27 @@ fn backpedal_from(src: &[char], start: usize) -> usize {
             continue;
         };
         // `[^?!.,:;*_'"~()&]+`: every prefix of the run can be the one the repetition stops at.
-        if !matches!(ch, '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | '(' | ')' | '&') {
+        if !matches!(
+            ch,
+            '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | '(' | ')' | '&'
+        ) {
             let mut end = index;
             while let Some(&next) = src.get(end) {
                 if matches!(
                     next,
-                    '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | '(' | ')' | '&'
+                    '?' | '!'
+                        | '.'
+                        | ','
+                        | ':'
+                        | ';'
+                        | '*'
+                        | '_'
+                        | '\''
+                        | '"'
+                        | '~'
+                        | '('
+                        | ')'
+                        | '&'
                 ) {
                     break;
                 }
@@ -308,17 +343,23 @@ fn backpedal_from(src: &[char], start: usize) -> usize {
                 .iter()
                 .take_while(|ch| ch.is_ascii_alphanumeric())
                 .count();
-            let at_end = index + 1 + digits + 1 == src.len()
-                && src.get(index + 1 + digits) == Some(&';');
+            let at_end =
+                index + 1 + digits + 1 == src.len() && src.get(index + 1 + digits) == Some(&';');
             if !at_end {
                 reachable[index + 1] = true;
             }
         }
         // `[?!.,:;*_'"~)]+(?!$)`
-        if matches!(ch, '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | ')') {
+        if matches!(
+            ch,
+            '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | ')'
+        ) {
             let mut end = index;
             while src.get(end).is_some_and(|&next| {
-                matches!(next, '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | ')')
+                matches!(
+                    next,
+                    '?' | '!' | '.' | ',' | ':' | ';' | '*' | '_' | '\'' | '"' | '~' | ')'
+                )
             }) {
                 end += 1;
             }
@@ -350,7 +391,7 @@ pub(crate) fn link(src: &[char]) -> Option<Link> {
         return None;
     }
     let label_start = index + 1;
-    let label_end = inline_label_end(src, label_start)?;
+    let label_end = inline_label_end(src, label_start, '(')?;
     if src.get(label_end) != Some(&']') || src.get(label_end + 1) != Some(&'(') {
         return None;
     }
@@ -360,28 +401,45 @@ pub(crate) fn link(src: &[char]) -> Option<Link> {
         index += 1;
     }
     let href_start = index;
-    let href_end = href_end(src, index)?;
-    index = href_end;
-
-    // `(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?`
-    let mut title = None;
-    if let Some((span, end)) = link_title(src, index) {
-        title = Some(span);
-        index = end;
+    let greedy = href_end(src, index)?;
+    // The href run is greedy, but the regex engine backtracks it until the optional title and the
+    // closing parenthesis fit, which is what makes `[a](/x)` keep `/x` and drop nothing.
+    let mut candidate = Some(greedy);
+    while let Some(end) = candidate {
+        if let Some((title, len)) = link_tail(src, end) {
+            return Some(Link {
+                len,
+                label: (label_start, label_end),
+                href: (href_start, end),
+                title,
+            });
+        }
+        candidate = if end > href_start {
+            Some(end - 1)
+        } else {
+            None
+        };
     }
-    // `\s*\)`
+    None
+}
+
+/// `(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?\s*\)` at `start`: the title and the length
+/// of the whole link, or `None` when the tail does not fit there.
+fn link_tail(src: &[char], start: usize) -> Option<(Option<(usize, usize)>, usize)> {
+    if let Some((span, after_title)) = link_title(src, start) {
+        let mut index = after_title;
+        while src.get(index).is_some_and(|&ch| is_space(ch)) {
+            index += 1;
+        }
+        if src.get(index) == Some(&')') {
+            return Some((Some(span), index + 1));
+        }
+    }
+    let mut index = start;
     while src.get(index).is_some_and(|&ch| is_space(ch)) {
         index += 1;
     }
-    if src.get(index) != Some(&')') {
-        return None;
-    }
-    Some(Link {
-        len: index + 1,
-        label: (label_start, label_end),
-        href: (href_start, href_end),
-        title,
-    })
+    (src.get(index) == Some(&')')).then_some((None, index + 1))
 }
 
 /// `<(?:\\[\s\S]|[^\n<>\\])+>|[^ \t\n\x00-\x1f]+|(?=\))` at `start`.
@@ -478,8 +536,9 @@ fn inline_title(src: &[char], start: usize) -> Option<((usize, usize), usize)> {
 
 /// `_inlineLabel`: `(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?`.
 ///
-/// Lazy, so it stops at the first `]` that is followed by `(`; a nested `[...]` is consumed whole.
-fn inline_label_end(src: &[char], start: usize) -> Option<usize> {
+/// Lazy, so it stops at the first `]` followed by `next` (the character the rest of the pattern
+/// needs); a nested `[...]` is consumed whole.
+fn inline_label_end(src: &[char], start: usize, next: char) -> Option<usize> {
     let mut index = start;
     while index < src.len() {
         match src[index] {
@@ -546,7 +605,7 @@ fn inline_label_end(src: &[char], start: usize) -> Option<usize> {
                 index = scan + 1;
             }
             ']' => {
-                return if src.get(index + 1) == Some(&'(') {
+                return if src.get(index + 1) == Some(&next) {
                     Some(index)
                 } else {
                     None
@@ -574,7 +633,7 @@ pub(crate) fn reflink(src: &[char]) -> Option<RefLink> {
         return None;
     }
     let label_start = index + 1;
-    let label_end = inline_label_end(src, label_start)?;
+    let label_end = inline_label_end(src, label_start, '[')?;
     if src.get(label_end) != Some(&']') || src.get(label_end + 1) != Some(&'[') {
         return None;
     }
@@ -714,7 +773,10 @@ pub(crate) fn strict_del(src: &[char]) -> Option<StrictDel> {
         return None;
     }
     let opening = 2;
-    if src.get(opening).is_none_or(|ch| is_space(*ch) || *ch == '~') {
+    if src
+        .get(opening)
+        .is_none_or(|ch| is_space(*ch) || *ch == '~')
+    {
         return None;
     }
     let mut index = opening;
@@ -779,6 +841,11 @@ pub(crate) fn text(src: &[char], breaks: bool) -> Option<usize> {
             return Some(index);
         }
         if stops_text(src, index, breaks) {
+            return Some(index);
+        }
+        // `(?= {2,}\n)` and `(?=[email]+@)` come before the lazy expansion, so they only apply at
+        // its first position; later positions use the forms that consume a character.
+        if index == first && (at_break_run(src, index, breaks) || at_email(src, index)) {
             return Some(index);
         }
         // `[^ ](?= {2,}\n)` and `[^email](?=[email]+@)` consume the character they stand on.
@@ -855,8 +922,24 @@ pub(crate) fn is_email_char(ch: char) -> bool {
     ch.is_ascii_alphanumeric()
         || matches!(
             ch,
-            '.' | '!' | '#' | '$' | '%' | '&' | '\'' | '*' | '+' | '/' | '=' | '?' | '_' | '`'
-                | '{' | '|' | '}' | '~' | '-'
+            '.' | '!'
+                | '#'
+                | '$'
+                | '%'
+                | '&'
+                | '\''
+                | '*'
+                | '+'
+                | '/'
+                | '='
+                | '?'
+                | '_'
+                | '`'
+                | '{'
+                | '|'
+                | '}'
+                | '~'
+                | '-'
         )
 }
 
@@ -904,7 +987,9 @@ pub(crate) fn tag(src: &[char]) -> Option<usize> {
     }
     // `<?php … ?>`
     if rest.first() == Some(&'?') {
-        let close = rest[1..].windows(2).position(|window| window == ['?', '>'])?;
+        let close = rest[1..]
+            .windows(2)
+            .position(|window| window == ['?', '>'])?;
         return Some(1 + 1 + close + 2);
     }
     // `<![CDATA[ … ]]>`
@@ -1006,5 +1091,21 @@ fn inline_attribute(src: &[char], start: usize) -> Option<usize> {
             if end == index { None } else { Some(end) }
         }
         None => None,
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn chars(text: &str) -> Vec<char> {
+        text.chars().collect()
+    }
+
+    #[test]
+    fn link_matches_inline_links() {
+        let src = chars("[a](/x)");
+        let m = link(&src).expect("link");
+
+        assert_eq!(m.len, 8);
     }
 }

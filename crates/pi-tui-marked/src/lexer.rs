@@ -1,12 +1,18 @@
-// The lexer: marked's `_Lexer`, which walks block source, then scans the inline content of every
-// block that has some.
+// The lexer: marked's `_Lexer`, which walks block source and then drains an inline queue.
 //
-// marked defers inline scanning to a queue so that a link reference defined after its use is known
-// when the use is scanned. This port scans inline content after the whole block tree exists, in
-// document order, which is the same order the queue is drained in and the same state machine: the
-// `inLink` / `inRawBlock` flags carry across inline runs exactly as they do there. The difference
-// is that an entry which marked re-lexes and discards (a nested blockquote continuation) is never
-// scanned here, so it cannot leave `inRawBlock` set behind it.
+// marked defers inline scanning through a queue rather than scanning a block's content as it is
+// produced, for two reasons that both change the token tree:
+//
+// 1. A link reference defined later in the document must be known when an earlier use is scanned.
+// 2. The queue is a mutable list the block tokenizers keep editing. An indented code block that
+//    continues a paragraph rewrites the *last* queued source, a text token merged into the previous
+//    one pops its own entry, a task checkbox strips the marker from the last queued source matching
+//    `listIsTask` (which is not necessarily the item's own), and a checkbox is unshifted into the
+//    queued token list of the item's first block. Scanning eagerly would lose all of that.
+//
+// So the port keeps the queue: a block token records the queue slot its content belongs to
+// (`inline_slot`), the `lex` method drains the queue in push order exactly as `lex()` does, and a
+// final walk moves each drained list into the token that owns the slot.
 
 use crate::options::{ExtensionLevel, Options, Overrides, TokenizerExtension};
 use crate::tokens::{Token, TokenTree};
@@ -24,6 +30,16 @@ pub(crate) struct State {
     pub top: bool,
 }
 
+/// One entry of the inline queue: a source to scan and the list it fills.
+///
+/// `tokens` is not always empty when the scan runs: a loose task item's checkbox is unshifted here
+/// first, which is why the drain appends to it instead of replacing it.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct InlineEntry {
+    pub src: String,
+    pub tokens: Vec<Token>,
+}
+
 /// A markdown lexer. Build one per document; the call to [`Lexer::lex`] consumes it.
 #[derive(Debug)]
 pub struct Lexer<'a> {
@@ -32,6 +48,7 @@ pub struct Lexer<'a> {
     pub(crate) extensions: &'a [&'a dyn TokenizerExtension],
     pub(crate) state: State,
     pub(crate) tree: TokenTree,
+    pub(crate) inline_queue: Vec<InlineEntry>,
 }
 
 impl<'a> Lexer<'a> {
@@ -50,6 +67,7 @@ impl<'a> Lexer<'a> {
                 ..State::default()
             },
             tree: TokenTree::new(),
+            inline_queue: Vec::new(),
         }
     }
 
@@ -58,9 +76,84 @@ impl<'a> Lexer<'a> {
         let src = normalize_newlines(src);
         let mut tokens = Vec::new();
         self.block_tokens(&src, &mut tokens, false);
-        self.materialize(&mut tokens);
+
+        // `lex()` drains the queue in push order; each scan may read the link table the block pass
+        // finished filling.
+        for index in 0..self.inline_queue.len() {
+            let src = self.inline_queue[index].src.clone();
+            let mut scanned = std::mem::take(&mut self.inline_queue[index].tokens);
+            self.inline_tokens_into(&src, &mut scanned);
+            self.inline_queue[index].tokens = scanned;
+        }
+
+        self.assign_inline(&mut tokens);
         self.tree.tokens = tokens;
         self.tree
+    }
+
+    /// Queue inline source for scanning after the block pass, as marked's `inline()` does.
+    ///
+    /// Returns the queue slot, which the caller stores in the token so the drained list can be
+    /// moved back onto it.
+    pub(crate) fn inline(&mut self, src: &str) -> usize {
+        self.inline_queue.push(InlineEntry {
+            src: src.to_string(),
+            tokens: Vec::new(),
+        });
+        self.inline_queue.len() - 1
+    }
+
+    /// `this.inlineQueue.at(-1)!.src = text`: rewrite the most recent queued source.
+    pub(crate) fn rewrite_last_inline(&mut self, src: &str) {
+        if let Some(last) = self.inline_queue.last_mut() {
+            last.src = src.to_string();
+        }
+    }
+
+    /// `this.inlineQueue.pop()`: drop the most recent entry, whose source was merged away.
+    pub(crate) fn pop_inline(&mut self) {
+        self.inline_queue.pop();
+    }
+
+    /// Move each drained queue list onto the token that owns its slot.
+    fn assign_inline(&mut self, tokens: &mut [Token]) {
+        for token in tokens.iter_mut() {
+            match token {
+                Token::Heading(heading) => {
+                    heading.tokens = self.take_inline(heading.inline_slot);
+                }
+                Token::Paragraph(paragraph) => {
+                    paragraph.tokens = self.take_inline(paragraph.inline_slot);
+                }
+                Token::Text(text) => {
+                    if let Some(slot) = text.inline_slot {
+                        text.tokens = Some(self.take_inline(slot));
+                    }
+                }
+                Token::Table(table) => {
+                    for cell in &mut table.header {
+                        cell.tokens = self.take_inline(cell.inline_slot);
+                    }
+                    for row in &mut table.rows {
+                        for cell in row {
+                            cell.tokens = self.take_inline(cell.inline_slot);
+                        }
+                    }
+                }
+                Token::Blockquote(blockquote) => self.assign_inline(&mut blockquote.tokens),
+                Token::List(list) => self.assign_inline(&mut list.items),
+                Token::ListItem(item) => self.assign_inline(&mut item.tokens),
+                _ => {}
+            }
+        }
+    }
+
+    /// Take a slot's drained token list; a slot is claimed once.
+    fn take_inline(&mut self, slot: usize) -> Vec<Token> {
+        match self.inline_queue.get_mut(slot) {
+            Some(entry) => std::mem::take(&mut entry.tokens),
+            None => Vec::new(),
+        }
     }
 
     /// marked's `blockTokens`: the block state machine.
@@ -85,7 +178,7 @@ impl<'a> Lexer<'a> {
                 if consumed == 0 {
                     break;
                 }
-                src = &src[consumed..];
+                src = advance(src, consumed);
                 tokens.push(token);
                 continue;
             }
@@ -93,7 +186,7 @@ impl<'a> Lexer<'a> {
             // newline
             if let Some(token) = self.space(src) {
                 let raw = token.raw().to_string();
-                src = &src[raw.len()..];
+                src = advance(src, raw.len());
                 // A single newline terminates the previous line, so it belongs to that token.
                 if raw.len() == 1
                     && let Some(last) = tokens.last_mut()
@@ -112,68 +205,54 @@ impl<'a> Lexer<'a> {
                     Token::Code(code) => code.text.clone(),
                     _ => unreachable!("code returns a code token"),
                 };
-                src = &src[raw.len()..];
+                src = advance(src, raw.len());
                 // An indented code block cannot interrupt a paragraph.
-                match tokens.last_mut() {
-                    Some(Token::Paragraph(last)) => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&text);
-                    }
-                    Some(Token::Text(last)) => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&text);
-                    }
-                    _ => tokens.push(token),
+                if let Some(text_of_last) = merge_into_block_text(tokens, &raw, &text) {
+                    self.rewrite_last_inline(&text_of_last);
+                } else {
+                    tokens.push(token);
                 }
                 continue;
             }
 
             // fences
             if let Some(token) = self.fences(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // heading
             if let Some(token) = self.heading(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // hr
             if let Some(token) = self.hr(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // blockquote
             if let Some(token) = self.blockquote(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // list
             if let Some(token) = self.list(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // html
             if let Some(token) = self.html(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
@@ -181,36 +260,20 @@ impl<'a> Lexer<'a> {
             // def
             if let Some(token) = self.def(src) {
                 let raw = token.raw().to_string();
-                src = &src[raw.len()..];
-                match tokens.last_mut() {
-                    Some(Token::Paragraph(last)) => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&raw);
-                    }
-                    Some(Token::Text(last)) => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&raw);
-                    }
-                    _ => {
-                        let Token::Def(def) = &token else {
-                            unreachable!("def returns a def token");
+                src = advance(src, raw.len());
+                if let Some(text_of_last) = merge_into_block_text(tokens, &raw, &raw) {
+                    self.rewrite_last_inline(&text_of_last);
+                } else {
+                    let Token::Def(def) = &token else {
+                        unreachable!("def returns a def token");
+                    };
+                    if self.tree.link(&def.tag).is_none() {
+                        let target = crate::tokens::LinkTarget {
+                            href: def.href.clone(),
+                            title: def.title.clone(),
                         };
-                        if self.tree.link(&def.tag).is_none() {
-                            let target = crate::tokens::LinkTarget {
-                                href: def.href.clone(),
-                                title: def.title.clone(),
-                            };
-                            self.tree.insert_link(def.tag.clone(), target);
-                            tokens.push(token);
-                        }
+                        self.tree.insert_link(def.tag.clone(), target);
+                        tokens.push(token);
                     }
                 }
                 continue;
@@ -218,14 +281,14 @@ impl<'a> Lexer<'a> {
 
             // table (gfm)
             if let Some(token) = self.table(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
 
             // lheading
             if let Some(token) = self.lheading(src) {
-                src = &src[token.raw().len()..];
+                src = advance(src, token.raw().len());
                 tokens.push(token);
                 continue;
             }
@@ -243,19 +306,15 @@ impl<'a> Lexer<'a> {
                     Token::Paragraph(paragraph) => paragraph.text.clone(),
                     _ => unreachable!("paragraph returns a paragraph"),
                 };
-                match tokens.last_mut() {
-                    Some(Token::Paragraph(last)) if last_paragraph_clipped => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&text);
-                    }
-                    _ => tokens.push(token),
+                if last_paragraph_clipped && matches!(tokens.last(), Some(Token::Paragraph(_))) {
+                    merge_into_block_text(tokens, &raw, &text);
+                    self.pop_inline();
+                    self.rewrite_last_inline(&text);
+                } else {
+                    tokens.push(token);
                 }
                 last_paragraph_clipped = cut_src.len() != src.len();
-                src = &src[raw.len()..];
+                src = advance(src, raw.len());
                 continue;
             }
 
@@ -266,17 +325,13 @@ impl<'a> Lexer<'a> {
                     Token::Text(text) => text.text.clone(),
                     _ => unreachable!("text returns a text token"),
                 };
-                src = &src[raw.len()..];
-                match tokens.last_mut() {
-                    Some(Token::Text(last)) => {
-                        if !last.raw.ends_with('\n') {
-                            last.raw.push('\n');
-                        }
-                        last.raw.push_str(&raw);
-                        last.text.push('\n');
-                        last.text.push_str(&text);
-                    }
-                    _ => tokens.push(token),
+                src = advance(src, raw.len());
+                if matches!(tokens.last(), Some(Token::Text(_))) {
+                    merge_into_block_text(tokens, &raw, &text);
+                    self.pop_inline();
+                    self.rewrite_last_inline(&text);
+                } else {
+                    tokens.push(token);
                 }
                 continue;
             }
@@ -285,33 +340,6 @@ impl<'a> Lexer<'a> {
         }
 
         self.state.top = true;
-    }
-
-    /// Scan the inline content of every block that has some, in document order.
-    fn materialize(&mut self, tokens: &mut [Token]) {
-        for token in tokens.iter_mut() {
-            match token {
-                Token::Heading(heading) => heading.tokens = self.inline_tokens(&heading.text),
-                Token::Paragraph(paragraph) => {
-                    paragraph.tokens = self.inline_tokens(&paragraph.text);
-                }
-                Token::Text(text) => text.tokens = Some(self.inline_tokens(&text.text)),
-                Token::Blockquote(blockquote) => self.materialize(&mut blockquote.tokens),
-                Token::List(list) => self.materialize(&mut list.items),
-                Token::ListItem(item) => self.materialize(&mut item.tokens),
-                Token::Table(table) => {
-                    for cell in &mut table.header {
-                        cell.tokens = self.inline_tokens(&cell.text);
-                    }
-                    for row in &mut table.rows {
-                        for cell in row {
-                            cell.tokens = self.inline_tokens(&cell.text);
-                        }
-                    }
-                }
-                _ => {}
-            }
-        }
     }
 
     /// The first token an extension produces at the start of `src`, in reverse registration order
@@ -351,6 +379,38 @@ impl<'a> Lexer<'a> {
         }
         best.map(|index| skip + index)
     }
+}
+
+/// Append a code block or definition to the paragraph or text token before it, as marked does,
+/// and return the merged text so the caller can rewrite the queued source.
+fn merge_into_block_text(tokens: &mut [Token], raw: &str, text: &str) -> Option<String> {
+    match tokens.last_mut() {
+        Some(Token::Paragraph(last)) => {
+            if !last.raw.ends_with('\n') {
+                last.raw.push('\n');
+            }
+            last.raw.push_str(raw);
+            last.text.push('\n');
+            last.text.push_str(text);
+            Some(last.text.clone())
+        }
+        Some(Token::Text(last)) => {
+            if !last.raw.ends_with('\n') {
+                last.raw.push('\n');
+            }
+            last.raw.push_str(raw);
+            last.text.push('\n');
+            last.text.push_str(text);
+            Some(last.text.clone())
+        }
+        _ => None,
+    }
+}
+
+/// `src.substring(len)`: JS clamps an over-long length instead of failing, and a blockquote's raw
+/// can be one newline longer than the source it was cut from.
+fn advance(src: &str, len: usize) -> &str {
+    src.get(len..).unwrap_or("")
 }
 
 /// `other.carriageReturn = /\r\n|\r/g` → `'\n'`.

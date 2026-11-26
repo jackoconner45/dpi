@@ -119,6 +119,9 @@ pub struct Heading {
     pub depth: u8,
     pub text: String,
     pub tokens: Vec<Token>,
+    /// The inline queue slot this heading's content is scanned from. Lexer bookkeeping, not part
+    /// of the tree marked exposes.
+    pub(crate) inline_slot: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -172,6 +175,8 @@ pub struct Paragraph {
     pub raw: String,
     pub text: String,
     pub tokens: Vec<Token>,
+    /// The inline queue slot, as on [`Heading`].
+    pub(crate) inline_slot: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -182,6 +187,9 @@ pub struct Text {
     pub escaped: Option<bool>,
     /// Omitted on inline text picked up by the reflink fallback or inside an autolink.
     pub tokens: Option<Vec<Token>>,
+    /// The inline queue slot; only a block-level text token has one, since an inline text token is
+    /// scanned as part of its parent's run.
+    pub(crate) inline_slot: Option<usize>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -207,6 +215,8 @@ pub struct TableCell {
     pub tokens: Vec<Token>,
     pub header: bool,
     pub align: Option<Align>,
+    /// The inline queue slot, as on [`Heading`].
+    pub(crate) inline_slot: usize,
 }
 
 /// Column alignment from the delimiter row.
@@ -232,8 +242,7 @@ pub struct Escape {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Link {
     pub raw: String,
-    /// Always written, `null` when the link had no title.
-    pub title: Option<String>,
+    pub title: Title,
     pub text: String,
     pub href: String,
     pub tokens: Vec<Token>,
@@ -242,10 +251,36 @@ pub struct Link {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Image {
     pub raw: String,
-    pub title: Option<String>,
+    pub title: Title,
     pub text: String,
     pub href: String,
     pub tokens: Vec<Token>,
+}
+
+/// A link's `title`, which marked writes three different ways.
+///
+/// A link built from `[…](…)` or a reference writes `title` always, as `null` when there was none.
+/// An autolink or a bare URL is a different object literal that has no `title` key at all, and the
+/// renderer distinguishes the two, so the port does too.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Title {
+    /// No `title` key: autolinks and bare URLs.
+    #[default]
+    Omitted,
+    /// `title: null`: a link that could have had a title but did not.
+    Null,
+    /// A title.
+    Text(String),
+}
+
+impl Title {
+    /// The title text, when there is one.
+    pub fn as_str(&self) -> Option<&str> {
+        match self {
+            Title::Text(text) => Some(text),
+            Title::Omitted | Title::Null => None,
+        }
+    }
 }
 
 /// An `em`, `strong` or `del` token: a delimiter pair around inline tokens.

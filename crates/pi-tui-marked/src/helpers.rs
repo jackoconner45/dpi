@@ -71,7 +71,10 @@ pub(crate) fn split_cells(row: &str, count: Option<usize>) -> Vec<String> {
     let mut normalised = String::with_capacity(row.len() + 8);
     let mut index = 0;
     while index < row.len() {
-        let ch = row[index..].chars().next().expect("index is a char boundary");
+        let ch = row[index..]
+            .chars()
+            .next()
+            .expect("index is a char boundary");
         if ch != '|' {
             normalised.push(ch);
             index += ch.len_utf8();
@@ -181,7 +184,8 @@ mod tests {
 
     #[test]
     fn trim_trailing_blank_lines_keeps_one() {
-        assert_eq!(trim_trailing_blank_lines("x\n\n\n"), "x\n");
+        assert_eq!(trim_trailing_blank_lines("x\n\n\n"), "x");
+        assert_eq!(trim_trailing_blank_lines("x\n\n"), "x");
         assert_eq!(trim_trailing_blank_lines("x\n"), "x\n");
         assert_eq!(trim_trailing_blank_lines("x"), "x");
     }

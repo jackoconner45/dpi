@@ -15,16 +15,23 @@ use crate::lexer::Lexer;
 use crate::options::ExtensionLevel;
 use crate::scanners_inline;
 use crate::tokens::{
-    Br, Codespan, Delimited, Escape, Html, Image, Link, Text, Token, TokenTree,
+    Br, Codespan, Delimited, Escape, Html, Image, Link, Text, Title, Token, TokenTree,
 };
 
 impl Lexer<'_> {
-    /// marked's `inlineTokens`: scan one inline run.
+    /// marked's `inlineTokens`: scan one inline run into a fresh list.
     pub(crate) fn inline_tokens(&mut self, src: &str) -> Vec<Token> {
+        let mut tokens = Vec::new();
+        self.inline_tokens_into(src, &mut tokens);
+        tokens
+    }
+
+    /// `inlineTokens(src, tokens)`: scan into an existing list, which may already hold tokens (a
+    /// loose task item's checkbox is unshifted into it before the scan).
+    pub(crate) fn inline_tokens_into(&mut self, src: &str, tokens: &mut Vec<Token>) {
         let chars: Vec<char> = src.chars().collect();
         let offsets = byte_offsets(&chars);
         let masked = self.masked_source(&chars);
-        let mut tokens: Vec<Token> = Vec::new();
         let mut pos = 0;
         let mut prev: Option<char> = None;
         let mut keep_prev = false;
@@ -46,7 +53,7 @@ impl Lexer<'_> {
             let rest_str = &src[offsets[pos]..];
 
             // extensions
-            if let Some(token) = self.extension_token(rest_str, &tokens, ExtensionLevel::Inline) {
+            if let Some(token) = self.extension_token(rest_str, tokens, ExtensionLevel::Inline) {
                 let consumed = token.raw().chars().count().min(rest.len());
                 if consumed == 0 {
                     break;
@@ -60,7 +67,7 @@ impl Lexer<'_> {
             if let Some(len) = scanners_inline::escape(rest) {
                 tokens.push(Token::Escape(Escape {
                     raw: collect(rest, len),
-                    text: collect(rest, 1),
+                    text: collect(&rest[1..], 1),
                 }));
                 pos += len;
                 continue;
@@ -92,14 +99,14 @@ impl Lexer<'_> {
             }
 
             // reflink, nolink
-            if let Some(m) = scanners_inline::reflink(rest).or_else(|| scanners_inline::nolink(rest)) {
-                pos += m.len;
-                let reference = collect(rest, m.len);
-                let _ = reference;
+            if let Some(m) =
+                scanners_inline::reflink(rest).or_else(|| scanners_inline::nolink(rest))
+            {
                 let link_string = collapse_spaces(&collect_range(rest, m.reference));
                 let target = self.tree.link(&link_string.to_lowercase()).cloned();
                 match target {
                     Some(target) => {
+                        pos += m.len;
                         let label = collect_range(rest, m.label);
                         if let Some(token) = self.output_link(
                             is_image(rest),
@@ -112,7 +119,9 @@ impl Lexer<'_> {
                         }
                     }
                     None => {
-                        // Not a defined reference: one character of text, merged like marked does.
+                        // Not a defined reference: only the first character becomes text, as
+                        // `reflink()` returns a one-character text token.
+                        pos += 1;
                         let raw = collect(rest, 1);
                         match tokens.last_mut() {
                             Some(Token::Text(last)) => {
@@ -124,6 +133,7 @@ impl Lexer<'_> {
                                 text: raw,
                                 escaped: None,
                                 tokens: None,
+                                inline_slot: None,
                             })),
                         }
                     }
@@ -177,7 +187,7 @@ impl Lexer<'_> {
                 };
                 tokens.push(Token::Link(Link {
                     raw: collect(rest, m.len),
-                    title: None,
+                    title: Title::Omitted,
                     text: text.clone(),
                     href,
                     tokens: vec![Token::Text(Text {
@@ -185,6 +195,7 @@ impl Lexer<'_> {
                         text,
                         escaped: None,
                         tokens: None,
+                        inline_slot: None,
                     })],
                 }));
                 pos += m.len;
@@ -200,9 +211,9 @@ impl Lexer<'_> {
                 continue;
             }
 
-            // text
+            // text, clipped so it cannot swallow an extension's source
             let cut = self.inline_text_cut(src, &offsets, pos);
-            let slice = &rest[..cut.min(rest.len()).max(1)];
+            let slice = &rest[..cut.saturating_sub(pos).clamp(1, rest.len())];
             if let Some(len) = scanners_inline::text(slice, self.options.breaks) {
                 let raw = collect(rest, len);
                 // `_` is kept out of prevChar so a run of underscores does not look intraword.
@@ -220,6 +231,7 @@ impl Lexer<'_> {
                         text: raw,
                         escaped: Some(self.state.in_raw_block),
                         tokens: None,
+                        inline_slot: None,
                     })),
                 }
                 pos += len;
@@ -228,8 +240,6 @@ impl Lexer<'_> {
 
             break;
         }
-
-        tokens
     }
 
     /// `tag`'s state transitions: `<a>` opens a link, `<pre>`/`<code>`/`<kbd>`/`<script>` opens a
@@ -248,21 +258,20 @@ impl Lexer<'_> {
     }
 
     /// `link`: build the token, or `None` when the capture post-processing rejects it.
-    fn link_token(
-        &mut self,
-        src: &[char],
-        m: &scanners_inline::Link,
-    ) -> Option<(Token, usize)> {
+    fn link_token(&mut self, src: &[char], m: &scanners_inline::Link) -> Option<(Token, usize)> {
         let mut len = m.len;
         let mut href = collect_range(src, m.href);
-        let mut title = m.title.map(|span| collect_range(src, span));
+        let mut title = m
+            .title
+            .map(|span| unescape_punctuation(&collect_range(src, span)));
         let trimmed_url = trim(&href).to_string();
         if trimmed_url.starts_with('<') {
             // CommonMark requires matching angle brackets, and the closing one cannot be escaped.
             if !trimmed_url.ends_with('>') {
                 return None;
             }
-            let rtrim_slash = crate::helpers::rtrim(&trimmed_url[..trimmed_url.len() - 1], '\\', false);
+            let rtrim_slash =
+                crate::helpers::rtrim(&trimmed_url[..trimmed_url.len() - 1], '\\', false);
             if (trimmed_url.chars().count() - rtrim_slash.chars().count()) % 2 == 0 {
                 return None;
             }
@@ -334,7 +343,7 @@ impl Lexer<'_> {
         };
         let token = Token::Link(Link {
             raw: text.clone(),
-            title: None,
+            title: Title::Omitted,
             text: text.clone(),
             href,
             tokens: vec![Token::Text(Text {
@@ -342,9 +351,13 @@ impl Lexer<'_> {
                 text,
                 escaped: None,
                 tokens: None,
+                inline_slot: None,
             })],
         });
-        Some((token, m.len))
+        // The backpedal trims the match, and marked advances by `token.raw.length`, not by the
+        // length the regex found.
+        let consumed = token.raw().chars().count();
+        Some((token, consumed))
     }
 
     /// `outputLink`: the `inLink` bookkeeping around an inline scan of the link text.
@@ -356,6 +369,11 @@ impl Lexer<'_> {
         title: Option<String>,
         text: String,
     ) -> Option<Token> {
+        // `const title = link.title || null`: a link in this form always writes the key.
+        let title = match title.filter(|title| !title.is_empty()) {
+            Some(title) => Title::Text(title),
+            None => Title::Null,
+        };
         let outer_link_emitted = self.state.link_emitted;
         let outer_in_raw_block = self.state.in_raw_block;
         self.state.in_link = true;
@@ -375,7 +393,6 @@ impl Lexer<'_> {
             self.state.link_emitted = true;
         }
 
-        let title = title.filter(|title| !title.is_empty());
         Some(if is_image {
             Token::Image(Image {
                 raw,
@@ -429,7 +446,11 @@ impl Lexer<'_> {
 
         let l_len = delim.len - 1;
         let delimiter = src[0];
-        let kind = if delimiter == '*' { Kind::Ast } else { Kind::Und };
+        let kind = if delimiter == '*' {
+            Kind::Ast
+        } else {
+            Kind::Und
+        };
         let mid_run = prev == Some(delimiter);
         let tail = &masked[pos + l_len..];
         let mut delim_total = l_len as isize;
@@ -579,15 +600,14 @@ impl Lexer<'_> {
         None
     }
 
-    /// How far the inline text rule may look: marked clips it at the next extension start.
+    /// How far the inline text rule may look, as an absolute character index: marked clips it at
+    /// the next extension start.
     fn inline_text_cut(&self, src: &str, offsets: &[usize], pos: usize) -> usize {
-        let Some(cut) = self.extension_start(&src[offsets[pos]..], ExtensionLevel::Inline) else {
+        let bytes = &src[offsets[pos]..];
+        let Some(cut) = self.extension_start(bytes, ExtensionLevel::Inline) else {
             return usize::MAX;
         };
-        // Convert the byte offset back into a character count.
-        let bytes = &src[offsets[pos]..];
-        let byte_cut = cut.min(bytes.len());
-        pos + bytes[..byte_cut].chars().count()
+        pos + bytes[..cut.min(bytes.len())].chars().count()
     }
 
     /// `maskedSrc`: the source with links, code spans and HTML hidden and escaped punctuation
@@ -672,7 +692,8 @@ fn find_closing_paren(chars: &[char]) -> isize {
 
 /// `^<a ` ignoring case.
 fn starts_with_ignore_case(text: &str, prefix: &str) -> bool {
-    text.len() >= prefix.len() && text.as_bytes()[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
+    text.len() >= prefix.len()
+        && text.as_bytes()[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
 }
 
 /// `other.startPreScriptTag = /^<(pre|code|kbd|script)(\s|>)/i`.
@@ -681,7 +702,9 @@ fn matches_raw_block_start(raw: &str) -> bool {
         return false;
     };
     for tag in ["pre", "code", "kbd", "script"] {
-        if after.len() >= tag.len() && after.as_bytes()[..tag.len()].eq_ignore_ascii_case(tag.as_bytes()) {
+        if after.len() >= tag.len()
+            && after.as_bytes()[..tag.len()].eq_ignore_ascii_case(tag.as_bytes())
+        {
             let rest = &after[tag.len()..];
             if rest.starts_with('>') || rest.chars().next().is_some_and(crate::chars::is_space) {
                 return true;
@@ -697,7 +720,9 @@ fn matches_raw_block_end(raw: &str) -> bool {
         return false;
     };
     for tag in ["pre", "code", "kbd", "script"] {
-        if after.len() >= tag.len() && after.as_bytes()[..tag.len()].eq_ignore_ascii_case(tag.as_bytes()) {
+        if after.len() >= tag.len()
+            && after.as_bytes()[..tag.len()].eq_ignore_ascii_case(tag.as_bytes())
+        {
             let rest = &after[tag.len()..];
             if rest.starts_with('>') || rest.chars().next().is_some_and(crate::chars::is_space) {
                 return true;

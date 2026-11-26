@@ -6,8 +6,8 @@
 // on a fence, cell splitting on a table).
 
 use crate::helpers::{
-    collapse_spaces, expand_tabs, is_blank_line, rtrim, split_cells, trim, trim_trailing_blank_lines,
-    unescape_punctuation,
+    collapse_spaces, expand_tabs, is_blank_line, rtrim, split_cells, trim,
+    trim_trailing_blank_lines, unescape_punctuation,
 };
 use crate::lexer::Lexer;
 use crate::scanners_block::{self, bullet_marker, leading_up_to_three};
@@ -19,7 +19,7 @@ use crate::tokens::{
 /// Which bullet a list is built from, as the `bull` fragment marked rebuilds for `itemRegex`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Bullet {
-    Unordered,
+    Unordered(char),
     Ordered(char),
 }
 
@@ -27,8 +27,8 @@ impl Bullet {
     /// The length of the marker at the start of `rest`, matching `[*+-]` or `\d{1,9}[.)]`.
     fn marker_len(self, rest: &str) -> Option<usize> {
         match self {
-            Bullet::Unordered => match rest.as_bytes().first() {
-                Some(b'*') | Some(b'+') | Some(b'-') => Some(1),
+            Bullet::Unordered(marker) => match rest.as_bytes().first() {
+                Some(byte) if *byte == marker as u8 => Some(1),
                 _ => None,
             },
             Bullet::Ordered(close) => {
@@ -127,7 +127,8 @@ fn hr_line(line: &str, indent: usize) -> bool {
 
 /// `fencesBeginRegex(indent)`: `^ {0,N}(?:```|~~~)`.
 fn fences_begin(line: &str, indent: usize) -> bool {
-    strip_indent(line, indent).is_some_and(|rest| rest.starts_with("```") || rest.starts_with("~~~"))
+    strip_indent(line, indent)
+        .is_some_and(|rest| rest.starts_with("```") || rest.starts_with("~~~"))
 }
 
 /// `headingBeginRegex(indent)`: `^ {0,N}#`.
@@ -230,11 +231,13 @@ impl Lexer<'_> {
                 text = trim(&trimmed).to_string();
             }
         }
+        let inline_slot = self.inline(&text);
         Some(Token::Heading(Heading {
             raw: rtrim(&src[..atx.end], '\n', false),
             depth: atx.hashes as u8,
             text,
             tokens: Vec::new(),
+            inline_slot,
         }))
     }
 
@@ -249,11 +252,14 @@ impl Lexer<'_> {
     /// `lheading`: a setext heading.
     pub(crate) fn lheading(&mut self, src: &str) -> Option<Token> {
         let setext = scanners_block::lheading(src, self.options.gfm)?;
+        let text = trim(setext.text).to_string();
+        let inline_slot = self.inline(&text);
         Some(Token::Heading(Heading {
             raw: rtrim(&src[..setext.end], '\n', false),
             depth: if setext.level == '=' { 1 } else { 2 },
-            text: trim(setext.text).to_string(),
+            text,
             tokens: Vec::new(),
+            inline_slot,
         }))
     }
 
@@ -317,14 +323,15 @@ impl Lexer<'_> {
                         Some(Token::Blockquote(old)) => old.clone(),
                         _ => unreachable!("matched above"),
                     };
-                    let new_text = format!("{}\n{}", old.raw, strip_blockquote_markers(&continuation));
+                    let new_text =
+                        format!("{}\n{}", old.raw, strip_blockquote_markers(&continuation));
                     let new_token = self.blockquote(&new_text)?;
                     let new_text_value = match &new_token {
                         Token::Blockquote(token) => token.text.clone(),
                         _ => unreachable!("blockquote returns a blockquote"),
                     };
                     raw = format!("{raw}\n{continuation}");
-                    let keep = text.len() - old.text.len();
+                    let keep = text.len().saturating_sub(old.text.len());
                     text.truncate(keep);
                     text.push_str(&new_text_value);
                     *tokens.last_mut().expect("checked above") = new_token;
@@ -339,11 +346,14 @@ impl Lexer<'_> {
                     let new_token = self.list(&new_text)?;
                     let new_raw = new_token.raw().to_string();
                     *tokens.last_mut().expect("checked above") = new_token;
-                    raw.truncate(raw.len() - old.raw.len());
+                    raw.truncate(raw.len().saturating_sub(old.raw.len()));
                     raw.push_str(&new_raw);
-                    text.truncate(text.len() - old.raw.len());
+                    text.truncate(text.len().saturating_sub(old.raw.len()));
                     text.push_str(&new_raw);
-                    lines = new_text[new_raw.len()..].split('\n').map(str::to_string).collect();
+                    lines = new_text[new_raw.len()..]
+                        .split('\n')
+                        .map(str::to_string)
+                        .collect();
                     continue;
                 }
                 _ => {}
@@ -359,13 +369,11 @@ impl Lexer<'_> {
     /// blocks are lexed at the end, after the last item's trailing blank lines have been trimmed.
     pub(crate) fn list(&mut self, src: &str) -> Option<Token> {
         let indent = leading_up_to_three(src)?;
-        let (_, kind) = [
-            (list_line(src, Bullet::Unordered), Bullet::Unordered),
-            (list_line(src, Bullet::Ordered('.')), Bullet::Ordered('.')),
-            (list_line(src, Bullet::Ordered(')')), Bullet::Ordered(')')),
-        ]
-        .into_iter()
-        .find(|(line, _)| line.is_some())?;
+        let kind = ["*", "+", "-"]
+            .into_iter()
+            .map(|marker| Bullet::Unordered(marker.chars().next().expect("one character")))
+            .chain([Bullet::Ordered('.'), Bullet::Ordered(')')])
+            .find(|kind| list_line(src, *kind).is_some())?;
         let first = list_line(src, kind)?;
 
         let bullet = &src[indent..first.bullet_len];
@@ -542,6 +550,15 @@ impl Lexer<'_> {
             }
             let task_raw = find_task_checkbox(&entry.raw).map(str::to_string);
             entry.text = replace_task_marker(&entry.text);
+            // The marker is stripped from the last queued source that looks like a task item,
+            // which is the item's own block only when nothing was queued after it.
+            if let Some(queue_index) = (0..self.inline_queue.len())
+                .rev()
+                .find(|&index| is_task_item(&self.inline_queue[index].src))
+            {
+                let stripped = replace_task_marker(&self.inline_queue[queue_index].src);
+                self.inline_queue[queue_index].src = stripped;
+            }
             match entry.tokens.first_mut() {
                 Some(Token::Text(text)) => {
                     text.raw = replace_task_marker(&text.raw);
@@ -563,20 +580,19 @@ impl Lexer<'_> {
             entry.checked = Some(checkbox.checked);
             let token = Token::Checkbox(checkbox.clone());
             if list.loose {
-                match entry.tokens.first_mut() {
-                    Some(Token::Text(text)) => {
-                        text.raw = format!("{}{}", checkbox.raw, text.raw);
-                        text.text = format!("{}{}", checkbox.raw, text.text);
-                        if let Some(tokens) = text.tokens.as_mut() {
-                            tokens.insert(0, token);
-                        }
-                    }
-                    Some(Token::Paragraph(paragraph)) => {
-                        paragraph.raw = format!("{}{}", checkbox.raw, paragraph.raw);
-                        paragraph.text = format!("{}{}", checkbox.raw, paragraph.text);
-                        paragraph.tokens.insert(0, token);
-                    }
-                    _ => {}
+                // The queued source and list are what the inline pass works on, so both the
+                // checkbox text and the checkbox token go there; `entry.tokens` is only read
+                // again to promote a text token to a paragraph below.
+                let slot = match entry.tokens.first() {
+                    Some(Token::Text(text)) => text.inline_slot,
+                    Some(Token::Paragraph(paragraph)) => Some(paragraph.inline_slot),
+                    _ => None,
+                };
+                if let Some(slot) = slot
+                    && let Some(queued) = self.inline_queue.get_mut(slot)
+                {
+                    queued.src = format!("{}{}", checkbox.raw, queued.src);
+                    queued.tokens.insert(0, token);
                 }
             } else {
                 entry.tokens.insert(0, token);
@@ -593,6 +609,7 @@ impl Lexer<'_> {
                                 raw: text.raw.clone(),
                                 text: text.text.clone(),
                                 tokens: text.tokens.take().unwrap_or_default(),
+                                inline_slot: text.inline_slot.unwrap_or_default(),
                             });
                         }
                     }
@@ -623,9 +640,8 @@ impl Lexer<'_> {
         let block = scanners_block::def(src)?;
         let tag = collapse_spaces(&block.label.to_lowercase());
         let href = unescape_punctuation(strip_angle_brackets(block.href));
-        let title = block
-            .title
-            .map(|title| unescape_punctuation(&title[1..title.len() - 1]));
+        // The scanner reports the span between the title's delimiters, already unquoted.
+        let title = block.title.map(unescape_punctuation);
         Some(Token::Def(Def {
             tag,
             raw: rtrim(&src[..block.end], '\n', false),
@@ -660,7 +676,7 @@ impl Lexer<'_> {
             return None;
         }
         let align: Vec<Option<Align>> = aligns.iter().map(|cell| align_of(cell)).collect();
-        let header = headers
+        let header: Vec<TableCell> = headers
             .iter()
             .enumerate()
             .map(|(index, text)| TableCell {
@@ -668,6 +684,7 @@ impl Lexer<'_> {
                 tokens: Vec::new(),
                 header: true,
                 align: align[index],
+                inline_slot: self.inline(text),
             })
             .collect();
         let mut table = Table {
@@ -678,30 +695,38 @@ impl Lexer<'_> {
         };
         let count = table.header.len();
         for row in rows {
-            table.rows.push(
-                split_cells(row, Some(count))
-                    .into_iter()
-                    .enumerate()
-                    .map(|(index, text)| TableCell {
+            let cells: Vec<TableCell> = split_cells(row, Some(count))
+                .into_iter()
+                .enumerate()
+                .map(|(index, text)| {
+                    let inline_slot = self.inline(&text);
+                    TableCell {
                         text,
                         tokens: Vec::new(),
                         header: false,
                         align: table.align[index],
-                    })
-                    .collect(),
-            );
+                        inline_slot,
+                    }
+                })
+                .collect();
+            table.rows.push(cells);
         }
         Some(Token::Table(table))
     }
 
     /// `paragraph`: a top-level paragraph.
     pub(crate) fn paragraph(&mut self, src: &str) -> Option<Token> {
-        let end = scanners_block::paragraph(src, self.options.gfm, false)?;
+        // `blockGfm.paragraph` is the only variant that lets a table interrupt.
+        let end = scanners_block::paragraph(src, self.options.gfm, false, true)?;
         let raw = &src[..end];
+        // `cap[1]` minus one trailing newline, which is what the inline source is.
+        let text = raw.strip_suffix('\n').unwrap_or(raw).to_string();
+        let inline_slot = self.inline(&text);
         Some(Token::Paragraph(Paragraph {
             raw: raw.to_string(),
-            text: raw.to_string(),
+            text,
             tokens: Vec::new(),
+            inline_slot,
         }))
     }
 
@@ -709,11 +734,13 @@ impl Lexer<'_> {
     pub(crate) fn text(&mut self, src: &str) -> Option<Token> {
         let end = scanners_block::text(src)?;
         let raw = src[..end].to_string();
+        let inline_slot = self.inline(&raw);
         Some(Token::Text(Text {
             raw: raw.clone(),
             text: raw,
             escaped: None,
             tokens: Some(Vec::new()),
+            inline_slot: Some(inline_slot),
         }))
     }
 }
@@ -735,7 +762,8 @@ fn blockquote_scan(src: &str, gfm: bool) -> Option<usize> {
             after += 1;
         }
         // The paragraph alternative is tried first and may swallow lazy continuation lines.
-        after += match scanners_block::paragraph(&src[after..], gfm, true) {
+        // `blockquoteParagraph` has the table interrupter stripped, like every `createParagraph`.
+        after += match scanners_block::paragraph(&src[after..], gfm, true, false) {
             Some(len) => len,
             None => src[after..].find('\n').unwrap_or(src.len() - after),
         };
@@ -889,7 +917,10 @@ fn align_of(cell: &str) -> Option<Align> {
 
 /// `^<(.*)>$` → the inside, for a definition's href.
 fn strip_angle_brackets(href: &str) -> &str {
-    match href.strip_prefix('<').and_then(|rest| rest.strip_suffix('>')) {
+    match href
+        .strip_prefix('<')
+        .and_then(|rest| rest.strip_suffix('>'))
+    {
         Some(inner) => inner,
         None => href,
     }
@@ -898,20 +929,31 @@ fn strip_angle_brackets(href: &str) -> &str {
 /// `listIsTask = /^\[[ xX]\] +\S/`.
 fn is_task_item(text: &str) -> bool {
     let bytes = text.as_bytes();
-    if bytes.len() < 4 || bytes[0] != b'[' || bytes[2] != b']' || !matches!(bytes[1], b' ' | b'x' | b'X') {
+    if bytes.len() < 4
+        || bytes[0] != b'['
+        || bytes[2] != b']'
+        || !matches!(bytes[1], b' ' | b'x' | b'X')
+    {
         return false;
     }
     let mut index = 3;
     while bytes.get(index) == Some(&b' ') {
         index += 1;
     }
-    index > 3 && bytes.get(index).is_some_and(|byte| !byte.is_ascii_whitespace())
+    index > 3
+        && bytes
+            .get(index)
+            .is_some_and(|byte| !byte.is_ascii_whitespace())
 }
 
 /// `listReplaceTask = /^\[[ xX]\] +/` → `''`.
 fn replace_task_marker(text: &str) -> String {
     let bytes = text.as_bytes();
-    if bytes.len() >= 3 && bytes[0] == b'[' && bytes[2] == b']' && matches!(bytes[1], b' ' | b'x' | b'X') {
+    if bytes.len() >= 3
+        && bytes[0] == b'['
+        && bytes[2] == b']'
+        && matches!(bytes[1], b' ' | b'x' | b'X')
+    {
         let mut index = 3;
         while bytes.get(index) == Some(&b' ') {
             index += 1;
@@ -997,7 +1039,7 @@ mod tests {
 
     #[test]
     fn list_line_matches_a_bullet_line() {
-        let line = list_line("- a\nb", Bullet::Unordered).expect("line");
+        let line = list_line("- a\nb", Bullet::Unordered('-')).expect("line");
         assert_eq!(line.len, 4);
         assert_eq!(line.bullet_len, 1);
         assert_eq!(&"- a\nb"[line.rest.0..line.rest.1], " a\n");

@@ -297,8 +297,10 @@ fn right_delim_at(src: &[char], index: usize, kind: Kind, class: Class) -> Optio
     {
         return group(5);
     }
-    // (6) `notPunctSpace(delim+)(?=notPunctSpace)`.
-    if is_not_punct_space(leading, class)
+    // (6) `notPunctSpace(delim+)(?=notPunctSpace)`. `emStrongRDelimUnd` has no such alternative:
+    // an underscore between two word characters can never close emphasis.
+    if kind != Kind::Und
+        && is_not_punct_space(leading, class)
         && following.is_some_and(|ch| is_not_punct_space(ch, class))
     {
         return group(6);

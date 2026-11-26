@@ -10,6 +10,7 @@ import { writeFileSync } from "node:fs";
 
 const SUITES = {
 	width: () => import("./suites/width.mjs"),
+	autocomplete: () => import("./suites/autocomplete.mjs"),
 	transform: () => import("./suites/transform.mjs"),
 	fuzzy: () => import("./suites/fuzzy.mjs"),
 	latex: () => import("./suites/latex.mjs"),

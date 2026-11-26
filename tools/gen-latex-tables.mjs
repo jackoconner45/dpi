@@ -67,7 +67,7 @@ function emitSet(name, docs, values) {
 
 /** Look up a symbol in a sorted table. */
 const lookup = `/// Look up a symbol, binary searching the sorted table.
-fn lookup(table: &[(&str, &str)], key: &str) -> Option<&'static str> {
+pub(crate) fn lookup<'a>(table: &'a [(&str, &str)], key: &str) -> Option<&'a str> {
     table
         .binary_search_by(|(name, _)| name.cmp(&key))
         .ok()
@@ -75,7 +75,7 @@ fn lookup(table: &[(&str, &str)], key: &str) -> Option<&'static str> {
 }
 
 /// Whether a sorted string set contains a value.
-fn contains(values: &[&str], value: &str) -> bool {
+pub(crate) fn contains(values: &[&str], value: &str) -> bool {
     values.binary_search(&value).is_ok()
 }`;
 

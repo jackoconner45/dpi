@@ -44,5 +44,5 @@ pub use options::{ExtensionLevel, Options, Overrides, TokenizerExtension};
 pub use tokens::{
     Align, Blockquote, Br, Checkbox, Code, CodeBlockStyle, Codespan, Def, Delimited, Escape,
     Extension, Heading, Hr, Html, Image, Link, LinkTarget, List, ListItem, Paragraph, Space, Table,
-    TableCell, Text, Token, TokenTree,
+    TableCell, Text, Title, Token, TokenTree,
 };

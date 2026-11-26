@@ -14,12 +14,68 @@ use crate::chars::is_space;
 
 /// The HTML block tag names from `rules.ts`'s `_tag`, shared by the html and paragraph rules.
 pub(crate) const BLOCK_TAGS: &[&str] = &[
-    "address", "article", "aside", "base", "basefont", "blockquote", "body", "caption", "center",
-    "col", "colgroup", "dd", "details", "dialog", "dir", "div", "dl", "dt", "fieldset",
-    "figcaption", "figure", "footer", "form", "frame", "frameset", "h1", "h2", "h3", "h4", "h5",
-    "h6", "head", "header", "hr", "html", "iframe", "legend", "li", "link", "main", "menu",
-    "menuitem", "meta", "nav", "noframes", "ol", "optgroup", "option", "p", "param", "search",
-    "section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "title", "tr", "track",
+    "address",
+    "article",
+    "aside",
+    "base",
+    "basefont",
+    "blockquote",
+    "body",
+    "caption",
+    "center",
+    "col",
+    "colgroup",
+    "dd",
+    "details",
+    "dialog",
+    "dir",
+    "div",
+    "dl",
+    "dt",
+    "fieldset",
+    "figcaption",
+    "figure",
+    "footer",
+    "form",
+    "frame",
+    "frameset",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "head",
+    "header",
+    "hr",
+    "html",
+    "iframe",
+    "legend",
+    "li",
+    "link",
+    "main",
+    "menu",
+    "menuitem",
+    "meta",
+    "nav",
+    "noframes",
+    "ol",
+    "optgroup",
+    "option",
+    "p",
+    "param",
+    "search",
+    "section",
+    "summary",
+    "table",
+    "tbody",
+    "td",
+    "tfoot",
+    "th",
+    "thead",
+    "title",
+    "tr",
+    "track",
     "ul",
 ];
 
@@ -39,7 +95,8 @@ pub(crate) fn leading_up_to_three(src: &str) -> Option<usize> {
 
 /// Whether the string starts with `prefix`, ignoring ASCII case.
 fn starts_with_ignore_ascii_case(src: &str, prefix: &str) -> bool {
-    src.len() >= prefix.len() && src.as_bytes()[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
+    src.len() >= prefix.len()
+        && src.as_bytes()[..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
 }
 
 /// The end of a run of `byte` starting at `start`.
@@ -76,7 +133,11 @@ pub(crate) fn newline(src: &str) -> Option<usize> {
         }
         break;
     }
-    if matched && index > 0 { Some(index) } else { None }
+    if matched && index > 0 {
+        Some(index)
+    } else {
+        None
+    }
 }
 
 /// The end of an indented-code indent at `start`: exactly four spaces, or up to three then a tab.
@@ -187,10 +248,16 @@ pub(crate) fn fences(src: &str) -> Option<Fence<'_>> {
     let mut scan = body_start;
     loop {
         if let Some(close) = closing_fence(src, scan, fence_char, fence_len) {
+            // The body ends before the newline that precedes the closing fence; when the fence
+            // starts the body, the regex takes its empty alternative and there is no body.
             return Some(Fence {
                 end: close,
                 info,
-                body: Some(&src[body_start..scan]),
+                body: if scan > body_start {
+                    Some(&src[body_start..scan - 1])
+                } else {
+                    None
+                },
             });
         }
         match src[scan..].find('\n') {
@@ -198,10 +265,12 @@ pub(crate) fn fences(src: &str) -> Option<Fence<'_>> {
             None => break,
         }
     }
+    // Unterminated: the body runs to the end, less the final newline the `(?:\n|$)` consumed.
+    let body = &src[body_start..];
     Some(Fence {
         end: src.len(),
         info,
-        body: Some(&src[body_start..]),
+        body: Some(body.strip_suffix('\n').unwrap_or(body)),
     })
 }
 
@@ -213,8 +282,12 @@ fn closing_fence(src: &str, scan: usize, fence_char: u8, fence_len: usize) -> Op
     if run - (scan + indent) < fence_len {
         return None;
     }
+    // `[~`]* *`: fence characters first, then spaces, not any mixture of the two.
     let mut index = run;
-    while matches!(src.as_bytes().get(index), Some(b'~') | Some(b'`') | Some(b' ')) {
+    while matches!(src.as_bytes().get(index), Some(b'~') | Some(b'`')) {
+        index += 1;
+    }
+    while src.as_bytes().get(index) == Some(&b' ') {
         index += 1;
     }
     if index == src.len() || src.as_bytes().get(index) == Some(&b'\n') {
@@ -307,7 +380,10 @@ pub(crate) fn lheading(src: &str, gfm: bool) -> Option<Setext<'_>> {
     let mut text_end = None;
     let mut index = 0;
     while index < src.len() {
-        let ch = src[index..].chars().next().expect("index is a char boundary");
+        let ch = src[index..]
+            .chars()
+            .next()
+            .expect("index is a char boundary");
         if ch == '\n' {
             if underline_at(&src[index + 1..]).is_some() {
                 text_end = Some(index);
@@ -334,11 +410,20 @@ pub(crate) fn lheading(src: &str, gfm: bool) -> Option<Setext<'_>> {
     })
 }
 
-/// `\s*?\n` at the start of `src`: the line is blank.
+/// `\s*?\n` at the start of `src`: the next line is blank.
+///
+/// `\s` includes the newline itself, so the lazy run may be empty and the newline right here is
+/// what matches; anything that is not whitespace means the line has content.
 fn blank_line_at(src: &str) -> bool {
-    src.chars()
-        .find(|&ch| !is_space(ch))
-        .is_none_or(|ch| ch == '\n')
+    for ch in src.chars() {
+        if ch == '\n' {
+            return true;
+        }
+        if !is_space(ch) {
+            return false;
+        }
+    }
+    false
 }
 
 /// ` {0,3}(=+|-+) *(?:\n+|$)` at the start of `src`: its length and level.
@@ -382,14 +467,24 @@ fn interrupts_lheading(src: &str, gfm: bool) -> bool {
     if atx_heading_start(rest) {
         return true;
     }
-    // `html`: ` {0,3}<[^\n>]+>\n`, a one-line tag followed by a newline.
-    if rest.starts_with('<')
-        && let Some(line_end) = rest.find('\n')
-        && rest[1..line_end].contains('>')
-    {
+    // `html`: ` {0,3}<[^\n>]+>\n`, one line holding a single tag and nothing after it.
+    if one_line_tag(rest) {
         return true;
     }
     gfm && table_delimiter_line(rest)
+}
+
+/// `<[^\n>]+>\n` at the start of `src`: a line that is one tag and nothing else.
+fn one_line_tag(src: &str) -> bool {
+    let Some(after_angle) = src.strip_prefix('<') else {
+        return false;
+    };
+    let Some(close) = after_angle.find(['>', '\n']) else {
+        return false;
+    };
+    close > 0
+        && after_angle.as_bytes()[close] == b'>'
+        && after_angle.as_bytes().get(close + 1) == Some(&b'\n')
 }
 
 /// ` {0,3}#{1,6}(?:\s|$)`: an ATX heading start, as the interrupter patterns spell it.
@@ -631,7 +726,7 @@ fn paragraph_html_interrupts(rest: &str) -> bool {
         return true;
     }
     let name = after_angle.strip_prefix('/').unwrap_or(after_angle);
-    let Some(tag) = block_tag(name) else {
+    let Some(tag) = block_tag(name, false) else {
         return false;
     };
     matches!(name.as_bytes().get(tag.len()), Some(b' ') | Some(b'>'))
@@ -639,10 +734,20 @@ fn paragraph_html_interrupts(rest: &str) -> bool {
 }
 
 /// The block tag name `name` starts with, longest first, so that `param` wins over `p`.
-fn block_tag(name: &str) -> Option<&'static str> {
+///
+/// `ignore_case` is on for `rules.block.html`, which is compiled with the `i` flag, and off for
+/// the paragraph's `html` interrupter, which is not.
+fn block_tag(name: &str, ignore_case: bool) -> Option<&'static str> {
     BLOCK_TAGS
         .iter()
-        .filter(|tag| name.starts_with(**tag))
+        .filter(|tag| {
+            name.len() >= tag.len()
+                && if ignore_case {
+                    name.as_bytes()[..tag.len()].eq_ignore_ascii_case(tag.as_bytes())
+                } else {
+                    name.starts_with(**tag)
+                }
+        })
         .max_by_key(|tag| tag.len())
         .copied()
 }
@@ -678,11 +783,8 @@ fn html_alternative(rest: &str, after_angle: &str) -> Option<HtmlEnd> {
             continue;
         }
         let after_name = &after_angle[tag.len()..];
-        let delimiter_ok = after_name
-            .chars()
-            .next()
-            .is_some_and(is_space)
-            || after_name.starts_with('>');
+        let delimiter_ok =
+            after_name.chars().next().is_some_and(is_space) || after_name.starts_with('>');
         if !delimiter_ok {
             continue;
         }
@@ -765,7 +867,7 @@ fn html_alternative(rest: &str, after_angle: &str) -> Option<HtmlEnd> {
     // (6) `</?(tag)(?: +|\n|/?>)[\s\S]*?(?:(?:\n[ \t]*)+\n|$)`.
     let closing = after_angle.starts_with('/');
     let name = after_angle.strip_prefix('/').unwrap_or(after_angle);
-    if let Some(tag) = block_tag(name) {
+    if let Some(tag) = block_tag(name, true) {
         let after_tag = tag.len();
         let delimiter_end = match name.as_bytes().get(after_tag) {
             Some(b' ') => {
@@ -819,12 +921,13 @@ fn find_ignore_ascii_case(haystack: &str, from: usize, needle: &str) -> Option<u
         .map(|offset| from + offset)
 }
 
-/// The length of a lowercase tag name `[a-z][\w-]*` at the start of `src`.
+/// The length of a tag name `[a-z][\w-]*` at the start of `src`, in the block rule's `i` mode. An
+/// uppercase letter also starts a name there.
 fn lowercase_name_len(src: &str) -> usize {
     let mut end = 0;
     for (index, ch) in src.char_indices() {
         let ok = if index == 0 {
-            ch.is_ascii_lowercase()
+            ch.is_ascii_alphabetic()
         } else {
             ch.is_ascii_alphanumeric() || ch == '_' || ch == '-'
         };
@@ -1114,10 +1217,17 @@ pub(crate) fn block_label_end(src: &str, start: usize) -> Option<usize> {
 
 /// `paragraph`: `^([^\n]+(?:\n(?!X)[^\n]+)*)`.
 ///
-/// `X` is the interrupter set. `gfm` adds the table interrupter, and `blockquote` swaps the list
-/// interrupter for the one that also accepts a bare marker: inside a blockquote a bare list marker
-/// starts a sibling list instead of being lazily continued as paragraph text.
-pub(crate) fn paragraph(src: &str, gfm: bool, blockquote: bool) -> Option<usize> {
+/// `X` is the interrupter set. `blockquote` swaps the list interrupter for the one that also
+/// accepts a bare marker: inside a blockquote a bare list marker starts a sibling list instead of
+/// being lazily continued as paragraph text. `table_interrupts` is set for the top-level GFM
+/// paragraph only: `createParagraph` strips the table interrupter from every variant but
+/// `blockGfm.paragraph`, so a table cannot interrupt a blockquote's paragraph.
+pub(crate) fn paragraph(
+    src: &str,
+    gfm: bool,
+    blockquote: bool,
+    table_interrupts: bool,
+) -> Option<usize> {
     let first_end = src.find('\n').unwrap_or(src.len());
     if first_end == 0 {
         return None;
@@ -1125,7 +1235,7 @@ pub(crate) fn paragraph(src: &str, gfm: bool, blockquote: bool) -> Option<usize>
     let mut end = first_end;
     while src.as_bytes().get(end) == Some(&b'\n') {
         let next = &src[end + 1..];
-        if interrupts_paragraph(next, gfm, blockquote) {
+        if interrupts_paragraph(next, gfm, blockquote, table_interrupts) {
             break;
         }
         let line_end = next.find('\n').map_or(next.len(), |offset| offset);
@@ -1138,7 +1248,7 @@ pub(crate) fn paragraph(src: &str, gfm: bool, blockquote: bool) -> Option<usize>
 }
 
 /// Whether `line` starts a construct that interrupts a paragraph.
-fn interrupts_paragraph(line: &str, gfm: bool, blockquote: bool) -> bool {
+fn interrupts_paragraph(line: &str, gfm: bool, blockquote: bool, table_interrupts: bool) -> bool {
     if hr(line).is_some() || atx_heading_start(line) || blockquote_start(line) {
         return true;
     }
@@ -1158,7 +1268,7 @@ fn interrupts_paragraph(line: &str, gfm: bool, blockquote: bool) -> bool {
     if paragraph_html_interrupts(rest) {
         return true;
     }
-    gfm && table(rest).is_some()
+    table_interrupts && gfm && table(rest).is_some()
 }
 
 /// `[ \t]+\n`: a line of spaces or tabs, terminated.
@@ -1233,11 +1343,11 @@ mod tests {
     #[test]
     fn html_block_ends_after_a_blank_line() {
         let block = html("<div>\nx\n\nb").expect("html");
-        assert_eq!(block.end, 11);
+        assert_eq!(block.end, 9);
         assert_eq!(block.raw_tag, None);
         let script = html("<pre>x</pre>\ntail").expect("pre");
         assert_eq!(script.raw_tag.as_deref(), Some("pre"));
-        assert_eq!(script.end, 17);
+        assert_eq!(script.end, 13);
     }
 
     #[test]
@@ -1252,7 +1362,10 @@ mod tests {
     #[test]
     fn def_parses_label_href_and_title() {
         let block = def("[a]: /x \"t\"\n").expect("def");
-        assert_eq!((block.label, block.href, block.title), ("a", "/x", Some("t")));
+        assert_eq!(
+            (block.label, block.href, block.title),
+            ("a", "/x", Some("t"))
+        );
         assert_eq!(block.end, 12);
     }
 }
