@@ -137,5 +137,23 @@ Each is a real difference from the original, documented at the point it occurs:
 cargo test                       # unit + oracle tests
 cargo clippy --all-targets       # must be warning-free
 cargo fmt --check
+./tools/check-generated.sh       # tables match their generators
+./tools/verify-oracles.sh        # every oracle actually compares
 node tools/gen-golden.mjs <suite> <out.json>   # regenerate a fixture
 ```
+
+## Guarding the guards
+
+Two scripts exist because the verification itself can rot:
+
+- `tools/check-generated.sh` regenerates the Unicode and LaTeX tables and compares them byte for
+  byte with the committed files. A hand edit that looks harmless changes how text is measured or how
+  a formula renders, and nothing else would catch it. The generators pipe through rustfmt so a
+  clean regeneration is an exact no-op rather than a whitespace argument.
+- `tools/verify-oracles.sh` corrupts an expected value in each fixture and requires the matching
+  test to fail. A suite that asserts against an empty list looks identical to one that passes
+  because the port is right, and this is the only cheap way to tell them apart.
+
+The second script has a subtlety worth remembering: it must corrupt an **expected output**, not an
+input. Flipping an input field still passes, because the port recomputes a self-consistent answer
+for the new input. Each suite therefore names the fields holding expected values.
