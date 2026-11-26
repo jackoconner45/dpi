@@ -914,8 +914,7 @@ fn line_end_after_spaces(src: &str, index: usize) -> bool {
 
 /// The byte index of `needle` in `haystack` at or after `from`, ignoring ASCII case.
 fn find_ignore_ascii_case(haystack: &str, from: usize, needle: &str) -> Option<usize> {
-    haystack[from..]
-        .as_bytes()
+    haystack.as_bytes()[from..]
         .windows(needle.len())
         .position(|window| window.eq_ignore_ascii_case(needle.as_bytes()))
         .map(|offset| from + offset)
@@ -1238,7 +1237,7 @@ pub(crate) fn paragraph(
         if interrupts_paragraph(next, gfm, blockquote, table_interrupts) {
             break;
         }
-        let line_end = next.find('\n').map_or(next.len(), |offset| offset);
+        let line_end = next.find('\n').unwrap_or(next.len());
         if line_end == 0 {
             break;
         }

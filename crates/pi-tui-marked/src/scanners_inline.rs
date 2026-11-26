@@ -325,9 +325,7 @@ fn backpedal_from(src: &[char], start: usize) -> usize {
                 }
                 end += 1;
             }
-            for position in index + 1..=end {
-                reachable[position] = true;
-            }
+            reachable[index + 1..=end].fill(true);
             continue;
         }
         // `\([^)]*\)`
@@ -363,10 +361,10 @@ fn backpedal_from(src: &[char], start: usize) -> usize {
             }) {
                 end += 1;
             }
-            for position in index + 1..=end {
-                if position < src.len() {
-                    reachable[position] = true;
-                }
+            // `(?!$)` keeps the run from reaching the end of the source.
+            let limit = end.min(src.len().saturating_sub(1));
+            if limit > index {
+                reachable[index + 1..=limit].fill(true);
             }
         }
     }
@@ -520,9 +518,7 @@ fn inline_title(src: &[char], start: usize) -> Option<((usize, usize), usize)> {
     while let Some(&ch) = src.get(index) {
         if ch == '\\' {
             index += 1;
-            if src.get(index).is_none() {
-                return None;
-            }
+            src.get(index)?;
             index += 1;
             continue;
         }
@@ -1106,6 +1102,11 @@ mod tests {
         let src = chars("[a](/x)");
         let m = link(&src).expect("link");
 
-        assert_eq!(m.len, 8);
+        assert_eq!(m.len, src.len());
+        assert_eq!(
+            (m.label, m.href),
+            ((1, 2), (4, 6)),
+            "label and href spans exclude their delimiters"
+        );
     }
 }

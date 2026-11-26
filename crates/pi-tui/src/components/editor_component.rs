@@ -6,8 +6,9 @@
 // optional capabilities are defaulted methods. `onSubmit`/`onChange` are required because an editor
 // that silently dropped the host's callback would lose submissions.
 //
-// The autocomplete provider is not part of this trait yet: `autocomplete.rs` has no ported provider
-// type, so `setAutocompleteProvider` is carried over until that module lands.
+// `setAutocompleteProvider` is not part of this trait. The editor owns the provider through
+// [`crate::components::editor::Editor::set_autocomplete_provider`], which is where the built-in
+// editor consumes it, so a custom editor that wants completion accepts one itself.
 
 use crate::component::Component;
 
@@ -49,6 +50,13 @@ pub trait EditorComponent: Component {
 
     /// Set the maximum number of visible autocomplete rows.
     fn set_autocomplete_max_visible(&mut self, _max_visible: usize) {}
+
+    /// Set the completion provider, taking ownership: it is the editor's only source of suggestions.
+    fn set_autocomplete_provider(
+        &mut self,
+        _provider: Box<dyn crate::autocomplete::AutocompleteProvider>,
+    ) {
+    }
 }
 
 #[cfg(test)]

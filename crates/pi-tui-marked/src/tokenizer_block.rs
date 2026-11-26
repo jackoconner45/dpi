@@ -580,18 +580,26 @@ impl Lexer<'_> {
             entry.checked = Some(checkbox.checked);
             let token = Token::Checkbox(checkbox.clone());
             if list.loose {
-                // The queued source and list are what the inline pass works on, so both the
-                // checkbox text and the checkbox token go there; `entry.tokens` is only read
-                // again to promote a text token to a paragraph below.
-                let slot = match entry.tokens.first() {
-                    Some(Token::Text(text)) => text.inline_slot,
-                    Some(Token::Paragraph(paragraph)) => Some(paragraph.inline_slot),
+                // A loose item keeps the checkbox in the first block's `raw` and `text`, and the
+                // checkbox token goes in front of the tokens that block's queued scan produced.
+                // The queued source itself was stripped above, so the scanned text is the item
+                // text without the marker.
+                let slot = match entry.tokens.first_mut() {
+                    Some(Token::Text(text)) => {
+                        text.raw = format!("{}{}", checkbox.raw, text.raw);
+                        text.text = format!("{}{}", checkbox.raw, text.text);
+                        text.inline_slot
+                    }
+                    Some(Token::Paragraph(paragraph)) => {
+                        paragraph.raw = format!("{}{}", checkbox.raw, paragraph.raw);
+                        paragraph.text = format!("{}{}", checkbox.raw, paragraph.text);
+                        Some(paragraph.inline_slot)
+                    }
                     _ => None,
                 };
                 if let Some(slot) = slot
                     && let Some(queued) = self.inline_queue.get_mut(slot)
                 {
-                    queued.src = format!("{}{}", checkbox.raw, queued.src);
                     queued.tokens.insert(0, token);
                 }
             } else {
@@ -749,10 +757,7 @@ impl Lexer<'_> {
 fn blockquote_scan(src: &str, gfm: bool) -> Option<usize> {
     let mut index = 0;
     let mut matched = false;
-    loop {
-        let Some(indent) = leading_up_to_three(&src[index..]) else {
-            break;
-        };
+    while let Some(indent) = leading_up_to_three(&src[index..]) {
         let marker = index + indent;
         if src.as_bytes().get(marker) != Some(&b'>') {
             break;
@@ -863,8 +868,8 @@ fn remove_code_indent(raw: &str) -> String {
             let spaces = line.len() - line.trim_start_matches(' ').len();
             if spaces > 0 {
                 &line[spaces.min(4)..]
-            } else if line.starts_with('\t') {
-                &line[1..]
+            } else if let Some(rest) = line.strip_prefix('\t') {
+                rest
             } else {
                 line
             }

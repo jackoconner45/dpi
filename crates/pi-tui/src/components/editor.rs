@@ -27,6 +27,7 @@
 // therefore does not exist as a delay: it only ever changed when the same request ran, not what it
 // produced.
 
+use crate::autocomplete::{is_autocomplete_separator, is_token_wrapper};
 use crate::component::{
     CURSOR_MARKER, Component, MouseButton, MouseEvent, MouseEventType, MouseResult,
     render_fake_cursor,
@@ -49,11 +50,6 @@ use std::rc::Rc;
 
 /// Characters that open a completion token, e.g. the `@` in `@src/foo`.
 const DEFAULT_AUTOCOMPLETE_TRIGGER_CHARACTERS: [char; 2] = ['@', '#'];
-/// Characters that may wrap a completion token in prose: `(@src`, `` `@src ``.
-const TOKEN_WRAPPERS: [char; 5] = ['(', '[', '{', '<', '`'];
-/// Fullwidth punctuation that separates a completion token from prose. The original's
-/// `cjkPunctuationRegex` lists these explicitly because their script extensions vary.
-const CJK_PUNCTUATION: &str = "，．：；！？（）［］｛｝“”‘’…—";
 /// Label column bounds for the slash-command menu.
 const SLASH_COMMAND_MIN_PRIMARY_COLUMN_WIDTH: usize = 12;
 const SLASH_COMMAND_MAX_PRIMARY_COLUMN_WIDTH: usize = 32;
@@ -344,22 +340,6 @@ pub fn word_wrap_line(
     chunks
 }
 
-/// A character the autocomplete separator treats as whitespace or CJK punctuation.
-fn is_autocomplete_separator(ch: char) -> bool {
-    is_whitespace_char(ch) || is_cjk_punctuation(ch)
-}
-
-/// `cjkPunctuationRegex`: Unicode punctuation that belongs to a CJK script, or one of the listed
-/// fullwidth marks.
-fn is_cjk_punctuation(ch: char) -> bool {
-    if CJK_PUNCTUATION.contains(ch) {
-        return true;
-    }
-    // The original tests `\p{Punctuation}` together with the CJK script set. A CJK character that
-    // is not alphabetic is punctuation for this purpose; `ー` is a modifier letter and stays.
-    !ch.is_alphanumeric() && is_cjk_cluster(&ch.to_string())
-}
-
 /// `isWhitespaceChar` applied to a whole segment: the original uses `/\s/.test`, so any whitespace
 /// character inside the segment makes it whitespace.
 fn is_whitespace_segment(segment: &str) -> bool {
@@ -450,78 +430,11 @@ enum ConfirmResult {
     Submit,
 }
 
-/// A completion row returned by a provider.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct AutocompleteItem {
-    /// Text inserted into the buffer when the item is chosen.
-    pub value: String,
-    /// Text shown in the dropdown's label column.
-    pub label: String,
-    /// Optional text shown in the description column.
-    pub description: Option<String>,
-}
-
-/// The suggestions for one request, plus the prefix they were computed for.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct AutocompleteSuggestions {
-    /// The rows to show.
-    pub items: Vec<AutocompleteItem>,
-    /// The text the items were computed for; replaced when one is applied.
-    pub prefix: String,
-}
-
-/// The buffer and cursor after a completion was applied.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct CompletionResult {
-    /// The buffer after the completion.
-    pub lines: Vec<String>,
-    /// Cursor line after the completion.
-    pub cursor_line: usize,
-    /// Cursor byte column after the completion.
-    pub cursor_col: usize,
-}
-
-/// A source of completions for the editor.
-///
-/// Cursor positions are byte offsets into the line, matching [`Editor`]. The original's provider
-/// receives an `AbortSignal` and may return a promise; neither has an equivalent here, so a provider
-/// answers immediately and the editor never drops a stale answer because it cannot ask again before
-/// the first answer is used.
-pub trait AutocompleteProvider {
-    /// Characters that trigger this provider at token boundaries.
-    fn trigger_characters(&self) -> &[char] {
-        &[]
-    }
-
-    /// Suggestions for the cursor position, or `None` for no suggestions.
-    fn get_suggestions(
-        &self,
-        lines: &[String],
-        cursor_line: usize,
-        cursor_col: usize,
-        force: bool,
-    ) -> Option<AutocompleteSuggestions>;
-
-    /// Replace the completed prefix with `item`.
-    fn apply_completion(
-        &self,
-        lines: &[String],
-        cursor_line: usize,
-        cursor_col: usize,
-        item: &AutocompleteItem,
-        prefix: &str,
-    ) -> CompletionResult;
-
-    /// Whether an explicit Tab may trigger file completion at this position.
-    fn should_trigger_file_completion(
-        &self,
-        _lines: &[String],
-        _cursor_line: usize,
-        _cursor_col: usize,
-    ) -> bool {
-        true
-    }
-}
+/// The completion types are defined by [`crate::autocomplete`] and re-exported here, where the editor
+/// uses them: the combined provider and the editor's dropdown must agree on the type.
+pub use crate::autocomplete::{
+    AutocompleteItem, AutocompleteProvider, AutocompleteSuggestions, CompletionResult,
+};
 
 /// A callback receiving the editor's text, for submit and change notifications.
 pub type EditorTextCallback = Box<dyn FnMut(&str)>;
@@ -1940,7 +1853,7 @@ impl Editor {
             }
             let mut position = start;
             while let Some(ch) = text[position..].chars().next() {
-                if TOKEN_WRAPPERS.contains(&ch) {
+                if is_token_wrapper(ch) {
                     position += ch.len_utf8();
                 } else {
                     break;

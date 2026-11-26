@@ -116,6 +116,13 @@ Each is a real difference from the original, documented at the point it occurs:
   the reference cycle the original relies on the GC for.
 - **Fuzzy match scores.** Scores are exact; the oracle compares them with a 1e-9 tolerance only to
   absorb float last-bit differences, and match/no-match is exact.
+- **Autocomplete collation.** `localeCompare` sorts command names, directory listings and `@` paths.
+  `autocomplete::locale_compare` reproduces ICU root collation for printable ASCII (the whole set is
+  checked character by character against the original) and falls back to code point order otherwise,
+  so `café` does not sort with `cafe` and CJK sorts by code point.
+- **Autocomplete is synchronous.** The original returns promises, takes an `AbortSignal` and drops
+  stale answers; a provider here answers immediately, so there is no request to cancel. The external
+  `fd` search is a `FileSearch` trait whose default shells out, so the walk is testable without fd.
 
 ## Commands
 

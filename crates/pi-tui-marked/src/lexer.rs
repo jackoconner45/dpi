@@ -307,9 +307,9 @@ impl<'a> Lexer<'a> {
                     _ => unreachable!("paragraph returns a paragraph"),
                 };
                 if last_paragraph_clipped && matches!(tokens.last(), Some(Token::Paragraph(_))) {
-                    merge_into_block_text(tokens, &raw, &text);
+                    let merged = merge_into_block_text(tokens, &raw, &text).unwrap_or(text);
                     self.pop_inline();
-                    self.rewrite_last_inline(&text);
+                    self.rewrite_last_inline(&merged);
                 } else {
                     tokens.push(token);
                 }
@@ -327,9 +327,9 @@ impl<'a> Lexer<'a> {
                 };
                 src = advance(src, raw.len());
                 if matches!(tokens.last(), Some(Token::Text(_))) {
-                    merge_into_block_text(tokens, &raw, &text);
+                    let merged = merge_into_block_text(tokens, &raw, &text).unwrap_or(text);
                     self.pop_inline();
-                    self.rewrite_last_inline(&text);
+                    self.rewrite_last_inline(&merged);
                 } else {
                     tokens.push(token);
                 }

@@ -794,5 +794,157 @@ export function traverse() {
 		add(doc);
 	}
 
+	// Deterministic random documents: fragments of every kind joined in random line sequences, so
+	// the corpus catches interactions between rules rather than only each rule on its own.
+	for (const doc of randomDocuments()) {
+		add(doc);
+	}
+
+	return docs;
+}
+
+/** A deterministic PRNG so regenerating the fixture cannot silently change this group. */
+function mulberry32(seed) {
+	return () => {
+		seed = (seed + 0x6d2b79f5) | 0;
+		let t = seed;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+/** Line fragments that make a random document interesting when combined. */
+const FRAGMENT_LINES = [
+	"",
+	" ",
+	"text",
+	"more text",
+	"# heading",
+	"## heading ##",
+	"###",
+	"---",
+	"***",
+	"___",
+	"- item",
+	"* item",
+	"+ item",
+	"1. item",
+	"2) item",
+	"- [ ] task",
+	"- [x] done",
+	"  continued",
+	"    indented code",
+	"	code",
+	"> quote",
+	"> > nested",
+	"> - list in quote",
+	">",
+	"```",
+	"```js",
+	"~~~",
+	"    fence body",
+	"| a | b |",
+	"|---|---|",
+	"| 1 | 2 |",
+	"[ref]: /path \"title\"",
+	"[ref]",
+	"[text](/path)",
+	"[text][ref]",
+	"![alt](/img)",
+	"<div>",
+	"</div>",
+	"<!-- comment -->",
+	"<span>x</span>",
+	"*em* and **strong**",
+	"***both***",
+	"a*b*c and a_b_c",
+	"_x_ __y__",
+	"~~strike~~",
+	"~single~",
+	"`code`",
+	"``code with ` tick``",
+	"text  ",
+	"text\\",
+	"\\*escaped\\*",
+	"&amp; &#123; &bogus;",
+	"http://example.test/path",
+	"www.example.test",
+	"a@b.example",
+	"<http://example.test>",
+	"\u4e2d\u6587**\u52a0\u7c97**\u4e2d\u6587",
+	"\u4e2d\u6587~~\u5220\u9664~~\u4e2d\u6587",
+	"$x + y$",
+	"$$block$$",
+	"\\(inline\\)",
+	"latency_ms",
+	"#",
+	"> text",
+	"- ",
+	"1.",
+	"- a\n  - b\n    - c",
+	"> - a\n>   - b",
+	"- item\n\n  para",
+	"- item\n  > quote",
+	"- item\n  ```\n  x\n  ```",
+	"> ```\n> x\n> ```",
+	"| a | b |\n|---|---|\n| `x|y` | z |",
+	"| a\\|b | c |\n|---|---|",
+	"**a *b* c**",
+	"*a **b** c*",
+	"***a***",
+	"**a**b**c**",
+	"a**\u4e2d**b",
+	"\u4e2d**a**\u6587",
+	"~~a~~b~~c~~",
+	"- [ ] a\n- [x] b\n  - [ ] c",
+	"1. a\n\n2. b",
+	"10) ten",
+	"#\tTab heading",
+	"# h #\t",
+	"h\n=",
+	"h\n-",
+	"    code\n\n    more",
+	"\t- tabbed item",
+	"  \t- tabbed",
+	"[a](<b c>)",
+	"[a](b \"c\")",
+	"[a](b 'c')",
+	"[a](b (c))",
+	"[a][b]\n[b]: /c",
+	"[a]\n[a]: /b 'c'",
+	"<a href=\"x\">y</a>",
+	"<script>x</script>",
+	"<pre>\nx\n</pre>",
+	"<!DOCTYPE html>",
+	"<?pi?>",
+	"<![CDATA[x]]>",
+	"&nbsp;&#x41;&unknown;",
+	"\\`code\\`",
+	"`` ` ``",
+	"````\nx\n````",
+	"~~~ js\nx\n~~~",
+	"```  \nx\n```",
+	"text\n\t\nmore",
+	"text\r\nwindows",
+	"\u3000fullwidth space",
+	"\u00a0nbsp\u00a0",
+	"$$\na\n$$\n\ntext",
+	"\\(a\\) and $b$",
+	"text $5 and $6",
+	"$$x$$ y",
+];
+
+function randomDocuments() {
+	const random = mulberry32(0xbeef);
+	const docs = [];
+	for (let i = 0; i < 3000; i++) {
+		const lineCount = 1 + Math.floor(random() * 6);
+		const lines = [];
+		for (let j = 0; j < lineCount; j++) {
+			lines.push(FRAGMENT_LINES[Math.floor(random() * FRAGMENT_LINES.length)]);
+		}
+		docs.push(lines.join("\n"));
+	}
 	return docs;
 }
