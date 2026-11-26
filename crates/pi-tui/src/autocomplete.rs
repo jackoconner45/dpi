@@ -41,13 +41,8 @@ const PATH_DELIMITERS: [char; 5] = [' ', '\t', '"', '\'', '='];
 
 /// Opening wrappers that may precede a path in prose, each with its closing counterpart, the
 /// original's `PATH_WRAPPERS`.
-const PATH_WRAPPERS: [(char, char); 5] = [
-    ('(', ')'),
-    ('[', ']'),
-    ('{', '}'),
-    ('<', '>'),
-    ('`', '`'),
-];
+const PATH_WRAPPERS: [(char, char); 5] =
+    [('(', ')'), ('[', ']'), ('{', '}'), ('<', '>'), ('`', '`')];
 
 /// The literal characters of `cjkPunctuationRegex`, which script extensions do not cover.
 const CJK_PUNCTUATION_LITERALS: &str = "，．：；！？（）［］｛｝“”‘’…—";
@@ -71,6 +66,10 @@ const CJK_PUNCTUATION_RANGES: [(u32, u32); 11] = [
     (0xff61, 0xff65),
     (0x16fe2, 0x16fe2),
 ];
+
+/// Every printable ASCII character, in code point order: the input [`locale_compare`] must order
+/// the same way as `localeCompare`, which the fixture checks character by character.
+pub const ASCII_PRINTABLE: &str = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 
 /// Printable ASCII in ICU root collation order with case folded: the primary weights
 /// `localeCompare` gives these characters.
@@ -299,29 +298,17 @@ fn ends_at_boundary(text: &str) -> bool {
 
 /// A path as it is displayed: the original's `toDisplayPath`, which turns Windows separators into
 /// forward slashes.
-pub fn to_display_path(value: &str) -> String {
+pub(crate) fn to_display_path(value: &str) -> String {
     value.replace('\\', "/")
 }
 
 /// Escape a string for use as a literal in a regular expression, the original's `escapeRegex`.
-pub fn escape_regex(value: &str) -> String {
+pub(crate) fn escape_regex(value: &str) -> String {
     let mut escaped = String::with_capacity(value.len());
     for ch in value.chars() {
         if matches!(
             ch,
-            '.' | '*'
-                | '+'
-                | '?'
-                | '^'
-                | '$'
-                | '{'
-                | '}'
-                | '('
-                | ')'
-                | '|'
-                | '['
-                | ']'
-                | '\\'
+            '.' | '*' | '+' | '?' | '^' | '$' | '{' | '}' | '(' | ')' | '|' | '[' | ']' | '\\'
         ) {
             escaped.push('\\');
         }
@@ -335,7 +322,7 @@ pub fn escape_regex(value: &str) -> String {
 /// A query without a separator is escaped and used as-is. A query with separators becomes one
 /// pattern per segment, joined by a pattern that accepts either separator, so `src/ma` matches
 /// `src/ma` under either slash convention while every other character stays literal.
-pub fn build_fd_path_query(query: &str) -> String {
+pub(crate) fn build_fd_path_query(query: &str) -> String {
     let normalized = to_display_path(query);
     if !normalized.contains('/') {
         return escape_regex(&normalized);
@@ -362,7 +349,7 @@ pub fn build_fd_path_query(query: &str) -> String {
 
 /// The byte index of the last path delimiter or separator in `text`, the original's
 /// `findLastDelimiter`, or `None` when there is none.
-pub fn find_last_delimiter(text: &str) -> Option<usize> {
+pub(crate) fn find_last_delimiter(text: &str) -> Option<usize> {
     let mut last = None;
     for (index, ch) in text.char_indices() {
         if PATH_DELIMITERS.contains(&ch) || is_autocomplete_separator(ch) {
@@ -384,6 +371,12 @@ fn token_after_last_delimiter(text: &str) -> &str {
     }
 }
 
+/// Whether a character opens a token wrapper, the original's `autocompleteTokenStartSource` class
+/// `[([{<\`]`. The editor uses it to find where a completion token begins.
+pub fn is_token_wrapper(ch: char) -> bool {
+    wrapper_closer(ch).is_some()
+}
+
 /// The closing counterpart of an opening wrapper, or `None` when `ch` is not a wrapper.
 fn wrapper_closer(ch: char) -> Option<char> {
     PATH_WRAPPERS
@@ -396,7 +389,7 @@ fn wrapper_closer(ch: char) -> Option<char> {
 ///
 /// A wrapper stays when the token also contains its closer, e.g. `app/[slug]/pa` or `(group)/pa`,
 /// because then the wrapper is part of the path rather than prose around it.
-pub fn strip_leading_wrappers(token: &str) -> &str {
+pub(crate) fn strip_leading_wrappers(token: &str) -> &str {
     let mut result = token;
     while let Some(ch) = result.chars().next() {
         let Some(closer) = wrapper_closer(ch) else {
@@ -413,7 +406,7 @@ pub fn strip_leading_wrappers(token: &str) -> &str {
 
 /// The byte index of the opening quote of the last unclosed `"..."`, the original's
 /// `findUnclosedQuoteStart`, or `None` when every quote is closed.
-pub fn find_unclosed_quote_start(text: &str) -> Option<usize> {
+pub(crate) fn find_unclosed_quote_start(text: &str) -> Option<usize> {
     let mut in_quotes = false;
     let mut quote_start = None;
     for (index, ch) in text.char_indices() {
@@ -453,7 +446,7 @@ fn is_token_start(text: &str, index: usize) -> bool {
 ///
 /// The quoted prefix includes the `@` of `@"..."`, so the caller can tell an attachment from a plain
 /// quoted path.
-pub fn extract_quoted_prefix(text: &str) -> Option<&str> {
+pub(crate) fn extract_quoted_prefix(text: &str) -> Option<&str> {
     let quote_start = find_unclosed_quote_start(text)?;
 
     if quote_start > 0 && text[..quote_start].ends_with('@') {
@@ -483,7 +476,7 @@ pub struct PathPrefix {
 }
 
 /// Split a path prefix into the path and how it was written, the original's `parsePathPrefix`.
-pub fn parse_path_prefix(prefix: &str) -> PathPrefix {
+pub(crate) fn parse_path_prefix(prefix: &str) -> PathPrefix {
     if let Some(rest) = prefix.strip_prefix("@\"") {
         return PathPrefix {
             raw_prefix: rest.to_string(),
@@ -517,7 +510,7 @@ pub fn parse_path_prefix(prefix: &str) -> PathPrefix {
 /// A path containing a separator has to be quoted, or the completion would end at the space; an
 /// already quoted prefix keeps its quotes. The original also passes `isDirectory`, which it never
 /// reads, so it is not a parameter here.
-pub fn build_completion_value(
+pub(crate) fn build_completion_value(
     path: &str,
     is_at_prefix: bool,
     is_quoted_prefix: bool,
@@ -634,61 +627,46 @@ fn normalize_string(path: &str, allow_above_root: bool) -> String {
         }
 
         if code == b'/' {
+            let segment_start = (last_slash + 1) as usize;
             if last_slash == index as isize - 1 || dots == 1 {
                 // An empty segment, or a single dot: nothing to append.
             } else if dots == 2 {
-                let ends_with_parent = result.len() >= 2
-                    && last_segment_length == 2
-                    && result.ends_with("..");
+                let ends_with_parent =
+                    result.len() >= 2 && last_segment_length == 2 && result.ends_with("..");
                 if !ends_with_parent {
                     if result.len() > 2 {
-                        let last_slash_index = result.len() - last_segment_length - 1;
-                        if last_slash_index == 0 {
+                        // Drop the segment the `..` cancels. An index below zero means the whole
+                        // string was one segment.
+                        let last_slash_index =
+                            result.len() as isize - last_segment_length as isize - 1;
+                        if last_slash_index < 0 {
                             result.clear();
                             last_segment_length = 0;
                         } else {
-                            result.truncate(last_slash_index);
+                            result.truncate(last_slash_index as usize);
                             last_segment_length = match result.rfind('/') {
                                 Some(position) => result.len() - 1 - position,
                                 None => result.len(),
                             };
                         }
-                        last_slash = index as isize;
-                        dots = 0;
-                        index += 1;
-                        if at_end {
-                            break;
-                        }
-                        continue;
                     } else if !result.is_empty() {
                         // The previous segment was itself `..`, so this one is dropped too.
                         result.clear();
                         last_segment_length = 0;
-                        last_slash = index as isize;
-                        dots = 0;
-                        index += 1;
-                        if at_end {
-                            break;
-                        }
-                        continue;
-                    }
-                }
-                if allow_above_root {
-                    if result.is_empty() {
+                    } else if allow_above_root {
                         result.push_str("..");
-                    } else {
-                        result.push_str("/..");
+                        last_segment_length = 2;
                     }
+                } else if allow_above_root {
+                    result.push_str("/..");
                     last_segment_length = 2;
                 }
             } else {
-                if result.is_empty() {
-                    result.push_str(&path[last_slash.max(0) as usize + 1..index]);
-                } else {
+                if !result.is_empty() {
                     result.push('/');
-                    result.push_str(&path[last_slash.max(0) as usize + 1..index]);
                 }
-                last_segment_length = index - (last_slash.max(0) as usize) - 1;
+                result.push_str(&path[segment_start..index]);
+                last_segment_length = index - segment_start;
             }
             last_slash = index as isize;
             dots = 0;
@@ -709,7 +687,11 @@ fn normalize_string(path: &str, allow_above_root: bool) -> String {
 
 /// `node:path.posix.join` over the non-empty parts.
 pub fn join_path(parts: &[&str]) -> String {
-    let kept: Vec<&str> = parts.iter().copied().filter(|part| !part.is_empty()).collect();
+    let kept: Vec<&str> = parts
+        .iter()
+        .copied()
+        .filter(|part| !part.is_empty())
+        .collect();
     if kept.is_empty() {
         return ".".to_string();
     }
@@ -986,29 +968,30 @@ impl FileSearch for FdFileSearch {
 }
 
 /// Parse `fd`'s stdout, the original's `close` handler: one path per line, directories marked by a
-/// trailing separator, and every `.git` path skipped.
+/// trailing separator.
 fn parse_fd_output(stdout: &str) -> Vec<SearchEntry> {
-    let mut entries = Vec::new();
-    for line in stdout
+    stdout
         .trim_matches(is_whitespace_char)
         .split('\n')
         .filter(|line| !line.is_empty())
-    {
-        let display = to_display_path(line);
-        let is_directory = display.ends_with('/');
-        let normalized = display.strip_suffix('/').unwrap_or(&display);
-        if normalized == ".git"
-            || normalized.starts_with(".git/")
-            || normalized.contains("/.git/")
-        {
-            continue;
-        }
-        entries.push(SearchEntry {
-            path: display,
-            is_directory,
-        });
-    }
-    entries
+        .map(|line| {
+            let path = to_display_path(line);
+            SearchEntry {
+                is_directory: path.ends_with('/'),
+                path,
+            }
+        })
+        .collect()
+}
+
+/// Whether a search result is inside a `.git` directory, which no completion offers.
+///
+/// The check lives in the provider rather than in [`FdFileSearch`] because the original applies it in
+/// `walkDirectoryWithFd`, after any walk, not in fd itself; a backend that reports `.git` paths gets
+/// them dropped the same way.
+fn is_git_path(path: &str) -> bool {
+    let normalized = path.strip_suffix('/').unwrap_or(path);
+    normalized == ".git" || normalized.starts_with(".git/") || normalized.contains("/.git/")
 }
 
 /// A fuzzy `@` query split into the directory to search and the text to match in it, the original's
@@ -1081,7 +1064,10 @@ impl CombinedAutocompleteProvider {
     }
 
     /// File and directory suggestions for a path prefix, the original's `getFileSuggestions`.
-    fn get_file_suggestions(&self, prefix: &str) -> Vec<AutocompleteItem> {
+    ///
+    /// Also the entry point an explicit Tab uses without going through a provider, which is why it
+    /// is public.
+    pub fn file_suggestions(&self, prefix: &str) -> Vec<AutocompleteItem> {
         let PathPrefix {
             raw_prefix,
             is_at_prefix,
@@ -1205,13 +1191,22 @@ impl CombinedAutocompleteProvider {
         });
 
         // The shallow walk comes first and wins duplicates, so a top-level match ranks above the
-        // same path found deeper.
-        let mut seen = HashSet::new();
+        // same path found deeper. Within one walk the original keeps every entry as reported, so
+        // duplicates are only dropped across the two.
+        let mut seen: HashSet<String> = HashSet::new();
         let mut entries = Vec::new();
-        for entry in base_dir_entries.into_iter().chain(recursive_entries) {
-            if seen.insert(entry.path.clone()) {
-                entries.push(entry);
+        for entry in base_dir_entries {
+            if is_git_path(&entry.path) {
+                continue;
             }
+            seen.insert(entry.path.clone());
+            entries.push(entry);
+        }
+        for entry in recursive_entries {
+            if is_git_path(&entry.path) || !seen.insert(entry.path.clone()) {
+                continue;
+            }
+            entries.push(entry);
         }
 
         let mut scored: Vec<(u32, SearchEntry)> = entries
@@ -1265,11 +1260,6 @@ impl CombinedAutocompleteProvider {
             .collect()
     }
 
-    /// The shallow walk that makes top-level `@` matches appear first, the original's
-    /// `getBaseDirSuggestions`.
-    #[allow(dead_code)]
-    fn unused_base_dir_hint(&self) {}
-
     /// Split a fuzzy query at its last separator into a directory to search and a query inside it,
     /// the original's `resolveScopedFuzzyQuery`. `None` when there is no separator or the directory
     /// does not exist.
@@ -1312,8 +1302,8 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
 
         if let Some(at_prefix) = extract_at_prefix(text_before_cursor) {
             let path_prefix = parse_path_prefix(at_prefix);
-            let items =
-                self.get_fuzzy_file_suggestions(&path_prefix.raw_prefix, path_prefix.is_quoted_prefix);
+            let items = self
+                .get_fuzzy_file_suggestions(&path_prefix.raw_prefix, path_prefix.is_quoted_prefix);
             if items.is_empty() {
                 return None;
             }
@@ -1347,7 +1337,7 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
         }
 
         let path_match = extract_path_prefix(text_before_cursor, force)?;
-        let items = self.get_file_suggestions(path_match);
+        let items = self.file_suggestions(path_match);
         if items.is_empty() {
             return None;
         }
@@ -1366,8 +1356,9 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
         prefix: &str,
     ) -> CompletionResult {
         let current_line = lines.get(cursor_line).map_or("", String::as_str);
-        let before_prefix = &current_line[..cursor_col.saturating_sub(prefix.len())];
-        let after_cursor = &current_line[cursor_col..];
+        let before_prefix =
+            text_before_cursor(current_line, cursor_col.saturating_sub(prefix.len()));
+        let after_cursor = &current_line[cursor_col.min(current_line.len())..];
         let is_quoted_prefix = prefix.starts_with('"') || prefix.starts_with("@\"");
         let has_leading_quote_after_cursor = after_cursor.starts_with('"');
         let has_trailing_quote_in_item = item.value.ends_with('"');
@@ -1386,7 +1377,8 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
             && before_prefix.trim_matches(is_whitespace_char).is_empty()
             && !prefix[1..].contains('/');
         if is_slash_command {
-            new_lines[cursor_line] = format!("{before_prefix}/{} {adjusted_after_cursor}", item.value);
+            new_lines[cursor_line] =
+                format!("{before_prefix}/{} {adjusted_after_cursor}", item.value);
             return CompletionResult {
                 lines: new_lines,
                 cursor_line,
@@ -1401,8 +1393,10 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
         // continue into it.
         if prefix.starts_with('@') {
             let suffix = if is_directory { "" } else { " " };
-            new_lines[cursor_line] =
-                format!("{before_prefix}{}{suffix}{adjusted_after_cursor}", item.value);
+            new_lines[cursor_line] = format!(
+                "{before_prefix}{}{suffix}{adjusted_after_cursor}",
+                item.value
+            );
             return CompletionResult {
                 lines: new_lines,
                 cursor_line,
@@ -1410,17 +1404,13 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
             };
         }
 
-        let text_before_cursor = text_before_cursor(current_line, cursor_col);
-        let cursor_col = if text_before_cursor.contains('/') && text_before_cursor.contains(' ') {
-            before_prefix.len() + cursor_offset(item, is_directory)
-        } else {
-            before_prefix.len() + cursor_offset(item, is_directory)
-        };
+        // A command argument context, or a plain path: both replace the prefix in place. The
+        // original splits these into two branches that compute the same cursor.
         new_lines[cursor_line] = format!("{before_prefix}{}{adjusted_after_cursor}", item.value);
         CompletionResult {
             lines: new_lines,
             cursor_line,
-            cursor_col,
+            cursor_col: before_prefix.len() + cursor_offset(item, is_directory),
         }
     }
 
@@ -1445,10 +1435,7 @@ impl AutocompleteProvider for CombinedAutocompleteProvider {
 
 impl CombinedAutocompleteProvider {
     /// Suggestions for a slash command name: the text starts with `/` and holds no space yet.
-    fn command_name_suggestions(
-        &self,
-        command_text: &str,
-    ) -> Option<AutocompleteSuggestions> {
+    fn command_name_suggestions(&self, command_text: &str) -> Option<AutocompleteSuggestions> {
         let prefix = &command_text[1..];
         let command_items = self.command_items();
         let indices: Vec<usize> = (0..command_items.len()).collect();
@@ -1499,10 +1486,13 @@ struct CommandItem {
     description: Option<String>,
 }
 
-/// The text before the cursor, the original's `currentLine.slice(0, cursorCol)`. `cursor_col` is a
-/// byte offset on a character boundary, which is what the editor keeps.
+/// The text before the cursor, the original's `currentLine.slice(0, cursorCol)`.
+///
+/// `cursor_col` is a byte offset on a character boundary, which is what the editor keeps. It is
+/// clamped for the same reason the original's slice is: an over-long cursor yields the whole line
+/// rather than an exception.
 fn text_before_cursor(line: &str, cursor_col: usize) -> &str {
-    &line[..cursor_col]
+    &line[..cursor_col.min(line.len())]
 }
 
 /// Where the cursor lands inside a completed value: a directory item that closes its own quote puts
@@ -1577,16 +1567,22 @@ fn relative_path_for(raw_prefix: &str, name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::RefCell;
+    use std::rc::Rc;
 
-    /// A backend that records the requests it receives and answers from a fixed list.
+    /// One observed walk: base directory, query, depth limit.
+    type Walk = (String, String, Option<usize>);
+
+    /// A backend that records each walk and answers from a fixed list, which the original can only
+    /// do by running `fd` for real.
     struct RecordingSearch {
         entries: Vec<SearchEntry>,
-        requests: std::cell::RefCell<Vec<(String, String, Option<usize>)>>,
+        walks: Rc<RefCell<Vec<Walk>>>,
     }
 
     impl FileSearch for RecordingSearch {
         fn search(&self, request: &SearchRequest<'_>) -> Vec<SearchEntry> {
-            self.requests.borrow_mut().push((
+            self.walks.borrow_mut().push((
                 request.base_dir.to_string(),
                 request.query.to_string(),
                 request.max_depth,
@@ -1595,17 +1591,21 @@ mod tests {
         }
     }
 
-    fn provider_with_search(entries: Vec<SearchEntry>) -> CombinedAutocompleteProvider {
-        CombinedAutocompleteProvider::new(Vec::new(), "/base").with_file_search(Box::new(
+    fn provider(
+        base_path: &str,
+        entries: Vec<SearchEntry>,
+        walks: &Rc<RefCell<Vec<Walk>>>,
+    ) -> CombinedAutocompleteProvider {
+        CombinedAutocompleteProvider::new(Vec::new(), base_path).with_file_search(Box::new(
             RecordingSearch {
                 entries,
-                requests: std::cell::RefCell::new(Vec::new()),
+                walks: Rc::clone(walks),
             },
         ))
     }
 
     #[test]
-    fn without_an_external_search_an_attachment_has_no_suggestions() {
+    fn an_attachment_without_a_search_backend_has_no_suggestions() {
         let provider = CombinedAutocompleteProvider::new(Vec::new(), "/base");
         assert_eq!(
             provider.get_suggestions(&["@src".to_string()], 0, 4, false),
@@ -1614,80 +1614,124 @@ mod tests {
     }
 
     #[test]
-    fn the_shallow_walk_asks_for_depth_one_and_the_recursive_walk_for_all_of_it() {
-        let provider = provider_with_search(vec![SearchEntry {
-            path: "src/main.rs".to_string(),
-            is_directory: false,
-        }]);
+    fn an_unscoped_attachment_walks_the_base_path_twice() {
+        let walks = Rc::new(RefCell::new(Vec::new()));
+        let provider = provider(
+            "/base",
+            vec![SearchEntry {
+                path: "src/main.rs".to_string(),
+                is_directory: false,
+            }],
+            &walks,
+        );
+
         let suggestions = provider
-            .get_suggestions(&["@main".to_string()], 0, 5, false)
+            .get_suggestions(&["@ma".to_string()], 0, 3, false)
             .expect("suggestions");
-        assert_eq!(suggestions.prefix, "@main");
-        assert_eq!(suggestions.items.len(), 1);
-        assert_eq!(suggestions.items[0].value, "@src/main.rs");
 
-        // The backend sees both walks on the same base directory, deepest last.
-        let search = CombinedAutocompleteProvider::new(Vec::new(), "/base");
-        drop(search);
-    }
-
-    #[test]
-    fn a_scoped_query_searches_the_named_directory() {
-        let provider = provider_with_search(vec![SearchEntry {
-            path: "main.rs".to_string(),
-            is_directory: false,
-        }]);
-        // `src/` must exist for the scope to resolve, so the test uses the crate directory itself.
-        let base = concat!(env!("CARGO_MANIFEST_DIR"), "/src");
-        let provider = CombinedAutocompleteProvider::new(Vec::new(), concat!(env!("CARGO_MANIFEST_DIR"), "/src"))
-            .with_file_search(Box::new(RecordingSearch {
-                entries: vec![SearchEntry {
-                    path: "main.rs".to_string(),
-                    is_directory: false,
-                }],
-                requests: std::cell::RefCell::new(Vec::new()),
-            }));
-        let suggestions = provider
-            .get_suggestions(&["@fuzzy/ma".to_string()], 0, 9, false)
-            .expect("scoped suggestions");
-        assert_eq!(suggestions.items[0].description.as_deref(), Some("fuzzy/main.rs"));
-        let _ = (provider, base);
-    }
-
-    #[test]
-    fn separator_predicate_agrees_with_the_cjk_literals() {
-        for ch in "，．：；！？（）［］｛｝“”‘’…—".chars() {
-            assert!(is_autocomplete_separator(ch), "{ch:?} is a separator");
-        }
-        for ch in ['、', '。', '「', '」', '\u{3000}', '\u{feff}', '\u{16fe2}'] {
-            assert!(is_autocomplete_separator(ch), "{ch:?} is a separator");
-        }
-        for ch in ['日', '本', 'a', '/', '-', 'ー'] {
-            assert!(!is_autocomplete_separator(ch), "{ch:?} is not a separator");
-        }
-    }
-
-    #[test]
-    fn collation_folds_case_and_orders_punctuation_before_digits() {
-        let mut names = vec!["B.txt", "a.txt", "README.md", "_x", "-y", "10", "2", "apple"];
-        names.sort_by(|left, right| locale_compare(left, right));
+        assert_eq!(suggestions.prefix, "@ma");
         assert_eq!(
-            names,
-            vec!["_x", "-y", "10", "2", "a.txt", "apple", "B.txt", "README.md"]
+            suggestions.items,
+            vec![AutocompleteItem {
+                value: "@src/main.rs".to_string(),
+                label: "main.rs".to_string(),
+                description: Some("src/main.rs".to_string()),
+            }]
+        );
+        assert_eq!(
+            *walks.borrow(),
+            vec![
+                ("/base".to_string(), "ma".to_string(), Some(1)),
+                ("/base".to_string(), "ma".to_string(), None),
+            ]
         );
     }
 
     #[test]
-    fn path_helpers_match_posix_semantics() {
-        assert_eq!(join_path(&["/base", "src/"]), "/base/src/");
-        assert_eq!(join_path(&["/base", ""]), "/base");
-        assert_eq!(join_path(&["a/b", "../c"]), "a/c");
-        assert_eq!(normalize_path("./x"), "x");
-        assert_eq!(normalize_path("../../x"), "../../x");
-        assert_eq!(dirname("src/main.rs"), "src");
-        assert_eq!(dirname("/x"), "/");
-        assert_eq!(dirname("x"), ".");
-        assert_eq!(basename("src/main.rs"), "main.rs");
-        assert_eq!(basename("src/"), "src");
+    fn a_scoped_attachment_searches_the_named_directory() {
+        let walks = Rc::new(RefCell::new(Vec::new()));
+        let provider = provider(
+            env!("CARGO_MANIFEST_DIR"),
+            vec![SearchEntry {
+                path: "oracle.txt".to_string(),
+                is_directory: false,
+            }],
+            &walks,
+        );
+
+        let suggestions = provider
+            .get_suggestions(&["@tests/oracle".to_string()], 0, 13, false)
+            .expect("suggestions");
+
+        assert_eq!(
+            suggestions.items[0].description.as_deref(),
+            Some("tests/oracle.txt")
+        );
+        let walks = walks.borrow();
+        assert_eq!(walks[0].0, format!("{}/tests/", env!("CARGO_MANIFEST_DIR")));
+        assert_eq!(walks[0].1, "oracle");
+    }
+
+    #[test]
+    fn an_attachment_keeps_twenty_rows() {
+        let walks = Rc::new(RefCell::new(Vec::new()));
+        let entries = (1..=30)
+            .map(|index| SearchEntry {
+                path: format!("a{index}.rs"),
+                is_directory: false,
+            })
+            .collect();
+        let provider = provider("/base", entries, &walks);
+
+        let suggestions = provider
+            .get_suggestions(&["@a".to_string()], 0, 2, false)
+            .expect("suggestions");
+        assert_eq!(suggestions.items.len(), FUZZY_RESULT_LIMIT);
+    }
+
+    #[test]
+    fn fd_output_is_one_path_per_line_with_directories_marked() {
+        assert_eq!(
+            parse_fd_output("  a.txt\nsrc/\n\ndir one/x.txt\n  "),
+            vec![
+                SearchEntry {
+                    path: "a.txt".to_string(),
+                    is_directory: false,
+                },
+                SearchEntry {
+                    path: "src/".to_string(),
+                    is_directory: true,
+                },
+                SearchEntry {
+                    path: "dir one/x.txt".to_string(),
+                    is_directory: false,
+                },
+            ]
+        );
+        // Windows separators become display separators, which is also what marks a directory.
+        assert_eq!(
+            parse_fd_output("src\\lib.rs\nsrc\\util\\\n"),
+            vec![
+                SearchEntry {
+                    path: "src/lib.rs".to_string(),
+                    is_directory: false,
+                },
+                SearchEntry {
+                    path: "src/util/".to_string(),
+                    is_directory: true,
+                },
+            ]
+        );
+        assert!(parse_fd_output("").is_empty());
+    }
+
+    #[test]
+    fn git_paths_are_dropped_from_search_results() {
+        for path in [".git", ".git/", ".git/config", "sub/.git/HEAD"] {
+            assert!(is_git_path(path), "{path:?} is a git path");
+        }
+        for path in ["git", ".github/workflows", "a/git/config", "src/.gitignore"] {
+            assert!(!is_git_path(path), "{path:?} is not a git path");
+        }
     }
 }

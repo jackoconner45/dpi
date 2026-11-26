@@ -7,6 +7,7 @@
 // TypeScript, and `docs/PLAN.md` describes how that harness works.
 
 pub mod ansi;
+pub mod autocomplete;
 pub mod base64;
 pub mod colors;
 pub mod component;
@@ -46,6 +47,12 @@ pub use ansi::{
     AnsiCode, AnsiCodeTracker, Osc8Terminator, ansi_code_len, extract_ansi_code,
     get_active_background_ansi, get_osc8_link_at_column, hyperlink, strip_terminal_sequences,
     update_tracker_from_text,
+};
+pub use autocomplete::{
+    ArgumentCompletions, AutocompleteItem, AutocompleteProvider, AutocompleteSuggestions,
+    CombinedAutocompleteProvider, CommandEntry, CompletionResult, FdFileSearch, FileSearch,
+    PathPrefix, SearchEntry, SearchRequest, SlashCommand, is_autocomplete_separator,
+    locale_compare,
 };
 pub use base64::base64_encode;
 pub use colors::{
