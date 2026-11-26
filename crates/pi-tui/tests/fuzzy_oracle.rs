@@ -34,13 +34,11 @@ fn fuzzy_match_matches_oracle() {
         }
         // Scores are sums of halves and tenths, so an exact comparison is safe; the epsilon only
         // absorbs the last-bit differences between Rust and JS float arithmetic.
-        if actual.matches && (actual.score - expected_score).abs() > 1e-9 {
-            if mismatches.len() < 20 {
-                mismatches.push(format!(
-                    "query {query:?} text {text:?}: expected score {expected_score}, got {}",
-                    actual.score
-                ));
-            }
+        if actual.matches && (actual.score - expected_score).abs() > 1e-9 && mismatches.len() < 20 {
+            mismatches.push(format!(
+                "query {query:?} text {text:?}: expected score {expected_score}, got {}",
+                actual.score
+            ));
         }
     }
     assert!(

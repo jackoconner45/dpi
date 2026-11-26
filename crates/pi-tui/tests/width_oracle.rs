@@ -32,10 +32,8 @@ fn visible_width_matches_oracle_for_every_code_point() {
                 continue;
             };
             let actual = visible_width(ch.encode_utf8(&mut [0u8; 4]));
-            if actual != expected {
-                if mismatches.len() < 40 {
-                    mismatches.push(format!("U+{cp:04X} expected {expected} got {actual}"));
-                }
+            if actual != expected && mismatches.len() < 40 {
+                mismatches.push(format!("U+{cp:04X} expected {expected} got {actual}"));
             }
         }
     }
@@ -59,10 +57,8 @@ fn visible_width_matches_oracle_for_mixed_text() {
         let input = case["input"].as_str().expect("input");
         let expected = case["width"].as_u64().expect("width") as usize;
         let actual = visible_width(input);
-        if actual != expected {
-            if mismatches.len() < 40 {
-                mismatches.push(format!("{input:?} expected {expected} got {actual}"));
-            }
+        if actual != expected && mismatches.len() < 40 {
+            mismatches.push(format!("{input:?} expected {expected} got {actual}"));
         }
     }
 

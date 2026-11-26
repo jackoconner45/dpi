@@ -46,13 +46,11 @@ fn wrap_matches_oracle() {
         let width = case["width"].as_u64().expect("width") as usize;
         let expected = &case["lines"];
         let actual = wrap_text_with_ansi(text, width);
-        if &lines_json(&actual) != expected {
-            if mismatches.len() < 20 {
-                mismatches.push(format!(
-                    "text {text:?} width {width}\n  expected {:?}\n  actual   {:?}",
-                    expected, actual
-                ));
-            }
+        if &lines_json(&actual) != expected && mismatches.len() < 20 {
+            mismatches.push(format!(
+                "text {text:?} width {width}\n  expected {:?}\n  actual   {:?}",
+                expected, actual
+            ));
         }
     }
     report("wrapTextWithAnsi", &mismatches, cases.len());
@@ -70,12 +68,10 @@ fn truncate_matches_oracle() {
         let pad = case["pad"].as_bool().expect("pad");
         let expected = case["result"].as_str().expect("result");
         let actual = truncate_to_width(text, width, ellipsis, pad);
-        if actual != expected {
-            if mismatches.len() < 20 {
-                mismatches.push(format!(
+        if actual != expected && mismatches.len() < 20 {
+            mismatches.push(format!(
                     "text {text:?} width {width} ellipsis {ellipsis:?} pad {pad}\n  expected {expected:?}\n  actual   {actual:?}"
                 ));
-            }
         }
     }
     report("truncateToWidth", &mismatches, cases.len());
@@ -103,13 +99,12 @@ fn slice_matches_oracle() {
         let expected_width = case["withWidth"]["width"].as_u64().expect("width") as usize;
         let expected_text = case["withWidth"]["text"].as_str().expect("width text");
         let actual = slice_with_width(text, start, length, strict);
-        if actual.text != expected_text || actual.width != expected_width {
-            if mismatches.len() < 20 {
-                mismatches.push(format!(
+        if (actual.text != expected_text || actual.width != expected_width) && mismatches.len() < 20
+        {
+            mismatches.push(format!(
                     "sliceWithWidth text {text:?} start {start} len {length} strict {strict}\n  expected ({expected_text:?}, {expected_width})\n  actual   ({:?}, {})",
                     actual.text, actual.width
                 ));
-            }
         }
     }
     report("sliceByColumn/sliceWithWidth", &mismatches, cases.len());
@@ -146,7 +141,8 @@ fn extract_segments_matches_oracle() {
 fn background_painting_matches_oracle() {
     let data = fixture("transform");
     let cases = data["background"].as_array().expect("background array");
-    let painters: Vec<(&str, Box<dyn Fn(&str) -> String>)> = vec![
+    type Painter = Box<dyn Fn(&str) -> String>;
+    let painters: Vec<(&str, Painter)> = vec![
         (
             "wrap-31",
             Box::new(|text: &str| format!("\x1b[41m{text}\x1b[0m")),
@@ -256,7 +252,7 @@ fn fuzz_matches_oracle() {
         let width = case["width"].as_u64().expect("width") as usize;
 
         let wrap = wrap_text_with_ansi(text, width);
-        if &lines_json(&wrap) != &case["wrap"] && mismatches.len() < 20 {
+        if lines_json(&wrap) != case["wrap"] && mismatches.len() < 20 {
             mismatches.push(format!(
                 "wrap {text:?} width {width}\n  expected {:?}\n  actual   {:?}",
                 case["wrap"], wrap
