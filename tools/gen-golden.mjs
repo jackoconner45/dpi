@@ -19,6 +19,7 @@ const SUITES = {
 	components: () => import("./suites/components.mjs"),
 	editor: () => import("./suites/editor.mjs"),
 	markdown: () => import("./suites/markdown.mjs"),
+	markdown_render: () => import("./suites/markdown_render.mjs"),
 	render: () => import("./suites/render.mjs"),
 };
 
