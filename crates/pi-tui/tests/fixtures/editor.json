@@ -5,6 +5,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -237,6 +238,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -467,6 +469,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -695,6 +698,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -923,6 +927,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -1151,6 +1156,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -1379,6 +1385,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -1607,6 +1614,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -1835,6 +1843,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -2063,6 +2072,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -2345,6 +2355,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -2654,6 +2665,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -2960,6 +2972,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -3264,6 +3277,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -3564,6 +3578,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -3864,6 +3879,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -4164,6 +4180,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -4464,6 +4481,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -4764,6 +4782,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -5064,6 +5083,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -5520,6 +5540,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "one two\nthree four",
 			"history": [],
 			"steps": [
@@ -5741,6 +5762,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "alpha beta gamma delta\nx\nyy",
 			"history": [],
 			"steps": [
@@ -5907,6 +5929,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6099,6 +6122,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6282,6 +6306,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6456,6 +6481,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6630,6 +6656,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6795,6 +6822,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -6960,6 +6988,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -7125,6 +7154,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -7290,6 +7320,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd eee",
 			"history": [],
 			"steps": [
@@ -7455,6 +7486,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "first line\nsecond line here",
 			"history": [],
 			"steps": [
@@ -7619,6 +7651,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc def\nghi",
 			"history": [],
 			"steps": [
@@ -7745,6 +7778,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "one two three four",
 			"history": [],
 			"steps": [
@@ -7927,6 +7961,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "foo_bar.baz don't stop",
 			"history": [],
 			"steps": [
@@ -8058,6 +8093,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "日本語のテキストです",
 			"history": [],
 			"steps": [
@@ -8206,6 +8242,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "🙂🙂 hi there",
 			"history": [],
 			"steps": [
@@ -8337,6 +8374,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "one two three",
 			"history": [],
 			"steps": [
@@ -8421,6 +8459,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "ab\ncd",
 			"history": [],
 			"steps": [
@@ -8560,6 +8599,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "ab\ncd",
 			"history": [],
 			"steps": [
@@ -8710,6 +8750,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "a🙂éb",
 			"history": [],
 			"steps": [
@@ -8829,6 +8870,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc def\nghi jkl",
 			"history": [],
 			"steps": [
@@ -8959,6 +9001,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc def\nghi",
 			"history": [],
 			"steps": [
@@ -9066,6 +9109,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "one two three four",
 			"history": [],
 			"steps": [
@@ -9167,6 +9211,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "keep me",
 			"history": [],
 			"steps": [
@@ -9266,6 +9311,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc",
 			"history": [],
 			"steps": [
@@ -9435,6 +9481,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -9588,6 +9635,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -9891,6 +9939,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -10192,6 +10241,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -10491,6 +10541,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -10790,6 +10841,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -11089,6 +11141,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -11388,6 +11441,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -11687,6 +11741,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -11986,6 +12041,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -12285,6 +12341,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "hello world",
 			"history": [],
 			"steps": [
@@ -12387,6 +12444,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -12597,6 +12655,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc",
 			"history": [],
 			"steps": [
@@ -12697,6 +12756,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abcdef",
 			"history": [],
 			"steps": [
@@ -12817,6 +12877,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc",
 			"history": [],
 			"steps": [
@@ -12889,6 +12950,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13120,6 +13182,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13225,6 +13288,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13318,6 +13382,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13459,6 +13524,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13568,6 +13634,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13681,6 +13748,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13789,6 +13857,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13876,6 +13945,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -13960,6 +14030,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -14052,6 +14123,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": true,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -14141,6 +14213,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [
 				"first prompt",
@@ -14317,6 +14390,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [
 				"older"
@@ -14563,6 +14637,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [
 				"dup",
@@ -14650,6 +14725,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -14872,6 +14948,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -15090,6 +15167,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -15305,6 +15383,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -15518,6 +15597,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -15729,6 +15809,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -15939,6 +16020,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -16149,6 +16231,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -16359,6 +16442,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -16569,6 +16653,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -16725,6 +16810,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -16889,6 +16975,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17045,6 +17132,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17201,6 +17289,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17349,6 +17438,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17497,6 +17587,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17645,6 +17736,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17793,6 +17885,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -17941,6 +18034,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "aaa bbb ccc ddd",
 			"history": [],
 			"steps": [
@@ -18089,6 +18183,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "ab🙂cd🙂ef",
 			"history": [],
 			"steps": [
@@ -18191,6 +18286,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -18239,6 +18335,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -18291,6 +18388,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -18341,6 +18439,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -18425,6 +18524,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -18473,6 +18573,7 @@
 			"width": 8,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -18707,6 +18808,7 @@
 			"width": 10,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -18938,6 +19040,7 @@
 			"width": 12,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -19162,6 +19265,7 @@
 			"width": 16,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -19378,6 +19482,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -19594,6 +19699,7 @@
 			"width": 24,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -19805,6 +19911,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -20011,6 +20118,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -20217,6 +20325,7 @@
 			"width": 80,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "",
 			"history": [],
 			"steps": [
@@ -20423,6 +20532,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -20599,6 +20709,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -20667,6 +20778,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "row 0\nrow 1\nrow 2\nrow 3\nrow 4\nrow 5\nrow 6\nrow 7\nrow 8\nrow 9\nrow 10\nrow 11",
 			"history": [],
 			"steps": [
@@ -20849,6 +20961,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abcdefabcdef",
 			"history": [],
 			"steps": [
@@ -20980,6 +21093,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abcdefabcdef",
 			"history": [],
 			"steps": [
@@ -21094,6 +21208,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -21214,6 +21329,7 @@
 			"width": 20,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "abc",
 			"history": [],
 			"steps": [
@@ -21277,6 +21393,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "a\r\nb\tc",
 			"history": [],
 			"steps": [
@@ -21327,6 +21444,7 @@
 			"width": 20,
 			"paddingX": 2,
 			"provider": false,
+			"focused": true,
 			"initialText": "hello world padded",
 			"history": [],
 			"steps": [
@@ -21393,6 +21511,7 @@
 			"width": 40,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "one two three",
 			"history": [],
 			"steps": [
@@ -21477,6 +21596,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "ab\ncd",
 			"history": [],
 			"steps": [
@@ -21564,6 +21684,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": "hello",
 			"history": [],
 			"steps": [
@@ -21612,6 +21733,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -21713,6 +21835,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
@@ -21776,6 +21899,7 @@
 			"width": 30,
 			"paddingX": 0,
 			"provider": false,
+			"focused": true,
 			"initialText": null,
 			"history": [],
 			"steps": [
