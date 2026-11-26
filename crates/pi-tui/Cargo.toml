@@ -1,0 +1,18 @@
+[package]
+name = "pi-tui"
+description = "Terminal UI framework with differential rendering, ported from @earendil-works/pi-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+unicode-segmentation = { workspace = true }
+unicode-width = { workspace = true }
+pi-tui-marked = { path = "../pi-tui-marked" }
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[features]
+default = []

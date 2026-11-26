@@ -1,0 +1,31 @@
+// Extracts golden values from the original TypeScript library.
+//
+// This is the oracle: it loads packages/tui/src directly (Node 26 strips types), so every
+// expectation it writes comes from the implementation being ported rather than from a reading of
+// it. The Rust tests assert against the JSON it produces.
+//
+// Usage: node tools/gen-golden.mjs <suite> > fixtures/<suite>.json
+
+import { writeFileSync } from "node:fs";
+
+const SUITES = {
+	width: () => import("./suites/width.mjs"),
+	wrap: () => import("./suites/wrap.mjs"),
+	truncate: () => import("./suites/truncate.mjs"),
+	slice: () => import("./suites/slice.mjs"),
+	keys: () => import("./suites/keys.mjs"),
+	colors: () => import("./suites/colors.mjs"),
+	markdown: () => import("./suites/markdown.mjs"),
+	render: () => import("./suites/render.mjs"),
+};
+
+const name = process.argv[2];
+if (!name || !SUITES[name]) {
+	console.error(`usage: node tools/gen-golden.mjs <${Object.keys(SUITES).join("|")}>`);
+	process.exit(1);
+}
+
+const suite = await SUITES[name]();
+const result = await suite.generate();
+writeFileSync(process.argv[3] ?? `/dev/stdout`, JSON.stringify(result, null, "\t"));
+console.error(`${name}: ${JSON.stringify(result).length} bytes`);

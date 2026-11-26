@@ -1,0 +1,9 @@
+[package]
+name = "pi-tui-marked"
+description = "Markdown lexer and parser, ported from marked 18 plus marked-cjk-friendly"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
