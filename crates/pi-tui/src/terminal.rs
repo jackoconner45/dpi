@@ -6,45 +6,7 @@
 
 use std::io::Write as _;
 
-/// What the program is doing, reported over OSC 7501 to terminals that support it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ProgramStatus {
-    /// Program is working; a spinner is acceptable.
-    Busy,
-    /// Program is waiting for user input.
-    Waiting,
-    /// Program finished.
-    Done,
-}
-
-impl ProgramStatus {
-    /// The status name used on the wire, e.g. `busy`.
-    pub fn as_str(self) -> &'static str {
-        match self {
-            ProgramStatus::Busy => "busy",
-            ProgramStatus::Waiting => "waiting",
-            ProgramStatus::Done => "done",
-        }
-    }
-}
-
-/// Escape sequences for the OSC 7501 program status channel.
-pub mod program_status {
-    use super::ProgramStatus;
-
-    /// Query the terminal for OSC 7501 support. The terminal answers before its DA1 reply.
-    pub const PROGRAM_STATUS_QUERY: &str = "\x1b]7501;?\x07";
-
-    /// Format a status report.
-    pub fn format_program_status(status: ProgramStatus) -> String {
-        format!("\x1b]7501;{}\x07", status.as_str())
-    }
-
-    /// Whether input is the terminal's reply to the support query.
-    pub fn is_program_status_reply(data: &str) -> bool {
-        data == "\x1b]7501;1\x07" || data == "\x1b]7501;0\x07"
-    }
-}
+use crate::program_status::{ProgramStatus, format_program_status};
 
 /// A terminal the renderers can write to.
 ///
@@ -189,7 +151,7 @@ impl VirtualTerminal {
 
     /// The last program status reported, if any.
     pub fn program_status(&self) -> Option<ProgramStatus> {
-        self.program_status
+        self.program_status.clone()
     }
 
     /// The last title set, if any.
@@ -269,9 +231,9 @@ impl Terminal for VirtualTerminal {
     }
 
     fn set_program_status(&mut self, status: ProgramStatus) {
-        self.program_status = Some(status);
-        self.output
-            .push_str(&program_status::format_program_status(status));
+        // `clear` removes the remembered status instead of becoming one, as the original does.
+        self.program_status = status.remembered();
+        self.output.push_str(&format_program_status(&status));
     }
 }
 
@@ -374,7 +336,8 @@ impl Terminal for ProcessTerminal {
         Self::write_stdout("\x1b[?2004h");
         // Ask for the Kitty keyboard protocol, with a DA1 sentinel for terminals that lack it.
         Self::write_stdout("\x1b[>7u\x1b[?u\x1b[c");
-        if let Some(status) = self.program_status {
+        // The status is kept across `stop`, so a restarted terminal reports it again.
+        if let Some(status) = self.program_status.clone() {
             self.set_program_status(status);
         }
     }
@@ -450,8 +413,8 @@ impl Terminal for ProcessTerminal {
     }
 
     fn set_program_status(&mut self, status: ProgramStatus) {
-        self.program_status = Some(status);
-        Self::write_stdout(&program_status::format_program_status(status));
+        self.program_status = status.remembered();
+        Self::write_stdout(&format_program_status(&status));
     }
 
     fn restore_on_exit(&mut self, before: &str, after: &str) {
@@ -468,6 +431,7 @@ impl Terminal for ProcessTerminal {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::program_status::ProgramState;
 
     #[test]
     fn virtual_terminal_records_writes_in_order() {
@@ -520,10 +484,33 @@ mod tests {
     #[test]
     fn program_status_is_reported_and_remembered() {
         let mut terminal = VirtualTerminal::new(80, 24);
-        terminal.set_program_status(ProgramStatus::Busy);
-        assert_eq!(terminal.output(), "\x1b]7501;busy\x07");
-        assert_eq!(terminal.program_status(), Some(ProgramStatus::Busy));
-        assert!(program_status::is_program_status_reply("\x1b]7501;1\x07"));
+        let working = ProgramStatus {
+            state: ProgramState::Working,
+            app: Some("pi".to_string()),
+            message: None,
+        };
+        terminal.set_program_status(working.clone());
+        assert_eq!(terminal.output(), "\x1b]7501;state=working:app=pi\x1b\\");
+        assert_eq!(terminal.program_status(), Some(working));
+        assert!(crate::program_status::is_program_status_reply(
+            "\x1b]7501;?\x1b\\"
+        ));
+    }
+
+    #[test]
+    fn clearing_a_program_status_forgets_it() {
+        let mut terminal = VirtualTerminal::new(80, 24);
+        terminal.set_program_status(ProgramStatus {
+            state: ProgramState::Idle,
+            app: None,
+            message: None,
+        });
+        terminal.set_program_status(ProgramStatus {
+            state: ProgramState::Clear,
+            app: None,
+            message: None,
+        });
+        assert_eq!(terminal.program_status(), None);
     }
 
     #[test]

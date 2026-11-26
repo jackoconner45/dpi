@@ -94,7 +94,10 @@ pub fn strip_terminal_sequences(text: &str) -> String {
 }
 
 /// Keep only the ANSI sequences of a text, dropping all visible characters.
-fn extract_ansi_codes(text: &str) -> String {
+///
+/// Wrapping uses this to keep the styling codes of a dropped whitespace token on the line where the
+/// styled run ends, instead of re-opening that style on the next line.
+pub fn extract_ansi_codes(text: &str) -> String {
     let mut out = String::new();
     let mut i = 0;
     while i < text.len() {
@@ -172,7 +175,9 @@ fn format_osc8_close(terminator: Osc8Terminator) -> String {
 }
 
 /// The close sequence for the hyperlink still open at the end of `prefix`, if any.
-fn get_active_osc8_close(prefix: &str) -> String {
+///
+/// Truncation closes the link it cut through, so the ellipsis is not drawn as part of the link.
+pub fn get_active_osc8_close(prefix: &str) -> String {
     if !prefix.contains("\x1b]8;") {
         return String::new();
     }

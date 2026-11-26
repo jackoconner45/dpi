@@ -203,7 +203,8 @@ impl Component for Text {
                 )),
                 None => {
                     let padding_needed = width.saturating_sub(visible_width(&line_with_margins));
-                    content_lines.push(format!("{line_with_margins}{}", " ".repeat(padding_needed)));
+                    content_lines
+                        .push(format!("{line_with_margins}{}", " ".repeat(padding_needed)));
                 }
             }
         }
@@ -364,7 +365,12 @@ impl Component for Box {
         let content_height: usize = self
             .children
             .iter()
-            .map(|child| child.borrow().render(event.width.saturating_sub(self.padding_x * 2).max(1)).len())
+            .map(|child| {
+                child
+                    .borrow()
+                    .render(event.width.saturating_sub(self.padding_x * 2).max(1))
+                    .len()
+            })
             .sum();
         let inner = MouseEvent {
             x: event.x - self.padding_x as isize,
@@ -642,7 +648,9 @@ impl Component for HStack {
         for (index, lines) in rendered.iter().enumerate() {
             let child_width = widths[index];
             let offset = match self.align {
-                crate::layout_node::StackAlign::Stretch | crate::layout_node::StackAlign::Start => 0,
+                crate::layout_node::StackAlign::Stretch | crate::layout_node::StackAlign::Start => {
+                    0
+                }
                 crate::layout_node::StackAlign::Center => (height.saturating_sub(lines.len())) / 2,
                 crate::layout_node::StackAlign::End => height.saturating_sub(lines.len()),
             };
@@ -651,7 +659,7 @@ impl Component for HStack {
                 if target >= result.len() {
                     continue;
                 }
-                result[target] = crate::tui::composite_line(
+                result[target] = crate::composite::composite_line(
                     &result[target],
                     line,
                     x,

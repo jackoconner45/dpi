@@ -8368,1950 +8368,2275 @@
 		{
 			"text": "",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 0
 		},
 		{
 			"text": "a",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 1
 		},
 		{
 			"text": "a",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 1
 		},
 		{
 			"text": "abc",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "abc",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "abc",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "abc",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 6,
 			"forward": 9
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 7,
 			"forward": 9
 		},
 		{
 			"text": "editor.ts",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 7,
 			"forward": 9
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 8,
 			"forward": 11
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 9,
 			"forward": 11
 		},
 		{
 			"text": "terminal.ts",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 9,
 			"forward": 11
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 6,
 			"forward": 11
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 7,
 			"forward": 11
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 7,
 			"forward": 11
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 7,
 			"forward": 11
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 7,
 			"forward": 12
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 11,
 			"forward": 14
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 12,
 			"forward": 14
 		},
 		{
 			"text": "editor-test.ts",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 12,
 			"forward": 14
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 8,
 			"forward": 12
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 9,
 			"forward": 12
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 9,
 			"forward": 12
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 9,
 			"forward": 13
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 12,
 			"forward": 16
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 13,
 			"forward": 16
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 13,
 			"forward": 16
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 13,
 			"forward": 17
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 16,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 21,
+			"cursorUtf16": 21,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 22,
+			"cursorUtf16": 22,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 23,
+			"cursorUtf16": 23,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 24,
+			"cursorUtf16": 24,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 25,
+			"cursorUtf16": 25,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 26,
+			"cursorUtf16": 26,
 			"backward": 17,
 			"forward": 27
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 27,
+			"cursorUtf16": 27,
 			"backward": 17,
 			"forward": 28
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 28,
+			"cursorUtf16": 28,
 			"backward": 27,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 29,
+			"cursorUtf16": 29,
 			"backward": 28,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 30,
+			"cursorUtf16": 30,
 			"backward": 28,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 31,
+			"cursorUtf16": 31,
 			"backward": 28,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 32,
+			"cursorUtf16": 32,
 			"backward": 28,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 33,
+			"cursorUtf16": 33,
 			"backward": 28,
 			"forward": 34
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 34,
+			"cursorUtf16": 34,
 			"backward": 28,
 			"forward": 35
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 35,
+			"cursorUtf16": 35,
 			"backward": 34,
 			"forward": 37
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 36,
+			"cursorUtf16": 36,
 			"backward": 35,
 			"forward": 37
 		},
 		{
 			"text": "packages/tui/src/components/editor.ts",
 			"cursor": 37,
+			"cursorUtf16": 37,
 			"backward": 35,
 			"forward": 37
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 0,
 			"forward": 10
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 0,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 0,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 11,
 			"forward": 21
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 21,
+			"cursorUtf16": 21,
 			"backward": 11,
 			"forward": 22
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 22,
+			"cursorUtf16": 22,
 			"backward": 21,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 23,
+			"cursorUtf16": 23,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 24,
+			"cursorUtf16": 24,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 25,
+			"cursorUtf16": 25,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 26,
+			"cursorUtf16": 26,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 27,
+			"cursorUtf16": 27,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 28,
+			"cursorUtf16": 28,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 29,
+			"cursorUtf16": 29,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 30,
+			"cursorUtf16": 30,
 			"backward": 22,
 			"forward": 31
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 31,
+			"cursorUtf16": 31,
 			"backward": 22,
 			"forward": 32
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 32,
+			"cursorUtf16": 32,
 			"backward": 31,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 33,
+			"cursorUtf16": 33,
 			"backward": 32,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 34,
+			"cursorUtf16": 34,
 			"backward": 32,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 35,
+			"cursorUtf16": 35,
 			"backward": 32,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 36,
+			"cursorUtf16": 36,
 			"backward": 32,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 37,
+			"cursorUtf16": 37,
 			"backward": 32,
 			"forward": 38
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 38,
+			"cursorUtf16": 38,
 			"backward": 32,
 			"forward": 39
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 39,
+			"cursorUtf16": 39,
 			"backward": 38,
 			"forward": 43
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 40,
+			"cursorUtf16": 40,
 			"backward": 39,
 			"forward": 43
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 41,
+			"cursorUtf16": 41,
 			"backward": 39,
 			"forward": 43
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 42,
+			"cursorUtf16": 42,
 			"backward": 39,
 			"forward": 43
 		},
 		{
 			"text": "openrouter openrouter/anthropic/claude-opus",
 			"cursor": 43,
+			"cursorUtf16": 43,
 			"backward": 39,
 			"forward": 43
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "snake_case_name",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 0,
 			"forward": 15
 		},
 		{
 			"text": "don't stop",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "don't stop",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "don't stop",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "don't stop",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 4
 		},
 		{
 			"text": "don't stop",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 3,
 			"forward": 5
 		},
 		{
 			"text": "don't stop",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 4,
 			"forward": 10
 		},
 		{
 			"text": "don't stop",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 4,
 			"forward": 10
 		},
 		{
 			"text": "don't stop",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 6,
 			"forward": 10
 		},
 		{
 			"text": "don't stop",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 6,
 			"forward": 10
 		},
 		{
 			"text": "don't stop",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 6,
 			"forward": 10
 		},
 		{
 			"text": "don't stop",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 6,
 			"forward": 10
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 5,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 5,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 7,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 7,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 7,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 7,
 			"forward": 12
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "hello, world!",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 12,
 			"forward": 13
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 8
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 7,
 			"forward": 11
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 8,
 			"forward": 11
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 8,
 			"forward": 11
 		},
 		{
 			"text": "foo_bar.baz",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 8,
 			"forward": 11
 		},
 		{
 			"text": "日本語のテキスト",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
-			"forward": 3
-		},
-		{
-			"text": "日本語のテキスト",
-			"cursor": 1,
-			"backward": 0,
-			"forward": 2
-		},
-		{
-			"text": "日本語のテキスト",
-			"cursor": 2,
-			"backward": 0,
-			"forward": 3
+			"forward": 9
 		},
 		{
 			"text": "日本語のテキスト",
 			"cursor": 3,
+			"cursorUtf16": 1,
 			"backward": 0,
-			"forward": 4
-		},
-		{
-			"text": "日本語のテキスト",
-			"cursor": 4,
-			"backward": 3,
-			"forward": 8
-		},
-		{
-			"text": "日本語のテキスト",
-			"cursor": 5,
-			"backward": 4,
-			"forward": 8
+			"forward": 6
 		},
 		{
 			"text": "日本語のテキスト",
 			"cursor": 6,
-			"backward": 4,
-			"forward": 8
+			"cursorUtf16": 2,
+			"backward": 0,
+			"forward": 9
 		},
 		{
 			"text": "日本語のテキスト",
+			"cursor": 9,
+			"cursorUtf16": 3,
+			"backward": 0,
+			"forward": 12
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 12,
+			"cursorUtf16": 4,
+			"backward": 9,
+			"forward": 24
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 15,
+			"cursorUtf16": 5,
+			"backward": 12,
+			"forward": 24
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 18,
+			"cursorUtf16": 6,
+			"backward": 12,
+			"forward": 24
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 21,
+			"cursorUtf16": 7,
+			"backward": 12,
+			"forward": 24
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 24,
+			"cursorUtf16": 8,
+			"backward": 12,
+			"forward": 24
+		},
+		{
+			"text": "étude",
+			"cursor": 0,
+			"cursorUtf16": 0,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "étude",
+			"cursor": 1,
+			"cursorUtf16": 1,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "étude",
+			"cursor": 3,
+			"cursorUtf16": 2,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "étude",
+			"cursor": 4,
+			"cursorUtf16": 3,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "étude",
+			"cursor": 5,
+			"cursorUtf16": 4,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "étude",
+			"cursor": 6,
+			"cursorUtf16": 5,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "étude",
 			"cursor": 7,
-			"backward": 4,
-			"forward": 8
-		},
-		{
-			"text": "日本語のテキスト",
-			"cursor": 8,
-			"backward": 4,
-			"forward": 8
-		},
-		{
-			"text": "étude",
-			"cursor": 0,
+			"cursorUtf16": 6,
 			"backward": 0,
-			"forward": 6
-		},
-		{
-			"text": "étude",
-			"cursor": 1,
-			"backward": 0,
-			"forward": 2
-		},
-		{
-			"text": "étude",
-			"cursor": 2,
-			"backward": 0,
-			"forward": 6
-		},
-		{
-			"text": "étude",
-			"cursor": 3,
-			"backward": 0,
-			"forward": 6
-		},
-		{
-			"text": "étude",
-			"cursor": 4,
-			"backward": 0,
-			"forward": 6
-		},
-		{
-			"text": "étude",
-			"cursor": 5,
-			"backward": 0,
-			"forward": 6
-		},
-		{
-			"text": "étude",
-			"cursor": 6,
-			"backward": 0,
-			"forward": 6
+			"forward": 7
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 6,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 6,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 6,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 6,
 			"forward": 11
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 6,
 			"forward": 16
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 6,
 			"forward": 16
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 12,
 			"forward": 16
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 12,
 			"forward": 16
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 12,
 			"forward": 16
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 12,
 			"forward": 19
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 12,
 			"forward": 19
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 17,
 			"forward": 19
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 17,
 			"forward": 21
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 17,
 			"forward": 21
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 21,
+			"cursorUtf16": 21,
 			"backward": 20,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 22,
+			"cursorUtf16": 22,
 			"backward": 20,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 23,
+			"cursorUtf16": 23,
 			"backward": 22,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 24,
+			"cursorUtf16": 24,
 			"backward": 22,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 25,
+			"cursorUtf16": 25,
 			"backward": 22,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 26,
+			"cursorUtf16": 26,
 			"backward": 22,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 27,
+			"cursorUtf16": 27,
 			"backward": 22,
 			"forward": 28
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 28,
+			"cursorUtf16": 28,
 			"backward": 22,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 29,
+			"cursorUtf16": 29,
 			"backward": 22,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 30,
+			"cursorUtf16": 30,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 31,
+			"cursorUtf16": 31,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 32,
+			"cursorUtf16": 32,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 33,
+			"cursorUtf16": 33,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 34,
+			"cursorUtf16": 34,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 35,
+			"cursorUtf16": 35,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 36,
+			"cursorUtf16": 36,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "hello world this is a longer sentence",
 			"cursor": 37,
+			"cursorUtf16": 37,
 			"backward": 29,
 			"forward": 37
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 2,
 			"forward": 9
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 2,
 			"forward": 13
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 2,
 			"forward": 13
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 10,
 			"forward": 13
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 10,
 			"forward": 13
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 10,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 10,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 21,
+			"cursorUtf16": 21,
 			"backward": 14,
 			"forward": 22
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 22,
+			"cursorUtf16": 22,
 			"backward": 14,
 			"forward": 24
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 23,
+			"cursorUtf16": 23,
 			"backward": 14,
 			"forward": 24
 		},
 		{
 			"text": "  leading and trailing  ",
 			"cursor": 24,
+			"cursorUtf16": 24,
 			"backward": 14,
 			"forward": 24
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 3
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 7
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 4,
 			"forward": 7
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 4,
 			"forward": 7
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 4,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 4,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 8,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 8,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 8,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 8,
 			"forward": 13
 		},
 		{
 			"text": "one\ttwo\tthree",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 8,
 			"forward": 13
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "a1b2c3",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 5
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 6
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 5,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 5,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 7,
 			"forward": 13
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 7,
 			"forward": 14
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 13,
 			"forward": 15
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 14,
 			"forward": 16
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 15,
 			"forward": 17
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 16,
 			"forward": 18
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 17,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 21,
+			"cursorUtf16": 21,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 22,
+			"cursorUtf16": 22,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 23,
+			"cursorUtf16": 23,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "Model: claude-3-5-sonnet",
 			"cursor": 24,
+			"cursorUtf16": 24,
 			"backward": 18,
 			"forward": 24
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 0,
+			"cursorUtf16": 0,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 1,
+			"cursorUtf16": 1,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 2,
+			"cursorUtf16": 2,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 3,
+			"cursorUtf16": 3,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 4,
+			"cursorUtf16": 4,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 5,
+			"cursorUtf16": 5,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 6,
+			"cursorUtf16": 6,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 7,
+			"cursorUtf16": 7,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 8,
+			"cursorUtf16": 8,
 			"backward": 0,
 			"forward": 9
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 9,
+			"cursorUtf16": 9,
 			"backward": 0,
 			"forward": 14
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 10,
+			"cursorUtf16": 10,
 			"backward": 0,
 			"forward": 14
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 11,
+			"cursorUtf16": 11,
 			"backward": 10,
 			"forward": 14
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 12,
+			"cursorUtf16": 12,
 			"backward": 10,
 			"forward": 14
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 13,
+			"cursorUtf16": 13,
 			"backward": 10,
 			"forward": 14
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 14,
+			"cursorUtf16": 14,
 			"backward": 10,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 15,
+			"cursorUtf16": 15,
 			"backward": 10,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 16,
+			"cursorUtf16": 16,
 			"backward": 15,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 17,
+			"cursorUtf16": 17,
 			"backward": 15,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 18,
+			"cursorUtf16": 18,
 			"backward": 15,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 19,
+			"cursorUtf16": 19,
 			"backward": 15,
 			"forward": 20
 		},
 		{
 			"text": "UPPERCASE Text MiXeD",
 			"cursor": 20,
+			"cursorUtf16": 20,
 			"backward": 15,
 			"forward": 20
 		}

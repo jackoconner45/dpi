@@ -19,6 +19,9 @@ const markCharRegex = /^\p{Mark}$/v;
 const terminalSpacingMarkRegex =
 	/^(?:[\p{Spacing_Mark}--[\u1734\u302E\u302F]]|[\u065F\u0F7F\u102B\u102C\u1031\u1033-\u1035\u1038\u103A-\u103E])+$/v;
 const rgiEmojiRegex = /^\p{RGI_Emoji}$/v;
+// The CJK script classes, which `wrapTextWithAnsi` breaks tokens on.
+const cjkBreakRegex =
+	/[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}\p{Script_Extensions=Bopomofo}]/u;
 
 /** Merged, sorted, inclusive code point ranges for a per-code-point predicate. */
 function ranges(predicate) {
@@ -81,6 +84,7 @@ const tables = {
 	MARK_CHAR: ranges((cp) => testCodePoint(markCharRegex, cp)),
 	TERMINAL_SPACING_MARK: ranges((cp) => testCodePoint(terminalSpacingMarkRegex, cp)),
 	EAST_ASIAN_WIDE: ranges((cp) => cp < 0xd800 || cp > 0xdfff ? eastAsianWidth(cp) === 2 : false),
+	CJK_SCRIPT: ranges((cp) => testCodePoint(cjkBreakRegex, cp)),
 };
 
 const emojiSet = new Set();
@@ -120,6 +124,14 @@ out.push(
 );
 out.push("");
 out.push(emitRanges("EAST_ASIAN_WIDE", "Code points of East Asian width W or F, so `eastAsianWidth` returns 2.", tables.EAST_ASIAN_WIDE));
+out.push("");
+out.push(
+	emitRanges(
+		"CJK_SCRIPT",
+		"Code points of the CJK scripts `wrapTextWithAnsi` treats as one-word units: `\\\\p{Script_Extensions=Han|Hiragana|Katakana|Hangul|Bopomofo}`.",
+		tables.CJK_SCRIPT,
+	),
+);
 out.push("");
 out.push("/// RGI emoji of more than one code point, sorted, for exact-membership tests.");
 out.push(`pub(crate) static MULTI_CODE_POINT_EMOJI: &[&str] = &[`);

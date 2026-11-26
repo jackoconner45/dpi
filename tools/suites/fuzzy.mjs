@@ -92,11 +92,18 @@ export async function generate() {
 		});
 	}
 
-	/** Word navigation: backward and forward from every cursor position. */
+	/**
+	 * Word navigation: backward and forward from every cursor position.
+	 *
+	 * Positions are recorded as UTF-8 byte offsets, not JavaScript's UTF-16 indices: the Rust port
+	 * walks text in bytes, and a UTF-16 index lands inside a character for anything outside the BMP
+	 * or above U+007F. Converting here keeps both sides talking in the same unit.
+	 */
 	const navigation = [];
+	const byteLength = (prefix) => Buffer.byteLength(prefix, "utf8");
 	for (const text of TEXTS) {
 		for (let cursor = 0; cursor <= text.length; cursor++) {
-			// Only cursor positions on character boundaries are reachable from the editor.
+			// A UTF-16 index inside a surrogate pair is not a reachable cursor position.
 			if (cursor > 0 && cursor < text.length) {
 				const code = text.charCodeAt(cursor);
 				const previous = text.charCodeAt(cursor - 1);
@@ -107,11 +114,14 @@ export async function generate() {
 					code <= 0xdfff;
 				if (splitPair) continue;
 			}
+			const backward = findWordBackward(text, cursor);
+			const forward = findWordForward(text, cursor);
 			navigation.push({
 				text,
-				cursor,
-				backward: findWordBackward(text, cursor),
-				forward: findWordForward(text, cursor),
+				cursor: byteLength(text.slice(0, cursor)),
+				cursorUtf16: cursor,
+				backward: byteLength(text.slice(0, backward)),
+				forward: byteLength(text.slice(0, forward)),
 			});
 		}
 	}

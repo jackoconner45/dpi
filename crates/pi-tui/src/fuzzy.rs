@@ -28,29 +28,33 @@ impl FuzzyMatch {
 }
 
 /// Characters that count as a word boundary before a match.
-fn is_boundary(byte: char) -> bool {
-    matches!(byte, ' ' | '\t' | '\n' | '\r' | '-' | '_' | '.' | '/' | ':')
+///
+/// The original tests `[\s\-_./:]`, where `\s` is ECMAScript's whitespace set rather than Unicode's:
+/// it includes U+FEFF and the other space separators, and excludes U+0085.
+fn is_boundary(ch: char) -> bool {
+    matches!(ch, '-' | '_' | '.' | '/' | ':') || crate::transform::is_whitespace_char(ch)
 }
 
 /// Score one alignment: the positions in the text where query characters matched.
+///
+/// `last_match_index` starts at -1 rather than `None`, matching the original's initialiser. That is
+/// load-bearing: for a match at index 0 the test `lastMatchIndex === i - 1` is `-1 === -1`, so the
+/// first character of a text also earns the consecutive-match bonus.
 fn score_positions(text: &[char], positions: &[usize]) -> f64 {
     let mut score = 0.0f64;
-    let mut last_match_index: Option<usize> = None;
+    let mut last_match_index: isize = -1;
     let mut consecutive = 0i64;
 
     for &index in positions {
-        match last_match_index {
-            // Consecutive matches are rewarded more each step.
-            Some(last) if last + 1 == index => {
-                consecutive += 1;
-                score -= (consecutive * 5) as f64;
+        if last_match_index == index as isize - 1 {
+            consecutive += 1;
+            score -= (consecutive * 5) as f64;
+        } else {
+            consecutive = 0;
+            // Penalise the gap that was skipped.
+            if last_match_index >= 0 {
+                score += ((index as isize - last_match_index - 1) * 2) as f64;
             }
-            Some(last) => {
-                consecutive = 0;
-                // Penalise the gap that was skipped.
-                score += ((index - last - 1) * 2) as f64;
-            }
-            None => {}
         }
 
         // A match at the start or right after a separator is worth more.
@@ -60,7 +64,7 @@ fn score_positions(text: &[char], positions: &[usize]) -> f64 {
 
         // Slight penalty for later matches, so earlier alignments win ties.
         score += index as f64 * 0.1;
-        last_match_index = Some(index);
+        last_match_index = index as isize;
     }
 
     score
@@ -265,6 +269,9 @@ mod tests {
     #[test]
     fn empty_filter_query_returns_input_order() {
         let items = vec!["b".to_string(), "a".to_string()];
-        assert_eq!(fuzzy_filter(items, "   ", |item| item.clone()), vec!["b", "a"]);
+        assert_eq!(
+            fuzzy_filter(items, "   ", |item| item.clone()),
+            vec!["b", "a"]
+        );
     }
 }

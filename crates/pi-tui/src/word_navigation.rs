@@ -5,7 +5,8 @@
 // split at script boundaries. `unicode-segmentation` implements the same UAX #29 rules, so it
 // provides the boundaries; the "word-like" distinction is recovered from the segment text.
 
-use crate::transform::is_punctuation_char;
+use crate::transform::{is_punctuation_char, is_whitespace_char};
+use crate::unicode::tables;
 use std::ops::Range;
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -25,25 +26,94 @@ fn is_word_like(segment: &str) -> bool {
     segment.chars().any(char::is_alphanumeric)
 }
 
-/// Split text into word-boundary segments over a byte range of the original string.
-fn segments_in(text: &str, range: Range<usize>) -> Vec<(WordSegment, usize)> {
-    let slice = &text[range];
-    let mut result = Vec::new();
-    let mut offset = 0usize;
-    for segment in slice.split_word_bounds() {
-        if segment.is_empty() {
-            continue;
+/// Which CJK script a character belongs to, for regrouping into ICU-style word runs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CjkScript {
+    Han,
+    Hiragana,
+    Katakana,
+    Hangul,
+    Bopomofo,
+}
+
+fn in_ranges(table: &[(u32, u32)], cp: u32) -> bool {
+    let mut low = 0usize;
+    let mut high = table.len();
+    while low < high {
+        let mid = (low + high) / 2;
+        let (start, end) = table[mid];
+        if cp < start {
+            high = mid;
+        } else if cp > end {
+            low = mid + 1;
+        } else {
+            return true;
         }
-        result.push((
-            WordSegment {
-                text: segment.to_string(),
-                is_word_like: is_word_like(segment),
-            },
-            offset,
-        ));
-        offset += segment.len();
+    }
+    false
+}
+
+/// The CJK script of a character, if it belongs to one.
+pub fn cjk_script(ch: char) -> Option<CjkScript> {
+    let cp = u32::from(ch);
+    if in_ranges(tables::SCRIPT_HAN, cp) {
+        Some(CjkScript::Han)
+    } else if in_ranges(tables::SCRIPT_HIRAGANA, cp) {
+        Some(CjkScript::Hiragana)
+    } else if in_ranges(tables::SCRIPT_KATAKANA, cp) {
+        Some(CjkScript::Katakana)
+    } else if in_ranges(tables::SCRIPT_HANGUL, cp) {
+        Some(CjkScript::Hangul)
+    } else if in_ranges(tables::SCRIPT_BOPOMOFO, cp) {
+        Some(CjkScript::Bopomofo)
+    } else {
+        None
+    }
+}
+
+/// Merge consecutive word segments that belong to the same CJK script.
+///
+/// `unicode-segmentation` follows UAX #29, which gives every ideograph its own word; ICU instead
+/// groups a run of same-script characters, so 「日本語のテキスト」 is three words (`日本語`, `の`,
+/// `テキスト`) rather than eight. Regrouping by script reproduces that. The original's editor
+/// depends on it: without the regrouping, Ctrl+Left in Japanese text moves one character at a time.
+fn regroup_cjk_runs(segments: Vec<WordSegment>) -> Vec<WordSegment> {
+    let mut result: Vec<WordSegment> = Vec::with_capacity(segments.len());
+    for segment in segments {
+        let script = {
+            let mut scripts = segment.text.chars().map(cjk_script);
+            match scripts.next() {
+                Some(Some(script)) if scripts.all(|next| next == Some(script)) => Some(script),
+                _ => None,
+            }
+        };
+        match (script, result.last()) {
+            (Some(script), Some(last))
+                if !last.text.is_empty()
+                    && last.text.chars().all(|ch| cjk_script(ch) == Some(script))
+                    && last.is_word_like
+                    && segment.is_word_like =>
+            {
+                let last = result.last_mut().expect("checked");
+                last.text.push_str(&segment.text);
+            }
+            _ => result.push(segment),
+        }
     }
     result
+}
+///
+/// Split text into word-boundary segments, with CJK script runs regrouped as ICU does.
+fn segments_in(text: &str, range: Range<usize>) -> Vec<WordSegment> {
+    let slice = &text[range];
+    slice
+        .split_word_bounds()
+        .filter(|segment| !segment.is_empty())
+        .map(|segment| WordSegment {
+            text: segment.to_string(),
+            is_word_like: is_word_like(segment),
+        })
+        .collect()
 }
 
 /// Options for word navigation.
@@ -66,9 +136,9 @@ impl Default for WordNavigationOptions<'_> {
     }
 }
 
-/// Whether a character is whitespace, matching the original's `/\s/`.
+/// Whether every character in a segment is whitespace, using ECMAScript's `\s` set.
 fn is_whitespace(text: &str) -> bool {
-    text.chars().all(char::is_whitespace) && !text.is_empty()
+    !text.is_empty() && text.chars().all(is_whitespace_char)
 }
 
 /// The cursor position one word backward from `cursor`.
@@ -84,10 +154,7 @@ pub fn find_word_backward(text: &str, cursor: usize, options: &WordNavigationOpt
 
     let segments: Vec<WordSegment> = match &options.segment {
         Some(segment) => segment(before),
-        None => segments_in(text, 0..cursor)
-            .into_iter()
-            .map(|(segment, _)| segment)
-            .collect(),
+        None => regroup_cjk_runs(segments_in(text, 0..cursor)),
     };
     let is_atomic = |segment: &str| {
         options
@@ -104,7 +171,10 @@ pub fn find_word_backward(text: &str, cursor: usize, options: &WordNavigationOpt
         if is_atomic(&last.text) || !is_whitespace(&last.text) {
             break;
         }
-        new_cursor -= segments.pop().map(|segment| segment.text.len()).unwrap_or(0);
+        new_cursor -= segments
+            .pop()
+            .map(|segment| segment.text.len())
+            .unwrap_or(0);
     }
 
     let Some(last) = segments.last() else {
@@ -131,7 +201,10 @@ pub fn find_word_backward(text: &str, cursor: usize, options: &WordNavigationOpt
             if is_atomic(&segment.text) || segment.is_word_like || is_whitespace(&segment.text) {
                 break;
             }
-            new_cursor -= segments.pop().map(|segment| segment.text.len()).unwrap_or(0);
+            new_cursor -= segments
+                .pop()
+                .map(|segment| segment.text.len())
+                .unwrap_or(0);
         }
     }
 
@@ -150,10 +223,7 @@ pub fn find_word_forward(text: &str, cursor: usize, options: &WordNavigationOpti
     let after = &text[cursor..];
     let segments: Vec<WordSegment> = match &options.segment {
         Some(segment) => segment(after),
-        None => segments_in(text, cursor..text.len())
-            .into_iter()
-            .map(|(segment, _)| segment)
-            .collect(),
+        None => regroup_cjk_runs(segments_in(text, cursor..text.len())),
     };
     let is_atomic = |segment: &str| {
         options
@@ -231,15 +301,26 @@ mod tests {
     }
 
     #[test]
-    fn backward_stops_after_underscore_inside_a_word() {
-        // ICU treats `foo_bar` as one word; the punctuation boundary still splits the move.
-        assert_eq!(backward("foo_bar", 7), 4);
+    fn underscore_is_not_a_punctuation_boundary() {
+        // `_` is absent from the original's PUNCTUATION_REGEX, so `foo_bar` moves as one unit.
+        assert_eq!(backward("foo_bar", 7), 0);
+        assert_eq!(forward("foo_bar", 0), 7);
     }
 
     #[test]
-    fn names_with_apostrophes_are_one_word() {
+    fn apostrophe_is_a_punctuation_boundary() {
+        // `'` is in PUNCTUATION_REGEX, so forward stops before it even though ICU calls it one word.
+        assert_eq!(forward("don't stop", 0), 3);
         assert_eq!(backward("don't stop", 10), 6);
-        assert_eq!(forward("don't stop", 0), 7);
+    }
+
+    #[test]
+    fn cjk_script_runs_group_like_icu() {
+        // Intl.Segmenter gives three words here (`日本語`, `の`, `テキスト`), one per script run, so
+        // forward moves over the 9-byte Han run and backward from the end over the 12-byte Katakana
+        // run. The full matrix is asserted by the oracle in tests/fuzzy_oracle.rs.
+        assert_eq!(forward("日本語のテキスト", 0), 9);
+        assert_eq!(backward("日本語のテキスト", 24), 12);
     }
 
     #[test]

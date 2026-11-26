@@ -1,0 +1,600 @@
+// Layout walking: turn a component tree into positioned boxes, then paint them.
+//
+// Ported from layout.ts. The alt-screen renderer uses this instead of rendering containers
+// top-down, because a fullscreen viewport needs to know every box's rectangle up front: scrolling,
+// mouse hit-testing, and scrollbar placement all work from the boxes rather than from the painted
+// lines.
+//
+// A walk happens in two passes. `layout_component` measures and positions, caching each component's
+// output per width so a component asked its size twice renders once. `paint_box` then composites
+// the cached lines into the screen rows, clipping to each box.
+//
+// Deviation: the original caches by object identity (`Map<Component, Map<number, lines>>`). A
+// `SharedComponent` is an `Rc`, so identity is the pointer, and the cache is keyed by that.
+
+use crate::component::{Component, SharedComponent};
+use crate::layout_node::{LayoutNode, LayoutViewport, StackAlign};
+use crate::stack::allocate_stack_sizes;
+use crate::transform::{slice_by_column, visible_width};
+use crate::width::graphemes;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+
+/// A rectangle in layout coordinates.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct LayoutRect {
+    pub x: isize,
+    pub y: isize,
+    pub width: usize,
+    pub height: usize,
+}
+
+impl LayoutRect {
+    /// The overlapping area of two rectangles; empty when they do not overlap.
+    pub fn intersect(&self, other: &LayoutRect) -> LayoutRect {
+        let x = self.x.max(other.x);
+        let y = self.y.max(other.y);
+        let right = (self.x + self.width as isize).min(other.x + other.width as isize);
+        let bottom = (self.y + self.height as isize).min(other.y + other.height as isize);
+        LayoutRect {
+            x,
+            y,
+            width: (right - x).max(0) as usize,
+            height: (bottom - y).max(0) as usize,
+        }
+    }
+
+    /// Whether a point lies inside the rectangle.
+    pub fn contains(&self, x: isize, y: isize) -> bool {
+        x >= self.x
+            && x < self.x + self.width as isize
+            && y >= self.y
+            && y < self.y + self.height as isize
+    }
+}
+
+/// A component placed on screen, with the clip region it paints into.
+pub struct LayoutBox {
+    pub component: SharedComponent,
+    pub rect: LayoutRect,
+    pub clip: LayoutRect,
+    pub children: Vec<LayoutBox>,
+    /// Rendered lines, for a leaf box.
+    pub lines: Option<Vec<String>>,
+    /// Rows to skip into `lines`, so a box shorter than its output shows the part with the cursor.
+    pub line_offset: usize,
+    /// Painting order; higher layers paint last.
+    pub layer: u32,
+}
+
+impl LayoutBox {
+    /// Depth-first search for the box belonging to a component.
+    pub fn find(&self, component: &SharedComponent) -> Option<&LayoutBox> {
+        if Rc::ptr_eq(&self.component, component) {
+            return Some(self);
+        }
+        for child in &self.children {
+            if let Some(found) = child.find(component) {
+                return Some(found);
+            }
+        }
+        None
+    }
+
+    /// Walk every box, outermost first.
+    pub fn visit(&self, f: &mut impl FnMut(&LayoutBox)) {
+        f(self);
+        for child in &self.children {
+            child.visit(f);
+        }
+    }
+}
+
+/// Cache of rendered output, keyed by component identity and width.
+pub type LayoutRenderCache = HashMap<usize, HashMap<usize, Vec<String>>>;
+
+/// One laid-out and painted frame.
+pub struct LayoutFrame {
+    pub root: LayoutBox,
+    pub width: usize,
+    pub height: usize,
+    pub lines: Vec<String>,
+    pub render_cache: LayoutRenderCache,
+}
+
+/// Everything a walk needs besides the tree.
+struct LayoutContext<'a> {
+    viewport: LayoutViewport,
+    render_cache: LayoutRenderCache,
+    /// Output from an earlier frame with unchanged content; copied into the cache when used.
+    reusable: Option<&'a LayoutRenderCache>,
+}
+
+impl LayoutContext<'_> {
+    /// Render a component at a width, reusing earlier output when possible.
+    fn render(&mut self, component: &SharedComponent, width: usize) -> Vec<String> {
+        let safe_width = width.max(1);
+        // Fat pointers cannot be cast to usize directly, so key on the data pointer alone.
+        let key = Rc::as_ptr(component).cast::<()>() as usize;
+        if let Some(lines) = self
+            .render_cache
+            .get(&key)
+            .and_then(|by_width| by_width.get(&safe_width))
+        {
+            return lines.clone();
+        }
+        let reused = self
+            .reusable
+            .and_then(|cache| cache.get(&key))
+            .and_then(|by_width| by_width.get(&safe_width))
+            .cloned();
+        let lines = match reused {
+            Some(lines) => lines,
+            None => component.borrow().render(safe_width),
+        };
+        self.render_cache
+            .entry(key)
+            .or_default()
+            .insert(safe_width, lines.clone());
+        lines
+    }
+
+    fn measure_height(&mut self, component: &SharedComponent, width: usize) -> usize {
+        self.render(component, width).len()
+    }
+
+    fn measure_width(&mut self, component: &SharedComponent, width: usize) -> usize {
+        self.render(component, width)
+            .iter()
+            .map(|line| visible_width(line))
+            .max()
+            .unwrap_or(0)
+    }
+}
+
+/// Translate a box and all its descendants vertically.
+fn translate_box(box_: &mut LayoutBox, delta_y: isize) {
+    box_.rect.y += delta_y;
+    box_.clip.y += delta_y;
+    for child in &mut box_.children {
+        translate_box(child, delta_y);
+    }
+}
+
+/// Recompute clips for a subtree after a move.
+fn update_clips(box_: &mut LayoutBox, parent_clip: LayoutRect) {
+    box_.clip = parent_clip.intersect(&box_.rect);
+    for child in &mut box_.children {
+        let clip = box_.clip;
+        update_clips(child, clip);
+    }
+}
+
+/// The layout node a component exposes, if it is a container.
+fn layout_node(component: &SharedComponent) -> Option<LayoutNode> {
+    component.borrow().layout_node()
+}
+
+/// Lay out one component and its subtree.
+fn layout_component(
+    context: &mut LayoutContext<'_>,
+    component: &SharedComponent,
+    x: isize,
+    y: isize,
+    width: usize,
+    height: Option<usize>,
+    clip: LayoutRect,
+) -> LayoutBox {
+    let safe_width = width.max(1);
+    let node = layout_node(component);
+
+    let Some(node) = node else {
+        let lines = context.render(component, safe_width);
+        let allocated_height = height.unwrap_or(lines.len());
+        // Show the part of the output that contains the cursor when it does not all fit.
+        let mut line_offset = 0usize;
+        if lines.len() > allocated_height && allocated_height > 0 {
+            let cursor_line = lines
+                .iter()
+                .position(|line| line.contains(crate::component::CURSOR_MARKER));
+            if let Some(cursor_line) = cursor_line {
+                if cursor_line >= allocated_height {
+                    line_offset = cursor_line - allocated_height + 1;
+                }
+            }
+        }
+        let rect = LayoutRect {
+            x,
+            y,
+            width: safe_width,
+            height: allocated_height,
+        };
+        return LayoutBox {
+            component: Rc::clone(component),
+            rect,
+            clip: clip.intersect(&rect),
+            children: Vec::new(),
+            lines: Some(lines),
+            line_offset,
+            layer: 0,
+        };
+    };
+
+    match node {
+        LayoutNode::Scroll(scroll) => {
+            let content_width = scroll.component.borrow().scroll_content_width(safe_width);
+            let mut child_box =
+                layout_component(context, &scroll.component, x, y, content_width, None, clip);
+            let content_height = child_box.rect.height;
+            let viewport_height = height.unwrap_or(content_height);
+            let rect = LayoutRect {
+                x,
+                y,
+                width: safe_width,
+                height: viewport_height,
+            };
+            let child_clip = clip.intersect(&rect);
+            update_clips(&mut child_box, child_clip);
+            LayoutBox {
+                component: Rc::clone(component),
+                rect,
+                clip: child_clip,
+                children: vec![child_box],
+                lines: None,
+                line_offset: 0,
+                layer: 0,
+            }
+        }
+        LayoutNode::Vertical(stack) => {
+            let entries: Vec<crate::layout_node::StackEntry> = stack
+                .entries
+                .iter()
+                .filter(|entry| entry.is_visible(context.viewport))
+                .cloned()
+                .collect();
+            let gap_total = entries.len().saturating_sub(1) * stack.gap;
+            let intrinsic: Vec<usize> = entries
+                .iter()
+                .map(|entry| match entry.basis {
+                    Some(basis) => basis,
+                    None => context.measure_height(&entry.component, safe_width),
+                })
+                .collect();
+            let sizes = allocate_stack_sizes(&entries, &intrinsic, height, stack.gap);
+            let natural_height: usize = sizes.iter().sum::<usize>() + gap_total;
+            let allocated_height = height.unwrap_or(natural_height);
+            let rect = LayoutRect {
+                x,
+                y,
+                width: safe_width,
+                height: allocated_height,
+            };
+            let box_clip = clip.intersect(&rect);
+            let mut children = Vec::with_capacity(entries.len());
+            let mut child_y = y;
+            for (index, entry) in entries.iter().enumerate() {
+                children.push(layout_component(
+                    context,
+                    &entry.component,
+                    x,
+                    child_y,
+                    safe_width,
+                    Some(sizes[index]),
+                    box_clip,
+                ));
+                child_y += sizes[index] as isize + stack.gap as isize;
+            }
+            LayoutBox {
+                component: Rc::clone(component),
+                rect,
+                clip: box_clip,
+                children,
+                lines: None,
+                line_offset: 0,
+                layer: 0,
+            }
+        }
+        LayoutNode::Horizontal(stack) => {
+            let entries: Vec<crate::layout_node::StackEntry> = stack
+                .entries
+                .iter()
+                .filter(|entry| entry.is_visible(context.viewport))
+                .cloned()
+                .collect();
+            let intrinsic_widths: Vec<usize> = entries
+                .iter()
+                .map(|entry| match entry.basis {
+                    Some(basis) => basis,
+                    None => context.measure_width(&entry.component, safe_width),
+                })
+                .collect();
+            let widths =
+                allocate_stack_sizes(&entries, &intrinsic_widths, Some(safe_width), stack.gap);
+            let intrinsic_heights: Vec<usize> = entries
+                .iter()
+                .enumerate()
+                .map(|(index, entry)| {
+                    context.measure_height(&entry.component, widths[index].max(1))
+                })
+                .collect();
+            let allocated_height = match height {
+                Some(height) => height,
+                None => intrinsic_heights.iter().copied().max().unwrap_or(0),
+            };
+            let rect = LayoutRect {
+                x,
+                y,
+                width: safe_width,
+                height: allocated_height,
+            };
+            let box_clip = clip.intersect(&rect);
+            let mut children = Vec::with_capacity(entries.len());
+            let mut child_x = x;
+            for (index, entry) in entries.iter().enumerate() {
+                let natural_child_height = intrinsic_heights[index];
+                let (child_height, child_y) = match stack.align {
+                    StackAlign::Stretch => (allocated_height, y),
+                    StackAlign::Start => (allocated_height.min(natural_child_height), y),
+                    StackAlign::Center => {
+                        let child_height = allocated_height.min(natural_child_height);
+                        (
+                            child_height,
+                            y + (allocated_height - child_height) as isize / 2,
+                        )
+                    }
+                    StackAlign::End => {
+                        let child_height = allocated_height.min(natural_child_height);
+                        (child_height, y + (allocated_height - child_height) as isize)
+                    }
+                };
+                let child_width = widths[index];
+                if child_width == 0 {
+                    children.push(LayoutBox {
+                        component: Rc::clone(&entry.component),
+                        rect: LayoutRect {
+                            x: child_x,
+                            y: child_y,
+                            width: 0,
+                            height: child_height,
+                        },
+                        clip: LayoutRect {
+                            x: child_x,
+                            y: child_y,
+                            width: 0,
+                            height: 0,
+                        },
+                        children: Vec::new(),
+                        lines: None,
+                        line_offset: 0,
+                        layer: 0,
+                    });
+                } else {
+                    children.push(layout_component(
+                        context,
+                        &entry.component,
+                        child_x,
+                        child_y,
+                        child_width,
+                        Some(child_height),
+                        box_clip,
+                    ));
+                }
+                child_x += child_width as isize + stack.gap as isize;
+            }
+            LayoutBox {
+                component: Rc::clone(component),
+                rect,
+                clip: box_clip,
+                children,
+                lines: None,
+                line_offset: 0,
+                layer: 0,
+            }
+        }
+    }
+}
+
+/// Paint a box's lines into the screen rows.
+fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
+    if let Some(lines) = &box_.lines {
+        let first_row = box_.rect.y.max(box_.clip.y).max(0);
+        let last_row = (box_.rect.y + box_.rect.height as isize)
+            .min(box_.clip.y + box_.clip.height as isize)
+            .min(screen.len() as isize);
+        for row in first_row..last_row {
+            let source_index = box_.line_offset + (row - box_.rect.y) as usize;
+            let Some(source) = lines.get(source_index) else {
+                continue;
+            };
+            // OSC 133 prompt markers are for the terminal's prompt navigation, not for display.
+            let line = strip_osc133(source);
+            let target = &mut screen[row as usize];
+            // A full-width box painting onto an untouched row can be assigned directly; compositing
+            // would rebuild the row through segmentation every frame.
+            if box_.rect.x == 0 && box_.rect.width >= total_width && target.is_empty() {
+                *target = line;
+            } else {
+                *target = crate::composite::composite_line(
+                    target,
+                    &line,
+                    box_.rect.x.max(0) as usize,
+                    box_.rect.width,
+                    total_width,
+                );
+            }
+        }
+    }
+    for child in &box_.children {
+        paint_box(child, screen, total_width);
+    }
+}
+
+/// Remove leading OSC 133 A/B/C prompt markers from a line.
+fn strip_osc133(line: &str) -> String {
+    if !line.starts_with("\x1b]133;") {
+        return line.to_string();
+    }
+    let mut rest = line;
+    loop {
+        let Some(tail) = rest.strip_prefix("\x1b]133;") else {
+            break;
+        };
+        let mut chars = tail.chars();
+        match chars.next() {
+            Some('A') | Some('B') | Some('C') => {}
+            _ => break,
+        }
+        let terminator = chars.as_str();
+        if let Some(after) = terminator.strip_prefix('\x07') {
+            rest = after;
+        } else if let Some(after) = terminator.strip_prefix("\x1b\\") {
+            rest = after;
+        } else {
+            break;
+        }
+    }
+    rest.to_string()
+}
+
+/// Lay out and paint one frame.
+///
+/// `reusable` is an earlier frame's cache; pass it only when no component changed since that frame,
+/// so a scroll-only frame costs the viewport rather than the whole document.
+pub fn render_layout_frame(
+    root: &SharedComponent,
+    width: usize,
+    height: usize,
+    reusable: Option<&LayoutRenderCache>,
+) -> LayoutFrame {
+    let safe_width = width.max(1);
+    let safe_height = height.max(1);
+    let mut context = LayoutContext {
+        viewport: LayoutViewport {
+            width: safe_width,
+            height: safe_height,
+        },
+        render_cache: LayoutRenderCache::new(),
+        reusable,
+    };
+    let root_box = layout_component(
+        &mut context,
+        root,
+        0,
+        0,
+        safe_width,
+        Some(safe_height),
+        LayoutRect {
+            x: 0,
+            y: 0,
+            width: safe_width,
+            height: safe_height,
+        },
+    );
+    let mut lines = vec![String::new(); safe_height];
+    paint_box(&root_box, &mut lines, safe_width);
+    LayoutFrame {
+        root: root_box,
+        width: safe_width,
+        height: safe_height,
+        lines,
+        render_cache: context.render_cache,
+    }
+}
+
+/// Boxes under a point, deepest last-painted first.
+pub fn boxes_at(frame: &LayoutFrame, x: isize, y: isize) -> Vec<&LayoutBox> {
+    let mut result: Vec<(&LayoutBox, u32, usize)> = Vec::new();
+    fn visit<'a>(
+        box_: &'a LayoutBox,
+        x: isize,
+        y: isize,
+        depth: usize,
+        out: &mut Vec<(&'a LayoutBox, u32, usize)>,
+    ) {
+        if !box_.clip.contains(x, y) {
+            return;
+        }
+        out.push((box_, box_.layer, depth));
+        for child in &box_.children {
+            visit(child, x, y, depth + 1, out);
+        }
+    }
+    visit(&frame.root, x, y, 0, &mut result);
+    result.sort_by(|a, b| b.1.cmp(&a.1).then(b.2.cmp(&a.2)));
+    result.into_iter().map(|(box_, _, _)| box_).collect()
+}
+
+/// Re-export the cell-range helper the scrollbar painter needs, so callers of this module do not
+/// have to reach into `transform`.
+pub fn grapheme_width_of(segment: &str) -> usize {
+    crate::width::grapheme_width(segment)
+}
+
+/// Number of grapheme clusters in a line's visible text, ignoring escapes.
+pub fn visible_clusters(line: &str) -> usize {
+    graphemes(&crate::ansi::strip_terminal_sequences(line)).len()
+}
+
+/// Slice a line to a column range, used by the scrollbar painter.
+pub fn slice_columns(line: &str, start: usize, length: usize) -> String {
+    slice_by_column(line, start, length, true)
+}
+
+/// Shared, interior-mutable wrapper used where a component must be handed to the layout walker.
+pub type LayoutComponent = Rc<RefCell<dyn Component>>;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rects_intersect_and_report_containment() {
+        let a = LayoutRect {
+            x: 0,
+            y: 0,
+            width: 10,
+            height: 5,
+        };
+        let b = LayoutRect {
+            x: 5,
+            y: 3,
+            width: 10,
+            height: 5,
+        };
+        let overlap = a.intersect(&b);
+        assert_eq!(overlap.x, 5);
+        assert_eq!(overlap.y, 3);
+        assert_eq!(overlap.width, 5);
+        assert_eq!(overlap.height, 2);
+        assert!(a.contains(9, 4));
+        assert!(!a.contains(10, 4));
+    }
+
+    #[test]
+    fn disjoint_rects_intersect_to_empty() {
+        let a = LayoutRect {
+            x: 0,
+            y: 0,
+            width: 2,
+            height: 2,
+        };
+        let b = LayoutRect {
+            x: 5,
+            y: 5,
+            width: 2,
+            height: 2,
+        };
+        assert_eq!(a.intersect(&b).width, 0);
+        assert_eq!(a.intersect(&b).height, 0);
+    }
+
+    #[test]
+    fn osc133_markers_are_stripped() {
+        assert_eq!(strip_osc133("\x1b]133;A\x07hello"), "hello");
+        assert_eq!(strip_osc133("\x1b]133;A\x07\x1b]133;B\x07hi"), "hi");
+        assert_eq!(strip_osc133("plain"), "plain");
+        // A marker-like prefix that is not a zone marker is left alone.
+        assert_eq!(strip_osc133("\x1b]133;Z\x07x"), "\x1b]133;Z\x07x");
+    }
+}

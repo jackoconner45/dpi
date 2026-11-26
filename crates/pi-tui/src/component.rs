@@ -29,19 +29,65 @@ pub enum MouseButton {
     None,
 }
 
-/// A normalized mouse event, in absolute layout coordinates.
+/// A normalized mouse event.
+///
+/// `x`/`y` are local to the receiving component; `screen_x`/`screen_y` stay absolute so a handler can
+/// hand the event to a nested component without re-translating.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MouseEvent {
     pub kind: MouseEventType,
     pub button: MouseButton,
-    /// Absolute column within the layout.
+    /// Column local to the receiving component.
     pub x: isize,
-    /// Absolute row within the layout.
+    /// Row local to the receiving component.
     pub y: isize,
-    /// Wheel delta for `Wheel` events, in lines; positive is up.
-    pub delta: isize,
-    /// Width the event was dispatched with, so handlers can clamp without re-measuring.
+    /// Absolute terminal column.
+    pub screen_x: isize,
+    /// Absolute terminal row.
+    pub screen_y: isize,
+    /// Width the event was dispatched with.
     pub width: usize,
+    /// Height the event was dispatched with.
+    pub height: usize,
+    pub shift: bool,
+    pub alt: bool,
+    pub ctrl: bool,
+    /// Logical lines; negative scrolls up.
+    pub wheel_delta: Option<isize>,
+    /// Consecutive click count for `Click` events.
+    pub click_count: Option<usize>,
+}
+
+impl MouseEvent {
+    /// An event with no modifiers and no optional fields set.
+    pub fn new(kind: MouseEventType, button: MouseButton, x: isize, y: isize) -> Self {
+        Self {
+            kind,
+            button,
+            x,
+            y,
+            screen_x: x,
+            screen_y: y,
+            width: 0,
+            height: 0,
+            shift: false,
+            alt: false,
+            ctrl: false,
+            wheel_delta: None,
+            click_count: None,
+        }
+    }
+
+    /// The same event retargeted at a child, with its coordinates translated.
+    pub fn retarget(&self, x: isize, y: isize, width: usize, height: usize) -> Self {
+        Self {
+            x,
+            y,
+            width,
+            height,
+            ..*self
+        }
+    }
 }
 
 /// How a component consumed a mouse event.
@@ -120,6 +166,20 @@ pub trait Component {
     /// or write type-specific state (scroll position, editor cursor) without the trait exposing
     /// every such method.
     fn as_any_mut(&mut self) -> &mut dyn Any;
+
+    /// The layout node this component contributes to the tree, for containers and scroll views.
+    ///
+    /// The original detects this by calling the `LAYOUT_NODE` symbol method on the component. A
+    /// defaulted method returning `None` is the Rust equivalent: leaf components keep the default
+    /// and the layout walker treats them as having intrinsic size.
+    fn layout_node(&self) -> Option<crate::layout_node::LayoutNode> {
+        None
+    }
+
+    /// Content width inside a scroll viewport, excluding any scrollbar.
+    fn scroll_content_width(&self, width: usize) -> usize {
+        width
+    }
 
     /// Shared handle to this component, for components that must call back into the renderer.
     ///
