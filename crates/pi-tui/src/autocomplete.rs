@@ -755,10 +755,9 @@ pub fn basename(path: &str) -> &str {
 
 /// Expand a leading `~/` (or a bare `~`) to `home`, keeping a trailing separator.
 ///
-/// The original reads `os.homedir()`, which on POSIX is `$HOME`. Without it the original falls back
-/// to the passwd entry; a crate-free port has no such lookup, so an unset `HOME` leaves `~`
-/// unexpanded. [`CombinedAutocompleteProvider::with_home`] sets it explicitly where a caller knows
-/// better.
+/// The original reads `os.homedir()`, which on POSIX is `$HOME` falling back to the passwd entry;
+/// [`home_dir`] reproduces both. [`CombinedAutocompleteProvider::with_home`] overrides it where a
+/// caller knows better.
 pub fn expand_home_path(home: &str, path: &str) -> String {
     if let Some(rest) = path.strip_prefix("~/") {
         let expanded = join_path(&[home, rest]);
@@ -773,9 +772,55 @@ pub fn expand_home_path(home: &str, path: &str) -> String {
     path.to_string()
 }
 
-/// The `$HOME` the provider expands `~` with.
+/// The current user's home directory, matching `os.homedir()`.
+///
+/// `HOME` first, then the passwd entry, which is what Node falls back to: a process started without
+/// `HOME` (a daemon, or `env -u HOME`) still resolves `~` in the original, so it must here too.
 fn home_dir() -> String {
-    std::env::var("HOME").unwrap_or_default()
+    if let Ok(home) = std::env::var("HOME") {
+        if !home.is_empty() {
+            return home;
+        }
+    }
+    passwd_home().unwrap_or_default()
+}
+
+/// Read the current user's home directory out of `/etc/passwd`.
+///
+/// The lookup keys on the effective uid, the same identity `os.homedir()` resolves. Only the
+/// POSIX form is handled; other platforms keep the `HOME` result.
+fn passwd_home() -> Option<String> {
+    #[cfg(unix)]
+    {
+        let uid = effective_uid()?;
+        let contents = std::fs::read_to_string("/etc/passwd").ok()?;
+        for line in contents.lines() {
+            // name:passwd:uid:gid:gecos:home:shell - the home field is the sixth.
+            let fields: Vec<&str> = line.split(':').collect();
+            if fields.len() >= 6 && fields[2].parse::<u32>() == Ok(uid) {
+                let home = fields[5];
+                if !home.is_empty() {
+                    return Some(home.to_string());
+                }
+            }
+        }
+    }
+    None
+}
+
+/// The effective uid, read from `/proc/self/status` to avoid a libc dependency.
+#[cfg(unix)]
+fn effective_uid() -> Option<u32> {
+    let status = std::fs::read_to_string("/proc/self/status").ok()?;
+    for line in status.lines() {
+        if let Some(rest) = line.strip_prefix("Uid:") {
+            // real, effective, saved, filesystem - the effective id is the second.
+            let mut fields = rest.split_whitespace();
+            fields.next()?;
+            return fields.next()?.parse().ok();
+        }
+    }
+    None
 }
 
 /// How well a path matches a query for `@` completion, the original's `scoreEntry`: a filename that

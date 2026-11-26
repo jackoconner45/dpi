@@ -125,6 +125,8 @@ Each is a real difference from the original, documented at the point it occurs:
   `autocomplete::locale_compare` reproduces ICU root collation for printable ASCII (the whole set is
   checked character by character against the original) and falls back to code point order otherwise,
   so `café` does not sort with `cafe` and CJK sorts by code point.
+- **`os.homedir()` needs no library.** `HOME` first, then the passwd entry keyed on the effective
+  uid, which is what Node falls back to, so an unset `HOME` still expands `~`.
 - **Autocomplete is synchronous.** The original returns promises, takes an `AbortSignal` and drops
   stale answers; a provider here answers immediately, so there is no request to cancel. The external
   `fd` search is a `FileSearch` trait whose default shells out, so the walk is testable without fd.
