@@ -122,6 +122,14 @@ pub type Segmenter<'a> = Box<dyn Fn(&str) -> Vec<WordSegment> + 'a>;
 /// A predicate marking segments that must move and delete as one unit.
 pub type AtomicPredicate<'a> = Box<dyn Fn(&str) -> bool + 'a>;
 
+/// Split text into word-boundary segments, with CJK script runs regrouped as ICU does.
+///
+/// The editor supplies this as its custom segmenter (the original passes `Intl.Segmenter`), which
+/// is the only way word movement and paste-marker merging share one segmentation.
+pub fn word_segments(text: &str) -> Vec<WordSegment> {
+    regroup_cjk_runs(segments_in(text, 0..text.len()))
+}
+
 /// Options for word navigation.
 ///
 /// The editor passes a custom segmenter so paste markers such as `[paste #1 +12 lines]` move and

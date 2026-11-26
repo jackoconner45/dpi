@@ -140,6 +140,12 @@ function recordScenario({ renderer: RendererName, steps, tree: treeName }) {
 	tui.addChild(root);
 	if (treeName === "changing") tui.setFocus(root);
 
+	// Both renderers only paint while started: the fullscreen one because it owns the alternate
+	// screen between start and stop, and the main one because it treats the first paint of a
+	// started session as a full redraw. Recording without this would compare a stream of empty
+	// frames, which proves nothing.
+	tui.start();
+
 	const frames = [];
 	for (const step of steps) {
 		if (step.width !== undefined || step.height !== undefined) {

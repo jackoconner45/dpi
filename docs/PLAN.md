@@ -87,5 +87,6 @@ node tools/gen-golden.mjs width crates/pi-tui/tests/fixtures/width.json
 - [ ] colors, oklab
 - [ ] marked
 - [ ] components
-- [ ] renderers (main screen, alt screen)
+- [x] main-screen renderer, byte-identical against the render oracle
+- [ ] alt-screen renderer: lifecycle and viewport paint done, layout-frame/scroll/selection pipeline pending
 - [ ] terminal_image, latex, autocomplete

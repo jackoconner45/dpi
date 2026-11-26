@@ -1,0 +1,2265 @@
+{
+	"styles": {
+		"red": 31,
+		"green": 32,
+		"cyan": 36,
+		"grey": 90,
+		"bold": 1
+	},
+	"input": [
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [],
+			"widths": [
+				4,
+				8,
+				20
+			],
+			"renders": [
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007 "
+				],
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007     "
+				],
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                 "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "Type here",
+			"focused": true,
+			"inputs": [],
+			"widths": [
+				4,
+				10,
+				20
+			],
+			"renders": [
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007T\u001b_pi:/fc\u0007y\u001b[0m"
+				],
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007T\u001b_pi:/fc\u0007ype her\u001b[0m"
+				],
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007T\u001b_pi:/fc\u0007ype here         "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "Type here",
+			"focused": false,
+			"inputs": [],
+			"widths": [
+				6,
+				20
+			],
+			"renders": [
+				[
+					"> \u001b_pi:fc\u0007T\u001b_pi:/fc\u0007ype\u001b[0m"
+				],
+				[
+					"> \u001b_pi:fc\u0007T\u001b_pi:/fc\u0007ype here         "
+				]
+			]
+		},
+		{
+			"prompt": "› ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"hello world"
+			],
+			"widths": [
+				8,
+				12,
+				20
+			],
+			"renders": [
+				[
+					"› world\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"› llo world\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"› hello world\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007      "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"hello world",
+				"\u001b[D",
+				"\u001b[D",
+				"\u001b[D"
+			],
+			"widths": [
+				8,
+				20
+			],
+			"renders": [
+				[
+					">  wo\u001b_pi:c\u0007\u001b_pi:fc\u0007r\u001b_pi:/fc\u0007ld"
+				],
+				[
+					"> hello wo\u001b_pi:c\u0007\u001b_pi:fc\u0007r\u001b_pi:/fc\u0007ld       "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"the quick brown fox jumps over"
+			],
+			"widths": [
+				8,
+				12,
+				20
+			],
+			"renders": [
+				[
+					">  over\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> umps over\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> wn fox jumps over\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"the quick brown fox jumps over",
+				"\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D\u001b[D"
+			],
+			"widths": [
+				8,
+				20
+			],
+			"renders": [
+				[
+					">  over\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> wn fox jumps over\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"日本語テキスト"
+			],
+			"widths": [
+				6,
+				10,
+				20
+			],
+			"renders": [
+				[
+					"> ト\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007 "
+				],
+				[
+					"> キスト\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007 "
+				],
+				[
+					"> 日本語テキスト\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007   "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"a😀b",
+				"\u001b[D"
+			],
+			"widths": [
+				4,
+				8,
+				20
+			],
+			"renders": [
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007b\u001b_pi:/fc\u0007 "
+				],
+				[
+					"> a😀\u001b_pi:c\u0007\u001b_pi:fc\u0007b\u001b_pi:/fc\u0007  "
+				],
+				[
+					"> a😀\u001b_pi:c\u0007\u001b_pi:fc\u0007b\u001b_pi:/fc\u0007              "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"hello world",
+				"\u0017",
+				"there",
+				"\u0019"
+			],
+			"widths": [
+				12,
+				30
+			],
+			"renders": [
+				[
+					"> hereworld\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> hello thereworld\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007           "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"hello world",
+				"\u000b",
+				"\u0019"
+			],
+			"widths": [
+				12,
+				30
+			],
+			"renders": [
+				[
+					"> llo world\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> hello world\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"hello",
+				" world",
+				"\u001f",
+				"\u001f"
+			],
+			"widths": [
+				12,
+				30
+			],
+			"renders": [
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007         "
+				],
+				[
+					"> \u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                           "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"\u001b[200~line1\r\nline2\tx\u001b[201~"
+			],
+			"widths": [
+				10,
+				30
+			],
+			"renders": [
+				[
+					"> e2    x\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> line1line2    x\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007            "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"café",
+				""
+			],
+			"widths": [
+				10,
+				20
+			],
+			"renders": [
+				[
+					"> caf\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007    "
+				],
+				[
+					"> caf\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007              "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"abcdef",
+				"\u001b[H",
+				"\u001b[F"
+			],
+			"widths": [
+				10
+			],
+			"renders": [
+				[
+					"> abcdef\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007 "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"one two three",
+				"\u001bb",
+				"\u001bf"
+			],
+			"widths": [
+				10,
+				20
+			],
+			"renders": [
+				[
+					"> o three\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007"
+				],
+				[
+					"> one two three\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007    "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"x",
+				"\u001b[3~"
+			],
+			"widths": [
+				10
+			],
+			"renders": [
+				[
+					"> x\u001b_pi:c\u0007\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007      "
+				]
+			]
+		},
+		{
+			"prompt": "> ",
+			"placeholder": "",
+			"focused": true,
+			"inputs": [
+				"abc def",
+				"\u001b[1;5D"
+			],
+			"widths": [
+				10
+			],
+			"renders": [
+				[
+					"> abc \u001b_pi:c\u0007\u001b_pi:fc\u0007d\u001b_pi:/fc\u0007ef "
+				]
+			]
+		}
+	],
+	"selectList": [
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": null,
+			"inputs": [],
+			"widths": [
+				20,
+				45,
+				80
+			],
+			"renders": [
+				[
+					"\u001b[36m→ Alpha\u001b[39m",
+					"  Beta",
+					"  Gamma",
+					"\u001b[33m  (1/5)\u001b[39m"
+				],
+				[
+					"\u001b[36m→ Alpha\u001b[39m",
+					"  Beta",
+					"  Gamma",
+					"\u001b[33m  (1/5)\u001b[39m"
+				],
+				[
+					"\u001b[36m→ Alpha                           First letter\u001b[39m",
+					"  Beta\u001b[90m                            Second letter\u001b[39m",
+					"  Gamma\u001b[90m                           Third letter\u001b[39m",
+					"\u001b[33m  (1/5)\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 1,
+			"inputs": [
+				"\u001b[B"
+			],
+			"widths": [
+				20,
+				45,
+				80
+			],
+			"renders": [
+				[
+					"  Beta",
+					"\u001b[36m→ Gamma\u001b[39m",
+					"  Delta",
+					"\u001b[33m  (3/5)\u001b[39m"
+				],
+				[
+					"  Beta",
+					"\u001b[36m→ Gamma\u001b[39m",
+					"  Delta",
+					"\u001b[33m  (3/5)\u001b[39m"
+				],
+				[
+					"  Beta\u001b[90m                            Second letter\u001b[39m",
+					"\u001b[36m→ Gamma                           Third letter\u001b[39m",
+					"  Delta\u001b[90m                           Fourth letter\u001b[39m",
+					"\u001b[33m  (3/5)\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 5,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 4,
+			"inputs": [
+				"\u001b[A"
+			],
+			"widths": [
+				45
+			],
+			"renders": [
+				[
+					"  Alpha",
+					"  Beta",
+					"  Gamma",
+					"\u001b[36m→ Delta\u001b[39m",
+					"  Epsilon"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 2,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 3,
+			"inputs": [],
+			"widths": [
+				45,
+				80
+			],
+			"renders": [
+				[
+					"  Gamma",
+					"\u001b[36m→ Delta\u001b[39m",
+					"\u001b[33m  (4/5)\u001b[39m"
+				],
+				[
+					"  Gamma\u001b[90m                           Third letter\u001b[39m",
+					"\u001b[36m→ Delta                           Fourth letter\u001b[39m",
+					"\u001b[33m  (4/5)\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 2,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 3,
+			"inputs": [
+				"\u001b[6~",
+				"\u001b[5~"
+			],
+			"widths": [
+				45
+			],
+			"renders": [
+				[
+					"  Beta",
+					"\u001b[36m→ Gamma\u001b[39m",
+					"\u001b[33m  (3/5)\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": "be",
+			"selectedIndex": null,
+			"inputs": [],
+			"widths": [
+				45,
+				80
+			],
+			"renders": [
+				[
+					"\u001b[36m→ Beta\u001b[39m"
+				],
+				[
+					"\u001b[36m→ Beta                            Second letter\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": "zzz",
+			"selectedIndex": null,
+			"inputs": [],
+			"widths": [
+				45
+			],
+			"renders": [
+				[
+					"\u001b[31m  No matching commands\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "alpha",
+					"label": "Alpha",
+					"description": "First letter"
+				},
+				{
+					"value": "beta",
+					"label": "Beta",
+					"description": "Second letter"
+				},
+				{
+					"value": "gamma",
+					"label": "Gamma",
+					"description": "Third letter"
+				},
+				{
+					"value": "delta",
+					"label": "Delta",
+					"description": "Fourth letter"
+				},
+				{
+					"value": "epsilon",
+					"label": "Epsilon",
+					"description": "Fifth letter"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 0,
+			"inputs": [],
+			"widths": [
+				40,
+				41,
+				60
+			],
+			"renders": [
+				[
+					"\u001b[36m→ Alpha\u001b[39m",
+					"  Beta",
+					"  Gamma",
+					"\u001b[33m  (1/5)\u001b[39m"
+				],
+				[
+					"\u001b[36m→ Alpha\u001b[39m",
+					"  Beta",
+					"  Gamma",
+					"\u001b[33m  (1/5)\u001b[39m"
+				],
+				[
+					"\u001b[36m→ Alpha                           First letter\u001b[39m",
+					"  Beta\u001b[90m                            Second letter\u001b[39m",
+					"  Gamma\u001b[90m                           Third letter\u001b[39m",
+					"\u001b[33m  (1/5)\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "a-very-long-value-that-exceeds-the-default-column",
+					"label": "A very long label that will be truncated somewhere",
+					"description": "A description that is fairly long and will also be truncated at narrow widths"
+				},
+				{
+					"value": "short",
+					"label": "Short",
+					"description": "Brief"
+				},
+				{
+					"value": "no-desc",
+					"label": "No description here"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {},
+			"filter": null,
+			"selectedIndex": 0,
+			"inputs": [],
+			"widths": [
+				30,
+				60,
+				100
+			],
+			"renders": [
+				[
+					"\u001b[36m→ A very long label that wil\u001b[0m\u001b[39m",
+					"  Short",
+					"  No description here"
+				],
+				[
+					"\u001b[36m→ A very long label that will be\u001b[0m  A description that is fa\u001b[0m\u001b[39m",
+					"  Short\u001b[90m                           Brief\u001b[39m",
+					"  No description here"
+				],
+				[
+					"\u001b[36m→ A very long label that will be\u001b[0m  A description that is fairly long and will also be truncated at \u001b[0m\u001b[39m",
+					"  Short\u001b[90m                           Brief\u001b[39m",
+					"  No description here"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "a-very-long-value-that-exceeds-the-default-column",
+					"label": "A very long label that will be truncated somewhere",
+					"description": "A description that is fairly long and will also be truncated at narrow widths"
+				},
+				{
+					"value": "short",
+					"label": "Short",
+					"description": "Brief"
+				},
+				{
+					"value": "no-desc",
+					"label": "No description here"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {
+				"minPrimaryColumnWidth": 20,
+				"maxPrimaryColumnWidth": 24
+			},
+			"filter": null,
+			"selectedIndex": 1,
+			"inputs": [],
+			"widths": [
+				60
+			],
+			"renders": [
+				[
+					"  A very long label that\u001b[0m\u001b[90m  A description that is fairly lon\u001b[0m\u001b[39m",
+					"\u001b[36m→ Short                   Brief\u001b[39m",
+					"  No description here"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"value": "a-very-long-value-that-exceeds-the-default-column",
+					"label": "A very long label that will be truncated somewhere",
+					"description": "A description that is fairly long and will also be truncated at narrow widths"
+				},
+				{
+					"value": "short",
+					"label": "Short",
+					"description": "Brief"
+				},
+				{
+					"value": "no-desc",
+					"label": "No description here"
+				}
+			],
+			"maxVisible": 3,
+			"layout": {
+				"customTruncate": true
+			},
+			"filter": null,
+			"selectedIndex": 0,
+			"inputs": [],
+			"widths": [
+				60
+			],
+			"renders": [
+				[
+					"\u001b[36m→ A VERY LONG LABEL THAT WILL BE\u001b[0m  A description that is fa\u001b[0m\u001b[39m",
+					"  SHORT\u001b[90m                           Brief\u001b[39m",
+					"  NO DESCRIPTION HERE"
+				]
+			]
+		}
+	],
+	"settingsList": [
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": false,
+			"inputs": [],
+			"widths": [
+				20,
+				50,
+				80
+			],
+			"renders": [
+				[
+					"› \u001b[1m\u001b[31mTheme          \u001b[0m...\u001b[0m",
+					"  \u001b[31mModel          \u001b[0m...\u001b[0m",
+					"  \u001b[31mVerbose output \u001b[0m...\u001b[0m",
+					"\u001b[35m  (1/4)\u001b[39m",
+					"",
+					"\u001b[90m  Colour theme\u001b[39m",
+					"\u001b[90m  used by the\u001b[39m",
+					"\u001b[90m  interface.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to \u001b[0m...\u001b[0m"
+				],
+				[
+					"› \u001b[1m\u001b[31mTheme                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32mdark\u001b[39m\u001b[22m",
+					"  \u001b[31mModel                               \u001b[39m  \u001b[32msonnet\u001b[39m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (1/4)\u001b[39m",
+					"",
+					"\u001b[90m  Colour theme used by the interface.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				],
+				[
+					"› \u001b[1m\u001b[31mTheme                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32mdark\u001b[39m\u001b[22m",
+					"  \u001b[31mModel                               \u001b[39m  \u001b[32msonnet\u001b[39m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (1/4)\u001b[39m",
+					"",
+					"\u001b[90m  Colour theme used by the interface.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": false,
+			"inputs": [
+				"\u001b[B"
+			],
+			"widths": [
+				50
+			],
+			"renders": [
+				[
+					"  \u001b[31mTheme                               \u001b[39m  \u001b[32mdark\u001b[39m",
+					"› \u001b[1m\u001b[31mModel                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32msonnet\u001b[39m\u001b[22m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (2/4)\u001b[39m",
+					"",
+					"\u001b[90m  Model used for new conversations.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": false,
+			"inputs": [
+				"\u001b[B",
+				" "
+			],
+			"widths": [
+				50
+			],
+			"renders": [
+				[
+					"  \u001b[31mTheme                               \u001b[39m  \u001b[32mdark\u001b[39m",
+					"› \u001b[1m\u001b[31mModel                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32mopus\u001b[39m\u001b[22m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (2/4)\u001b[39m",
+					"",
+					"\u001b[90m  Model used for new conversations.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": false,
+			"inputs": [
+				"\u001b[B",
+				"\r",
+				"\r"
+			],
+			"widths": [
+				50
+			],
+			"renders": [
+				[
+					"  \u001b[31mTheme                               \u001b[39m  \u001b[32mdark\u001b[39m",
+					"› \u001b[1m\u001b[31mModel                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32msonnet\u001b[39m\u001b[22m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (2/4)\u001b[39m",
+					"",
+					"\u001b[90m  Model used for new conversations.\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 4,
+			"enableSearch": false,
+			"inputs": [
+				"\u001b[B"
+			],
+			"widths": [
+				8
+			],
+			"renders": [
+				[
+					"  \u001b[31mThe\u001b[0m...\u001b[0m",
+					"› \u001b[1m\u001b[31mMod\u001b[0m...\u001b[0m",
+					"  \u001b[31mVer\u001b[0m...\u001b[0m",
+					"  \u001b[31mA v\u001b[0m...\u001b[0m",
+					"",
+					"\u001b[90m  Mode\u001b[39m",
+					"\u001b[90m  l\u001b[39m",
+					"\u001b[90m  used\u001b[39m",
+					"\u001b[90m  for\u001b[39m",
+					"\u001b[90m  new\u001b[39m",
+					"\u001b[90m  conv\u001b[39m",
+					"\u001b[90m  ersa\u001b[39m",
+					"\u001b[90m  tion\u001b[39m",
+					"\u001b[90m  s.\u001b[39m",
+					"",
+					"\u001b[35m  ent\u001b[0m...\u001b[0m"
+				]
+			]
+		},
+		{
+			"items": [],
+			"maxVisible": 3,
+			"enableSearch": false,
+			"inputs": [],
+			"widths": [
+				30
+			],
+			"renders": [
+				[
+					"\u001b[35m  No settings available\u001b[39m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": true,
+			"inputs": [],
+			"widths": [
+				30,
+				60
+			],
+			"renders": [
+				[
+					"> \u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                           ",
+					"",
+					"› \u001b[1m\u001b[31mTheme                    \u001b[0m...\u001b[0m",
+					"  \u001b[31mModel                    \u001b[0m...\u001b[0m",
+					"  \u001b[31mVerbose output           \u001b[0m...\u001b[0m",
+					"\u001b[35m  (1/4)\u001b[39m",
+					"",
+					"\u001b[90m  Colour theme used by the\u001b[39m",
+					"\u001b[90m  interface.\u001b[39m",
+					"",
+					"\u001b[35m  Type to search · enter/sp\u001b[0m...\u001b[0m"
+				],
+				[
+					"> \u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                                                         ",
+					"",
+					"› \u001b[1m\u001b[31mTheme                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32mdark\u001b[39m\u001b[22m",
+					"  \u001b[31mModel                               \u001b[39m  \u001b[32msonnet\u001b[39m",
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"\u001b[35m  (1/4)\u001b[39m",
+					"",
+					"\u001b[90m  Colour theme used by the interface.\u001b[39m",
+					"",
+					"\u001b[35m  Type to search · enter/space to change · escape/ctrl+c \u001b[0m...\u001b[0m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": true,
+			"inputs": [
+				"\u001b[B",
+				"mo"
+			],
+			"widths": [
+				60
+			],
+			"renders": [
+				[
+					"> mo\u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                                                       ",
+					"",
+					"› \u001b[1m\u001b[31mModel                               \u001b[39m\u001b[22m  \u001b[1m\u001b[32msonnet\u001b[39m\u001b[22m",
+					"",
+					"\u001b[90m  Model used for new conversations.\u001b[39m",
+					"",
+					"\u001b[35m  Type to search · enter/space to change · escape/ctrl+c \u001b[0m...\u001b[0m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 3,
+			"enableSearch": true,
+			"inputs": [
+				"zz",
+				" "
+			],
+			"widths": [
+				60
+			],
+			"renders": [
+				[
+					"> zz \u001b_pi:fc\u0007 \u001b_pi:/fc\u0007                                                      ",
+					"",
+					"\u001b[35m  No matching settings\u001b[39m",
+					"",
+					"\u001b[35m  Type to search · enter/space to change · escape/ctrl+c \u001b[0m...\u001b[0m"
+				]
+			]
+		},
+		{
+			"items": [
+				{
+					"id": "theme",
+					"label": "Theme",
+					"currentValue": "dark",
+					"values": [
+						"dark",
+						"light",
+						"auto"
+					],
+					"description": "Colour theme used by the interface."
+				},
+				{
+					"id": "model",
+					"label": "Model",
+					"currentValue": "sonnet",
+					"values": [
+						"sonnet",
+						"opus"
+					],
+					"description": "Model used for new conversations."
+				},
+				{
+					"id": "verbose",
+					"label": "Verbose output",
+					"currentValue": "off",
+					"values": [
+						"off",
+						"on"
+					]
+				},
+				{
+					"id": "a-very-long-setting-label-that-needs-alignment",
+					"label": "A very long setting label that needs alignment",
+					"currentValue": "a long current value that will be truncated",
+					"values": [
+						"a long current value that will be truncated",
+						"x"
+					]
+				}
+			],
+			"maxVisible": 2,
+			"enableSearch": false,
+			"inputs": [
+				"\u001b[B",
+				"\u001b[6~"
+			],
+			"widths": [
+				50
+			],
+			"renders": [
+				[
+					"  \u001b[31mVerbose output                      \u001b[39m  \u001b[32moff\u001b[39m",
+					"› \u001b[1m\u001b[31mA very long setting label that needs alignmen\u001b[0m...\u001b[0m",
+					"\u001b[35m  (4/4)\u001b[39m",
+					"",
+					"\u001b[35m  enter/space to change · escape/ctrl+c to cancel\u001b[39m"
+				]
+			]
+		}
+	],
+	"loader": [
+		{
+			"message": "Loading...",
+			"frames": null,
+			"intervalMs": 80,
+			"verbatim": false,
+			"frameIndex": 0,
+			"widths": [
+				10,
+				30
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m        ",
+					" \u001b[90mLoading. ",
+					" \u001b[90m..\u001b[39m       "
+				],
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m \u001b[90mLoading...\u001b[39m                 "
+				]
+			]
+		},
+		{
+			"message": "Loading...",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 0,
+			"widths": [
+				10,
+				30
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m        ",
+					" \u001b[90mLoading. ",
+					" \u001b[90m..\u001b[39m       "
+				],
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m \u001b[90mLoading...\u001b[39m                 "
+				]
+			],
+			"cancellable": true
+		},
+		{
+			"message": "Loading...",
+			"frames": null,
+			"intervalMs": 80,
+			"verbatim": false,
+			"frameIndex": 3,
+			"widths": [
+				10,
+				30
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠸\u001b[39m        ",
+					" \u001b[90mLoading. ",
+					" \u001b[90m..\u001b[39m       "
+				],
+				[
+					"",
+					" \u001b[36m⠸\u001b[39m \u001b[90mLoading...\u001b[39m                 "
+				]
+			]
+		},
+		{
+			"message": "Loading...",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 3,
+			"widths": [
+				10,
+				30
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠸\u001b[39m        ",
+					" \u001b[90mLoading. ",
+					" \u001b[90m..\u001b[39m       "
+				],
+				[
+					"",
+					" \u001b[36m⠸\u001b[39m \u001b[90mLoading...\u001b[39m                 "
+				]
+			],
+			"cancellable": true
+		},
+		{
+			"message": "Working on it",
+			"frames": null,
+			"intervalMs": 40,
+			"verbatim": true,
+			"frameIndex": 7,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" ⠧ \u001b[90mWorking on it\u001b[39m    "
+				]
+			]
+		},
+		{
+			"message": "Working on it",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 7,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠧\u001b[39m \u001b[90mWorking on it\u001b[39m    "
+				]
+			],
+			"cancellable": true
+		},
+		{
+			"message": "Custom",
+			"frames": [
+				"a",
+				"b",
+				"c"
+			],
+			"intervalMs": 100,
+			"verbatim": true,
+			"frameIndex": 2,
+			"widths": [
+				10,
+				20
+			],
+			"renders": [
+				[
+					"",
+					" c \u001b[90mCustom\u001b[39m "
+				],
+				[
+					"",
+					" c \u001b[90mCustom\u001b[39m           "
+				]
+			]
+		},
+		{
+			"message": "Custom",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 2,
+			"widths": [
+				10,
+				20
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠹\u001b[39m \u001b[90mCustom\u001b[39m "
+				],
+				[
+					"",
+					" \u001b[36m⠹\u001b[39m \u001b[90mCustom\u001b[39m           "
+				]
+			],
+			"cancellable": true
+		},
+		{
+			"message": "No frames",
+			"frames": [],
+			"intervalMs": 80,
+			"verbatim": true,
+			"frameIndex": 0,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[90mNo frames\u001b[39m          "
+				]
+			]
+		},
+		{
+			"message": "No frames",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 0,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m \u001b[90mNo frames\u001b[39m        "
+				]
+			],
+			"cancellable": true
+		},
+		{
+			"message": "Loading...",
+			"frames": [
+				"only"
+			],
+			"intervalMs": 80,
+			"verbatim": true,
+			"frameIndex": 0,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" only \u001b[90mLoading...\u001b[39m    "
+				]
+			]
+		},
+		{
+			"message": "Loading...",
+			"frames": null,
+			"intervalMs": null,
+			"verbatim": false,
+			"frameIndex": 0,
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"",
+					" \u001b[36m⠋\u001b[39m \u001b[90mLoading...\u001b[39m       "
+				]
+			],
+			"cancellable": true
+		}
+	],
+	"scrollView": {
+		"renders": [
+			{
+				"childLines": [
+					"alpha",
+					"bravo",
+					"charlie",
+					"delta"
+				],
+				"fill": false,
+				"scrollbar": "hidden",
+				"widths": [
+					8,
+					20
+				],
+				"renders": [
+					[
+						"alpha   ",
+						"bravo   ",
+						"charlie ",
+						"delta   "
+					],
+					[
+						"alpha               ",
+						"bravo               ",
+						"charlie             ",
+						"delta               "
+					]
+				]
+			},
+			{
+				"childLines": [],
+				"fill": true,
+				"scrollbar": "hidden",
+				"widths": [
+					8,
+					20
+				],
+				"renders": [
+					[
+						"xxxxxxxx"
+					],
+					[
+						"xxxxxxxxxxxxxxxxxxxx"
+					]
+				]
+			},
+			{
+				"childLines": [
+					"alpha",
+					"bravo",
+					"charlie",
+					"delta"
+				],
+				"fill": false,
+				"scrollbar": "always",
+				"widths": [
+					8,
+					20
+				],
+				"renders": [
+					[
+						"alpha   ",
+						"bravo   ",
+						"charlie ",
+						"delta   "
+					],
+					[
+						"alpha               ",
+						"bravo               ",
+						"charlie             ",
+						"delta               "
+					]
+				]
+			},
+			{
+				"childLines": [],
+				"fill": true,
+				"scrollbar": "always",
+				"widths": [
+					8,
+					20
+				],
+				"renders": [
+					[
+						"xxxxxxx "
+					],
+					[
+						"xxxxxxxxxxxxxxxxxxx "
+					]
+				]
+			}
+		],
+		"traces": [
+			{
+				"options": {},
+				"ops": [
+					{
+						"op": "layout",
+						"content": 100,
+						"viewport": 10
+					},
+					{
+						"op": "scrollTo",
+						"value": 25
+					},
+					{
+						"op": "scrollBy",
+						"value": 10
+					},
+					{
+						"op": "scrollBy",
+						"value": -100
+					},
+					{
+						"op": "scrollTo",
+						"value": 500
+					},
+					{
+						"op": "scrollToStart"
+					},
+					{
+						"op": "scrollToEnd"
+					}
+				],
+				"states": [
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 25,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 35,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": 0
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": -65
+					},
+					{
+						"scrollTop": 90,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 90,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					}
+				]
+			},
+			{
+				"options": {
+					"follow": "end"
+				},
+				"ops": [
+					{
+						"op": "layout",
+						"content": 50,
+						"viewport": 10
+					},
+					{
+						"op": "scrollBy",
+						"value": -5
+					},
+					{
+						"op": "layout",
+						"content": 60,
+						"viewport": 10
+					},
+					{
+						"op": "scrollToEnd"
+					},
+					{
+						"op": "scrollTo",
+						"value": 0,
+						"disableFollow": true
+					},
+					{
+						"op": "scrollTo",
+						"value": 50,
+						"disableFollow": true
+					}
+				],
+				"states": [
+					{
+						"scrollTop": 40,
+						"followingEnd": true,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 35,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": 0
+					},
+					{
+						"scrollTop": 35,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 50,
+						"followingEnd": true,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 50,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					}
+				]
+			},
+			{
+				"options": {
+					"scrollbar": "auto",
+					"scrollbarHideDelayMs": 500
+				},
+				"ops": [
+					{
+						"op": "layout",
+						"content": 100,
+						"viewport": 10
+					},
+					{
+						"op": "scrollBy",
+						"value": 3
+					},
+					{
+						"op": "setScrollbarActive",
+						"active": true
+					},
+					{
+						"op": "setScrollbar",
+						"value": "hidden"
+					},
+					{
+						"op": "setScrollbar",
+						"value": "auto"
+					},
+					{
+						"op": "layout",
+						"content": 5,
+						"viewport": 10
+					}
+				],
+				"states": [
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 3,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": true,
+						"scrollbarActive": false,
+						"returned": 0
+					},
+					{
+						"scrollTop": 3,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": true,
+						"scrollbarActive": true,
+						"returned": null
+					},
+					{
+						"scrollTop": 3,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": true,
+						"returned": null
+					},
+					{
+						"scrollTop": 3,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": true,
+						"scrollbarActive": true,
+						"returned": null
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": true,
+						"returned": null
+					}
+				]
+			},
+			{
+				"options": {
+					"overscroll": "contain",
+					"primary": true
+				},
+				"ops": [
+					{
+						"op": "layout",
+						"content": 3,
+						"viewport": 10
+					},
+					{
+						"op": "scrollTo",
+						"value": 5
+					},
+					{
+						"op": "scrollTo",
+						"value": -5
+					}
+				],
+				"states": [
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					},
+					{
+						"scrollTop": 0,
+						"followingEnd": false,
+						"viewportHeight": 10,
+						"scrollbarVisible": false,
+						"scrollbarActive": false,
+						"returned": null
+					}
+				]
+			}
+		]
+	},
+	"altScreenFlash": [
+		{
+			"messages": [],
+			"widths": [
+				20
+			],
+			"renders": [
+				[]
+			]
+		},
+		{
+			"messages": [
+				"Saved"
+			],
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"\u001b[7m Saved \u001b[27m"
+				]
+			]
+		},
+		{
+			"messages": [
+				"Saved",
+				"Copied to clipboard"
+			],
+			"widths": [
+				20
+			],
+			"renders": [
+				[
+					"\u001b[7m Saved \u001b[27m",
+					"\u001b[7m Copied to clipboard\u001b[0m\u001b[27m"
+				]
+			]
+		},
+		{
+			"messages": [
+				"A message longer than the width"
+			],
+			"widths": [
+				12
+			],
+			"renders": [
+				[
+					"\u001b[7m A message l\u001b[0m\u001b[27m"
+				]
+			]
+		},
+		{
+			"messages": [
+				"one",
+				"two"
+			],
+			"widths": [
+				4
+			],
+			"renders": [
+				[
+					"\u001b[7m one\u001b[0m\u001b[27m",
+					"\u001b[7m two\u001b[0m\u001b[27m"
+				]
+			]
+		}
+	]
+}

@@ -25,12 +25,18 @@ pub mod overlay;
 pub mod program_resume;
 pub mod program_status;
 pub mod raw_mode;
+pub mod render_handle;
+pub mod render_oracle;
 pub mod sha256;
 pub mod stack;
 pub mod stdin_buffer;
 pub mod terminal;
 pub mod terminal_colors;
+pub mod terminal_image;
 pub mod transform;
+pub mod tui;
+pub mod tui_alt_screen;
+pub mod tui_main_screen;
 pub mod unicode;
 pub mod width;
 pub mod word_navigation;
@@ -76,6 +82,7 @@ pub use program_status::{
     BlockedKind, PROGRAM_STATUS_QUERY, ProgramState, ProgramStatus, format_program_status,
     is_program_status_reply,
 };
+pub use render_handle::RenderHandle;
 pub use sha256::{sha256, sha256_hex};
 pub use stack::allocate_stack_sizes;
 pub use stdin_buffer::{StdinBuffer, StdinEvent};
@@ -84,10 +91,23 @@ pub use terminal_colors::{
     OscColorResponse, OscColorTarget, RgbColor, TerminalColorScheme, TerminalColors,
     parse_osc_color_response, parse_terminal_color_scheme_report,
 };
+pub use terminal_image::{
+    CellSize, ImageLineExtent, ImageProtocol, KittyImageMetadata, TerminalCapabilities,
+    delete_all_kitty_images, delete_all_kitty_placements, delete_kitty_image,
+    get_image_line_extent, get_kitty_image_placement_rows, get_max_kitty_image_rows, is_image_line,
+    register_kitty_image_metadata, strip_image_sequences,
+};
 pub use transform::{
     PUNCTUATION_CHARS, Segments, SliceWithWidth, apply_background_to_line, extract_segments,
     get_grapheme_cell_range, is_punctuation_char, is_whitespace_char, normalize_terminal_output,
     replace_control_characters, slice_by_column, slice_with_width, truncate_to_width,
     wrap_text_with_ansi,
 };
+pub use tui::{
+    BoundedWriter, CursorPos, InputListener, InputListenerResult, MIN_RENDER_INTERVAL,
+    OverlayHandle, OverlayOps, OverlayUnfocusOptions, Screen, StopOptions, TuiBase, TuiMode, Waker,
+    Wakeup,
+};
+pub use tui_alt_screen::{AltScreen, TuiAltScreen};
+pub use tui_main_screen::{MainScreen, MainScreenRenderState, TuiMainScreen};
 pub use width::{grapheme_width, graphemes, is_printable_ascii, visible_width};

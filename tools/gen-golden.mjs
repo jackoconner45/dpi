@@ -15,6 +15,7 @@ const SUITES = {
 	latex: () => import("./suites/latex.mjs"),
 	keys: () => import("./suites/keys.mjs"),
 	colors: () => import("./suites/colors.mjs"),
+	components: () => import("./suites/components.mjs"),
 	editor: () => import("./suites/editor.mjs"),
 	markdown: () => import("./suites/markdown.mjs"),
 	render: () => import("./suites/render.mjs"),

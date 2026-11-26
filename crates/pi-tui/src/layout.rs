@@ -399,7 +399,7 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
                 continue;
             };
             // OSC 133 prompt markers are for the terminal's prompt navigation, not for display.
-            let line = strip_osc133(source);
+            let line = strip_osc133_zone_prefix(source);
             let target = &mut screen[row as usize];
             // A full-width box painting onto an untouched row can be assigned directly; compositing
             // would rebuild the row through segmentation every frame.
@@ -422,7 +422,10 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
 }
 
 /// Remove leading OSC 133 A/B/C prompt markers from a line.
-fn strip_osc133(line: &str) -> String {
+///
+/// Shared with the renderers, which must drop them before printing: the terminal reads `133;A` as
+/// a new shell prompt, which ends the program status reported over OSC 7501.
+pub fn strip_osc133_zone_prefix(line: &str) -> String {
     if !line.starts_with("\x1b]133;") {
         return line.to_string();
     }
@@ -579,10 +582,16 @@ mod tests {
 
     #[test]
     fn osc133_markers_are_stripped() {
-        assert_eq!(strip_osc133("\x1b]133;A\x07hello"), "hello");
-        assert_eq!(strip_osc133("\x1b]133;A\x07\x1b]133;B\x07hi"), "hi");
-        assert_eq!(strip_osc133("plain"), "plain");
+        assert_eq!(strip_osc133_zone_prefix("\x1b]133;A\x07hello"), "hello");
+        assert_eq!(
+            strip_osc133_zone_prefix("\x1b]133;A\x07\x1b]133;B\x07hi"),
+            "hi"
+        );
+        assert_eq!(strip_osc133_zone_prefix("plain"), "plain");
         // A marker-like prefix that is not a zone marker is left alone.
-        assert_eq!(strip_osc133("\x1b]133;Z\x07x"), "\x1b]133;Z\x07x");
+        assert_eq!(
+            strip_osc133_zone_prefix("\x1b]133;Z\x07x"),
+            "\x1b]133;Z\x07x"
+        );
     }
 }

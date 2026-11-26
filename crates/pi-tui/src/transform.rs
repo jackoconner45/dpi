@@ -13,7 +13,7 @@
 //     nothing to do.
 //   * `cjkBreakRegex`, `cjkPunctuationRegex`, `autocompleteSeparatorRegex` and
 //     `autocompleteBoundaryRegex` are used by autocomplete and the editor, not by the transforms
-//     here (wrap only needs the CJK script membership test, [`is_cjk_script`]). They belong to the
+//     here (wrap only needs the CJK script membership test, [`is_cjk_cluster`]). They belong to the
 //     autocomplete module.
 //
 // UTF-16 indexing: the original counts `str.length` in code units and slices by them. Every one of
@@ -106,8 +106,9 @@ pub fn is_punctuation_char(ch: char) -> bool {
 /// Whether a grapheme cluster belongs to a CJK script, the test `cjkBreakRegex` performs.
 ///
 /// Wrap breaks a token at every such cluster so a CJK run is measured and wrapped per character
-/// while Latin words stay whole.
-fn is_cjk_script(segment: &str) -> bool {
+/// while Latin words stay whole. The editor reuses the same predicate: word wrap, word movement and
+/// the autocomplete separator all treat CJK text per character.
+pub fn is_cjk_cluster(segment: &str) -> bool {
     segment.chars().any(|ch| {
         let cp = u32::from(ch);
         tables::CJK_SCRIPT
@@ -327,7 +328,7 @@ fn split_into_tokens_with_ansi(text: &str) -> Vec<String> {
 
         for segment in segments {
             let segment_is_space = segment == " ";
-            if !ascii && !segment_is_space && is_cjk_script(segment) {
+            if !ascii && !segment_is_space && is_cjk_cluster(segment) {
                 if !current.is_empty() {
                     tokens.push(std::mem::take(&mut current));
                     current_kind = None;

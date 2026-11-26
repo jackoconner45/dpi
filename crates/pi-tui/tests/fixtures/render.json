@@ -17,7 +17,7 @@
 			"width": 10,
 			"height": 6,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K to wrap  \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K at       \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K narrow   \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K widths   \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -37,7 +37,7 @@
 			"width": 10,
 			"height": 12,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K          \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K A second \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K paragrap \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K h that   \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K is long  \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K enough   \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K to wrap  \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K at       \u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K narrow   \u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K widths   \u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -57,7 +57,7 @@
 			"width": 10,
 			"height": 24,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K          \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome  \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K to the   \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K test     \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K          \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K A second \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K paragrap \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K h that   \u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K is long  \u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K enough   \u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K to wrap  \u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K at       \u001b[0m\u001b]8;;\u0007\u001b[13;1H\u001b[2K narrow   \u001b[0m\u001b]8;;\u0007\u001b[14;1H\u001b[2K widths   \u001b[0m\u001b]8;;\u0007\u001b[15;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[16;1H\u001b[2K this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[17;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[18;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[19;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[20;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[21;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[22;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[23;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[24;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -77,7 +77,7 @@
 			"width": 20,
 			"height": 6,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K A second paragraph \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K that is long       \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K enough to wrap at  \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K narrow widths      \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -97,7 +97,7 @@
 			"width": 20,
 			"height": 12,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the     \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K test               \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K A second paragraph \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K that is long       \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K enough to wrap at  \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K narrow widths      \u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -117,7 +117,7 @@
 			"width": 20,
 			"height": 24,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the     \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K test               \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K A second paragraph \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K that is long       \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K enough to wrap at  \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K narrow widths      \u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[13;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[14;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[15;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[16;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[17;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[18;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[19;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[20;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[21;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[22;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[23;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[24;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -137,7 +137,7 @@
 			"width": 40,
 			"height": 6,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K Welcome to the test                    \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -157,7 +157,7 @@
 			"width": 40,
 			"height": 12,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                    \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -177,7 +177,7 @@
 			"width": 40,
 			"height": 24,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                    \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[13;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[14;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[15;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[16;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[17;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[18;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[19;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[20;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[21;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[22;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[23;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[24;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -197,7 +197,7 @@
 			"width": 80,
 			"height": 6,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -217,7 +217,7 @@
 			"width": 80,
 			"height": 12,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -237,7 +237,7 @@
 			"width": 80,
 			"height": 24,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                                                                \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[13;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[14;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[15;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[16;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[17;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[18;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[19;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[20;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[21;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[22;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[23;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[24;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -257,7 +257,7 @@
 			"width": 40,
 			"height": 12,
 			"frames": [
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K \u001b[1;31mbold red heading\u001b[0m                       \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K plain \u001b[4munderlined\u001b[0m and \u001b]8;;https://example.test\u0007linked\u001b]8;;\u0007 text       \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K 日本語のテキスト and 😀 emoji          \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -282,12 +282,12 @@
 			"width": 30,
 			"height": 10,
 			"frames": [
-				"",
-				"",
-				"",
-				"",
-				"",
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kfirst\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[2;1H\u001b[2Ksecond\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Kthird\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kfourth\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Konly\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -310,10 +310,10 @@
 			"width": 40,
 			"height": 12,
 			"frames": [
-				"",
-				"",
-				"",
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                    \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                        \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the     \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K test               \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K                    \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K A second paragraph \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K that is long       \u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K enough to wrap at  \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K narrow widths      \u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                                            \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                                        \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                                            \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough to wrap at narrow   \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K widths                                                     \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K this line is definitely much too long for a narrow term\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[11;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[12;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[13;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[14;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[15;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[16;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[17;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[18;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[19;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[20;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K                                                            \u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K Welcome to the test                                        \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K                                                            \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K A second paragraph that is long enough to wrap at narrow   \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K widths                                                     \u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K this line is definitely much too long for a narrow term\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		},
 		{
@@ -324,8 +324,8 @@
 			"height": 10,
 			"frames": [
 				"\u001b[?2026hfirst\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
-				"\u001b[?25l",
-				"\u001b[?25l"
+				"\u001b[?2026h\r\u001b[2Ktyped: x\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\r\u001b[2Ktyped: hello\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
 			]
 		},
 		{
@@ -335,9 +335,9 @@
 			"width": 30,
 			"height": 10,
 			"frames": [
-				"",
-				"",
-				""
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kfirst\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[9;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[10;1H\u001b[2K\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Ktyped: x\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Ktyped: hello\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
 		}
 	]

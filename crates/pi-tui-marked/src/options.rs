@@ -1,22 +1,30 @@
-// Options, the extension points, and the shared lexer state.
+// Grammar options, the scanner overrides the TUI selects, and the extension hook.
 //
-// marked's options object holds four switches that change the grammar (`gfm`, `breaks`, `pedantic`,
-// `smartypants`) and three injection points (`tokenizer`, `extensions`, `hooks`). The TUI sets
-// `gfm: true, breaks: false, pedantic: false` - the defaults - and injects a `Tokenizer` subclass
-// plus a `latex`/`latexBlock` extension pair. The switches are modelled as a plain struct; the
-// injection points as traits, see below.
+// marked's options object holds four grammar switches (`gfm`, `breaks`, `pedantic`, `smartypants`)
+// and three injection points (`tokenizer`, `extensions`, `hooks`). The TUI builds
+// `new Marked()` and sets none of the switches, so the grammar here is marked's default GFM one
+// (`gfm: true, breaks: false`) with the switches modelled, and the John Gruber grammar marked
+// calls `pedantic` left out: nothing in the port selects it, and half-implementing it would be
+// worse than not having the option.
+//
+// The injection points are not object surgery the way they are in JavaScript. `marked` merges a
+// `Tokenizer` subclass over the built-in one and wraps a `use()` tokenizer so a method can be
+// replaced while the rest stay put. Rust has no per-method override on a value, and a trait with a
+// method for each of marked's twenty-odd tokenizers would push a dynamic dispatch into every step
+// of the hot loop. So the two things the TUI actually replaces are a small value type
+// (`Overrides`) that selects which of this crate's scanner implementations the lexer calls, and a
+// caller-supplied extension is the `TokenizerExtension` trait, which is the shape marked's
+// `extensions` array has (a name, a level, a scan, and an optional `start`).
 
 use crate::tokens::Token;
 
 /// Grammar switches marked reads. The defaults are marked's.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Options {
-    /// GFM tables, strikethrough, task lists, bare URLs. The TUI leaves it on.
+    /// GFM tables, strikethrough, task lists, and bare URLs. On by default; the TUI leaves it on.
     pub gfm: bool,
-    /// Also GFM, but `breaks` turns single newlines into `<br>`. The TUI leaves it off.
+    /// Also GFM, but `breaks` turns a single newline into a hard break. Off in the TUI.
     pub breaks: bool,
-    /// John Gruber's original loose grammar instead of CommonMark. The TUI leaves it off.
-    pub pedantic: bool,
 }
 
 impl Default for Options {
@@ -24,45 +32,64 @@ impl Default for Options {
         Self {
             gfm: true,
             breaks: false,
-            pedantic: false,
         }
     }
 }
 
-impl Options {
-    /// The grammar marked builds for these switches: GFM with no breaks.
-    pub fn gfm_default() -> Self {
-        Self::default()
-    }
+/// The scanners `packages/tui/src/components/markdown.ts` replaces, and nothing else.
+///
+/// Each field picks the TUI's version of one tokenizer method:
+///
+/// - `cjk_em_strong` is `marked-cjk-friendly`'s `emStrong`, which counts CJK characters as
+///   punctuation when it decides whether a `*` run opens or closes emphasis.
+/// - `strict_del` is `MarkdownTokenizer.del`, which matches `STRICT_STRIKETHROUGH_REGEX` and never
+///   falls back to the GFM delimiter rule.
+/// - `stop_urls_at_cjk_punctuation` is `MarkdownTokenizer.url`, which re-scans a bare URL only up
+///   to the first character matching `cjkPunctuationRegex`, so a URL does not swallow the CJK text
+///   after it.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Overrides {
+    pub cjk_em_strong: bool,
+    pub strict_del: bool,
+    pub stop_urls_at_cjk_punctuation: bool,
 }
 
-/// A tokenizer extension: a block-level or inline-level tokenizer that runs before the built-in
-/// ones, plus the `start` index that clips the built-in paragraph and text scanners so they cannot
-/// swallow the extension's source.
+impl Overrides {
+    /// The configuration the TUI's markdown component builds.
+    pub const TUI: Self = Self {
+        cjk_em_strong: true,
+        strict_del: true,
+        stop_urls_at_cjk_punctuation: true,
+    };
+}
+
+/// A tokenizer extension: a token that the application recognises before the built-in rules run.
 ///
-/// This is a trait rather than a single enum because the TUI's `latex` extension is application
-/// code with its own regexes (`$$`, `\[`, `$`), and the port must not bake that policy into the
-/// parser crate. The parser only needs the three things marked's `use({ extensions })` wires up:
-/// a name, a level, and a scan over the remaining source. A caller registers a `LatexExtension`
-/// struct (see the crate tests) and gets the identical token tree.
+/// The TUI registers `latexBlock` (block level) and `latex` (inline level) this way. As in marked,
+/// extensions are consulted in reverse registration order, before every built-in rule, and the
+/// token they return is pushed as-is; `start` lets the paragraph and text rules stop before a
+/// construct the extension owns, so the surrounding markdown is still tokenized normally.
 pub trait TokenizerExtension: std::fmt::Debug {
-    /// The extension name, which becomes the token `type`.
+    /// The extension name, which is also the token `type` it returns.
     fn name(&self) -> &str;
 
     /// Whether the extension scans block source or inline source.
     fn level(&self) -> ExtensionLevel;
 
-    /// Scan a token starting at the beginning of `src`, or `None` when there is none.
+    /// Scan a token at the start of `src`, or `None` when this source does not start with one.
     ///
-    /// `tokens` is the block or inline token list built so far, for extensions that need to look at
-    /// it, as marked passes it.
+    /// `tokens` is the block or inline list built so far, as marked passes it to an extension.
+    /// Extensions return a finished token; they cannot ask this crate to tokenize nested inline
+    /// content, which is the one thing marked's `this.lexer` exposes that this hook does not need.
     fn tokenize(&self, src: &str, tokens: &[Token]) -> Option<Token>;
 
-    /// Index within `src` of the next possible extension start, as marked's `start` callback.
+    /// The index within `src` of the next possible extension start, as marked's `start` callback.
     ///
-    /// The lexer clips the built-in paragraph and text scanners here, so text before an extension
-    /// is tokenized as markdown and the extension sees the rest. `None` means "no start here".
-    fn start(&self, src: &str) -> Option<usize>;
+    /// The lexer clips the built-in paragraph and text scanners here. `None` means "no start".
+    fn start(&self, src: &str) -> Option<usize> {
+        let _ = src;
+        None
+    }
 }
 
 /// Which scanner list an extension joins.
@@ -71,53 +98,3 @@ pub enum ExtensionLevel {
     Block,
     Inline,
 }
-
-/// The hooks marked exposes that change lexing. Only `emStrongMask` affects the token tree; the
-/// other hooks (`preprocess`, `postprocess`, `processAllTokens`, `provideLexer`, `provideParser`)
-/// wrap whole documents and are not needed to produce tokens.
-pub trait Hooks: std::fmt::Debug {
-    /// Rewrite the masked source that emphasis and strikethrough flanking is computed against.
-    ///
-    /// marked calls this so an extension's constructs (a `$...$` formula) cannot be read as
-    /// emphasis. The default is the identity.
-    fn em_strong_mask(&self, lexer: &Lexer, masked_src: &str) -> String;
-}
-
-/// The identity hooks: marked's default when no `hooks` object is passed.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct NoHooks;
-
-impl Hooks for NoHooks {
-    fn em_strong_mask(&self, _lexer: &Lexer, masked_src: &str) -> String {
-        masked_src.to_string()
-    }
-}
-
-/// Tokenizer overrides: the methods the TUI's `MarkdownTokenizer` subclass replaces.
-///
-/// marked merges a subclass's methods over the built-in ones, with a `false` return falling back to
-/// the built-in behaviour. Two methods matter for the TUI: `url()` (stop bare URLs at CJK
-/// punctuation) and `del()` (the strict strikethrough regex). They are separate methods rather than
-/// flags because each replaces one built-in scanner, and a third override would be a third method.
-pub trait TokenizerOverrides: std::fmt::Debug {
-    /// Replace the GFM bare-URL scanner. `None` falls back to the built-in scan.
-    fn url(&self, _lexer: &Lexer, src: &str) -> Option<Token> {
-        let _ = src;
-        None
-    }
-
-    /// Replace the GFM strikethrough scanner. `None` falls back to the built-in scan.
-    fn del(&self, _lexer: &Lexer, src: &str, masked_src: &str, prev_char: &str) -> Option<Token> {
-        let _ = (src, masked_src, prev_char);
-        None
-    }
-}
-
-/// No tokenizer overrides: marked's plain `Tokenizer`.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct NoOverrides;
-
-impl TokenizerOverrides for NoOverrides {}
-
-// Imports below the trait definitions only so the doc comments above read first.
-use crate::lexer::Lexer;

@@ -33,6 +33,9 @@ pub(crate) fn trim_trailing_blank_lines(text: &str) -> String {
     if lines.len() as isize - end <= 2 {
         return text.to_string();
     }
+    if end < 0 {
+        return String::new();
+    }
     lines[..=end as usize].join("\n")
 }
 
@@ -134,7 +137,9 @@ pub(crate) fn split_cells(row: &str, count: Option<usize>) -> Vec<String> {
         cells.pop();
     }
 
-    if let Some(count) = count {
+    if let Some(count) = count
+        && count > 0
+    {
         if cells.len() > count {
             cells.truncate(count);
         } else {
