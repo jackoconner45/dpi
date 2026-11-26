@@ -1,0 +1,676 @@
+// Simple leaf and container components, ported from packages/tui/src/components/.
+//
+// The straightforward components live here rather than one file each: Spacer, TruncatedText, Text,
+// and Box are each a small amount of code with no state machine between them, and splitting them
+// would add files without adding clarity. Components with their own behaviour or focus state keep
+// their own module.
+
+use crate::component::{Component, MouseEvent, MouseResult, SharedComponent};
+use crate::stack::allocate_stack_sizes;
+use crate::width::visible_width;
+use std::any::Any;
+use std::cell::RefCell;
+use std::rc::Rc;
+
+/// Renders a fixed number of empty lines.
+pub struct Spacer {
+    lines: usize,
+}
+
+impl Spacer {
+    /// A spacer of `lines` empty lines.
+    pub fn new(lines: usize) -> Self {
+        Self { lines }
+    }
+
+    /// Change the number of empty lines.
+    pub fn set_lines(&mut self, lines: usize) {
+        self.lines = lines;
+    }
+}
+
+impl Component for Spacer {
+    fn render(&self, _width: usize) -> Vec<String> {
+        vec![String::new(); self.lines]
+    }
+
+    fn invalidate(&mut self) {}
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// Renders one line, truncated to the viewport width with an ellipsis.
+///
+/// Only the first line of the text is used: this component is for single-line labels whose input may
+/// contain a newline it must not honour.
+pub struct TruncatedText {
+    text: String,
+    padding_x: usize,
+    padding_y: usize,
+}
+
+impl TruncatedText {
+    /// A truncated label with the given horizontal and vertical padding.
+    pub fn new(text: impl Into<String>, padding_x: usize, padding_y: usize) -> Self {
+        Self {
+            text: text.into(),
+            padding_x,
+            padding_y,
+        }
+    }
+
+    /// Replace the text.
+    pub fn set_text(&mut self, text: impl Into<String>) {
+        self.text = text.into();
+    }
+}
+
+impl Component for TruncatedText {
+    fn render(&self, width: usize) -> Vec<String> {
+        let empty_line = " ".repeat(width);
+        let available = width.saturating_sub(self.padding_x * 2).max(1);
+
+        let single_line = match self.text.find('\n') {
+            Some(index) => &self.text[..index],
+            None => &self.text,
+        };
+        let display = crate::transform::truncate_to_width(single_line, available, "...", false);
+
+        let padding = " ".repeat(self.padding_x);
+        let line_with_padding = format!("{padding}{display}{padding}");
+        let padding_needed = width.saturating_sub(visible_width(&line_with_padding));
+        let final_line = format!("{line_with_padding}{}", " ".repeat(padding_needed));
+
+        let mut result = Vec::with_capacity(self.padding_y * 2 + 1);
+        for _ in 0..self.padding_y {
+            result.push(empty_line.clone());
+        }
+        result.push(final_line);
+        for _ in 0..self.padding_y {
+            result.push(empty_line.clone());
+        }
+        result
+    }
+
+    fn invalidate(&mut self) {}
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// Displays multi-line text, word-wrapped to the viewport width and padded to full width.
+///
+/// The wrapped lines are cached against (text, width) because renderers call `render` on every
+/// frame and wrapping is the expensive part of a text-heavy screen.
+pub struct Text {
+    text: String,
+    padding_x: usize,
+    padding_y: usize,
+    custom_bg: Option<Rc<dyn Fn(&str) -> String>>,
+    cache: RefCell<Option<CachedText>>,
+}
+
+struct CachedText {
+    text: String,
+    width: usize,
+    lines: Vec<String>,
+}
+
+impl Text {
+    /// Text with the given padding and an optional background painter.
+    pub fn new(
+        text: impl Into<String>,
+        padding_x: usize,
+        padding_y: usize,
+        custom_bg: Option<Rc<dyn Fn(&str) -> String>>,
+    ) -> Self {
+        Self {
+            text: text.into(),
+            padding_x,
+            padding_y,
+            custom_bg,
+            cache: RefCell::new(None),
+        }
+    }
+
+    /// Replace the text, keeping the cached lines when it did not change.
+    ///
+    /// Renderers often set the same text on every update; comparing first keeps their frame cache
+    /// intact instead of forcing a rewrap.
+    pub fn set_text(&mut self, text: impl Into<String>) {
+        let text = text.into();
+        if text == self.text {
+            return;
+        }
+        self.text = text;
+        *self.cache.borrow_mut() = None;
+    }
+
+    /// The current text.
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+
+    /// Set the background painter.
+    pub fn set_custom_bg(&mut self, custom_bg: Option<Rc<dyn Fn(&str) -> String>>) {
+        self.custom_bg = custom_bg;
+        *self.cache.borrow_mut() = None;
+    }
+
+    /// Set the horizontal padding.
+    pub fn set_padding_x(&mut self, padding_x: usize) {
+        self.padding_x = padding_x;
+        self.invalidate();
+    }
+}
+
+impl Component for Text {
+    fn render(&self, width: usize) -> Vec<String> {
+        if let Some(cache) = self.cache.borrow().as_ref() {
+            if cache.text == self.text && cache.width == width {
+                return cache.lines.clone();
+            }
+        }
+
+        // Nothing to draw for blank text, which keeps an empty Text from adding padding.
+        if self.text.trim().is_empty() {
+            *self.cache.borrow_mut() = Some(CachedText {
+                text: self.text.clone(),
+                width,
+                lines: Vec::new(),
+            });
+            return Vec::new();
+        }
+
+        let normalized = self.text.replace('\t', "   ");
+        // Reduce the margins when the viewport is too narrow for them.
+        let padding_x = self.padding_x.min(width.saturating_sub(1) / 2);
+        let content_width = width.saturating_sub(padding_x * 2).max(1);
+        let wrapped = crate::transform::wrap_text_with_ansi(&normalized, content_width);
+
+        let margin = " ".repeat(padding_x);
+        let mut content_lines = Vec::with_capacity(wrapped.len());
+        for line in &wrapped {
+            let line_with_margins = format!("{margin}{line}{margin}");
+            match &self.custom_bg {
+                Some(bg) => content_lines.push(crate::transform::apply_background_to_line(
+                    &line_with_margins,
+                    width,
+                    &**bg,
+                )),
+                None => {
+                    let padding_needed = width.saturating_sub(visible_width(&line_with_margins));
+                    content_lines.push(format!("{line_with_margins}{}", " ".repeat(padding_needed)));
+                }
+            }
+        }
+
+        let empty_line = " ".repeat(width);
+        let mut result = Vec::with_capacity(content_lines.len() + self.padding_y * 2);
+        for _ in 0..self.padding_y {
+            result.push(match &self.custom_bg {
+                Some(bg) => crate::transform::apply_background_to_line(&empty_line, width, &**bg),
+                None => empty_line.clone(),
+            });
+        }
+        result.extend(content_lines);
+        for _ in 0..self.padding_y {
+            result.push(match &self.custom_bg {
+                Some(bg) => crate::transform::apply_background_to_line(&empty_line, width, &**bg),
+                None => empty_line.clone(),
+            });
+        }
+
+        *self.cache.borrow_mut() = Some(CachedText {
+            text: self.text.clone(),
+            width,
+            lines: result.clone(),
+        });
+
+        if result.is_empty() {
+            vec![String::new()]
+        } else {
+            result
+        }
+    }
+
+    fn invalidate(&mut self) {
+        *self.cache.borrow_mut() = None;
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// A container that pads and paints all of its children.
+pub struct Box {
+    children: Vec<SharedComponent>,
+    padding_x: usize,
+    padding_y: usize,
+    bg: Option<Rc<dyn Fn(&str) -> String>>,
+    cache: RefCell<Option<BoxCache>>,
+}
+
+struct BoxCache {
+    width: usize,
+    lines: Vec<String>,
+}
+
+impl Box {
+    /// An empty box with the given padding and optional background painter.
+    pub fn new(padding_x: usize, padding_y: usize, bg: Option<Rc<dyn Fn(&str) -> String>>) -> Self {
+        Self {
+            children: Vec::new(),
+            padding_x,
+            padding_y,
+            bg,
+            cache: RefCell::new(None),
+        }
+    }
+
+    /// Add a child.
+    pub fn add_child(&mut self, component: SharedComponent) {
+        self.children.push(component);
+        self.invalidate();
+    }
+
+    /// Remove the first occurrence of a child.
+    pub fn remove_child(&mut self, component: &SharedComponent) {
+        if let Some(index) = self
+            .children
+            .iter()
+            .position(|child| Rc::ptr_eq(child, component))
+        {
+            self.children.remove(index);
+            self.invalidate();
+        }
+    }
+
+    /// Remove every child.
+    pub fn clear(&mut self) {
+        self.children.clear();
+        self.invalidate();
+    }
+
+    /// Set the background painter. The cache is kept, since a background change is detected by
+    /// comparing the sample line rather than invalidating.
+    pub fn set_bg(&mut self, bg: Option<Rc<dyn Fn(&str) -> String>>) {
+        self.bg = bg;
+    }
+
+    /// Set the horizontal padding.
+    pub fn set_padding_x(&mut self, padding_x: usize) {
+        self.padding_x = padding_x;
+        self.invalidate();
+    }
+}
+
+impl Component for Box {
+    fn render(&self, width: usize) -> Vec<String> {
+        if let Some(cache) = self.cache.borrow().as_ref() {
+            if cache.width == width {
+                return cache.lines.clone();
+            }
+        }
+
+        let content_width = width.saturating_sub(self.padding_x * 2).max(1);
+        let mut content: Vec<String> = Vec::new();
+        for child in &self.children {
+            content.extend(child.borrow().render(content_width));
+        }
+
+        let pad_line = " ".repeat(width);
+        let paint = |line: &str| -> String {
+            match &self.bg {
+                Some(bg) => crate::transform::apply_background_to_line(line, width, &**bg),
+                None => {
+                    let needed = width.saturating_sub(visible_width(line));
+                    format!("{line}{}", " ".repeat(needed))
+                }
+            }
+        };
+
+        let mut result = Vec::with_capacity(content.len() + self.padding_y * 2);
+        for _ in 0..self.padding_y {
+            result.push(paint(&pad_line));
+        }
+        let margin = " ".repeat(self.padding_x);
+        for line in &content {
+            result.push(paint(&format!("{margin}{line}{margin}")));
+        }
+        for _ in 0..self.padding_y {
+            result.push(paint(&pad_line));
+        }
+
+        *self.cache.borrow_mut() = Some(BoxCache {
+            width,
+            lines: result.clone(),
+        });
+        result
+    }
+
+    fn invalidate(&mut self) {
+        *self.cache.borrow_mut() = None;
+        for child in &self.children {
+            child.borrow_mut().invalidate();
+        }
+    }
+
+    fn handle_mouse(&mut self, event: MouseEvent) -> MouseResult {
+        let content_height: usize = self
+            .children
+            .iter()
+            .map(|child| child.borrow().render(event.width.saturating_sub(self.padding_x * 2).max(1)).len())
+            .sum();
+        let inner = MouseEvent {
+            x: event.x - self.padding_x as isize,
+            y: event.y - self.padding_y as isize,
+            width: event.width.saturating_sub(self.padding_x * 2).max(1),
+            ..event
+        };
+        if inner.y < 0 || inner.y >= content_height as isize {
+            return MouseResult::ignored();
+        }
+        for child in &self.children {
+            let height = child.borrow().render(inner.width).len();
+            if inner.y < height as isize {
+                return child.borrow_mut().handle_mouse(inner);
+            }
+            let shifted = MouseEvent {
+                y: inner.y - height as isize,
+                ..inner
+            };
+            return child.borrow_mut().handle_mouse(shifted);
+        }
+        MouseResult::ignored()
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// A container with no padding or painting of its own.
+pub struct Container {
+    children: Vec<SharedComponent>,
+}
+
+impl Container {
+    /// An empty container.
+    pub fn new() -> Self {
+        Self {
+            children: Vec::new(),
+        }
+    }
+
+    /// Add a child.
+    pub fn add_child(&mut self, component: SharedComponent) {
+        self.children.push(component);
+    }
+
+    /// Remove the first occurrence of a child.
+    pub fn remove_child(&mut self, component: &SharedComponent) {
+        if let Some(index) = self
+            .children
+            .iter()
+            .position(|child| Rc::ptr_eq(child, component))
+        {
+            self.children.remove(index);
+        }
+    }
+
+    /// Remove every child.
+    pub fn clear(&mut self) {
+        self.children.clear();
+    }
+
+    /// The mounted children.
+    pub fn children(&self) -> &[SharedComponent] {
+        &self.children
+    }
+}
+
+impl Default for Container {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Component for Container {
+    fn render(&self, width: usize) -> Vec<String> {
+        let mut lines = Vec::new();
+        for child in &self.children {
+            lines.extend(child.borrow().render(width));
+        }
+        lines
+    }
+
+    fn invalidate(&mut self) {
+        for child in &self.children {
+            child.borrow_mut().invalidate();
+        }
+    }
+
+    fn handle_mouse(&mut self, event: MouseEvent) -> MouseResult {
+        let mut child_y = 0isize;
+        for child in &self.children {
+            let height = child.borrow().render(event.width).len() as isize;
+            if event.y >= child_y && event.y < child_y + height {
+                let local = MouseEvent {
+                    y: event.y - child_y,
+                    height: height as usize,
+                    ..event
+                };
+                return child.borrow_mut().handle_mouse(local);
+            }
+            child_y += height;
+        }
+        MouseResult::ignored()
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// A vertical stack that distributes height among its children.
+pub struct VStack {
+    entries: Vec<crate::layout_node::StackEntry>,
+    gap: usize,
+}
+
+impl VStack {
+    /// A stack with the given children and gap between them.
+    pub fn new(children: Vec<SharedComponent>, gap: usize) -> Self {
+        Self {
+            entries: children
+                .into_iter()
+                .map(crate::layout_node::StackEntry::new)
+                .collect(),
+            gap,
+        }
+    }
+
+    /// A stack built from entries that carry flex parameters.
+    pub fn with_entries(entries: Vec<crate::layout_node::StackEntry>, gap: usize) -> Self {
+        Self { entries, gap }
+    }
+
+    /// Add a child.
+    pub fn add_child(&mut self, component: SharedComponent) {
+        self.entries
+            .push(crate::layout_node::StackEntry::new(component));
+    }
+}
+
+impl Component for VStack {
+    fn render(&self, width: usize) -> Vec<String> {
+        let width = width.max(1);
+        let viewport = crate::layout_node::LayoutViewport {
+            width,
+            height: usize::MAX,
+        };
+        let visible: Vec<&crate::layout_node::StackEntry> = self
+            .entries
+            .iter()
+            .filter(|entry| entry.is_visible(viewport))
+            .collect();
+        let rendered: Vec<Vec<String>> = visible
+            .iter()
+            .map(|entry| entry.component.borrow().render(width))
+            .collect();
+        let owned: Vec<crate::layout_node::StackEntry> =
+            visible.iter().map(|entry| (*entry).clone()).collect();
+        let sizes = allocate_stack_sizes(
+            &owned,
+            &rendered.iter().map(Vec::len).collect::<Vec<_>>(),
+            None,
+            self.gap,
+        );
+
+        let mut lines = Vec::new();
+        for (index, child_lines) in rendered.iter().enumerate() {
+            if index > 0 {
+                for _ in 0..self.gap {
+                    lines.push(String::new());
+                }
+            }
+            let size = sizes[index];
+            for line in child_lines.iter().take(size) {
+                lines.push(line.clone());
+            }
+            for _ in child_lines.len()..size {
+                lines.push(String::new());
+            }
+        }
+        lines
+    }
+
+    fn invalidate(&mut self) {
+        for entry in &self.entries {
+            entry.component.borrow_mut().invalidate();
+        }
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// A horizontal stack that lays children out side by side.
+pub struct HStack {
+    entries: Vec<crate::layout_node::StackEntry>,
+    gap: usize,
+    align: crate::layout_node::StackAlign,
+}
+
+impl HStack {
+    /// A stack with the given children, gap, and cross-axis alignment.
+    pub fn new(
+        children: Vec<SharedComponent>,
+        gap: usize,
+        align: crate::layout_node::StackAlign,
+    ) -> Self {
+        Self {
+            entries: children
+                .into_iter()
+                .map(crate::layout_node::StackEntry::new)
+                .collect(),
+            gap,
+            align,
+        }
+    }
+
+    /// Add a child.
+    pub fn add_child(&mut self, component: SharedComponent) {
+        self.entries
+            .push(crate::layout_node::StackEntry::new(component));
+    }
+}
+
+impl Component for HStack {
+    fn render(&self, width: usize) -> Vec<String> {
+        let safe_width = width.max(1);
+        let viewport = crate::layout_node::LayoutViewport {
+            width: safe_width,
+            height: usize::MAX,
+        };
+        let visible: Vec<crate::layout_node::StackEntry> = self
+            .entries
+            .iter()
+            .filter(|entry| entry.is_visible(viewport))
+            .cloned()
+            .collect();
+        if visible.is_empty() {
+            return Vec::new();
+        }
+
+        // Each child's intrinsic width is the widest line it produces at the full width.
+        let intrinsic: Vec<usize> = visible
+            .iter()
+            .map(|entry| {
+                entry
+                    .component
+                    .borrow()
+                    .render(safe_width)
+                    .iter()
+                    .map(|line| visible_width(line))
+                    .max()
+                    .unwrap_or(0)
+            })
+            .collect();
+        let widths = allocate_stack_sizes(&visible, &intrinsic, Some(safe_width), self.gap);
+        let rendered: Vec<Vec<String>> = visible
+            .iter()
+            .enumerate()
+            .map(|(index, entry)| {
+                if widths[index] == 0 {
+                    Vec::new()
+                } else {
+                    entry.component.borrow().render(widths[index])
+                }
+            })
+            .collect();
+
+        let height = rendered.iter().map(Vec::len).max().unwrap_or(0);
+        let mut result = vec![String::new(); height];
+        let mut x = 0usize;
+        for (index, lines) in rendered.iter().enumerate() {
+            let child_width = widths[index];
+            let offset = match self.align {
+                crate::layout_node::StackAlign::Stretch | crate::layout_node::StackAlign::Start => 0,
+                crate::layout_node::StackAlign::Center => (height.saturating_sub(lines.len())) / 2,
+                crate::layout_node::StackAlign::End => height.saturating_sub(lines.len()),
+            };
+            for (row, line) in lines.iter().enumerate() {
+                let target = row + offset;
+                if target >= result.len() {
+                    continue;
+                }
+                result[target] = crate::tui::composite_line(
+                    &result[target],
+                    line,
+                    x,
+                    child_width,
+                    safe_width,
+                );
+            }
+            x += child_width + self.gap;
+        }
+        result
+    }
+
+    fn invalidate(&mut self) {
+        for entry in &self.entries {
+            entry.component.borrow_mut().invalidate();
+        }
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}

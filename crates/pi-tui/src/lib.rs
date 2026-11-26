@@ -8,8 +8,10 @@
 
 pub mod ansi;
 pub mod component;
+pub mod layout_node;
 pub mod overlay;
 pub mod raw_mode;
+pub mod stack;
 pub mod stdin_buffer;
 pub mod terminal;
 pub mod unicode;
@@ -21,10 +23,13 @@ pub use ansi::{
     update_tracker_from_text,
 };
 pub use component::{
-    Bounds, CURSOR_MARKER, Component, FAKE_CURSOR_END, FAKE_CURSOR_START, Focusable, MouseButton,
-    MouseEvent, MouseEventType, MouseResult, SharedComponent, render_fake_cursor,
+    Bounds, CURSOR_MARKER, Component, FAKE_CURSOR_END, FAKE_CURSOR_START, MouseButton, MouseEvent,
+    MouseEventType, MouseResult, SharedComponent, render_fake_cursor,
 };
+pub use layout_node::{LayoutNode, LayoutViewport, StackAlign, StackEntry, StackNode};
 pub use overlay::{OverlayAnchor, OverlayGeometry, OverlayLayout, OverlayMargin, SizeValue};
+pub use stack::allocate_stack_sizes;
+pub use stdin_buffer::{StdinBuffer, StdinEvent};
 pub use terminal::{
     ProcessTerminal, ProgramStatus, Terminal, VirtualTerminal, program_status, terminal_size,
 };

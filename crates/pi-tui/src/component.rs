@@ -98,9 +98,27 @@ pub trait Component {
     /// Drop cached rendering state, e.g. after a theme change.
     fn invalidate(&mut self);
 
+    /// Whether this component can take focus.
+    ///
+    /// The original detects this with a `"focused" in component` type guard against a separate
+    /// `Focusable` interface. Rust cannot downcast between sibling trait objects on stable, so the
+    /// same capability is a pair of defaulted methods on this trait: a component that wants focus
+    /// overrides both, and everything else keeps the defaults.
+    fn is_focusable(&self) -> bool {
+        false
+    }
+
+    /// Whether this component currently has focus.
+    fn is_focused(&self) -> bool {
+        false
+    }
+
+    /// Set the focused flag. Called by the renderer on focus changes.
+    fn set_focused(&mut self, _focused: bool) {}
+
     /// Downcast hook so the renderer can recover a component's concrete type when it needs to read
-    /// or write type-specific state (focus, scroll position) without the trait exposing every such
-    /// method.
+    /// or write type-specific state (scroll position, editor cursor) without the trait exposing
+    /// every such method.
     fn as_any_mut(&mut self) -> &mut dyn Any;
 
     /// Shared handle to this component, for components that must call back into the renderer.
@@ -119,18 +137,6 @@ pub trait Component {
 /// Components needing callbacks are constructed as `Rc<RefCell<T>>` and registered through this
 /// alias, which is what lets the runner mutate a child while the tree holds it.
 pub type SharedComponent = Rc<RefCell<dyn Component>>;
-
-/// A component that can take focus and show a hardware cursor.
-///
-/// A focused component emits [`CURSOR_MARKER`] where the terminal cursor belongs, and the renderer
-/// moves the real cursor there so IME candidate windows land in the right place.
-pub trait Focusable: Component {
-    /// Whether the component currently has focus. Set by the renderer on focus changes.
-    fn is_focused(&self) -> bool;
-
-    /// Set the focused flag.
-    fn set_focused(&mut self, focused: bool);
-}
 
 /// Zero-width APC sequence marking where the hardware cursor belongs.
 pub const CURSOR_MARKER: &str = "\x1b_pi:c\x07";

@@ -1,0 +1,10319 @@
+{
+	"matches": [
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "a",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "abc",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "editor.ts",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "terminal.ts",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "snake_case_name",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "don't stop",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "hello, world!",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "étude",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "a",
+			"result": {
+				"matches": true,
+				"score": -115
+			}
+		},
+		{
+			"query": "a",
+			"text": "abc",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "a",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "terminal.ts",
+			"result": {
+				"matches": true,
+				"score": 0.6000000000000001
+			}
+		},
+		{
+			"query": "a",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": true,
+				"score": 0.1
+			}
+		},
+		{
+			"query": "a",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": true,
+				"score": -7.8
+			}
+		},
+		{
+			"query": "a",
+			"text": "snake_case_name",
+			"result": {
+				"matches": true,
+				"score": 0.2
+			}
+		},
+		{
+			"query": "a",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": "a",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": true,
+				"score": -8
+			}
+		},
+		{
+			"query": "a",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": true,
+				"score": -9
+			}
+		},
+		{
+			"query": "a",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "a",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": 0.9
+			}
+		},
+		{
+			"query": "a",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": true,
+				"score": 0.6000000000000001
+			}
+		},
+		{
+			"query": "ab",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "abc",
+			"result": {
+				"matches": true,
+				"score": -24.9
+			}
+		},
+		{
+			"query": "ab",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": true,
+				"score": -4.7
+			}
+		},
+		{
+			"query": "ab",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": -12.8
+			}
+		},
+		{
+			"query": "ab",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "abc",
+			"result": {
+				"matches": true,
+				"score": -139.7
+			}
+		},
+		{
+			"query": "abc",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": -10.4
+			}
+		},
+		{
+			"query": "abc",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abc",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "editor.ts",
+			"result": {
+				"matches": true,
+				"score": -113.5
+			}
+		},
+		{
+			"query": "editor",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": true,
+				"score": -113.5
+			}
+		},
+		{
+			"query": "editor",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": true,
+				"score": -66.7
+			}
+		},
+		{
+			"query": "editor",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "editor",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "editor.ts",
+			"result": {
+				"matches": true,
+				"score": -13.799999999999997
+			}
+		},
+		{
+			"query": "edts",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": true,
+				"score": -11.699999999999998
+			}
+		},
+		{
+			"query": "edts",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": true,
+				"score": 64.2
+			}
+		},
+		{
+			"query": "edts",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": true,
+				"score": 15.8
+			}
+		},
+		{
+			"query": "edts",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "edts",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": true,
+				"score": -23.8
+			}
+		},
+		{
+			"query": "opus",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "opus",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tui editor",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s1",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c3",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": -4.1
+			}
+		},
+		{
+			"query": "c3",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": -5.9
+			}
+		},
+		{
+			"query": "c3",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3c",
+			"text": "a1b2c3",
+			"result": {
+				"matches": true,
+				"score": 0.9000000000000004
+			}
+		},
+		{
+			"query": "3c",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": -0.9000000000000004
+			}
+		},
+		{
+			"query": "3c",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "snake case",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "don't stop",
+			"result": {
+				"matches": true,
+				"score": -84
+			}
+		},
+		{
+			"query": "don't",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "don't",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": true,
+				"score": -24.9
+			}
+		},
+		{
+			"query": "日本",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "日本",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "xyz",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": -92.3
+			}
+		},
+		{
+			"query": "claude35",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": -87.3
+			}
+		},
+		{
+			"query": "35claude",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": true,
+				"score": 1
+			}
+		},
+		{
+			"query": " ",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "don't stop",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": " ",
+			"text": "hello, world!",
+			"result": {
+				"matches": true,
+				"score": 0.6000000000000001
+			}
+		},
+		{
+			"query": " ",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": " ",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": " ",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": true,
+				"score": -9.4
+			}
+		},
+		{
+			"query": " ",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": true,
+				"score": 0.9
+			}
+		},
+		{
+			"query": "/",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": true,
+				"score": 0.8
+			}
+		},
+		{
+			"query": "/",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": true,
+				"score": 2.1
+			}
+		},
+		{
+			"query": "/",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "abc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "terminal.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "editor-test.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "packages/tui/src/components/editor.ts",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "snake_case_name",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "don't stop",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "hello, world!",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "foo_bar.baz",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "日本語のテキスト",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "étude",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "hello world this is a longer sentence",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "  leading and trailing  ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "one\ttwo\tthree",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "a1b2c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "Model: claude-3-5-sonnet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a/b",
+			"text": "UPPERCASE Text MiXeD",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c053",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e26",
+			"text": "ii5 45d0c1a.b.08ce",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ea",
+			"text": "0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "esbd 8-00",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_i9.d",
+			"text": "31_/47sa .c_bi",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "20d/",
+			"text": "/7e598.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "a-7d- ",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "8",
+			"text": "s8-t8-e",
+			"result": {
+				"matches": true,
+				"score": 0.1
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": " tc  ",
+			"text": "3e13a984e0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "22b2-135 15_/ad",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "6d/",
+			"text": "9be7ebtd",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "2i",
+			"text": "e165395/ 6c bc ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".4i4s",
+			"text": "2c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "2_",
+			"text": "11881b7bi8_b85t5i-b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c7s",
+			"text": "379.sed8c-i 8e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a_268",
+			"text": "29c07b1c7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s/",
+			"text": "/a9t55",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "ti.c9 .--s59",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": " e2",
+			"text": "dtb--.dt9e6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "1i",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": ".aa",
+			"text": "2se",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0.",
+			"text": "3_.0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7atda",
+			"text": "d0.e72b1_40a452",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7a",
+			"text": "b1../b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "08e.i",
+			"text": "/.5es.7b_s/-.be4t8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "90.9.iee0c5-s65",
+			"result": {
+				"matches": true,
+				"score": -8.8
+			}
+		},
+		{
+			"query": " aidc",
+			"text": "4dbs1dtb1-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "eec739dc16t8ta01ca8",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "e8/6_-2t_65i",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "/s8.i",
+			"text": "dd_-889/9a-ect-18",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0s.4",
+			"text": "34a1e3e5821d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_29",
+			"text": "da 5ea559.sac",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_7c4",
+			"text": "_90c_s12a8-c790-./",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "1-e1i",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "7i",
+			"text": "b9es4 78/ic_6_0/0a",
+			"result": {
+				"matches": true,
+				"score": -14.5
+			}
+		},
+		{
+			"query": "_/",
+			"text": "112_.e/77t.ia t.",
+			"result": {
+				"matches": true,
+				"score": 4.9
+			}
+		},
+		{
+			"query": "5",
+			"text": "b2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/-.i",
+			"text": "e-02a7ti.-i78c02",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "9 ",
+			"text": "s/a 3-/-e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4d",
+			"text": "9/.899.c e 51a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "14",
+			"text": "-d32s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i3",
+			"text": ".0d1_8_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "17 s9",
+			"text": "1d-6ec4_6e.ee-32",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t3c",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a-i5",
+			"text": "c__077i-s/e._",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "56.2d",
+			"text": "b 3ibd0t_273a9i5i.4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "0. 8b3495/_e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "ai//s",
+			"text": "a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0d",
+			"text": "i/ /s/c207tes2/8b_2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "13.3dc3ie",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": ".d",
+			"text": "c2/1t73_d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": "-s8-19bb0ie.-10",
+			"result": {
+				"matches": true,
+				"score": 0.8
+			}
+		},
+		{
+			"query": "7",
+			"text": "s63_4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "d74//e_0.ie",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": " a--as",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e7",
+			"text": "e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "40t13",
+			"text": "0i164e t.e3373",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "54",
+			"text": ".0ad/16et",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8bab/",
+			"text": "_1 3_  i189iae5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "21",
+			"text": "  c4_e_6_4a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".9t26",
+			"text": "ee45c1.6td3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a2",
+			"text": "a21/05a_ib/8s d_9 4",
+			"result": {
+				"matches": true,
+				"score": -24.9
+			}
+		},
+		{
+			"query": "t7",
+			"text": "1t7a30540ais",
+			"result": {
+				"matches": true,
+				"score": -4.7
+			}
+		},
+		{
+			"query": "",
+			"text": "3",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "0",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "sc",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "td0",
+			"text": "860cct12c0ci9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".c",
+			"text": ".  849600",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "557",
+			"text": "_3ct-21a_69. -",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "bi4 ",
+			"text": "e3s -ii_4-_8aa",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_ia3c",
+			"text": "ied_.3i649sc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "9 da5591a-i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2dsece i0-69/b8e7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "a-",
+			"text": "4c7i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6",
+			"text": "19be19236_b/_9",
+			"result": {
+				"matches": true,
+				"score": 0.8
+			}
+		},
+		{
+			"query": "itb",
+			"text": "dt11b94i1.d7td/65",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3_4-e",
+			"text": "da7i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6ec8d",
+			"text": "38_ 3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "53aed",
+			"text": "cb1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6/9/6",
+			"text": "3 _6_4e7s89c5e/s14",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "79c.9ca-ie0ei",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "teii_c",
+			"result": {
+				"matches": true,
+				"score": 0.1
+			}
+		},
+		{
+			"query": "e9s",
+			"text": "a7c0-9bb2-_i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "33883",
+			"text": "0dad1btabeae b1660d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "e.d.50",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "b2i._",
+			"text": "1a5b5eii",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d-",
+			"text": "/t8ac9i68e_ib",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "a0__t2104-9e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "b2 ",
+			"text": "_e/-tc_3i48_/5.7b52",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c6",
+			"text": "d0c-s09e-tc3b0--0_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6s9-",
+			"text": "6e7ie81",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4si/",
+			"text": "/ad-tbd/2e2b.1ab",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t",
+			"text": "0e__26a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/2900",
+			"text": "10_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3 2/5",
+			"text": "7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ic-",
+			"text": " e_92623.2c.7e.c9s/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6c9",
+			"text": "b/iai-ae153c6e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7d06",
+			"text": "_659 97_a43s1et",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": "2di-.e9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3db",
+			"text": "9979e_68c5778d1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "45",
+			"text": "9be/ 92ea55-0s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0-32",
+			"text": "tiia1ss",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8",
+			"text": "e80113a1da2",
+			"result": {
+				"matches": true,
+				"score": 0.1
+			}
+		},
+		{
+			"query": "2-beb",
+			"text": "_2e..8t3-sa",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/_4",
+			"text": "53s_d0d8s0b.90///-e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/tte7",
+			"text": "6/0020e64d29bte",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".-4_",
+			"text": "49 ds93st.- t7d4db/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/s/8",
+			"text": "6.5-3a574ds6/6e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "60",
+			"text": "8t8a-a355eei1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d_",
+			"text": "6se56tt-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b6cd",
+			"text": "58s54",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "aet",
+			"text": "_73ee155",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": ".5-1s.50746/9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c/3e",
+			"text": "8 82eesi_a/d44a.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": "3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e_ai",
+			"text": "e.d9es",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_",
+			"text": "64359-t2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "50",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3.92e",
+			"text": "a850cb07/99",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s0",
+			"text": "73t_is1c4 4e309_e98",
+			"result": {
+				"matches": true,
+				"score": 15.8
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "e3e_",
+			"text": "36-atddb44/17c8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e/",
+			"text": "8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t 8",
+			"text": "5ecisi",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "5cci968s83d_b/2i.t9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sd/05",
+			"text": "-6t1.e849__478",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/- 14",
+			"text": "s5i60bis4092/-4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ae/sb",
+			"text": "d6_8-31/3t4047",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4i4_a",
+			"text": "_ t1sd7ec.t_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "2_",
+			"text": "51409/ce962 18_bec",
+			"result": {
+				"matches": true,
+				"score": 8.4
+			}
+		},
+		{
+			"query": "6i-50",
+			"text": "6e5dt_.eib2-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 9588",
+			"text": " 43_d0et8e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s09e/",
+			"text": " .00_i9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "dd",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "91",
+			"text": "ec9/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "-20e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "4t a0",
+			"text": "8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "470d2a3ae",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": " te40",
+			"text": "59a7i.//_a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "5.b44t/8d4",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "b6 /a--_48",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "s6iia",
+			"text": "s3d0adi5_ c/d 1-97",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0_a3",
+			"text": "ei4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5i67/",
+			"text": "2/8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "c2d/s5et6",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "- e9",
+			"text": "e..t 1764b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i",
+			"text": "i177b59_",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "0",
+			"text": "4ea6.5 /8a2 c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e7",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 0",
+			"text": "_6c s87dt",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "8645925e-06c5s4ai",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "//",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "st2",
+			"text": "eacb-7t..ea5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "07",
+			"text": "5-4_002e.e8e2_5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e28",
+			"text": "1s7 5i9s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ec",
+			"text": "396.9-s/d2/_t",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3a-sb",
+			"text": "- d105",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sa",
+			"text": "i/0  290dbs679_/db",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i",
+			"text": "264_72.1be3836/56i6",
+			"result": {
+				"matches": true,
+				"score": 1.7000000000000002
+			}
+		},
+		{
+			"query": "",
+			"text": "a176e/",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "0 ",
+			"text": "t9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "9s ",
+			"text": "b561",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0ee.",
+			"text": "  828-5i32bs615",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "507.se1e0",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": "e",
+			"text": "-...2a/7i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "te",
+			"text": " 0bcb/14a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-i",
+			"text": "ac71e.bt/3a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-a9d.",
+			"text": " 9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b32__",
+			"text": " i8it3d2e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7",
+			"text": "s4 e./biba2047-",
+			"result": {
+				"matches": true,
+				"score": 1.3
+			}
+		},
+		{
+			"query": "8_",
+			"text": "-b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/s828",
+			"text": "37837448-7.--1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6",
+			"text": "3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/e86",
+			"text": "5cb1/54b-5i.t301.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_51",
+			"text": "e8/1e73c/-_77",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d.04_",
+			"text": "24//8-_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8t",
+			"text": "53e-/t b-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7id",
+			"text": "d/0-es4_ia0760_./e9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ei73",
+			"text": "c 1i4st e2s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "__b31",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "d ",
+			"text": "1c__83",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b",
+			"text": "-4b",
+			"result": {
+				"matches": true,
+				"score": 0.2
+			}
+		},
+		{
+			"query": "",
+			"text": "6949/t9._.i. .c08",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_",
+			"text": "/237tia3_7c3a",
+			"result": {
+				"matches": true,
+				"score": 0.8
+			}
+		},
+		{
+			"query": "d",
+			"text": " c6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "32s.",
+			"text": "ebias641t 4tcc3-.6e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".dsd/",
+			"text": "86 1a/baebe/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2-20",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "1/0/",
+			"text": "-1bce31 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "__/e",
+			"text": "350.tits-s0 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sca",
+			"text": "_c-a1s.36/3cc/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4 ",
+			"text": "4b801-ea/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b6/4a",
+			"text": "b1esi",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-9b/",
+			"text": "c150175e135585-a87",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "934",
+			"text": "be9i0.629/0d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a.7",
+			"text": "45e11676_6c11 99e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "//ie.",
+			"text": "et7s-ds/c451t9b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5",
+			"text": "di-de 9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b8b",
+			"text": "ca/4a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/0d/",
+			"text": "/ -9.8_d43_ed/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1b a",
+			"text": "8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " __65",
+			"text": " d/s6ee23es_8_//b5c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ea",
+			"text": "1a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "87",
+			"text": "s 229-9e9ti",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "50353",
+			"text": "e3d03d3d90-0_._0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "t",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "s3_/_2/5.34etcea1i2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_5  ",
+			"text": " 99t3e9e42/be881",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i",
+			"text": "/9d50e760_6-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "tt4e0",
+			"text": "8 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s6d5",
+			"text": "ss82t0/9d cbs",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/3a7",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "c45/53i",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": " t7a9",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "58",
+			"text": "0-d3-927 20i_d91ec",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s3",
+			"text": "/a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ba",
+			"text": "e0 ds7a5c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/1idi",
+			"text": "_--c /6ba",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "5-1d6t860b6_310",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3 /",
+			"text": "/00.s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "asdcc",
+			"text": "i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "sstt54c1ad",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "3t",
+			"text": "8i7ec7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sc",
+			"text": "ei7837-e/-6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " td7",
+			"text": "bd7/ie17d--5 2a9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8000",
+			"text": "ai_d6 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "ec_ 0e_6/6/",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "7",
+			"text": "/a7eaad 4",
+			"result": {
+				"matches": true,
+				"score": 0.2
+			}
+		},
+		{
+			"query": "5",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/.1st",
+			"text": "i9b_b3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "--e",
+			"text": "5/44 i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7.",
+			"text": "bac 924 43ab06",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c7",
+			"text": "5.5 90e1d61_15",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/0",
+			"text": " /9.6s4581ce_b59",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "31t",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "ei7",
+			"text": "8_3b7s1e4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "dc",
+			"text": "a8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".e",
+			"text": "edb07ie",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "tst00388sa0",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "15b",
+			"text": "_ 10",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "1 3aeea16",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "98",
+			"text": "atd393ic-67",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b.e10",
+			"text": "57es37e08",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "93i.",
+			"text": "6a/eb",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-9",
+			"text": "3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "61b3 ",
+			"text": "edt1966i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "ee./as8e7a0/ec579t",
+			"result": {
+				"matches": true,
+				"score": 1.3
+			}
+		},
+		{
+			"query": "a",
+			"text": "i.t6540.6b58",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "  ",
+			"text": " .3-6e8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".4",
+			"text": "c4-t/70",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i",
+			"text": "c3-s1b/bte-seaa",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "3.8eca- 8c b892-0c ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d/iei",
+			"text": "/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "a3-3/e5isd2a",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "41",
+			"text": " 7626dcstb186",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4ai2",
+			"text": "4b2 e4.94e02/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4/6t",
+			"text": "1a e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7t5.e",
+			"text": "d.7952stt63",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "te9a2",
+			"text": "eidb_-1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "e2c-e12703",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_d64",
+			"text": "749s6d0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1eb8s",
+			"text": "-c3e/7-atc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "206",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "si ",
+			"text": "ds4/2bee8882",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5_/0s",
+			"text": "5/1-5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "34",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "_at3",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "77e9--8/s/e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "/8_59",
+			"text": "92c_d1_93",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "bb",
+			"text": "09-acas1..i2966i/ ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5",
+			"text": "1e8d d41.a.3e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "08b",
+			"text": ".cds5/iic",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d_56i",
+			"text": "97",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "5ds4decac1b4t3-5e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".d589-e83see1d31",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "sd",
+			"text": "/d2i5de-373",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i.s63",
+			"text": "ed3ass0dit1b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1 bb",
+			"text": "-ii-s/48.6e3 c.sa",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "26",
+			"text": "e7.0a/3e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "22",
+			"text": "1d09.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_-",
+			"text": "s/.e-eseb270",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ib25",
+			"text": ".2.t5e_-0_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b_t23",
+			"text": "4t6s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " d",
+			"text": "91as61",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a65ts",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "bb/",
+			"text": ".9t_/sa75",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " _3",
+			"text": "-.0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c 685",
+			"text": "s9i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0b",
+			"text": "1a ai6463",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t",
+			"text": "e5 7t769",
+			"result": {
+				"matches": true,
+				"score": 0.4
+			}
+		},
+		{
+			"query": "9d2",
+			"text": "9s17id",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "04.1",
+			"text": "/b 0tsc/i2/1a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "-aae3c",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "64-__",
+			"text": "0/02be8eea1c4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-11",
+			"text": "c2230",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t3",
+			"text": "8t 1179-3c25",
+			"result": {
+				"matches": true,
+				"score": 2.8999999999999995
+			}
+		},
+		{
+			"query": "4s6s",
+			"text": "_2.9bc9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " b",
+			"text": "2e_3iad-_8/2t6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "._--- -s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "b9",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_d",
+			"text": "9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7a6d_",
+			"text": "8e1s37 69et 4cea",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-43s",
+			"text": "e90ic8et0d i6b973_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c1t51",
+			"text": "/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "46375",
+			"text": "8ib1e5dd4.i7ti",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7",
+			"text": "36a8ee",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".c/14ie7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "ea",
+			"text": ".76b5__6i46/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "d1s-_ ",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "d2",
+			"text": "b68a./59173t-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 6",
+			"text": "667",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c_a",
+			"text": "_932  _.469cc.24-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "3-.a7ecd4.be_d0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".1is",
+			"text": " a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "/as206bc5/.",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "9d 6 701ctats39",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "-s52_",
+			"text": "6e53 58t1t",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "9-i",
+			"text": "-/_289i.22stbt22",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4e1a",
+			"text": "2t-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "t82s8/9a1/d 09./",
+			"result": {
+				"matches": true,
+				"score": 0.7000000000000001
+			}
+		},
+		{
+			"query": "3e",
+			"text": "_8.5_d873e",
+			"result": {
+				"matches": true,
+				"score": -3.3000000000000003
+			}
+		},
+		{
+			"query": "/.2c",
+			"text": "5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "_ e18bb.s_2c4de",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "0e-",
+			"text": "89662-2e/-_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "._c9/ 3i737_a6_",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c/.",
+			"text": "ii/ide6c/4i-0a0d/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6",
+			"text": "1-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "12/c80/s85-",
+			"result": {
+				"matches": true,
+				"score": -9.7
+			}
+		},
+		{
+			"query": "",
+			"text": "54/",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "8",
+			"text": "cb.6 9d28ei/t",
+			"result": {
+				"matches": true,
+				"score": 0.8
+			}
+		},
+		{
+			"query": "id1e6",
+			"text": ".84_2de/0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "9sc",
+			"text": "t0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/79",
+			"text": "is0 das/4b1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8d.9",
+			"text": "-2/-86e1-09",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1",
+			"text": "bb31st_8e",
+			"result": {
+				"matches": true,
+				"score": 0.30000000000000004
+			}
+		},
+		{
+			"query": "e/e",
+			"text": "775",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "i/2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "/0ec",
+			"text": "e7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "/7.06t",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "8c/46",
+			"text": "434es/ed t/i42",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b",
+			"text": "e 9 e0d_aeteba4i9i",
+			"result": {
+				"matches": true,
+				"score": 1.2000000000000002
+			}
+		},
+		{
+			"query": "24657",
+			"text": "_0_t5s3i.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "a/i3_a28t5 /e-0/t8",
+			"result": {
+				"matches": true,
+				"score": -8.9
+			}
+		},
+		{
+			"query": "c75s8",
+			"text": "9/2e4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "42",
+			"text": "0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ec6-",
+			"text": "ai04825 953i6_8_.bc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "sa--/36",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "5",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3_8e1",
+			"text": "7d4/4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e1e8",
+			"text": "b8t1e/ se3tt4_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "bc0c/",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "8",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "be",
+			"text": ".ite45/59iat_8s_i5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "42",
+			"text": "8/e1ebad/it7.10a6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s",
+			"text": "c3_325.b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab-at",
+			"text": "348459/ie5-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_ ",
+			"text": "c-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "bd9c_",
+			"text": "8 415t33est4cti 3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": "4aae 411.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "72",
+			"text": "1i8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-a38d",
+			"text": "6e5d4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1a",
+			"text": " 29872c53",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d_2",
+			"text": "e_cd",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_/db",
+			"text": "0a1/5a84",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".6see9s0490e2_33.8",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "2/",
+			"text": "b.2a/i35d",
+			"result": {
+				"matches": true,
+				"score": -7.4
+			}
+		},
+		{
+			"query": "d ",
+			"text": "4t1c6b1e0s _/8ebc0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2e_78_4dc98ci8692_d",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "7d7",
+			"text": "ts8e6--2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "93c-",
+			"text": "54s5e97-7.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a_4/7",
+			"text": "60/7ab./cae/ce/25",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "te/",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_.99",
+			"text": "i874ad6e9c 0s6e7 _-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "967",
+			"text": "6275a73",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0 c73",
+			"text": "a  t5i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "-/s",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "c1ee",
+			"text": "t0d icsa4-i8_e8t1 .",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-",
+			"text": "94b9d-7b/eb-_",
+			"result": {
+				"matches": true,
+				"score": 0.5
+			}
+		},
+		{
+			"query": "7-",
+			"text": "t53.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s45.s",
+			"text": "s-1de/e/2c74dcs",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".d_",
+			"text": "-bs06/eb-9939_98",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " /e2",
+			"text": "s4ed.t bs 36_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1b.",
+			"text": "8e0c/2c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_4c",
+			"text": "-8d3 _6665b1e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c1_e3",
+			"text": "t001cc10eb8/2d 6 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t",
+			"text": "-5c780t5c.28 /b",
+			"result": {
+				"matches": true,
+				"score": 0.6000000000000001
+			}
+		},
+		{
+			"query": "4955",
+			"text": "..t1ba77",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4a-15",
+			"text": "e8a-bi03.8bb3a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "e /2e/40e2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "b963",
+			"text": " 8e6-378td7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "854s1",
+			"text": "/d0a-i78. t8/dc",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d",
+			"text": "5c1a5420a3b._ -/1-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ta5",
+			"text": ". b_ed_9-ce/_0657-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "2",
+			"text": "1d7d4ic.6c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "18502",
+			"text": "ai322t2c771c64",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "eeb5",
+			"text": "5taie",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "136-1e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "1b 9b",
+			"text": "t5c4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ae594",
+			"text": ".a8e.6iea6845ee-1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".9--e994es84c0",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "t8",
+			"text": "4i4bd4d8611c88",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a_",
+			"text": "95s2c0e i3c2i.9i74",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".abc3",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": ".5",
+			"text": " _-3ec086ci-950a3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/.-s5",
+			"text": "i3 _e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "_dt/2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "8.a2s",
+			"text": ".cie3b11_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "7-. ed/88",
+			"result": {
+				"matches": true,
+				"score": 0.6000000000000001
+			}
+		},
+		{
+			"query": " 3",
+			"text": "46-t9988_.a.4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "96",
+			"text": "b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": " eed9ea_s1e4i3 8t6",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "3_5d9 a-",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "42t5 ",
+			"text": "9_s ade-dt1e596eei.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a_7.",
+			"text": "2e9",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "e5bi b-2bc990 04.e",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "bca78",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "65",
+			"text": "4ei0b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "a.c7a3 4a16.i ",
+			"result": {
+				"matches": true,
+				"score": -9.8
+			}
+		},
+		{
+			"query": "b0",
+			"text": ".bsds5dt e4i/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "2e",
+			"text": "1td/0a-6627sd9--",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": ".i14a972b7-17s",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "/",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "d/e0stbc 1e -a_ee",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "2",
+			"text": "3436 a15b2",
+			"result": {
+				"matches": true,
+				"score": 0.9
+			}
+		},
+		{
+			"query": "aii3",
+			"text": "e / db_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "89",
+			"text": "36ii885e2ci7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "ba_/339_s4s_8_4/7d0",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "5t68.",
+			"text": "2 /887e7t13eas4ss-2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0_/",
+			"text": "d40",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8-3_/",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sb8c",
+			"text": "23b5-.ceit/s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " ",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "319a",
+			"text": "9s35",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "s3dscc",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "287",
+			"text": "did6c7b",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "7ia8.bd17.2e e",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "96c_",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "989b89.",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "1s",
+			"text": "tc10_7i559d8s-5374a",
+			"result": {
+				"matches": true,
+				"score": 19.4
+			}
+		},
+		{
+			"query": "25-b",
+			"text": "/64644d.6a 7i.9a3b0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "eb45e",
+			"text": "2ts.92c34sd",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "5.1._720/98atb320i-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "45d_",
+			"text": "405e781",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e4a",
+			"text": "i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1e7e",
+			"text": "-i/t5eidd6_7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "b",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "es17",
+			"text": "3 b8 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "tc.0 ",
+			"text": "1_e_43cs2be -ea1d_.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "s_ed",
+			"text": "d-_/6c1928_/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": ".e8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "9",
+			"text": "23es/6-3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2b7_e5t3eb3ae2/0-",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "i 7",
+			"text": "i-_d2e/5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e8tb",
+			"text": "d-bc0c.t/ds2-1e723e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7_-t",
+			"text": "6b647i62c_c/9.__",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "7 -8-3572._9_ _ bs",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "e956t",
+			"text": "5d0_t/e_3e__4484t0s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "/6.cs-i",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "9a56d518196i",
+			"result": {
+				"matches": true,
+				"score": 0.1
+			}
+		},
+		{
+			"query": "",
+			"text": "3850b-.t5",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "//13",
+			"text": "d5d6 .5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e1",
+			"text": "4731b/ e05",
+			"result": {
+				"matches": true,
+				"score": 2
+			}
+		},
+		{
+			"query": "a",
+			"text": "79",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-d9",
+			"text": "sa-5te2/ct327b7e6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".6",
+			"text": "t5b_2s2s_i.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2as67-6.1",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "d3t",
+			"text": "bi94t4-ei0218",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "5..22c0-6s1b3 act",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "-db",
+			"text": "-_b9a.4",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e/-",
+			"text": "_bb3ats",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " _",
+			"text": "e1/e6e9ta1520e4.a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_1",
+			"text": "/69.ta-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3",
+			"text": "44e 585449e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i7-e",
+			"text": "9is7tb5._45dc3ecac",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1be0i",
+			"text": ".536  e6ectsd",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8e83/",
+			"text": " .7.4iab68s_877",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".",
+			"text": "3/is2711-32ti5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_",
+			"text": "0.7429/7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_e",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ba34 ",
+			"text": "ct-_3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "54e",
+			"text": "6aa9/e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_e-1i",
+			"text": "9/5b1bc- d 3 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i89/6",
+			"text": "e434232",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7",
+			"text": "9316363446d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8t",
+			"text": "3c5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 4-ia",
+			"text": "8c1s76827.55.d7 b2",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "be98c",
+			"text": "5-29d ci06 a.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "se5",
+			"text": "2-0c9e8b2816",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ee-",
+			"text": "9-.sab",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d72",
+			"text": "9ei25sd200/cs3 i0t/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "t_at",
+			"text": "se8e/0.e/ds-6ti3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4.is",
+			"text": "5.-bs .e782cc-2d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-3d/",
+			"text": "e-0ae",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 9",
+			"text": "ce3cb6140di5-e80ae",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "//9-",
+			"text": "aeet774ei",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".",
+			"text": "9.e-40/et6tcb/.",
+			"result": {
+				"matches": true,
+				"score": -8.6
+			}
+		},
+		{
+			"query": "/ 6 ",
+			"text": "9c 3./",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "4",
+			"text": "5091e10tta4i",
+			"result": {
+				"matches": true,
+				"score": 1
+			}
+		},
+		{
+			"query": "",
+			"text": "04-83483beib5ce701",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "8 a",
+			"text": "e1t/1185",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "3_tia195s",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "a_ ",
+			"text": "9ete",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1",
+			"text": "e -ce00e5i8/ed",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i5 4",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "bic7c",
+			"text": "i9/953i7e75/t_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-e0i4",
+			"text": "-a",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "46.",
+			"text": "14et0td1csb7st",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "0 t2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": ".sb",
+			"text": "..9ct1.i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "01e7",
+			"text": "a8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "7.bi",
+			"text": "b/2867.a_cd.i.s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " a",
+			"text": "aib  8284",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ce-06",
+			"text": "- ei1e9e9e4t30.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".c939",
+			"text": "e2864e68tb5/e5a_i0i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_a97",
+			"text": "ac_5c17",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6",
+			"text": "b.1.b1i-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-",
+			"text": "a55b74",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "i2 56b8.ei7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "t216a",
+			"text": "._it1.t0s2/9d9387",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "18",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-7",
+			"text": ".ebaee0d6d-/9.-1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "eee",
+			"text": "e3ib81-./6e_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "03.a8",
+			"text": "477i9d--",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": ".8",
+			"text": "4a05.6.._52s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "89bi",
+			"text": "c/5aa/id3d",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a.85",
+			"text": "25 c4s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "/24",
+			"text": "5ee8a7cc_i- 0ce9333",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "a",
+			"text": "-0ce9 8 /0i",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "8sds7e2",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "c",
+			"text": "45771e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5ced",
+			"text": ".3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "1ce37b",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "0bd8iti",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "-312e",
+			"text": "2 btse_52td57",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " 3.t",
+			"text": "-i1263ea/411",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "b6a.s",
+			"text": "ti1103-3.bd06bt8",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "1/i",
+			"text": " 3si_91.b69_b5 3 9e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d",
+			"text": "9b8ee 0e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "911ab14s/7e2b79.ett",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "01_",
+			"text": "c3",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e",
+			"text": "1 bec2ebd",
+			"result": {
+				"matches": true,
+				"score": 0.30000000000000004
+			}
+		},
+		{
+			"query": "t4i./",
+			"text": ".52i8s. 467a_ i0-c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-",
+			"text": "-e6bt7a2",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "2s/bi",
+			"text": "9 te",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "b87e27b409",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "d4b",
+			"text": " /cc5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "bt1",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "19/",
+			"text": "/",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "18",
+			"text": "6 _s",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "d9",
+			"text": "9t",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "2c-3_ba9e-",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "7",
+			"text": "77b6e5_e2535/_",
+			"result": {
+				"matches": true,
+				"score": -15
+			}
+		},
+		{
+			"query": "",
+			"text": "8s87-01ec7i2cb09",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "3",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_a__s",
+			"text": "_stid5as_182",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "i6",
+			"text": ".i5",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "6t",
+			"text": "c0-c3e",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "abi",
+			"text": "3a-sa673esis.bc355",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "es",
+			"text": "dsd55-_50b96-_",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "._sts/ec53b7",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "_0528",
+			"text": "9_e7eea80a499-",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-.e8",
+			"text": "_/4ce9c04",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "5a ._",
+			"text": "e.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "e6",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "0td",
+			"text": "eet",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "711i",
+			"text": "-_dddecs ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "sie5",
+			"text": ".70i70c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "1 4_0e_8",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "643",
+			"text": "1i1",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ee16",
+			"text": "-s/b84 _707",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": " -/83",
+			"text": "16d70-2ie-e.",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "3980e",
+			"text": "61ecb_36ee",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "0tcb",
+			"text": "c",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "e5_s0",
+			"text": "06-22 ",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "_27",
+			"text": "e _9970s-e55/-0",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "ab17a",
+			"text": " dc63d/4 _6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "-6255",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "8091c",
+			"text": "a99  te_6tb18s6",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "",
+			"text": "9-",
+			"result": {
+				"matches": true,
+				"score": 0
+			}
+		},
+		{
+			"query": "3a",
+			"text": "0 t0cb7",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		},
+		{
+			"query": "362",
+			"text": "",
+			"result": {
+				"matches": false,
+				"score": 0
+			}
+		}
+	],
+	"filter": [
+		{
+			"query": "",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			]
+		},
+		{
+			"query": "editor",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": [
+				"editor.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts"
+			]
+		},
+		{
+			"query": "editor ts",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": [
+				"editor.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts"
+			]
+		},
+		{
+			"query": "tui",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": [
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus"
+			]
+		},
+		{
+			"query": "t",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": [
+				"terminal.ts",
+				"one\ttwo\tthree",
+				"editor.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"UPPERCASE Text MiXeD",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"étude",
+				"don't stop",
+				"openrouter openrouter/anthropic/claude-opus",
+				"Model: claude-3-5-sonnet"
+			]
+		},
+		{
+			"query": "abc xyz",
+			"items": [
+				"",
+				"a",
+				"abc",
+				"editor.ts",
+				"terminal.ts",
+				"editor-test.ts",
+				"packages/tui/src/components/editor.ts",
+				"openrouter openrouter/anthropic/claude-opus",
+				"snake_case_name",
+				"don't stop",
+				"hello, world!",
+				"foo_bar.baz",
+				"日本語のテキスト",
+				"étude",
+				"hello world this is a longer sentence",
+				"  leading and trailing  ",
+				"one\ttwo\tthree",
+				"a1b2c3",
+				"Model: claude-3-5-sonnet",
+				"UPPERCASE Text MiXeD"
+			],
+			"result": []
+		}
+	],
+	"navigation": [
+		{
+			"text": "",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 0
+		},
+		{
+			"text": "a",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 1
+		},
+		{
+			"text": "a",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 1
+		},
+		{
+			"text": "abc",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "abc",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "abc",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "abc",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 7,
+			"backward": 6,
+			"forward": 9
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 8,
+			"backward": 7,
+			"forward": 9
+		},
+		{
+			"text": "editor.ts",
+			"cursor": 9,
+			"backward": 7,
+			"forward": 9
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 8,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 9,
+			"backward": 8,
+			"forward": 11
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 10,
+			"backward": 9,
+			"forward": 11
+		},
+		{
+			"text": "terminal.ts",
+			"cursor": 11,
+			"backward": 9,
+			"forward": 11
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 7,
+			"backward": 6,
+			"forward": 11
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 8,
+			"backward": 7,
+			"forward": 11
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 9,
+			"backward": 7,
+			"forward": 11
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 10,
+			"backward": 7,
+			"forward": 11
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 11,
+			"backward": 7,
+			"forward": 12
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 12,
+			"backward": 11,
+			"forward": 14
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 13,
+			"backward": 12,
+			"forward": 14
+		},
+		{
+			"text": "editor-test.ts",
+			"cursor": 14,
+			"backward": 12,
+			"forward": 14
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 8,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 9,
+			"backward": 8,
+			"forward": 12
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 10,
+			"backward": 9,
+			"forward": 12
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 11,
+			"backward": 9,
+			"forward": 12
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 12,
+			"backward": 9,
+			"forward": 13
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 13,
+			"backward": 12,
+			"forward": 16
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 14,
+			"backward": 13,
+			"forward": 16
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 15,
+			"backward": 13,
+			"forward": 16
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 16,
+			"backward": 13,
+			"forward": 17
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 17,
+			"backward": 16,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 18,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 19,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 20,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 21,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 22,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 23,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 24,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 25,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 26,
+			"backward": 17,
+			"forward": 27
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 27,
+			"backward": 17,
+			"forward": 28
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 28,
+			"backward": 27,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 29,
+			"backward": 28,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 30,
+			"backward": 28,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 31,
+			"backward": 28,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 32,
+			"backward": 28,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 33,
+			"backward": 28,
+			"forward": 34
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 34,
+			"backward": 28,
+			"forward": 35
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 35,
+			"backward": 34,
+			"forward": 37
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 36,
+			"backward": 35,
+			"forward": 37
+		},
+		{
+			"text": "packages/tui/src/components/editor.ts",
+			"cursor": 37,
+			"backward": 35,
+			"forward": 37
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 8,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 9,
+			"backward": 0,
+			"forward": 10
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 10,
+			"backward": 0,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 11,
+			"backward": 0,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 12,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 13,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 14,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 15,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 16,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 17,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 18,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 19,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 20,
+			"backward": 11,
+			"forward": 21
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 21,
+			"backward": 11,
+			"forward": 22
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 22,
+			"backward": 21,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 23,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 24,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 25,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 26,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 27,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 28,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 29,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 30,
+			"backward": 22,
+			"forward": 31
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 31,
+			"backward": 22,
+			"forward": 32
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 32,
+			"backward": 31,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 33,
+			"backward": 32,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 34,
+			"backward": 32,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 35,
+			"backward": 32,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 36,
+			"backward": 32,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 37,
+			"backward": 32,
+			"forward": 38
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 38,
+			"backward": 32,
+			"forward": 39
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 39,
+			"backward": 38,
+			"forward": 43
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 40,
+			"backward": 39,
+			"forward": 43
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 41,
+			"backward": 39,
+			"forward": 43
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 42,
+			"backward": 39,
+			"forward": 43
+		},
+		{
+			"text": "openrouter openrouter/anthropic/claude-opus",
+			"cursor": 43,
+			"backward": 39,
+			"forward": 43
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 8,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 9,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 10,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 11,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 12,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 13,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 14,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "snake_case_name",
+			"cursor": 15,
+			"backward": 0,
+			"forward": 15
+		},
+		{
+			"text": "don't stop",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "don't stop",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "don't stop",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "don't stop",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 4
+		},
+		{
+			"text": "don't stop",
+			"cursor": 4,
+			"backward": 3,
+			"forward": 5
+		},
+		{
+			"text": "don't stop",
+			"cursor": 5,
+			"backward": 4,
+			"forward": 10
+		},
+		{
+			"text": "don't stop",
+			"cursor": 6,
+			"backward": 4,
+			"forward": 10
+		},
+		{
+			"text": "don't stop",
+			"cursor": 7,
+			"backward": 6,
+			"forward": 10
+		},
+		{
+			"text": "don't stop",
+			"cursor": 8,
+			"backward": 6,
+			"forward": 10
+		},
+		{
+			"text": "don't stop",
+			"cursor": 9,
+			"backward": 6,
+			"forward": 10
+		},
+		{
+			"text": "don't stop",
+			"cursor": 10,
+			"backward": 6,
+			"forward": 10
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 6,
+			"backward": 5,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 7,
+			"backward": 5,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 8,
+			"backward": 7,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 9,
+			"backward": 7,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 10,
+			"backward": 7,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 11,
+			"backward": 7,
+			"forward": 12
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 12,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "hello, world!",
+			"cursor": 13,
+			"backward": 12,
+			"forward": 13
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 8
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 8,
+			"backward": 7,
+			"forward": 11
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 9,
+			"backward": 8,
+			"forward": 11
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 10,
+			"backward": 8,
+			"forward": 11
+		},
+		{
+			"text": "foo_bar.baz",
+			"cursor": 11,
+			"backward": 8,
+			"forward": 11
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 2
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 4
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 4,
+			"backward": 3,
+			"forward": 8
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 5,
+			"backward": 4,
+			"forward": 8
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 6,
+			"backward": 4,
+			"forward": 8
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 7,
+			"backward": 4,
+			"forward": 8
+		},
+		{
+			"text": "日本語のテキスト",
+			"cursor": 8,
+			"backward": 4,
+			"forward": 8
+		},
+		{
+			"text": "étude",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "étude",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 2
+		},
+		{
+			"text": "étude",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "étude",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "étude",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "étude",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "étude",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 7,
+			"backward": 6,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 8,
+			"backward": 6,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 9,
+			"backward": 6,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 10,
+			"backward": 6,
+			"forward": 11
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 11,
+			"backward": 6,
+			"forward": 16
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 12,
+			"backward": 6,
+			"forward": 16
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 13,
+			"backward": 12,
+			"forward": 16
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 14,
+			"backward": 12,
+			"forward": 16
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 15,
+			"backward": 12,
+			"forward": 16
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 16,
+			"backward": 12,
+			"forward": 19
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 17,
+			"backward": 12,
+			"forward": 19
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 18,
+			"backward": 17,
+			"forward": 19
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 19,
+			"backward": 17,
+			"forward": 21
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 20,
+			"backward": 17,
+			"forward": 21
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 21,
+			"backward": 20,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 22,
+			"backward": 20,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 23,
+			"backward": 22,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 24,
+			"backward": 22,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 25,
+			"backward": 22,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 26,
+			"backward": 22,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 27,
+			"backward": 22,
+			"forward": 28
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 28,
+			"backward": 22,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 29,
+			"backward": 22,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 30,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 31,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 32,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 33,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 34,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 35,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 36,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "hello world this is a longer sentence",
+			"cursor": 37,
+			"backward": 29,
+			"forward": 37
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 3,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 4,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 5,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 6,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 7,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 8,
+			"backward": 2,
+			"forward": 9
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 9,
+			"backward": 2,
+			"forward": 13
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 10,
+			"backward": 2,
+			"forward": 13
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 11,
+			"backward": 10,
+			"forward": 13
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 12,
+			"backward": 10,
+			"forward": 13
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 13,
+			"backward": 10,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 14,
+			"backward": 10,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 15,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 16,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 17,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 18,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 19,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 20,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 21,
+			"backward": 14,
+			"forward": 22
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 22,
+			"backward": 14,
+			"forward": 24
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 23,
+			"backward": 14,
+			"forward": 24
+		},
+		{
+			"text": "  leading and trailing  ",
+			"cursor": 24,
+			"backward": 14,
+			"forward": 24
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 3
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 7
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 5,
+			"backward": 4,
+			"forward": 7
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 6,
+			"backward": 4,
+			"forward": 7
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 7,
+			"backward": 4,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 8,
+			"backward": 4,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 9,
+			"backward": 8,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 10,
+			"backward": 8,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 11,
+			"backward": 8,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 12,
+			"backward": 8,
+			"forward": 13
+		},
+		{
+			"text": "one\ttwo\tthree",
+			"cursor": 13,
+			"backward": 8,
+			"forward": 13
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "a1b2c3",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 5
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 6
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 6,
+			"backward": 5,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 7,
+			"backward": 5,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 8,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 9,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 10,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 11,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 12,
+			"backward": 7,
+			"forward": 13
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 13,
+			"backward": 7,
+			"forward": 14
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 14,
+			"backward": 13,
+			"forward": 15
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 15,
+			"backward": 14,
+			"forward": 16
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 16,
+			"backward": 15,
+			"forward": 17
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 17,
+			"backward": 16,
+			"forward": 18
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 18,
+			"backward": 17,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 19,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 20,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 21,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 22,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 23,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "Model: claude-3-5-sonnet",
+			"cursor": 24,
+			"backward": 18,
+			"forward": 24
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 0,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 1,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 2,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 3,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 4,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 5,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 6,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 7,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 8,
+			"backward": 0,
+			"forward": 9
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 9,
+			"backward": 0,
+			"forward": 14
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 10,
+			"backward": 0,
+			"forward": 14
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 11,
+			"backward": 10,
+			"forward": 14
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 12,
+			"backward": 10,
+			"forward": 14
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 13,
+			"backward": 10,
+			"forward": 14
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 14,
+			"backward": 10,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 15,
+			"backward": 10,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 16,
+			"backward": 15,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 17,
+			"backward": 15,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 18,
+			"backward": 15,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 19,
+			"backward": 15,
+			"forward": 20
+		},
+		{
+			"text": "UPPERCASE Text MiXeD",
+			"cursor": 20,
+			"backward": 15,
+			"forward": 20
+		}
+	]
+}

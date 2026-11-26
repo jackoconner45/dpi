@@ -1,0 +1,344 @@
+{
+	"scenarios": [
+		{
+			"name": "main-simple-10x6",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 10,
+			"height": 6,
+			"frames": [
+				"\u001b[?2026h          \u001b[0m\u001b]8;;\u0007\r\n Welcome  \u001b[0m\u001b]8;;\u0007\r\n to the   \u001b[0m\u001b]8;;\u0007\r\n test     \u001b[0m\u001b]8;;\u0007\r\n          \u001b[0m\u001b]8;;\u0007\r\n A second \u001b[0m\u001b]8;;\u0007\r\n paragrap \u001b[0m\u001b]8;;\u0007\r\n h that   \u001b[0m\u001b]8;;\u0007\r\n is long  \u001b[0m\u001b]8;;\u0007\r\n enough   \u001b[0m\u001b]8;;\u0007\r\n to wrap  \u001b[0m\u001b]8;;\u0007\r\n at       \u001b[0m\u001b]8;;\u0007\r\n narrow   \u001b[0m\u001b]8;;\u0007\r\n widths   \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-10x6",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 10,
+			"height": 6,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-10x12",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 10,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h          \u001b[0m\u001b]8;;\u0007\r\n Welcome  \u001b[0m\u001b]8;;\u0007\r\n to the   \u001b[0m\u001b]8;;\u0007\r\n test     \u001b[0m\u001b]8;;\u0007\r\n          \u001b[0m\u001b]8;;\u0007\r\n A second \u001b[0m\u001b]8;;\u0007\r\n paragrap \u001b[0m\u001b]8;;\u0007\r\n h that   \u001b[0m\u001b]8;;\u0007\r\n is long  \u001b[0m\u001b]8;;\u0007\r\n enough   \u001b[0m\u001b]8;;\u0007\r\n to wrap  \u001b[0m\u001b]8;;\u0007\r\n at       \u001b[0m\u001b]8;;\u0007\r\n narrow   \u001b[0m\u001b]8;;\u0007\r\n widths   \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-10x12",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 10,
+			"height": 12,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-10x24",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 10,
+			"height": 24,
+			"frames": [
+				"\u001b[?2026h          \u001b[0m\u001b]8;;\u0007\r\n Welcome  \u001b[0m\u001b]8;;\u0007\r\n to the   \u001b[0m\u001b]8;;\u0007\r\n test     \u001b[0m\u001b]8;;\u0007\r\n          \u001b[0m\u001b]8;;\u0007\r\n A second \u001b[0m\u001b]8;;\u0007\r\n paragrap \u001b[0m\u001b]8;;\u0007\r\n h that   \u001b[0m\u001b]8;;\u0007\r\n is long  \u001b[0m\u001b]8;;\u0007\r\n enough   \u001b[0m\u001b]8;;\u0007\r\n to wrap  \u001b[0m\u001b]8;;\u0007\r\n at       \u001b[0m\u001b]8;;\u0007\r\n narrow   \u001b[0m\u001b]8;;\u0007\r\n widths   \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this \u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-10x24",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 10,
+			"height": 24,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-20x6",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 20,
+			"height": 6,
+			"frames": [
+				"\u001b[?2026h                    \u001b[0m\u001b]8;;\u0007\r\n Welcome to the     \u001b[0m\u001b]8;;\u0007\r\n test               \u001b[0m\u001b]8;;\u0007\r\n                    \u001b[0m\u001b]8;;\u0007\r\n A second paragraph \u001b[0m\u001b]8;;\u0007\r\n that is long       \u001b[0m\u001b]8;;\u0007\r\n enough to wrap at  \u001b[0m\u001b]8;;\u0007\r\n narrow widths      \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-20x6",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 20,
+			"height": 6,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-20x12",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 20,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h                    \u001b[0m\u001b]8;;\u0007\r\n Welcome to the     \u001b[0m\u001b]8;;\u0007\r\n test               \u001b[0m\u001b]8;;\u0007\r\n                    \u001b[0m\u001b]8;;\u0007\r\n A second paragraph \u001b[0m\u001b]8;;\u0007\r\n that is long       \u001b[0m\u001b]8;;\u0007\r\n enough to wrap at  \u001b[0m\u001b]8;;\u0007\r\n narrow widths      \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-20x12",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 20,
+			"height": 12,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-20x24",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 20,
+			"height": 24,
+			"frames": [
+				"\u001b[?2026h                    \u001b[0m\u001b]8;;\u0007\r\n Welcome to the     \u001b[0m\u001b]8;;\u0007\r\n test               \u001b[0m\u001b]8;;\u0007\r\n                    \u001b[0m\u001b]8;;\u0007\r\n A second paragraph \u001b[0m\u001b]8;;\u0007\r\n that is long       \u001b[0m\u001b]8;;\u0007\r\n enough to wrap at  \u001b[0m\u001b]8;;\u0007\r\n narrow widths      \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-20x24",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 20,
+			"height": 24,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-40x6",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 40,
+			"height": 6,
+			"frames": [
+				"\u001b[?2026h                                        \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                    \u001b[0m\u001b]8;;\u0007\r\n                                        \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\r\n to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-40x6",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 40,
+			"height": 6,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-40x12",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h                                        \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                    \u001b[0m\u001b]8;;\u0007\r\n                                        \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\r\n to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-40x12",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-40x24",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 40,
+			"height": 24,
+			"frames": [
+				"\u001b[?2026h                                        \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                    \u001b[0m\u001b]8;;\u0007\r\n                                        \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\r\n to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-40x24",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 40,
+			"height": 24,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-80x6",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 80,
+			"height": 6,
+			"frames": [
+				"\u001b[?2026h                                                                                \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\r\n                                                                                \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-80x6",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 80,
+			"height": 6,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-80x12",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 80,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h                                                                                \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\r\n                                                                                \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-80x12",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 80,
+			"height": 12,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-simple-80x24",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 80,
+			"height": 24,
+			"frames": [
+				"\u001b[?2026h                                                                                \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                                                            \u001b[0m\u001b]8;;\u0007\r\n                                                                                \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough to wrap at narrow widths                \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too long for a narrow terminal                    \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-simple-80x24",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 80,
+			"height": 24,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-styled",
+			"renderer": "main",
+			"tree": "styled",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h                                        \u001b[0m\u001b]8;;\u0007\r\n \u001b[1;31mbold red heading\u001b[0m                       \u001b[0m\u001b]8;;\u0007\r\n                                        \u001b[0m\u001b]8;;\u0007\r\n plain \u001b[4munderlined\u001b[0m and \u001b]8;;https://example.test\u0007linked\u001b]8;;\u0007 text       \u001b[0m\u001b]8;;\u0007\r\n 日本語のテキスト and 😀 emoji          \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-styled",
+			"renderer": "alt",
+			"tree": "styled",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				""
+			]
+		},
+		{
+			"name": "main-differential",
+			"renderer": "main",
+			"tree": "changing",
+			"width": 30,
+			"height": 10,
+			"frames": [
+				"\u001b[?2026hfirst\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?25l",
+				"\u001b[?2026h\r\n\u001b[2Ksecond\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\r\n\u001b[2Kthird\u001b[0m\u001b]8;;\u0007\r\n\u001b[2Kfourth\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\u001b[3A\r\u001b[2Konly\u001b[0m\u001b]8;;\u0007\r\n\u001b[2K\r\n\u001b[2K\r\n\u001b[2K\u001b[3A\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\r\r\u001b[2K\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-differential",
+			"renderer": "alt",
+			"tree": "changing",
+			"width": 30,
+			"height": 10,
+			"frames": [
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
+			]
+		},
+		{
+			"name": "main-resize",
+			"renderer": "main",
+			"tree": "simple",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				"\u001b[?2026h                                        \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                    \u001b[0m\u001b]8;;\u0007\r\n                                        \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough \u001b[0m\u001b]8;;\u0007\r\n to wrap at narrow widths               \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too lo\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\u001b[2J\u001b[H\u001b[3J                    \u001b[0m\u001b]8;;\u0007\r\n Welcome to the     \u001b[0m\u001b]8;;\u0007\r\n test               \u001b[0m\u001b]8;;\u0007\r\n                    \u001b[0m\u001b]8;;\u0007\r\n A second paragraph \u001b[0m\u001b]8;;\u0007\r\n that is long       \u001b[0m\u001b]8;;\u0007\r\n enough to wrap at  \u001b[0m\u001b]8;;\u0007\r\n narrow widths      \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is de\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\u001b[2J\u001b[H\u001b[3J                                                            \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                                        \u001b[0m\u001b]8;;\u0007\r\n                                                            \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough to wrap at narrow   \u001b[0m\u001b]8;;\u0007\r\n widths                                                     \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too long for a narrow term\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?2026h\u001b[2J\u001b[H\u001b[3J                                                            \u001b[0m\u001b]8;;\u0007\r\n Welcome to the test                                        \u001b[0m\u001b]8;;\u0007\r\n                                                            \u001b[0m\u001b]8;;\u0007\r\n A second paragraph that is long enough to wrap at narrow   \u001b[0m\u001b]8;;\u0007\r\n widths                                                     \u001b[0m\u001b]8;;\u0007\r\n\u001b[0m\u001b]8;;\u0007\r\n this line is definitely much too long for a narrow term\u001b[0m...\u001b[0m \u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-resize",
+			"renderer": "alt",
+			"tree": "simple",
+			"width": 40,
+			"height": 12,
+			"frames": [
+				"",
+				"",
+				"",
+				""
+			]
+		},
+		{
+			"name": "main-input",
+			"renderer": "main",
+			"tree": "changing",
+			"width": 30,
+			"height": 10,
+			"frames": [
+				"\u001b[?2026hfirst\u001b[0m\u001b]8;;\u0007\u001b[?2026l\u001b[?25l",
+				"\u001b[?25l",
+				"\u001b[?25l"
+			]
+		},
+		{
+			"name": "alt-input",
+			"renderer": "alt",
+			"tree": "changing",
+			"width": 30,
+			"height": 10,
+			"frames": [
+				"",
+				"",
+				""
+			]
+		}
+	]
+}

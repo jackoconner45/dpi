@@ -10,9 +10,8 @@ import { writeFileSync } from "node:fs";
 
 const SUITES = {
 	width: () => import("./suites/width.mjs"),
-	wrap: () => import("./suites/wrap.mjs"),
-	truncate: () => import("./suites/truncate.mjs"),
-	slice: () => import("./suites/slice.mjs"),
+	transform: () => import("./suites/transform.mjs"),
+	fuzzy: () => import("./suites/fuzzy.mjs"),
 	keys: () => import("./suites/keys.mjs"),
 	colors: () => import("./suites/colors.mjs"),
 	markdown: () => import("./suites/markdown.mjs"),
