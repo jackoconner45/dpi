@@ -116,24 +116,22 @@ fn segments_in(text: &str, range: Range<usize>) -> Vec<WordSegment> {
         .collect()
 }
 
+/// A custom word segmenter supplied by the caller.
+pub type Segmenter<'a> = Box<dyn Fn(&str) -> Vec<WordSegment> + 'a>;
+
+/// A predicate marking segments that must move and delete as one unit.
+pub type AtomicPredicate<'a> = Box<dyn Fn(&str) -> bool + 'a>;
+
 /// Options for word navigation.
 ///
 /// The editor passes a custom segmenter so paste markers such as `[paste #1 +12 lines]` move and
 /// delete as one unit instead of being split at their spaces.
+#[derive(Default)]
 pub struct WordNavigationOptions<'a> {
     /// Custom segmenter returning word segments for the text.
-    pub segment: Option<Box<dyn Fn(&str) -> Vec<WordSegment> + 'a>>,
+    pub segment: Option<Segmenter<'a>>,
     /// Predicate marking segments that must be treated as single units.
-    pub is_atomic_segment: Option<Box<dyn Fn(&str) -> bool + 'a>>,
-}
-
-impl Default for WordNavigationOptions<'_> {
-    fn default() -> Self {
-        Self {
-            segment: None,
-            is_atomic_segment: None,
-        }
-    }
+    pub is_atomic_segment: Option<AtomicPredicate<'a>>,
 }
 
 /// Whether every character in a segment is whitespace, using ECMAScript's `\s` set.
@@ -189,8 +187,7 @@ pub fn find_word_backward(text: &str, cursor: usize, options: &WordNavigationOpt
         let segment = &last.text;
         let last_punctuation = segment
             .char_indices()
-            .filter(|(_, ch)| is_punctuation_char(*ch))
-            .last();
+            .rfind(|(_, ch)| is_punctuation_char(*ch));
         match last_punctuation {
             Some((index, ch)) => new_cursor -= segment.len() - (index + ch.len_utf8()),
             None => new_cursor -= segment.len(),

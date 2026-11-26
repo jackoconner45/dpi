@@ -153,15 +153,6 @@ impl LayoutContext<'_> {
     }
 }
 
-/// Translate a box and all its descendants vertically.
-fn translate_box(box_: &mut LayoutBox, delta_y: isize) {
-    box_.rect.y += delta_y;
-    box_.clip.y += delta_y;
-    for child in &mut box_.children {
-        translate_box(child, delta_y);
-    }
-}
-
 /// Recompute clips for a subtree after a move.
 fn update_clips(box_: &mut LayoutBox, parent_clip: LayoutRect) {
     box_.clip = parent_clip.intersect(&box_.rect);
@@ -436,10 +427,7 @@ fn strip_osc133(line: &str) -> String {
         return line.to_string();
     }
     let mut rest = line;
-    loop {
-        let Some(tail) = rest.strip_prefix("\x1b]133;") else {
-            break;
-        };
+    while let Some(tail) = rest.strip_prefix("\x1b]133;") {
         let mut chars = tail.chars();
         match chars.next() {
             Some('A') | Some('B') | Some('C') => {}

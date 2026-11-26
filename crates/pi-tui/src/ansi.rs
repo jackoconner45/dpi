@@ -143,12 +143,10 @@ impl Osc8Terminator {
 /// `parseOsc8Hyperlink`, whose close form must clear the active link.
 pub fn parse_osc8_hyperlink(code: &str) -> Option<Option<ActiveHyperlink>> {
     let body = code.strip_prefix("\x1b]8;")?;
-    let (body, terminator) = if let Some(rest) = body.strip_suffix('\x07') {
-        (rest, Osc8Terminator::Bel)
-    } else if let Some(rest) = body.strip_suffix("\x1b\\") {
-        (rest, Osc8Terminator::St)
-    } else {
-        return None;
+    let (body, terminator) = match (body.strip_suffix('\x07'), body.strip_suffix("\x1b\\")) {
+        (Some(rest), _) => (rest, Osc8Terminator::Bel),
+        (None, Some(rest)) => (rest, Osc8Terminator::St),
+        (None, None) => return None,
     };
     let (params, url) = body.split_once(';')?;
     if url.is_empty() {

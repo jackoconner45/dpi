@@ -8,6 +8,12 @@ use std::io::Write as _;
 
 use crate::program_status::{ProgramStatus, format_program_status};
 
+/// A callback receiving raw input data.
+pub type InputCallback = Box<dyn FnMut(&str)>;
+
+/// A callback with no arguments, used for resize notifications.
+pub type ResizeCallback = Box<dyn FnMut()>;
+
 /// A terminal the renderers can write to.
 ///
 /// The original defines this as an interface implemented by `ProcessTerminal` and, in tests, by a
@@ -15,7 +21,7 @@ use crate::program_status::{ProgramStatus, format_program_status};
 /// and a real one behind a feature so the library stays usable in headless programs.
 pub trait Terminal {
     /// Start the terminal, registering the input and resize handlers.
-    fn start(&mut self, on_input: Box<dyn FnMut(&str)>, on_resize: Box<dyn FnMut()>);
+    fn start(&mut self, on_input: InputCallback, on_resize: ResizeCallback);
 
     /// Stop the terminal and restore its previous modes.
     fn stop(&mut self);
@@ -93,8 +99,8 @@ pub struct VirtualTerminal {
     rows: usize,
     kitty_protocol_active: bool,
     output: String,
-    input_handler: Option<Box<dyn FnMut(&str)>>,
-    resize_handler: Option<Box<dyn FnMut()>>,
+    input_handler: Option<InputCallback>,
+    resize_handler: Option<ResizeCallback>,
     started: bool,
     program_status: Option<ProgramStatus>,
     title: String,
@@ -161,7 +167,7 @@ impl VirtualTerminal {
 }
 
 impl Terminal for VirtualTerminal {
-    fn start(&mut self, on_input: Box<dyn FnMut(&str)>, on_resize: Box<dyn FnMut()>) {
+    fn start(&mut self, on_input: InputCallback, on_resize: ResizeCallback) {
         self.input_handler = Some(on_input);
         self.resize_handler = Some(on_resize);
         self.started = true;
@@ -325,7 +331,7 @@ impl Default for ProcessTerminal {
 }
 
 impl Terminal for ProcessTerminal {
-    fn start(&mut self, _on_input: Box<dyn FnMut(&str)>, _on_resize: Box<dyn FnMut()>) {
+    fn start(&mut self, _on_input: InputCallback, _on_resize: ResizeCallback) {
         self.refresh_size();
         self.started = true;
         #[cfg(unix)]

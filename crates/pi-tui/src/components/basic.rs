@@ -12,6 +12,12 @@ use std::any::Any;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+/// A styling callback, e.g. a background painter: takes a line and returns it with escapes.
+///
+/// The original types these as plain function values. A shared, callable value needs `Rc<dyn Fn>`
+/// here, so the alias keeps signatures readable and lets callers name the type.
+pub type Styler = Rc<dyn Fn(&str) -> String>;
+
 /// Renders a fixed number of empty lines.
 pub struct Spacer {
     lines: usize,
@@ -109,7 +115,7 @@ pub struct Text {
     text: String,
     padding_x: usize,
     padding_y: usize,
-    custom_bg: Option<Rc<dyn Fn(&str) -> String>>,
+    custom_bg: Option<Styler>,
     cache: RefCell<Option<CachedText>>,
 }
 
@@ -125,7 +131,7 @@ impl Text {
         text: impl Into<String>,
         padding_x: usize,
         padding_y: usize,
-        custom_bg: Option<Rc<dyn Fn(&str) -> String>>,
+        custom_bg: Option<Styler>,
     ) -> Self {
         Self {
             text: text.into(),
@@ -155,7 +161,7 @@ impl Text {
     }
 
     /// Set the background painter.
-    pub fn set_custom_bg(&mut self, custom_bg: Option<Rc<dyn Fn(&str) -> String>>) {
+    pub fn set_custom_bg(&mut self, custom_bg: Option<Styler>) {
         self.custom_bg = custom_bg;
         *self.cache.borrow_mut() = None;
     }
@@ -252,7 +258,7 @@ pub struct Box {
     children: Vec<SharedComponent>,
     padding_x: usize,
     padding_y: usize,
-    bg: Option<Rc<dyn Fn(&str) -> String>>,
+    bg: Option<Styler>,
     cache: RefCell<Option<BoxCache>>,
 }
 
@@ -263,7 +269,7 @@ struct BoxCache {
 
 impl Box {
     /// An empty box with the given padding and optional background painter.
-    pub fn new(padding_x: usize, padding_y: usize, bg: Option<Rc<dyn Fn(&str) -> String>>) -> Self {
+    pub fn new(padding_x: usize, padding_y: usize, bg: Option<Styler>) -> Self {
         Self {
             children: Vec::new(),
             padding_x,
@@ -299,7 +305,7 @@ impl Box {
 
     /// Set the background painter. The cache is kept, since a background change is detected by
     /// comparing the sample line rather than invalidating.
-    pub fn set_bg(&mut self, bg: Option<Rc<dyn Fn(&str) -> String>>) {
+    pub fn set_bg(&mut self, bg: Option<Styler>) {
         self.bg = bg;
     }
 
@@ -362,35 +368,29 @@ impl Component for Box {
     }
 
     fn handle_mouse(&mut self, event: MouseEvent) -> MouseResult {
-        let content_height: usize = self
-            .children
-            .iter()
-            .map(|child| {
-                child
-                    .borrow()
-                    .render(event.width.saturating_sub(self.padding_x * 2).max(1))
-                    .len()
-            })
-            .sum();
-        let inner = MouseEvent {
-            x: event.x - self.padding_x as isize,
-            y: event.y - self.padding_y as isize,
-            width: event.width.saturating_sub(self.padding_x * 2).max(1),
-            ..event
-        };
-        if inner.y < 0 || inner.y >= content_height as isize {
+        let content_width = event.width.saturating_sub(self.padding_x * 2).max(1);
+        let content_y = event.y - self.padding_y as isize;
+        let content_x = event.x - self.padding_x as isize;
+        // Clicks in the padding, or to the right of the content, belong to the box itself.
+        if content_y < 0 || content_x < 0 || content_x >= content_width as isize {
             return MouseResult::ignored();
         }
+
+        // Dispatch to whichever child covers this row, translating the row into its space.
+        let mut child_y = 0isize;
         for child in &self.children {
-            let height = child.borrow().render(inner.width).len();
-            if inner.y < height as isize {
-                return child.borrow_mut().handle_mouse(inner);
+            let height = child.borrow().render(content_width).len() as isize;
+            if content_y >= child_y && content_y < child_y + height {
+                let local = MouseEvent {
+                    x: content_x,
+                    y: content_y - child_y,
+                    width: content_width,
+                    height: height as usize,
+                    ..event
+                };
+                return child.borrow_mut().handle_mouse(local);
             }
-            let shifted = MouseEvent {
-                y: inner.y - height as isize,
-                ..inner
-            };
-            return child.borrow_mut().handle_mouse(shifted);
+            child_y += height;
         }
         MouseResult::ignored()
     }
