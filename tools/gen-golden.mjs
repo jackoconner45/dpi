@@ -12,8 +12,10 @@ const SUITES = {
 	width: () => import("./suites/width.mjs"),
 	transform: () => import("./suites/transform.mjs"),
 	fuzzy: () => import("./suites/fuzzy.mjs"),
+	latex: () => import("./suites/latex.mjs"),
 	keys: () => import("./suites/keys.mjs"),
 	colors: () => import("./suites/colors.mjs"),
+	editor: () => import("./suites/editor.mjs"),
 	markdown: () => import("./suites/markdown.mjs"),
 	render: () => import("./suites/render.mjs"),
 };

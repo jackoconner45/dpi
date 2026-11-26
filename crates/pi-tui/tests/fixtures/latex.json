@@ -1,0 +1,662 @@
+{
+	"inline": [
+		{
+			"source": "\\alpha",
+			"result": "α"
+		},
+		{
+			"source": "\\beta + \\gamma",
+			"result": "β + γ"
+		},
+		{
+			"source": "\\hbar",
+			"result": "ℏ"
+		},
+		{
+			"source": "\\nabla \\cdot \\vec{F}",
+			"result": "∇ · F⃗"
+		},
+		{
+			"source": "\\forall x \\in \\mathbb{R}",
+			"result": "∀ x ∈ ℝ"
+		},
+		{
+			"source": "\\emptyset \\subseteq \\mathbb{N}",
+			"result": "∅ ⊆ ℕ"
+		},
+		{
+			"source": "\\infty",
+			"result": "∞"
+		},
+		{
+			"source": "\\partial",
+			"result": "∂"
+		},
+		{
+			"source": "\\sum_{i=1}^{n} i",
+			"result": "∑ᵢ₌₁ⁿ i"
+		},
+		{
+			"source": "\\prod_{k=0}^{\\infty} a_k",
+			"result": "∏ₖ₌₀^∞ aₖ"
+		},
+		{
+			"source": "\\int_0^1 x^2 dx",
+			"result": "∫₀¹ x² dx"
+		},
+		{
+			"source": "\\iint",
+			"result": "∬"
+		},
+		{
+			"source": "\\oint_C",
+			"result": "∮_C"
+		},
+		{
+			"source": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+			"result": "lim[x→0] (sin x)/x"
+		},
+		{
+			"source": "\\max_{x} f(x)",
+			"result": "max[x] f(x)"
+		},
+		{
+			"source": "\\log_2 n",
+			"result": "log₂ n"
+		},
+		{
+			"source": "\\sin^2 \\theta + \\cos^2 \\theta = 1",
+			"result": "sin² θ + cos² θ = 1"
+		},
+		{
+			"source": "\\frac{a}{b}",
+			"result": "a/b"
+		},
+		{
+			"source": "\\frac{a+b}{c+d}",
+			"result": "(a+b)/(c+d)"
+		},
+		{
+			"source": "\\frac{1}{2}",
+			"result": "1/2"
+		},
+		{
+			"source": "\\dfrac{x}{y}",
+			"result": "x/y"
+		},
+		{
+			"source": "\\sqrt{2}",
+			"result": "√2"
+		},
+		{
+			"source": "\\sqrt{x^2 + y^2}",
+			"result": "√(x² + y²)"
+		},
+		{
+			"source": "\\sqrt[3]{8}",
+			"result": "∛8"
+		},
+		{
+			"source": "x^2",
+			"result": "x²"
+		},
+		{
+			"source": "x_i",
+			"result": "xᵢ"
+		},
+		{
+			"source": "x_i^2",
+			"result": "xᵢ²"
+		},
+		{
+			"source": "a_{ij}",
+			"result": "aᵢⱼ"
+		},
+		{
+			"source": "e^{i\\pi}",
+			"result": "e^(iπ)"
+		},
+		{
+			"source": "2^{10}",
+			"result": "2¹⁰"
+		},
+		{
+			"source": "x^{abc}",
+			"result": "xᵃᵇᶜ"
+		},
+		{
+			"source": "x_{abc}",
+			"result": "x_abc"
+		},
+		{
+			"source": "a = b",
+			"result": "a = b"
+		},
+		{
+			"source": "a \\leq b",
+			"result": "a ≤ b"
+		},
+		{
+			"source": "a \\neq b",
+			"result": "a ≠ b"
+		},
+		{
+			"source": "a \\approx b",
+			"result": "a ≈ b"
+		},
+		{
+			"source": "a \\not= b",
+			"result": "a ≠ b"
+		},
+		{
+			"source": "a \\not\\in B",
+			"result": "a ∉ B"
+		},
+		{
+			"source": "a \\quad b",
+			"result": "a b"
+		},
+		{
+			"source": "a \\, b",
+			"result": "a b"
+		},
+		{
+			"source": "a\\!b",
+			"result": "ab"
+		},
+		{
+			"source": "\\mathrm{d}x",
+			"result": "dx"
+		},
+		{
+			"source": "\\mathbf{v}",
+			"result": "v"
+		},
+		{
+			"source": "\\mathbb{R}^n",
+			"result": "ℝⁿ"
+		},
+		{
+			"source": "\\mathcal{L}",
+			"result": "L"
+		},
+		{
+			"source": "\\text{hello}",
+			"result": "hello"
+		},
+		{
+			"source": "\\operatorname{argmax}",
+			"result": "argmax"
+		},
+		{
+			"source": "\\left( \\frac{a}{b} \\right)",
+			"result": "( a/b )"
+		},
+		{
+			"source": "\\left[ x \\right]",
+			"result": "[ x ]"
+		},
+		{
+			"source": "\\left\\{ x \\right\\}",
+			"result": "{ x }"
+		},
+		{
+			"source": "\\hat{x}",
+			"result": "x̂"
+		},
+		{
+			"source": "\\bar{y}",
+			"result": "y̅"
+		},
+		{
+			"source": "\\vec{v}",
+			"result": "v⃗"
+		},
+		{
+			"source": "\\dot{x}",
+			"result": "ẋ"
+		},
+		{
+			"source": "\\ddot{x}",
+			"result": "ẍ"
+		},
+		{
+			"source": "\\tilde{n}",
+			"result": "ñ"
+		},
+		{
+			"source": "\\overline{AB}",
+			"result": "overline(AB)"
+		},
+		{
+			"source": "a \\atop b",
+			"result": null
+		},
+		{
+			"source": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}",
+			"result": "a │ b\nc │ d"
+		},
+		{
+			"source": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+			"result": "⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠"
+		},
+		{
+			"source": "\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}",
+			"result": "⎡ 1 ⎤\n⎣ 2 ⎦"
+		},
+		{
+			"source": "\\begin{cases} 1 & x > 0 \\\\ 0 & x \\leq 0 \\end{cases}",
+			"result": "⎧ 1 if x > 0\n⎨\n⎩ 0 if x ≤ 0"
+		},
+		{
+			"source": "\\begin{aligned} a &= b \\\\ c &= d \\end{aligned}",
+			"result": "a = b\nc = d"
+		},
+		{
+			"source": "\\frac{\\sqrt{a+b}}{2}",
+			"result": "(√(a+b))/2"
+		},
+		{
+			"source": "\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}",
+			"result": "∑ₙ₌₁^∞ 1/(n²) = π²/6"
+		},
+		{
+			"source": "\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}",
+			"result": "∫_(-∞)^∞ e^(-x²) dx = √π"
+		},
+		{
+			"source": "f(x) = \\begin{cases} x^2 & x \\geq 0 \\\\ -x^2 & x < 0 \\end{cases}",
+			"result": "       ⎧ x²  if x ≥ 0\nf(x) = ⎨\n       ⎩ -x² if x < 0"
+		},
+		{
+			"source": "",
+			"result": ""
+		},
+		{
+			"source": "x",
+			"result": "x"
+		},
+		{
+			"source": "\\",
+			"result": null
+		},
+		{
+			"source": "{}",
+			"result": ""
+		},
+		{
+			"source": "\\frac{}{}",
+			"result": "()/()"
+		},
+		{
+			"source": "\\unknowncommand",
+			"result": null
+		},
+		{
+			"source": "\\alpha\\beta\\gamma",
+			"result": "αβγ"
+		},
+		{
+			"source": "$x$",
+			"result": "$x$"
+		},
+		{
+			"source": "a\\\\b",
+			"result": "a\nb"
+		},
+		{
+			"source": "\\left(\\right)",
+			"result": "()"
+		},
+		{
+			"source": "\\begin{matrix}\\end{matrix}",
+			"result": ""
+		},
+		{
+			"source": "\\text{a & b}",
+			"result": "a b"
+		},
+		{
+			"source": "a_b_c",
+			"result": "a_b_c"
+		},
+		{
+			"source": "x^{y^{z}}",
+			"result": "x^(yᶻ)"
+		},
+		{
+			"source": "\\frac{\\frac{a}{b}}{c}",
+			"result": "(a/b)/c"
+		}
+	],
+	"display": [
+		{
+			"source": "\\alpha",
+			"result": "α"
+		},
+		{
+			"source": "\\beta + \\gamma",
+			"result": "β + γ"
+		},
+		{
+			"source": "\\hbar",
+			"result": "ℏ"
+		},
+		{
+			"source": "\\nabla \\cdot \\vec{F}",
+			"result": "∇ · F⃗"
+		},
+		{
+			"source": "\\forall x \\in \\mathbb{R}",
+			"result": "∀ x ∈ ℝ"
+		},
+		{
+			"source": "\\emptyset \\subseteq \\mathbb{N}",
+			"result": "∅ ⊆ ℕ"
+		},
+		{
+			"source": "\\infty",
+			"result": "∞"
+		},
+		{
+			"source": "\\partial",
+			"result": "∂"
+		},
+		{
+			"source": "\\sum_{i=1}^{n} i",
+			"result": "∑ᵢ₌₁ⁿ i"
+		},
+		{
+			"source": "\\prod_{k=0}^{\\infty} a_k",
+			"result": "∏ₖ₌₀^∞ aₖ"
+		},
+		{
+			"source": "\\int_0^1 x^2 dx",
+			"result": "∫₀¹ x² dx"
+		},
+		{
+			"source": "\\iint",
+			"result": "∬"
+		},
+		{
+			"source": "\\oint_C",
+			"result": "∮_C"
+		},
+		{
+			"source": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+			"result": "lim[x→0] (sin x)/x"
+		},
+		{
+			"source": "\\max_{x} f(x)",
+			"result": "max[x] f(x)"
+		},
+		{
+			"source": "\\log_2 n",
+			"result": "log₂ n"
+		},
+		{
+			"source": "\\sin^2 \\theta + \\cos^2 \\theta = 1",
+			"result": "sin² θ + cos² θ = 1"
+		},
+		{
+			"source": "\\frac{a}{b}",
+			"result": "a/b"
+		},
+		{
+			"source": "\\frac{a+b}{c+d}",
+			"result": "(a+b)/(c+d)"
+		},
+		{
+			"source": "\\frac{1}{2}",
+			"result": "1/2"
+		},
+		{
+			"source": "\\dfrac{x}{y}",
+			"result": "x/y"
+		},
+		{
+			"source": "\\sqrt{2}",
+			"result": "√2"
+		},
+		{
+			"source": "\\sqrt{x^2 + y^2}",
+			"result": "√(x² + y²)"
+		},
+		{
+			"source": "\\sqrt[3]{8}",
+			"result": "∛8"
+		},
+		{
+			"source": "x^2",
+			"result": "x²"
+		},
+		{
+			"source": "x_i",
+			"result": "xᵢ"
+		},
+		{
+			"source": "x_i^2",
+			"result": "xᵢ²"
+		},
+		{
+			"source": "a_{ij}",
+			"result": "aᵢⱼ"
+		},
+		{
+			"source": "e^{i\\pi}",
+			"result": "e^(iπ)"
+		},
+		{
+			"source": "2^{10}",
+			"result": "2¹⁰"
+		},
+		{
+			"source": "x^{abc}",
+			"result": "xᵃᵇᶜ"
+		},
+		{
+			"source": "x_{abc}",
+			"result": "x_abc"
+		},
+		{
+			"source": "a = b",
+			"result": "a = b"
+		},
+		{
+			"source": "a \\leq b",
+			"result": "a ≤ b"
+		},
+		{
+			"source": "a \\neq b",
+			"result": "a ≠ b"
+		},
+		{
+			"source": "a \\approx b",
+			"result": "a ≈ b"
+		},
+		{
+			"source": "a \\not= b",
+			"result": "a ≠ b"
+		},
+		{
+			"source": "a \\not\\in B",
+			"result": "a ∉ B"
+		},
+		{
+			"source": "a \\quad b",
+			"result": "a b"
+		},
+		{
+			"source": "a \\, b",
+			"result": "a b"
+		},
+		{
+			"source": "a\\!b",
+			"result": "ab"
+		},
+		{
+			"source": "\\mathrm{d}x",
+			"result": "dx"
+		},
+		{
+			"source": "\\mathbf{v}",
+			"result": "v"
+		},
+		{
+			"source": "\\mathbb{R}^n",
+			"result": "ℝⁿ"
+		},
+		{
+			"source": "\\mathcal{L}",
+			"result": "L"
+		},
+		{
+			"source": "\\text{hello}",
+			"result": "hello"
+		},
+		{
+			"source": "\\operatorname{argmax}",
+			"result": "argmax"
+		},
+		{
+			"source": "\\left( \\frac{a}{b} \\right)",
+			"result": "( a/b )"
+		},
+		{
+			"source": "\\left[ x \\right]",
+			"result": "[ x ]"
+		},
+		{
+			"source": "\\left\\{ x \\right\\}",
+			"result": "{ x }"
+		},
+		{
+			"source": "\\hat{x}",
+			"result": "x̂"
+		},
+		{
+			"source": "\\bar{y}",
+			"result": "y̅"
+		},
+		{
+			"source": "\\vec{v}",
+			"result": "v⃗"
+		},
+		{
+			"source": "\\dot{x}",
+			"result": "ẋ"
+		},
+		{
+			"source": "\\ddot{x}",
+			"result": "ẍ"
+		},
+		{
+			"source": "\\tilde{n}",
+			"result": "ñ"
+		},
+		{
+			"source": "\\overline{AB}",
+			"result": "overline(AB)"
+		},
+		{
+			"source": "a \\atop b",
+			"result": null
+		},
+		{
+			"source": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}",
+			"result": "a │ b\nc │ d"
+		},
+		{
+			"source": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+			"result": "⎛ 1 │ 2 ⎞\n⎝ 3 │ 4 ⎠"
+		},
+		{
+			"source": "\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}",
+			"result": "⎡ 1 ⎤\n⎣ 2 ⎦"
+		},
+		{
+			"source": "\\begin{cases} 1 & x > 0 \\\\ 0 & x \\leq 0 \\end{cases}",
+			"result": "⎧ 1 if x > 0\n⎨\n⎩ 0 if x ≤ 0"
+		},
+		{
+			"source": "\\begin{aligned} a &= b \\\\ c &= d \\end{aligned}",
+			"result": "a = b\nc = d"
+		},
+		{
+			"source": "\\frac{\\sqrt{a+b}}{2}",
+			"result": "(√(a+b))/2"
+		},
+		{
+			"source": "\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}",
+			"result": "∑ₙ₌₁^∞ 1/(n²) = π²/6"
+		},
+		{
+			"source": "\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}",
+			"result": "∫_(-∞)^∞ e^(-x²) dx = √π"
+		},
+		{
+			"source": "f(x) = \\begin{cases} x^2 & x \\geq 0 \\\\ -x^2 & x < 0 \\end{cases}",
+			"result": "       ⎧ x²  if x ≥ 0\nf(x) = ⎨\n       ⎩ -x² if x < 0"
+		},
+		{
+			"source": "",
+			"result": ""
+		},
+		{
+			"source": "x",
+			"result": "x"
+		},
+		{
+			"source": "\\",
+			"result": null
+		},
+		{
+			"source": "{}",
+			"result": ""
+		},
+		{
+			"source": "\\frac{}{}",
+			"result": "()/()"
+		},
+		{
+			"source": "\\unknowncommand",
+			"result": null
+		},
+		{
+			"source": "\\alpha\\beta\\gamma",
+			"result": "αβγ"
+		},
+		{
+			"source": "$x$",
+			"result": "$x$"
+		},
+		{
+			"source": "a\\\\b",
+			"result": "a\nb"
+		},
+		{
+			"source": "\\left(\\right)",
+			"result": "()"
+		},
+		{
+			"source": "\\begin{matrix}\\end{matrix}",
+			"result": ""
+		},
+		{
+			"source": "\\text{a & b}",
+			"result": "a b"
+		},
+		{
+			"source": "a_b_c",
+			"result": "a_b_c"
+		},
+		{
+			"source": "x^{y^{z}}",
+			"result": "x^(yᶻ)"
+		},
+		{
+			"source": "\\frac{\\frac{a}{b}}{c}",
+			"result": "(a/b)/c"
+		}
+	]
+}
