@@ -3,6 +3,29 @@
 `~/rust-pi` is a from-scratch Rust port of `~/pi/packages/tui` (`@earendil-works/pi-tui`, 20.4k LOC
 of TypeScript). The requirement is not "similar": the port must render byte-identical output.
 
+## Dependency surface
+
+The port is a custom library, not a wrapper. The whole workspace has two runtime dependencies,
+both pure-data Unicode tables:
+
+```
+pi-tui
+├── pi-tui-marked            (this workspace; zero dependencies)
+├── unicode-segmentation     grapheme and word boundaries (UAX #29)
+└── unicode-width            East Asian width
+```
+
+`pi-tui-marked` — the `marked` 18 and `marked-cjk-friendly` port — depends on nothing at all: every
+scanner whose JavaScript regex used a lookaround or a backreference is hand-written, and its
+character tables are generated from the engine the original runs on. Nothing shells out to Node,
+and no `.ts` file is loaded at runtime; `tools/` is only used to produce oracles, never by the
+library.
+
+`unicode-segmentation` and `unicode-width` provide the two Unicode algorithms that would be
+thousands of lines of table to hand-maintain; the tables the original's behaviour actually depends
+on (zero-width classification, RGI emoji, CJK scripts) are generated from V8's own ICU instead, so
+classification cannot drift with a crate's Unicode version.
+
 ## Why byte-identical is verifiable
 
 The original is a differential renderer. It keeps the previous frame and repaints only changed
