@@ -139,4 +139,23 @@ out.push(emitSet("SIZE_COMMANDS", "Commands that only change size.", set("SIZE_C
 out.push("");
 out.push(emitSet("PLAIN_WRAPPERS", "Commands whose argument is rendered as plain text.", set("PLAIN_WRAPPERS")));
 
-console.log(out.join("\n"));
+// Emit through rustfmt so regenerating is a no-op against the committed file: the checked-in
+// tables are formatted, and comparing a fresh generation byte for byte is how drift is detected.
+const { execFileSync } = await import("node:child_process");
+const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
+const { join } = await import("node:path");
+const { tmpdir } = await import("node:os");
+const dir = mkdtempSync(join(tmpdir(), "latex-tables-"));
+const file = join(dir, "tables.rs");
+writeFileSync(file, out.join("\n"));
+try {
+	// rustfmt prefixes a path header when given a file, so feed the source on stdin.
+	process.stdout.write(
+		execFileSync("rustfmt", ["--edition", "2024", "--emit", "stdout"], {
+			input: out.join("\n"),
+			encoding: "utf8",
+		}),
+	);
+} finally {
+	rmSync(dir, { recursive: true, force: true });
+}

@@ -148,6 +148,14 @@ for (const value of singleEmoji) {
 }
 out.push("];");
 
-console.log(out.join("\n"));
+// Emit through rustfmt so a fresh generation can be compared byte for byte with the checked-in
+// file; that comparison is how table drift is detected.
+const { execFileSync } = await import("node:child_process");
+process.stdout.write(
+	execFileSync("rustfmt", ["--edition", "2024", "--emit", "stdout"], {
+		input: out.join("\n"),
+		encoding: "utf8",
+	}),
+);
 console.error(`zero-width ranges: ${tables.ZERO_WIDTH.length}`);
 console.error(`emoji: ${emoji.length} total, ${singleEmoji.length} single, ${multiEmoji.length} multi`);
