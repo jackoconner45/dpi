@@ -67,6 +67,8 @@ pub mod js;
 pub mod mistral;
 /// The model helpers a request path reads: cost, thinking levels, base options.
 pub mod models;
+/// The OpenAI chat-completions adapter.
+pub mod openai_completions;
 /// The pi-messages gateway adapter.
 pub mod pi_messages;
 /// The OpenAI/Anthropic SDK retry policy, interruptible.

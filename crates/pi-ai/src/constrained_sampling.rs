@@ -24,6 +24,8 @@
 // assembly of that string lives in [`pi_ai_core::streaming_json`]'s callers and is not needed by the
 // providers in this crate yet.
 
+use std::collections::HashMap;
+
 use pi_ai_core::json::{JsonObject, JsonValue};
 use pi_ai_core::tool::{ConstrainedSampling, ConstrainedSamplingConfig, SchemaStrictness, Tool};
 
@@ -320,6 +322,246 @@ fn is_structured_schema(schema: &JsonValue) -> bool {
         || types.contains(&"array")
         || object.contains_key("properties")
         || object.contains_key("items")
+}
+
+/// `GrammarConstrainedSampling`: the resolved grammar a tool asks the provider to enforce.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GrammarConstrainedSampling {
+    /// `"lark"` or `"regex"`.
+    pub format: GrammarFormatName,
+    /// The grammar text.
+    pub definition: String,
+    /// The one property the decoded input lands in.
+    pub input_property: String,
+}
+
+/// The `format` a grammar tool is declared with.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GrammarFormatName {
+    /// `"lark"`.
+    Lark,
+    /// `"regex"`.
+    Regex,
+}
+
+impl GrammarFormatName {
+    /// The wire name.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Lark => "lark",
+            Self::Regex => "regex",
+        }
+    }
+}
+
+/// `resolveGrammarConstrainedSampling`: the grammar to send, or `None` when the tool is not one.
+///
+/// A grammar tool with no usable variant is a request the caller must fix, so it is an error rather
+/// than a silent non-grammar tool.
+pub fn resolve_grammar_constrained_sampling(
+    tool: &Tool,
+    supports_open_ai_grammar_tools: bool,
+) -> Result<Option<GrammarConstrainedSampling>, String> {
+    let Some(ConstrainedSampling::Config(ConstrainedSamplingConfig::Grammar { variants, .. })) =
+        &tool.constrained_sampling
+    else {
+        return Ok(None);
+    };
+    if !supports_open_ai_grammar_tools {
+        return Ok(None);
+    }
+    let lark = variants
+        .openai_lark
+        .as_deref()
+        .filter(|text| !crate::js::trim(text).is_empty());
+    let regex = variants
+        .openai_regex
+        .as_deref()
+        .filter(|text| !crate::js::trim(text).is_empty());
+    if lark.is_none() && regex.is_none() {
+        return Err(format!(
+            "Tool \"{}\" cannot use grammar constrained sampling: no supported grammar variant was provided.",
+            tool.name
+        ));
+    }
+    let has_lark = lark.is_some();
+    let input_property = infer_grammar_input_property(tool).map_err(|reason| {
+        format!(
+            "Tool \"{}\" cannot use grammar constrained sampling: {reason}.",
+            tool.name
+        )
+    })?;
+    Ok(Some(GrammarConstrainedSampling {
+        format: if has_lark {
+            GrammarFormatName::Lark
+        } else {
+            GrammarFormatName::Regex
+        },
+        definition: if has_lark {
+            lark.expect("checked").to_string()
+        } else {
+            regex.expect("checked").to_string()
+        },
+        input_property,
+    }))
+}
+
+/// `inferGrammarInputProperty`: the one required string property a grammar tool's schema names.
+fn infer_grammar_input_property(tool: &Tool) -> Result<String, String> {
+    if tool.parameters.get("type").and_then(JsonValue::as_str) != Some("object") {
+        return Err("grammar constrained sampling requires an object parameter schema".to_string());
+    }
+    let required: Vec<&str> = match tool.parameters.get("required") {
+        Some(JsonValue::Array(names)) => names.iter().filter_map(JsonValue::as_str).collect(),
+        _ => Vec::new(),
+    };
+    if required.len() != 1 {
+        return Err(
+            "grammar constrained sampling requires exactly one required string property"
+                .to_string(),
+        );
+    }
+    let property = required[0];
+    let Some(JsonValue::Object(properties)) = tool.parameters.get("properties") else {
+        return Err(format!(
+            "grammar constrained sampling requires a properties entry for {property}"
+        ));
+    };
+    match properties.get(property) {
+        None => Err(format!(
+            "grammar constrained sampling requires a properties entry for {property}"
+        )),
+        Some(JsonValue::Object(schema))
+            if schema.get("type").and_then(JsonValue::as_str) == Some("string") =>
+        {
+            Ok(property.to_string())
+        }
+        Some(_) => Err(format!(
+            "grammar constrained sampling property {property} must have type string"
+        )),
+    }
+}
+
+/// `createGrammarToolInputProperties`: the tool name to input property a grammar tool decodes into.
+///
+/// A failing grammar tool has no entry: the original's map is built once, before the request, and its
+/// throw happens there. The port reports the same failure as a request error instead (see
+/// [`resolve_grammar_constrained_sampling`]), so this collects only what resolves.
+#[must_use]
+pub fn create_grammar_tool_input_properties(
+    tools: &[Tool],
+    supports_open_ai_grammar_tools: bool,
+) -> HashMap<String, String> {
+    let mut properties = HashMap::new();
+    for tool in tools {
+        if let Ok(Some(grammar)) =
+            resolve_grammar_constrained_sampling(tool, supports_open_ai_grammar_tools)
+        {
+            properties.insert(tool.name.clone(), grammar.input_property);
+        }
+    }
+    properties
+}
+
+/// `getGrammarToolInput`: the string argument a grammar tool call carries.
+pub fn get_grammar_tool_input(
+    tool_name: &str,
+    arguments: &JsonObject,
+    input_property: &str,
+) -> Result<String, String> {
+    match arguments.get(input_property) {
+        Some(JsonValue::String(value)) => Ok(value.clone()),
+        _ => Err(format!(
+            "Grammar tool call \"{tool_name}\" requires argument \"{input_property}\" to be a string."
+        )),
+    }
+}
+
+/// `GrammarToolInputJsonBuffer`: the streamed grammar input, and whether its JSON has opened and closed.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct GrammarToolInputJsonBuffer {
+    /// The input text so far.
+    pub input: String,
+    /// Whether the leading `{"<property>":"` was written.
+    pub started: bool,
+    /// Whether the closing `"}` was written.
+    pub closed: bool,
+}
+
+impl GrammarToolInputJsonBuffer {
+    /// A fresh, unstarted buffer.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// `grammarToolInputJsonStart`: the opening text, once.
+    fn start(&mut self, input_property: &str) -> String {
+        if self.started {
+            return String::new();
+        }
+        self.started = true;
+        // `{` + `JSON.stringify(property)` + `:"`, which is what the original concatenates.
+        format!("{{{}:\"", JsonValue::from(input_property).to_json_text())
+    }
+}
+
+/// `appendGrammarToolInputJsonDelta`: the JSON text an input delta contributes.
+///
+/// The delta is JSON-escaped without its own surrounding quotes, so the assembled text is one valid
+/// JSON string. `None` for an empty delta, which contributes nothing.
+pub fn append_grammar_tool_input_json_delta(
+    buffer: &mut GrammarToolInputJsonBuffer,
+    input_property: &str,
+    input_delta: &str,
+) -> Result<Option<String>, String> {
+    if buffer.closed {
+        return Err(format!(
+            "grammar tool input for property \"{input_property}\" changed after it was closed"
+        ));
+    }
+    if input_delta.is_empty() {
+        return Ok(None);
+    }
+    buffer.input.push_str(input_delta);
+    let escaped = JsonValue::from(input_delta).to_json_text();
+    let inner = &escaped[1..escaped.len() - 1];
+    Ok(Some(format!("{}{inner}", buffer.start(input_property))))
+}
+
+/// `closeGrammarToolInputJson`: the remaining JSON text, or `None` when there is nothing to add.
+pub fn close_grammar_tool_input_json(
+    buffer: &mut GrammarToolInputJsonBuffer,
+    input_property: &str,
+    final_input: Option<&str>,
+) -> Result<Option<String>, String> {
+    if buffer.closed {
+        if final_input.is_none() || final_input == Some(buffer.input.as_str()) {
+            return Ok(None);
+        }
+        return Err(format!(
+            "grammar tool input for property \"{input_property}\" changed after it was closed"
+        ));
+    }
+    if let Some(final_input) = final_input
+        && !final_input.starts_with(&buffer.input)
+    {
+        return Err(format!(
+            "grammar tool input for property \"{input_property}\" changed non-monotonically"
+        ));
+    }
+    let rest = match final_input {
+        None => "",
+        Some(final_input) => &final_input[buffer.input.len()..],
+    };
+    if let Some(final_input) = final_input {
+        buffer.input = final_input.to_string();
+    }
+    buffer.closed = true;
+    let escaped = JsonValue::from(rest).to_json_text();
+    let inner = &escaped[1..escaped.len() - 1];
+    Ok(Some(format!("{}{inner}\"}}", buffer.start(input_property))))
 }
 
 /// `shortHash`: the 32-bit hash the Mistral adapter derives a tool-call id with.

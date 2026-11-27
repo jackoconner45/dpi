@@ -30,7 +30,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 66k | 2 of ~14 (`mistral`, `pi-messages`) |
+| `ai (providers)` | 29,633 | 81,986 | 66k | 3 of ~14 (`mistral`, `pi-messages`, `openai-completions`) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
@@ -96,7 +96,8 @@ is documented at the point it occurs; collected here so a later pass can find th
 | `pi-ai-core` | `parse_json_with_repair`'s error wording | same reason; success/failure and the `Received arguments:` block match |
 | `pi-codemode` | engine version 0.16 vs 0.17, host timezone, wall-clock interrupts | wasm QuickJS cannot be reused; its interrupt budget needs no timer, and a Rust host always has one |
 | `pi-mcp` | ordered `Json` wire type | `serde_json`'s map sorts, so field order needs a type that preserves it |
-| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and its async queue copies only on dequeue, so a recorded `partial` carries the accumulated text, usage and stop reason the turn wrote after the event was pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. Named per scenario in `PARTIAL_ALIASING_CASES` (7 of 19 Mistral), asserted exactly so the gap cannot grow |
+| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and its async queue copies only on dequeue, so a recorded `partial` carries the accumulated text, usage and stop reason the turn wrote after the event was pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. Named per scenario in `PARTIAL_ALIASING_CASES` (7 of 19 Mistral, 9 of 29 openai-completions), asserted exactly so the gap cannot grow |
+| `pi-ai` | the `openai` SDK's request construction is reproduced, not imported | the adapter talks through the SDK, whose URL join, `Headers` merge and `x-stainless-*` telemetry are observable in a request. Reproducing them keeps the body and header record byte-comparable; the SDK's `x-stainless-*` values come from the caller's `Runtime` because the SDK reads `process.platform`/`arch`, which a library must not read |
 
 ## Adding a package
 

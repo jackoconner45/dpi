@@ -194,6 +194,9 @@ W_CHORD='targets = (
   + [(case, "key") for case in data["joinKeys"]]
   + [(data["canonicalRefusal"], "refused")])'
 W_MISTRAL='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
+# The OpenAI chat-completions fixture: the recorded body text is the request contract, so it is the
+# first target; then the event list, the terminal message and the response chunks.
+W_OPENAI_COMPLETIONS='targets = [(case["request"], "bodyText") for case in data["scenarios"].values() if case.get("request")] + [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 
 # The agent fixture's expected values, per group: every loop, continuation and agent case records its
 # event list, final transcript, termination reason and request summaries; every `runToolCall` case
@@ -235,6 +238,7 @@ check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json 
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
 check "mistral_oracle"          crates/pi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
 check "ai_pi_messages_oracle"    crates/pi-ai/tests/fixtures/pi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
+check "openai_completions_oracle" crates/pi-ai/tests/fixtures/openai_completions.json "$W_OPENAI_COMPLETIONS" -p pi-ai --test openai_completions_oracle
 # The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
 # per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
 W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case, "steps") for case in data["snapshots"]] + [(case, "results") for case in data["streams"]] + [(case, "repaired") for case in data["jsonParse"]["repaired"]]'

@@ -620,6 +620,18 @@ fn tool_choice_json(choice: &PiMessagesToolChoice) -> JsonValue {
     }
 }
 
+/// `getProviderEnvValue`: the scoped environment first, then the process environment.
+///
+/// The original also reads `/proc/self/environ` as a Bun-sandbox fallback; a Rust process inherits
+/// its environment normally, so there is nothing to recover.
+#[must_use]
+pub fn provider_env_value(name: &str, env: Option<&ProviderEnv>) -> Option<String> {
+    // `env?.[name] || process.env[name]`: the scoped override wins, an empty value falls through.
+    env.and_then(|env| env.get(name).cloned())
+        .filter(|value| !value.is_empty())
+        .or_else(|| std::env::var(name).ok().filter(|value| !value.is_empty()))
+}
+
 /// `resolveCacheRetention`: the caller's value, else the legacy `PI_CACHE_RETENTION` opt-in.
 fn resolve_cache_retention(
     cache_retention: Option<CacheRetention>,
@@ -628,16 +640,7 @@ fn resolve_cache_retention(
     if cache_retention.is_some() {
         return cache_retention;
     }
-    // `env?.[name] || process.env[name]`: the scoped override wins, an empty value falls through.
-    let value = env
-        .and_then(|env| env.get("PI_CACHE_RETENTION").cloned())
-        .filter(|value| !value.is_empty())
-        .or_else(|| {
-            std::env::var("PI_CACHE_RETENTION")
-                .ok()
-                .filter(|value| !value.is_empty())
-        });
-    if value.as_deref() == Some("long") {
+    if provider_env_value("PI_CACHE_RETENTION", env).as_deref() == Some("long") {
         Some(CacheRetention::Long)
     } else {
         None

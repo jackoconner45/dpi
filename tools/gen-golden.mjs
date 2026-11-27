@@ -33,6 +33,7 @@ const SUITES = {
 	streaming_json: () => import("./suites/streaming_json.mjs"),
 	ai_pi_messages: () => import("./suites/ai_pi_messages.mjs"),
 	ai_mistral: () => import("./suites/ai_mistral.mjs"),
+	ai_openai_completions: () => import("./suites/ai_openai_completions.mjs"),
 };
 
 const name = process.argv[2];

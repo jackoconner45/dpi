@@ -15,6 +15,7 @@
 
 pub mod op;
 pub mod pending;
+pub mod pieces;
 
 pub use op::{
     Op, OpError, Path, RESERVED_SEGMENTS, Seg, apply, apply_immutable, assert_safe_path, is_base,
