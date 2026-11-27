@@ -132,7 +132,17 @@ const output = [
 	"",
 ];
 
-writeFileSync(OUT, output.join("\n"));
-console.log(
-	`wrote ${decompositions.length} decompositions, ${compositions.length} composites, ${classRanks.length} classes`,
+// Emit through rustfmt so regenerating is a no-op against the committed file: the checked-in table
+// is formatted, and comparing a fresh generation byte for byte is how drift is detected. rustfmt
+// prefixes a path header when given a file, so feed the source on stdin.
+process.stdout.write(
+	execFileSync("rustfmt", ["--edition", "2024", "--emit", "stdout"], {
+		input: output.join("\n"),
+		encoding: "utf8",
+	}),
 );
+// A status line would land on stdout after the table and make the comparison dirty.
+if (process.env.VERBOSE)
+	console.error(
+		`wrote ${decompositions.length} decompositions, ${compositions.length} composites, ${classRanks.length} classes`,
+	);

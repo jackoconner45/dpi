@@ -30,5 +30,27 @@ check "latex/tables.rs" crates/pi-tui/src/latex/tables.rs \
 	node tools/gen-latex-tables.mjs || status=1
 check "unicode/casefold.rs" crates/pi-tui/src/unicode/casefold.rs \
 	node tools/gen-casefold-tables.mjs || status=1
+check "marked/char_tables.rs" crates/pi-tui-marked/src/char_tables.rs \
+	node tools/gen-marked-char-tables.mjs || status=1
+
+# The ported packages generate their own tables from the original. These emit the table on stdout
+# through rustfmt, so a clean regeneration is a byte-for-byte no-op; a fixture generator writes its
+# file directly and only needs to leave the tree unchanged.
+check "schema/unicode/tables.rs" crates/pi-schema/src/unicode/tables.rs \
+	node tools/gen-schema-unicode-tables.mjs || status=1
+check "schema/unicode/nfc_tables.rs" crates/pi-schema/src/unicode/nfc_tables.rs \
+	node tools/gen-schema-nfc-tables.mjs || status=1
+for fixture in builders coerce errors; do
+	path="crates/pi-schema/tests/fixtures/$fixture.json"
+	before=$(sha256sum "$path" | cut -d' ' -f1)
+	VERBOSE=1 node "tools/gen-schema-$fixture.mjs" >/dev/null || { printf 'FAIL  %s - generator errored\n' "$fixture"; status=1; continue; }
+	after=$(sha256sum "$path" | cut -d' ' -f1)
+	if [ "$before" = "$after" ]; then
+		printf 'ok    schema/%s.json\n' "$fixture"
+	else
+		printf 'DRIFT schema/%s.json - regenerate with: node tools/gen-schema-%s.mjs\n' "$fixture" "$fixture"
+		status=1
+	fi
+done
 
 exit "$status"

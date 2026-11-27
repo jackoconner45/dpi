@@ -68,4 +68,14 @@ for (const [name, docs, regex] of classes) {
 	out.push(emitRanges(name, docs, ranges((cp) => testCodePoint(regex, cp))));
 	out.push("");
 }
-process.stdout.write(out.join("\n"));
+// Emit through rustfmt so regenerating is a no-op against the committed file: the checked-in table is
+// formatted (spaces), and this generator's own output uses tabs. rustfmt prefixes a path header when
+// given a file, so feed the source on stdin.
+import("node:child_process").then(({ execFileSync }) => {
+	process.stdout.write(
+		execFileSync("rustfmt", ["--edition", "2024", "--emit", "stdout"], {
+			input: out.join("\n"),
+			encoding: "utf8",
+		}),
+	);
+});

@@ -13,6 +13,7 @@
 //
 // The output is `crates/pi-schema/src/unicode/tables.rs`.
 
+import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -171,5 +172,15 @@ for (const probe of [
 	propertyNames[probe] = new RegExp(String.raw`\p{` + probe + `}`, "u") !== undefined;
 }
 
-writeFileSync(OUT, parts.join("\n"));
-console.log(`wrote ${names.length} tables to ${OUT}`);
+// Emit through rustfmt so regenerating is a no-op against the committed file: the checked-in table
+// is formatted, and comparing a fresh generation byte for byte is how drift is detected. rustfmt
+// prefixes a path header when given a file, so feed the source on stdin.
+process.stdout.write(
+	execFileSync("rustfmt", ["--edition", "2024", "--emit", "stdout"], {
+		input: parts.join("\n"),
+		encoding: "utf8",
+	}),
+);
+// A status line would land on stdout after the table and make the comparison dirty; a caller that
+// wants the count can ask, and `tools/check-generated.sh` needs a clean stream.
+if (process.env.VERBOSE) console.error(`wrote ${names.length} tables`);
