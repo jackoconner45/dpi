@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/pi-tui",
     "crates/pi-tui-marked",
+    "crates/pi-mcp",
 ]
 
 [workspace.package]
@@ -11,6 +12,48 @@ edition = "2024"
 license = "MIT"
 rust-version = "1.85"
 
+# Shared versions, so a crate added by one port does not pick a different major of the same
+# dependency than its neighbour. A crate that needs something else adds it locally and says why.
 [workspace.dependencies]
+# Unicode algorithms: pure data tables, used by the TUI's text measurement.
 unicode-segmentation = "1.12"
 unicode-width = "0.2"
+
+# JSON is a wire format for the schema, MCP, AI and telemetry packages, so both the value type and
+# the derive macros are workspace-level.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# The MCP client and the AI providers need async I/O for stdio and HTTP transports. Tokio is the
+# only runtime in the workspace; a crate that needs a different one says why in its own docs.
+tokio = { version = "1", features = [
+    "rt",
+    "rt-multi-thread",
+    "io-util",
+    "process",
+    "sync",
+    "time",
+    "macros",
+] }
+
+# Async traits for the transport and auth-provider contracts, which are dyn-dispatched: a caller
+# hands the client a `Box<dyn McpTransport>`, so the trait methods cannot use RPITIT.
+async-trait = "0.1"
+
+# `new URL()` semantics for the OAuth redirect URIs and the Streamable HTTP endpoint. WHATWG URL
+# parsing is not something to reimplement: origin, pathname and query rules decide which redirect
+# URI a stored client may reuse.
+url = "2"
+
+# Base64 (standard and url-safe, unpadded) for resource blobs and the PKCE challenge, and SHA-256 for
+# tool-name hashes and the PKCE verifier digest. Both are pure Rust, no C.
+base64 = "0.23"
+sha2 = "0.11"
+
+# HTTP/1.1 and HTTP/2 with rustls, behind the `http` feature of `pi-mcp` only. TLS roots come from
+# the platform store, so no CA bundle is compiled in.
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "http2",
+    "stream",
+] }

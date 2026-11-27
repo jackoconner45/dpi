@@ -152,6 +152,24 @@ struct SelectionRange {
     end: SelectionPoint,
 }
 
+/// A selection in screen cells.
+///
+/// Rows and columns are signed because a scroll view's content can start above the viewport: a
+/// selection anchored there maps to a negative row, which the row filter then skips. Widening it to
+/// `usize` would turn that into a wrapped positive index and paint the wrong rows.
+#[derive(Clone, Copy)]
+struct ScreenSelectionPoint {
+    row: isize,
+    col: isize,
+    boundary: bool,
+}
+
+#[derive(Clone, Copy)]
+struct ScreenSelection {
+    start: ScreenSelectionPoint,
+    end: ScreenSelectionPoint,
+}
+
 /// How a click expands a selection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 enum SelectionGranularity {
@@ -479,13 +497,10 @@ impl TuiBase<AltScreen> {
     /// The search's selected match index and match count, when a search is open.
     pub fn search_selection(&self) -> Option<(i64, usize)> {
         self.with_screen(|screen| {
-            screen
-                .active_search
-                .as_ref()
-                .map(|state| {
-                    let state = state.borrow();
-                    (state.selected_index, state.matches.len())
-                })
+            screen.active_search.as_ref().map(|state| {
+                let state = state.borrow();
+                (state.selected_index, state.matches.len())
+            })
         })
     }
 
@@ -1664,29 +1679,37 @@ impl AltScreen {
         })
     }
 
+    /// The column range a selection covers on one line, clamped to the caller's window.
+    ///
+    /// `row` is in the same coordinate system as the selection: content rows when copying text,
+    /// screen rows when painting.
     fn get_selection_columns(
         &self,
         line: &str,
-        row: usize,
-        selection: &SelectionRange,
+        row: isize,
+        selection: &ScreenSelection,
         min_column: isize,
         max_column: isize,
     ) -> (isize, isize) {
         let line_width = visible_width(line) as isize;
         let mut start = min_column.max(0);
         let mut end = line_width.min(max_column);
-        if row == selection.start.row {
-            start = get_grapheme_cell_range(line, selection.start.col)
+        // A grapheme can be two cells wide, so the boundary snaps to the cluster the column is in.
+        let cluster_start = |col: usize| {
+            get_grapheme_cell_range(line, col)
                 .map(|range| range.0 as isize)
-                .unwrap_or((selection.start.col as isize).min(line_width));
+                .unwrap_or((col as isize).min(line_width))
+        };
+        if row == selection.start.row {
+            start = cluster_start(selection.start.col.max(0) as usize);
         }
         if row == selection.end.row {
             end = if selection.end.boundary {
-                (selection.end.col as isize).min(line_width)
+                selection.end.col.min(line_width)
             } else {
-                get_grapheme_cell_range(line, selection.end.col)
+                get_grapheme_cell_range(line, selection.end.col.max(0) as usize)
                     .map(|range| range.1 as isize)
-                    .unwrap_or(((selection.end.col + 1) as isize).min(line_width))
+                    .unwrap_or((selection.end.col + 1).min(line_width))
             };
         }
         (min_column.max(start), max_column.min(end))
@@ -1703,13 +1726,25 @@ impl AltScreen {
             }
             None => self.previous_screen.clone(),
         };
+        let content_selection = ScreenSelection {
+            start: ScreenSelectionPoint {
+                row: selection.start.row as isize,
+                col: selection.start.col as isize,
+                boundary: selection.start.boundary,
+            },
+            end: ScreenSelectionPoint {
+                row: selection.end.row as isize,
+                col: selection.end.col as isize,
+                boundary: selection.end.boundary,
+            },
+        };
         let mut lines = Vec::new();
         for row in selection.start.row..=selection.end.row {
             let line = source_lines.get(row).cloned().unwrap_or_default();
             let (start, end) = self.get_selection_columns(
                 &line,
-                row,
-                &selection,
+                row as isize,
+                &content_selection,
                 0,
                 visible_width(&line) as isize,
             );
@@ -1791,7 +1826,18 @@ impl AltScreen {
         let Some(selection) = self.get_selection_bounds() else {
             return screen;
         };
-        let mut screen_selection = selection.clone();
+        let mut screen_selection = ScreenSelection {
+            start: ScreenSelectionPoint {
+                row: selection.start.row as isize,
+                col: selection.start.col as isize,
+                boundary: selection.start.boundary,
+            },
+            end: ScreenSelectionPoint {
+                row: selection.end.row as isize,
+                col: selection.end.col as isize,
+                boundary: selection.end.boundary,
+            },
+        };
         let mut min_row = 0isize;
         let mut max_row = screen.len() as isize - 1;
         let (columns, _) = self.terminal_size();
@@ -1813,16 +1859,16 @@ impl AltScreen {
                 .min(box_.rect.x + box_.rect.width as isize)
                 .min(box_.clip.x + box_.clip.width as isize);
             let scroll_top = scroll_top_of(scroll_view) as isize;
-            screen_selection = SelectionRange {
-                start: SelectionPoint {
-                    row: (box_.rect.y + selection.start.row as isize - scroll_top) as usize,
-                    col: (box_.rect.x + selection.start.col as isize) as usize,
-                    ..selection.start.clone()
+            screen_selection = ScreenSelection {
+                start: ScreenSelectionPoint {
+                    row: box_.rect.y + selection.start.row as isize - scroll_top,
+                    col: box_.rect.x + selection.start.col as isize,
+                    boundary: selection.start.boundary,
                 },
-                end: SelectionPoint {
-                    row: (box_.rect.y + selection.end.row as isize - scroll_top) as usize,
-                    col: (box_.rect.x + selection.end.col as isize) as usize,
-                    ..selection.end.clone()
+                end: ScreenSelectionPoint {
+                    row: box_.rect.y + selection.end.row as isize - scroll_top,
+                    col: box_.rect.x + selection.end.col as isize,
+                    boundary: selection.end.boundary,
                 },
             };
         }
@@ -1833,8 +1879,8 @@ impl AltScreen {
                 let row = row as isize;
                 if row < min_row
                     || row > max_row
-                    || row < screen_selection.start.row as isize
-                    || row > screen_selection.end.row as isize
+                    || row < screen_selection.start.row.max(0)
+                    || row > screen_selection.end.row
                     || is_image_line(&line)
                 {
                     return line;
@@ -1842,7 +1888,7 @@ impl AltScreen {
                 let line_width = visible_width(&line) as isize;
                 let (start, end) = self.get_selection_columns(
                     &line,
-                    row as usize,
+                    row,
                     &screen_selection,
                     min_column,
                     max_column,
@@ -3182,6 +3228,7 @@ mod tests {
     use super::*;
     use crate::components::basic::Text;
     use crate::components::scroll_view::ScrollViewScrollbar;
+    use std::cell::Cell;
 
     /// A terminal that writes into a shared buffer, so a test can read it back.
     struct SharedTerminal(Rc<RefCell<crate::terminal::VirtualTerminal>>);
@@ -3406,8 +3453,11 @@ mod tests {
         height: usize,
         lines: &[&str],
         options: crate::components::scroll_view::ScrollViewOptions,
-    ) -> (Rc<RefCell<TuiAltScreen>>, SharedComponent, Rc<RefCell<crate::terminal::VirtualTerminal>>)
-    {
+    ) -> (
+        Rc<RefCell<TuiAltScreen>>,
+        SharedComponent,
+        Rc<RefCell<crate::terminal::VirtualTerminal>>,
+    ) {
         let (base, terminal) = renderer(width, height);
         let document: SharedComponent =
             Rc::new(RefCell::new(Text::new(lines.join("\n"), 0, 0, None)));
@@ -3426,7 +3476,9 @@ mod tests {
             fn render(&self, _width: usize) -> Vec<String> {
                 let calls = self.0.get() + 1;
                 self.0.set(calls);
-                (0..8).map(|index| format!("render {calls} line {index}")).collect()
+                (0..8)
+                    .map(|index| format!("render {calls} line {index}"))
+                    .collect()
             }
             fn invalidate(&mut self) {}
             fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
@@ -3453,10 +3505,12 @@ mod tests {
         // must paint the same cached output rather than render the document again.
         terminal.borrow_mut().take_output();
         base.borrow().scroll_by(1.0);
-        assert!(base.borrow().run_due_work() || {
-            std::thread::sleep(std::time::Duration::from_millis(20));
-            base.borrow().run_due_work()
-        });
+        assert!(
+            base.borrow().run_due_work() || {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+                base.borrow().run_due_work()
+            }
+        );
         assert_eq!(calls.get(), 1, "a view-only frame must not re-render");
         assert!(
             base.borrow().alt_screen_lines()[0].contains("render 1 line 1"),
@@ -3467,21 +3521,51 @@ mod tests {
 
     #[test]
     fn clicking_the_jump_to_end_label_scrolls_back_to_the_end() {
-        let (base, view, _terminal) = with_scroll_view(
-            30,
-            6,
-            &[
-                "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-            ],
+        let terminal = Rc::new(RefCell::new(crate::terminal::VirtualTerminal::new(30, 6)));
+        let base = TuiAltScreen::alt_screen_with_options(
+            Box::new(SharedTerminal(Rc::clone(&terminal))),
+            AltScreenOptions {
+                mouse: Some(false),
+                scroll_to_end_indicator: Some(Rc::new(|| "jump to end".to_string())),
+                ..AltScreenOptions::default()
+            },
+        );
+        let document: SharedComponent = Rc::new(RefCell::new(Text::new(
+            "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten",
+            0,
+            0,
+            None,
+        )));
+        let view: SharedComponent = Rc::new(RefCell::new(ScrollView::new(
+            document,
             crate::components::scroll_view::ScrollViewOptions {
                 follow: ScrollFollow::End,
                 primary: true,
-                scrollbar: ScrollViewScrollbar::Hidden,
                 ..Default::default()
             },
-        );
-        let _ = &view;
-        // Without an indicator the label rect stays empty, so the click reaches the selection path.
+        )));
+        base.borrow().set_layout_root(Some(Rc::clone(&view)));
+        TuiBase::start(&base);
+        base.borrow().render_now(false);
+        // At the end the label is not drawn, and the follow flag is set.
+        assert!(base.borrow().scroll_to_end_indicator().is_none());
+        assert!(base.borrow().is_following_output());
+
+        // Scrolling up draws the label on the last viewport row.
+        base.borrow().scroll_by(-3.0);
+        base.borrow().render_now(false);
+        let (row, column, width) = base
+            .borrow()
+            .scroll_to_end_indicator()
+            .expect("scrolled-up follow view shows the label");
+        assert_eq!(row, 5, "the label sits on the last viewport row");
+
+        // A primary click on it jumps back to the end and restores follow.
+        let column = column + (width as isize / 2);
+        base.borrow()
+            .handle_input(&format!("\x1b[<0;{};{}M", column + 1, row + 1));
+        base.borrow().render_now(false);
+        assert!(base.borrow().is_following_output());
         assert!(base.borrow().scroll_to_end_indicator().is_none());
     }
 
@@ -3491,7 +3575,12 @@ mod tests {
             24,
             4,
             &[
-                "alpha one", "beta two", "gamma three", "alpha four", "delta five", "alpha six",
+                "alpha one",
+                "beta two",
+                "gamma three",
+                "alpha four",
+                "delta five",
+                "alpha six",
             ],
             crate::components::scroll_view::ScrollViewOptions {
                 primary: true,
@@ -3549,4 +3638,49 @@ mod tests {
         );
     }
 
+    #[test]
+    fn a_selection_whose_anchor_scrolled_above_the_viewport_still_highlights_what_is_visible() {
+        let (base, _view, _terminal) = with_scroll_view(
+            16,
+            4,
+            &[
+                "alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel",
+            ],
+            crate::components::scroll_view::ScrollViewOptions {
+                primary: true,
+                ..Default::default()
+            },
+        );
+        // Select from the content's first row down into the viewport...
+        base.borrow().handle_input("\x1b[<0;1;1M");
+        for row in 2..=4 {
+            base.borrow().handle_input(&format!("\x1b[<32;4;{row}M"));
+        }
+        // ...then scroll the anchor above the viewport. Rows above the selection's start are
+        // skipped by a signed comparison; a wrapped index would highlight the wrong rows instead.
+        base.borrow().scroll_by(3.0);
+        base.borrow().render_now(false);
+        let lines = base.borrow().alt_screen_lines();
+        // The visible text, with the highlight escapes removed, is the scrolled viewport.
+        let visible = |line: &str| crate::ansi::strip_terminal_sequences(line);
+        assert!(
+            visible(&lines[0]).trim_end() == "delta" && visible(&lines[3]).trim_end() == "golf",
+            "the scrolled rows are the ones painted: {lines:?}"
+        );
+        // The selection ran from content row 0 to content row 3 (`alpha` to `delta`), and both ends
+        // scrolled above the viewport: row 3 lands on screen row 0, so the highlight covers only the
+        // part of that row before its end column. `delta` is five cells and the drag reached
+        // column 4, hence `delt`.
+        assert!(
+            lines[0].contains("\x1b[7mdelt\x1b[27ma"),
+            "the row holding the selection's end is highlighted up to that end: {:?}",
+            lines[0]
+        );
+        for line in &lines[1..] {
+            assert!(
+                !line.contains("\x1b[7m"),
+                "rows past the selection are untouched: {line:?}"
+            );
+        }
+    }
 }
