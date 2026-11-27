@@ -118,9 +118,15 @@ pub fn setup_error_reason(stop_reason: StopReason) -> ErrorReason {
 
 /// Which terminal event carries the result the stream ends with.
 ///
-/// `forwardStream` takes the result from the last `done`/`error` event it saw, and then overrides it
-/// with the source's own `result()` when the source offers one. The override matters for an adapter
-/// that is still assembling the message when its last event fires.
+/// `forwardStream` takes the result from the last `done`/`error` event it saw, and only falls back to
+/// the source's own `result()` when no terminal event carried a message.
+///
+/// This comment previously said the source's `result()` *overrides* the terminal event. Measured
+/// against the real `lazyStream`, it does not: `push` records the terminal event's message as the
+/// stream's result, and `end` will not replace an existing one, so `push(done:A)` then `end(B)`
+/// yields `A`. The source's result is a fallback for a stream whose events were all non-terminal -
+/// measured as an event-less source with a `result()` yielding that result, and a source with both
+/// yielding the event's message. See `lazy_stream.rs`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ResultSource {
     /// The source exposes `result()`: ask it after draining, and use that.

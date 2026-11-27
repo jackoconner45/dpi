@@ -83,6 +83,7 @@ pub mod identity;
 /// The JavaScript string semantics the request path depends on.
 pub mod js;
 pub mod lazy;
+pub mod lazy_stream;
 pub mod llama_cpp_classify;
 /// The Mistral chat-completions adapter.
 pub mod mistral;
