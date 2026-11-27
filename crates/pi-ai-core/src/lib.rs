@@ -76,6 +76,7 @@
 //     consumer that reads by key, and `ai_utils_oracle` compares that group by members rather than
 //     by text; every other group compares text.
 
+pub mod classifier;
 pub mod content;
 pub mod context;
 pub mod diagnostics;
@@ -105,6 +106,12 @@ pub mod usage;
 pub mod validation;
 pub mod version;
 
+pub use classifier::{
+    ClassifierAnswer, ClassifierBoolAnswer, ClassifierBoolCriteria,
+    ClassifierBoolQuestion, ClassifierChoiceAnswer, ClassifierChoiceQuestion, ClassifierContext,
+    ClassifierImage, ClassifierQuestion, ClassifierResult, ClassifierScoreAnswer,
+    ClassifierScoreQuestion, ClassifierStopReason,
+};
 pub use content::{ImageContent, TextContent, TextSignature, ThinkingContent, ToolCall};
 pub use context::{Context, TranscriptContext};
 pub use diagnostics::{AssistantMessageDiagnostic, DiagnosticErrorInfo};
