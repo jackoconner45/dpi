@@ -30,12 +30,12 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 134k | 7 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex` |
+| `ai (providers)` | 29,633 | 81,986 | 136k | 9 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision` (+ the shared `classifier` types) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
 | `chord` | 70,548 | 189,259 | 16,497 | foundation + delta (ops, pieces, tracker, watch) + documents; see `crates/chord/docs/STATUS.md` |
-| `coding-agent` | 79,258 | 162,728 | 17,608 | 45 of 90 planned modules; 175 rely on `pi-tui`/`pi-codemode`/the unported `pi-ai` facade and are excluded, see `crates/pi-coding-agent/docs/STATUS.md` |
+| `coding-agent` | 79,258 | 189,243 | 29,372 | every portable module ported (85 modules / 9,871 lines, `PENDING` empty); 189 excluded because they reach `pi-tui`, `photon` or the unported `pi-ai` facade, or exist only as a JavaScript runtime boundary. 488 tests, 11 oracle suites. See `crates/pi-coding-agent/docs/STATUS.md` |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
