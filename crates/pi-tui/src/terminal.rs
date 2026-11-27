@@ -243,6 +243,52 @@ impl Terminal for VirtualTerminal {
     }
 }
 
+/// The sequence a native Shift+Enter is turned into, so the editor sees a modified Enter.
+///
+/// Terminals that lack the Kitty keyboard protocol cannot report Shift+Enter: Apple Terminal and the
+/// Windows console instead send a bare CR (or ESC+CR) and leave the shift state to the OS. The
+/// platform reports that state out of band, so the input is rewritten into the CSI-u form the rest of
+/// the library already understands.
+pub const NATIVE_SHIFT_ENTER_SEQUENCE: &str = "\x1b[13;2u";
+
+/// Whether this is an Apple Terminal session, the platform that needs the Shift+Enter workaround.
+///
+/// Mirrors `isAppleTerminalSession`: macOS plus `TERM_PROGRAM=Apple_Terminal`. The environment is a
+/// parameter so a test can supply one without touching the process.
+pub fn is_apple_terminal_session(platform: &str, term_program: Option<&str>) -> bool {
+    platform == "darwin" && term_program == Some("Apple_Terminal")
+}
+
+/// Whether a sequence is the bare CR an Apple Terminal or the Windows console sends for Shift+Enter.
+fn is_native_shift_enter_candidate(sequence: &str) -> bool {
+    sequence == "\r" || sequence == "\x1b\r"
+}
+
+/// Rewrite a bare CR into the CSI-u Shift+Enter form when the platform says shift is held.
+///
+/// `native_modifier_available` is the platform's modifier probe; when it is unavailable the input
+/// passes through untouched, matching the original's fallback for a session without the native
+/// helper.
+pub fn normalize_native_shift_enter_input(
+    sequence: &str,
+    should_detect: bool,
+    is_shift_pressed: bool,
+) -> String {
+    if should_detect && is_native_shift_enter_candidate(sequence) && is_shift_pressed {
+        return NATIVE_SHIFT_ENTER_SEQUENCE.to_string();
+    }
+    sequence.to_string()
+}
+
+/// Normalize input for an Apple Terminal session.
+pub fn normalize_apple_terminal_input(
+    data: &str,
+    is_apple_terminal: bool,
+    is_shift_pressed: bool,
+) -> String {
+    normalize_native_shift_enter_input(data, is_apple_terminal, is_shift_pressed)
+}
+
 /// Size of the real terminal attached to stdout, or a 80x24 fallback.
 pub fn terminal_size() -> (usize, usize) {
     #[cfg(unix)]
@@ -517,6 +563,35 @@ mod tests {
             message: None,
         });
         assert_eq!(terminal.program_status(), None);
+    }
+
+    #[test]
+    fn apple_terminal_is_macos_plus_that_term_program() {
+        assert!(is_apple_terminal_session("darwin", Some("Apple_Terminal")));
+        assert!(!is_apple_terminal_session("darwin", Some("iTerm.app")));
+        assert!(!is_apple_terminal_session("linux", Some("Apple_Terminal")));
+        assert!(!is_apple_terminal_session("darwin", None));
+    }
+
+    #[test]
+    fn shift_enter_is_rewritten_only_when_shift_is_held() {
+        assert_eq!(
+            normalize_native_shift_enter_input("\r", true, true),
+            NATIVE_SHIFT_ENTER_SEQUENCE
+        );
+        assert_eq!(
+            normalize_native_shift_enter_input("\x1b\r", true, true),
+            NATIVE_SHIFT_ENTER_SEQUENCE
+        );
+        // Without the modifier the bare CR must stay a plain Enter.
+        assert_eq!(normalize_native_shift_enter_input("\r", true, false), "\r");
+        // Without the platform probe the input is untouched.
+        assert_eq!(normalize_native_shift_enter_input("\r", false, true), "\r");
+        // A non-candidate sequence is never rewritten.
+        assert_eq!(
+            normalize_native_shift_enter_input("\x1b[13;2u", true, true),
+            "\x1b[13;2u"
+        );
     }
 
     #[test]

@@ -173,10 +173,15 @@ pub use stdin_buffer::{StdinBuffer, StdinEvent};
 
 // Terminal interface and implementations
 //
-// `isAppleTerminalSession` is a platform predicate with no caller in the ported code: the native
-// Shift+Enter detection it feeds lives in the unported native-modifier path, so the port leaves it
-// out rather than export a check nothing reads.
-pub use terminal::{ProcessTerminal, Terminal, VirtualTerminal, terminal_size};
+// `isAppleTerminalSession` and the Shift+Enter rewrite it feeds are ported: the original turns a bare
+// CR into the CSI-u modified-Enter form on Apple Terminal and the Windows console, where the terminal
+// itself cannot report the modifier. The platform probe is a function parameter here, so a caller
+// passes what it knows instead of the library reading the environment.
+pub use terminal::{
+    NATIVE_SHIFT_ENTER_SEQUENCE, ProcessTerminal, Terminal, VirtualTerminal,
+    is_apple_terminal_session, normalize_apple_terminal_input, normalize_native_shift_enter_input,
+    terminal_size,
+};
 
 // Terminal colors
 pub use terminal_colors::{
