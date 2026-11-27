@@ -170,16 +170,8 @@ W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for cas
 # provider built), the recorded event list, and the recorded terminal message. The request's URL,
 # header names and options are inputs the test re-derives, so only these three are corrupted; the
 # guarded-index list is a list of scenarios, so it is walked one level deeper.
-W_AIPI='''targets = []
-for case in data["scenarios"].values():
-    cases = case if isinstance(case, list) else [case]
-    for entry in cases:
-        if entry.get("request") and entry["request"].get("bodyText"):
-            targets.append((entry["request"], "bodyText"))
-        if entry.get("events"):
-            targets.append((entry, "events"))
-        if entry.get("result"):
-            targets.append((entry, "result"))'''
+W_AIPI='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
+W_MISTRAL='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 
 # The agent fixture's expected values, per group: every loop, continuation and agent case records its
 # event list, final transcript, termination reason and request summaries; every `runToolCall` case
@@ -219,6 +211,7 @@ check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json 
 check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
+check "mistral_oracle"          crates/pi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
 check "ai_pi_messages_oracle"    crates/pi-ai/tests/fixtures/pi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
 # The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
 # per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
