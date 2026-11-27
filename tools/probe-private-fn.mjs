@@ -15,8 +15,8 @@
 //   * Type annotations are kept, which is why the shim is a `.ts` file for Node's type stripping
 //     rather than a `new Function` body.
 
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const [file, ...names] = process.argv.slice(2);
 if (!file || names.length === 0) {
@@ -75,10 +75,13 @@ for (const [index, body] of bodies.entries()) {
 	console.log(body);
 }
 
-// The shim: the bodies plus an export list, in the same directory as the scratch driver so a
-// relative import works. `const` declarations a body needs (such as an SDK enum) must be added by
-// the driver, because they live outside the function.
-const shim = join(dirname(resolve(file)), `${names[0].replace(/[^a-z0-9]/gi, "_")}_extracted.ts`);
+// The shim: the bodies plus an export list, written to the scratch directory - NEVER next to the
+// source, because that would add an untracked file to the tree being ported. A driver script imports
+// it by path. `const` declarations a body needs (such as an SDK enum) must be added by the driver,
+// because they live outside the function.
+const shimDir = process.env.PROBE_SHIM_DIR ?? join(process.env.HOME ?? ".", ".hermes/cache/scratch");
+const shim = join(shimDir, `${names[0].replace(/[^a-z0-9]/gi, "_")}_extracted.ts`);
+mkdirSync(shimDir, { recursive: true });
 writeFileSync(
 	shim,
 	`// Extracted verbatim from ${file} by tools/probe-private-fn.mjs.\n` +

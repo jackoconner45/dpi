@@ -60,6 +60,7 @@ pub mod azure_openai_config;
 pub mod azure_openai_responses;
 /// The clocks a request path reads, injected so a body and a timestamp are reproducible.
 pub mod clock;
+pub mod codex_retry;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
 pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
