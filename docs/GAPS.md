@@ -23,6 +23,7 @@ can be checked.
 - `crates/chord/src/documents/handles.rs:10` - Not ported: `at(key)`, the factory's pin of a keyed document (it belongs to the attempt that declares it), and `watch`'s Promise, which a synchronous port does not need.
 - `crates/chord/src/documents/keyed_slot.rs:5` - The original is `src/documents/keyed-slot.ts`. Not ported, because they need the store layer: a cold document's load (a line job shared by its waiters), the store's key pages behind `keys()`, the residency clock that evicts an unpinned persisted document, and `readChanged`/`adoptChanged` for a host's own data change. A slot here is in memory only, so `get` and `keys` answer from the residents and a document that is absent is absent, not cold.
 - `crates/chord/src/documents/slot.rs:6` - The original is `src/documents/slot.ts`. Not ported: the persisted slot's store side (`Stored`, `stage`, `load`), which needs the store layer, and the pins an attempt's factory declares between activations. A slot here is in memory only, and `Documents::declare` refuses a persisted definition rather than pretending to store it.
+- `crates/chord/src/state/mod.rs:8` - Not ported in this slice: `native-source.ts` and `writable.ts` (a `writable`'s `set` needs the attempt that owns it, which is the host slice's `WritableOwner`), and `internal.ts`/`index.ts`, whose re-export lists this module's own tree is.
 
 ## pi-ai
 
@@ -45,9 +46,10 @@ can be checked.
 - `crates/pi-coding-agent/src/lib.rs:11` - `Models` dispatch facade, which is not ported yet; the modules that call it are listed in [`EXCLUDED`] and left for the slice that lands that facade.
 - `crates/pi-coding-agent/src/lib.rs:14` - ## What is deliberately not here
 - `crates/pi-coding-agent/src/lib.rs:22` - A module that imports either one is not ported, and neither is a module that imports a not-ported module. That closure is what keeps this crate buildable on its own: 173 of the original's 266 modules are outside it, and 93 of those are outside it only because they reach the TUI.
-- `crates/pi-coding-agent/src/lib.rs:144` - it needs the TUI, it needs codemode, or it needs a `pi-ai` piece that is not ported.
-- `crates/pi-coding-agent/src/lib.rs:383` - `pi-ai` dispatch layer. They are listed here so that "not ported yet" is a plan rather than an omission, and `tests/excluded.rs` requires every module to be in exactly one of this list, [`EXCLUDED`], or ported. A slice removes the modules it ports from here.
+- `crates/pi-coding-agent/src/lib.rs:157` - it needs the TUI, it needs codemode, or it needs a `pi-ai` piece that is not ported.
+- `crates/pi-coding-agent/src/lib.rs:406` - `pi-ai` dispatch layer. They are listed here so that "not ported yet" is a plan rather than an omission, and `tests/excluded.rs` requires every module to be in exactly one of this list, [`EXCLUDED`], or ported. A slice removes the modules it ports from here.
 - `crates/pi-coding-agent/src/lib.rs:414` - "not ported" from being a silent gap. A few modules are ports of something the original imports from npm instead, and have no counterpart there to map to; each is listed here with the package and the reason, so the exemption is as auditable as an [`EXCLUDED`] entry.
+- `crates/pi-coding-agent/src/lib.rs:435` - Modules of the contract that are deliberately not one-to-one with an original module.
 - `crates/pi-coding-agent/src/modes/interactive/external_editor.rs:11` - deliberately not changed: a failure is reported rather than worked around. A non-zero exit leaves the prompt unchanged**, and its message distinguishes an exit code from a signal.
 - `crates/pi-coding-agent/src/trust_manager.rs:10` - `utils/paths.ts` is not ported, so the three helpers this module needs are below, named after the original's. Every directory it reads comes from the caller: the agent directory, the working directory and the home directory are all arguments, so a test needs no `chdir` and no `$HOME`. A path that is relative is resolved against the process's working directory because a trust key has to be absolute, which is `node:path.resolve`'s rule too; every caller in this crate passes the session's working directory, which is already absolute.
 - `crates/pi-coding-agent/src/utils/git.rs:15` - `browse()`, `tarball()` URL builders) is not used here and is not ported.
@@ -68,8 +70,6 @@ can be checked.
 
 ## pi-tui
 
-- `crates/pi-tui/src/components/image.rs:7` - `setImageTranscoder` is not ported: transcoding a non-PNG payload to PNG needs an image decoder, which is an application concern (the original takes a callback the host installs). Without a transcoder `png_data` stays `None` and a non-PNG image on a Kitty terminal renders its fallback, which is exactly what the original does when no transcoder is registered. The pre-encoded PNG of `set_png_data` is the seam a host with a decoder uses instead.
 - `crates/pi-tui/src/lib.rs:10` - compare the two package surfaces side by side. One section has no Rust equivalent - the Node native addon - and it is named in the comment block at the end rather than stubbed.
-- `crates/pi-tui/src/lib.rs:99` - `ImageTranscoder` and `setImageTranscoder` are not ported: transcoding a non-PNG payload to PNG needs an image decoder, which is an application concern. `Image::set_png_data` is the seam for a host that has one; see `components/image.rs`.
 - `crates/pi-tui/src/render_oracle.rs:603` - the previous layout cache. `invalidate` is deliberately not called here - calling it would force a re-render and defeat the path this scenario records.
 - `crates/pi-tui/src/transform.rs:10` - `flattenLines` is not ported. It exists only to force V8 to flatten the rope string left by concatenation, because such a tree retains several times its own size while cached. A Rust `String` is a contiguous buffer, so the memory it guards against cannot occur and there is nothing to do.
