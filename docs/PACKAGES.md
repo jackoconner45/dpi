@@ -19,11 +19,11 @@ Measured from the TypeScript sources (`packages/*/src`):
 | --- | --- | --- | --- | --- |
 | `tui` | 20,410 | 40 | `crates/pi-tui` | **complete** |
 | `marked` (+cjk-friendly) | 3,000 | 2 | `crates/pi-tui-marked` | **complete** |
-| `telemetry` | 1,630 | 8 | `crates/pi-telemetry` | in progress |
-| `schema` | 4,852 | 43 | `crates/pi-schema` | in progress |
-| `mcp` | 4,935 | 30 | `crates/pi-mcp` | in progress |
-| `ai` (types only) | 942 | 1 | `crates/pi-ai-core` | in progress |
-| `agent` | 2,549 | 6 | — | next |
+| `telemetry` | 1,630 | 8 | `crates/pi-telemetry` | **complete** |
+| `schema` | 4,852 | 43 | `crates/pi-schema` | **complete** |
+| `mcp` | 4,935 | 30 | `crates/pi-mcp` | **complete** |
+| `ai` (types only) | 942 | 1 | `crates/pi-ai-core` | **complete** |
+| `agent` | 2,549 | 6 | — | next (needs `pi-ai-core` + `pi-schema`) |
 | `codemode` | 3,051 | 17 | — | next (QuickJS-WASM dependency) |
 | `ai` (providers) | 28,691 | 214 | — | later |
 | `env` | 2,573 | 9 | — | needs `chord` + `durable` |

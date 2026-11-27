@@ -4,6 +4,9 @@ members = [
     "crates/pi-tui",
     "crates/pi-tui-marked",
     "crates/pi-mcp",
+    "crates/pi-telemetry",
+    "crates/pi-schema",
+    "crates/pi-ai-core",
 ]
 
 [workspace.package]
@@ -44,6 +47,10 @@ async-trait = "0.1"
 # parsing is not something to reimplement: origin, pathname and query rules decide which redirect
 # URI a stored client may reuse.
 url = "2"
+
+# `kill(2)` for shutting a stdio server's process group down. One call, and the only `unsafe` in
+# `pi-mcp`; tokio's `Child::kill` signals one process and cannot reach a wrapper's children.
+libc = "0.2"
 
 # Base64 (standard and url-safe, unpadded) for resource blobs and the PKCE challenge, and SHA-256 for
 # tool-name hashes and the PKCE verifier digest. Both are pure Rust, no C.

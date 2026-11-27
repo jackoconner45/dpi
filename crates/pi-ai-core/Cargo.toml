@@ -1,0 +1,16 @@
+[package]
+name = "pi-ai-core"
+description = "Message model and streaming contract of @earendil-works/pi-ai, ported to Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The wire format is JSON: provider request bodies, recorded transcripts and `models.json`. `serde`
+# carries each field's wire name and optionality next to the field; `serde_json` parses and writes.
+# `preserve_order` is not what makes object key order correct here - `crate::json` keeps its own
+# order - but it keeps `serde_json`'s parser from resolving duplicate keys differently than
+# JavaScript does.
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }

@@ -1,0 +1,1253 @@
+{
+	"cases": [
+		{
+			"name": "text_block",
+			"type": "TextContent",
+			"json": "{\"type\":\"text\",\"text\":\"Here is the file.\"}"
+		},
+		{
+			"name": "text_block_with_signature",
+			"type": "TextContent",
+			"json": "{\"type\":\"text\",\"text\":\"Here is the file.\",\"textSignature\":\"{\\\"v\\\":1,\\\"id\\\":\\\"msg_1\\\",\\\"phase\\\":\\\"final_answer\\\"}\"}"
+		},
+		{
+			"name": "text_block_empty_text",
+			"type": "TextContent",
+			"json": "{\"type\":\"text\",\"text\":\"\"}"
+		},
+		{
+			"name": "thinking_block",
+			"type": "ThinkingContent",
+			"json": "{\"type\":\"thinking\",\"thinking\":\"The user wants the contents.\",\"thinkingSignature\":\"sig-abc\"}"
+		},
+		{
+			"name": "thinking_block_redacted",
+			"type": "ThinkingContent",
+			"json": "{\"type\":\"thinking\",\"thinking\":\"\",\"thinkingSignature\":\"encrypted-payload==\",\"redacted\":true}"
+		},
+		{
+			"name": "thinking_block_redacted_false",
+			"type": "ThinkingContent",
+			"json": "{\"type\":\"thinking\",\"thinking\":\"x\",\"redacted\":false}"
+		},
+		{
+			"name": "image_block",
+			"type": "ImageContent",
+			"json": "{\"type\":\"image\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==\",\"mimeType\":\"image/png\"}"
+		},
+		{
+			"name": "tool_call_block",
+			"type": "ToolCall",
+			"json": "{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}}"
+		},
+		{
+			"name": "tool_call_block_google",
+			"type": "ToolCall",
+			"json": "{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]},\"thoughtSignature\":\"thought-sig\",\"namespace\":\"mcp__server\"}"
+		},
+		{
+			"name": "tool_call_block_arguments_error",
+			"type": "ToolCall",
+			"json": "{\"type\":\"toolCall\",\"id\":\"c1\",\"name\":\"write\",\"arguments\":{},\"argumentsError\":\"Expected an object, got \\\"not json\\\"\"}"
+		},
+		{
+			"name": "tool_call_block_empty_arguments",
+			"type": "ToolCall",
+			"json": "{\"type\":\"toolCall\",\"id\":\"c1\",\"name\":\"now\",\"arguments\":{}}"
+		},
+		{
+			"name": "tool_call_block_unknown_member",
+			"type": "ToolCall",
+			"json": "{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]},\"extraProviderField\":1}"
+		},
+		{
+			"name": "system_message_text",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"You are a coding agent.\",\"timestamp\":0}"
+		},
+		{
+			"name": "system_message_blocks",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"},{\"type\":\"text\",\"text\":\"Second paragraph.\"}],\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "system_message_sections_and_tools",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"Base prompt\",\"sections\":{\"rules\":\"Be concise.\",\"style\":null},\"toolsAdded\":[{\"name\":\"read\",\"description\":\"Read a file\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}},{\"name\":\"grep\",\"description\":\"Search\",\"parameters\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false},\"constrainedSampling\":{\"type\":\"json_schema\",\"strict\":\"require\"}}],\"toolsRemoved\":[{\"name\":\"old_tool\"}],\"timestamp\":1731000000001}"
+		},
+		{
+			"name": "system_message_empty_strings",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"\",\"timestamp\":0}"
+		},
+		{
+			"name": "system_message_empty_sections",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"p\",\"sections\":{},\"toolsAdded\":[],\"toolsRemoved\":[],\"timestamp\":2}"
+		},
+		{
+			"name": "user_message_string",
+			"type": "UserMessage",
+			"json": "{\"role\":\"user\",\"content\":\"Hello\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "user_message_blocks",
+			"type": "UserMessage",
+			"json": "{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"},{\"type\":\"image\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==\",\"mimeType\":\"image/png\"}],\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "user_message_empty_content",
+			"type": "UserMessage",
+			"json": "{\"role\":\"user\",\"content\":\"\",\"timestamp\":0}"
+		},
+		{
+			"name": "user_message_empty_blocks",
+			"type": "UserMessage",
+			"json": "{\"role\":\"user\",\"content\":[],\"timestamp\":0}"
+		},
+		{
+			"name": "assistant_pending",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_all_blocks",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"},{\"type\":\"thinking\",\"thinking\":\"The user wants the contents.\",\"thinkingSignature\":\"sig-abc\"},{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_with_metadata",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"responseModel\":\"claude-sonnet-4-5-20250929\",\"responseId\":\"msg_01XYZ\",\"providerThinkingLevel\":\"high\",\"thinkingLevel\":\"high\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"rawStopReason\":\"end_turn\",\"endTurn\":true,\"timestamp\":1731000000000,\"durationMs\":1234}"
+		},
+		{
+			"name": "assistant_error",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"error\",\"errorMessage\":\"Overloaded\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_aborted",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"aborted\",\"errorMessage\":\"Request was aborted\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_tool_use",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"toolUse\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_length",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"length\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_deferred",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"o3\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"deferred\",\"deferred\":{\"provider\":\"openai\",\"modelId\":\"o3\",\"api\":\"openai-responses\",\"id\":\"resp_123\",\"expiresAt\":1731003600000,\"pollAfterMs\":5000,\"data\":{\"cursor\":\"abc\",\"nested\":{\"deep\":[1,2,{\"k\":null}]}}},\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_usage_full",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":200000,\"output\":2048,\"cacheRead\":190000,\"cacheWrite\":5000,\"cacheWrite1h\":4000,\"reasoning\":512,\"totalTokens\":207048,\"cost\":{\"input\":0.6,\"output\":0.03,\"cacheRead\":0.057,\"cacheWrite\":0.0015,\"total\":0.6885,\"totalFromProvider\":true}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_diagnostics",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"diagnostics\":[{\"type\":\"retry\",\"timestamp\":1731000000001,\"error\":{\"name\":\"Error\",\"message\":\"503\",\"code\":503}},{\"type\":\"fallback\",\"timestamp\":1731000000002,\"error\":{\"name\":\"ThrownValue\",\"message\":\"boom\",\"code\":\"E_BOOM\"},\"details\":{\"model\":\"x\",\"attempts\":3}}],\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_api_custom",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"my-custom-api\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "tool_result_text",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"toolu_01ABC\",\"toolName\":\"read\",\"content\":[{\"type\":\"text\",\"text\":\"file contents\"}],\"isError\":false,\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "tool_result_with_details",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"toolu_01ABC\",\"toolName\":\"grep\",\"content\":[{\"type\":\"text\",\"text\":\"3 matches\"},{\"type\":\"image\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==\",\"mimeType\":\"image/png\"}],\"details\":{\"hits\":[{\"path\":\"a.ts\",\"line\":10,\"scores\":[0.5,0.25],\"meta\":{\"nested\":{\"deeper\":{\"deepest\":null}}}},{\"path\":\"b.ts\",\"line\":20,\"scores\":[],\"meta\":{}}],\"count\":3,\"truncated\":false,\"ratio\":0.0001},\"isError\":false,\"timestamp\":1731000000001,\"durationMs\":42}"
+		},
+		{
+			"name": "tool_result_error",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"c9\",\"toolName\":\"bash\",\"content\":[{\"type\":\"text\",\"text\":\"command not found\"}],\"isError\":true,\"timestamp\":1731000000002}"
+		},
+		{
+			"name": "tool_result_nested_calls",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"c10\",\"toolName\":\"codemode\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}],\"nestedCalls\":{\"calls\":[{\"id\":\"n1\",\"name\":\"read\",\"arguments\":{\"path\":\"a.ts\"},\"status\":\"ok\",\"durationMs\":5},{\"id\":\"n2\",\"name\":\"write\",\"argumentsBytes\":4096,\"status\":\"error\",\"error\":\"denied\"},{\"id\":\"n3\",\"name\":\"grep\",\"status\":\"unfinished\"}],\"complete\":false},\"isError\":false,\"timestamp\":1731000000003}"
+		},
+		{
+			"name": "tool_result_usage",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"c11\",\"toolName\":\"llm\",\"content\":[{\"type\":\"text\",\"text\":\"ok\"}],\"usage\":{\"input\":10,\"output\":5,\"cacheRead\":0,\"cacheWrite\":0,\"totalTokens\":15,\"cost\":{\"input\":0.1,\"output\":0.2,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.3}},\"isError\":false,\"timestamp\":1731000000004}"
+		},
+		{
+			"name": "tool_result_null_details",
+			"type": "ToolResultMessage",
+			"json": "{\"role\":\"toolResult\",\"toolCallId\":\"c12\",\"toolName\":\"x\",\"content\":[],\"details\":null,\"isError\":false,\"timestamp\":0}"
+		},
+		{
+			"name": "unknown_top_level_user",
+			"type": "UserMessage",
+			"json": "{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1,\"futureField\":{\"a\":1}}"
+		},
+		{
+			"name": "unknown_in_block",
+			"type": "TextContent",
+			"json": "{\"type\":\"text\",\"text\":\"x\",\"providerExtra\":[1,2]}"
+		},
+		{
+			"name": "unknown_in_assistant",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000,\"futureMetadata\":{\"trace\":\"abc\"}}"
+		},
+		{
+			"name": "transport_sse",
+			"type": "StreamOptions",
+			"json": "{\"transport\":\"sse\"}"
+		},
+		{
+			"name": "transport_websocket",
+			"type": "StreamOptions",
+			"json": "{\"transport\":\"websocket\"}"
+		},
+		{
+			"name": "transport_auto",
+			"type": "StreamOptions",
+			"json": "{\"transport\":\"auto\"}"
+		},
+		{
+			"name": "hosted_tool_file_search",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"file_search\"}}"
+		},
+		{
+			"name": "hosted_tool_web_search_preview",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"web_search_preview\"}}"
+		},
+		{
+			"name": "hosted_tool_computer",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"computer\"}}"
+		},
+		{
+			"name": "hosted_tool_computer_use",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"computer_use\"}}"
+		},
+		{
+			"name": "hosted_tool_computer_use_preview",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"computer_use_preview\"}}"
+		},
+		{
+			"name": "hosted_tool_web_search_preview_dated",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"web_search_preview_2025_03_11\"}}"
+		},
+		{
+			"name": "hosted_tool_image_generation",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"image_generation\"}}"
+		},
+		{
+			"name": "hosted_tool_code_interpreter",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"code_interpreter\"}}"
+		},
+		{
+			"name": "hosted_tool_mcp",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"mcp\"}}"
+		},
+		{
+			"name": "tagged_tool_shell",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"shell\"}}"
+		},
+		{
+			"name": "tagged_tool_programmatic",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"programmatic_tool_calling\"}}"
+		},
+		{
+			"name": "responses_custom_choice",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"custom\",\"name\":\"grammar\"}}"
+		},
+		{
+			"name": "responses_preset_none",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "responses_preset_required",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":\"required\"}"
+		},
+		{
+			"name": "service_tier_auto",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"auto\"}"
+		},
+		{
+			"name": "service_tier_default",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"default\"}"
+		},
+		{
+			"name": "service_tier_flex",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"flex\"}"
+		},
+		{
+			"name": "service_tier_scale",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"scale\"}"
+		},
+		{
+			"name": "service_tier_priority",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"priority\"}"
+		},
+		{
+			"name": "service_tier_ultrafast",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"serviceTier\":\"ultrafast\"}"
+		},
+		{
+			"name": "summary_concise",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningSummary\":\"concise\"}"
+		},
+		{
+			"name": "summary_auto",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningSummary\":\"auto\"}"
+		},
+		{
+			"name": "summary_detailed",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningSummary\":\"detailed\"}"
+		},
+		{
+			"name": "codex_summary_off",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"reasoningSummary\":\"off\"}"
+		},
+		{
+			"name": "codex_summary_null",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"reasoningSummary\":null}"
+		},
+		{
+			"name": "effort_minimal",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningEffort\":\"minimal\"}"
+		},
+		{
+			"name": "effort_low",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningEffort\":\"low\"}"
+		},
+		{
+			"name": "effort_medium",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningEffort\":\"medium\"}"
+		},
+		{
+			"name": "effort_max",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningEffort\":\"max\"}"
+		},
+		{
+			"name": "verbosity_low",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"textVerbosity\":\"low\"}"
+		},
+		{
+			"name": "verbosity_medium",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"textVerbosity\":\"medium\"}"
+		},
+		{
+			"name": "thinking_budget_field_bedrock",
+			"type": "BedrockOptions",
+			"json": "{\"toolChoice\":\"none\",\"reasoning\":\"high\",\"thinkingDisplay\":\"summarized\"}"
+		},
+		{
+			"name": "anthropic_effort_low",
+			"type": "AnthropicOptions",
+			"json": "{\"effort\":\"low\"}"
+		},
+		{
+			"name": "anthropic_effort_medium",
+			"type": "AnthropicOptions",
+			"json": "{\"effort\":\"medium\"}"
+		},
+		{
+			"name": "anthropic_effort_high",
+			"type": "AnthropicOptions",
+			"json": "{\"effort\":\"high\"}"
+		},
+		{
+			"name": "anthropic_effort_max",
+			"type": "AnthropicOptions",
+			"json": "{\"effort\":\"max\"}"
+		},
+		{
+			"name": "anthropic_display_summarized",
+			"type": "AnthropicOptions",
+			"json": "{\"thinkingDisplay\":\"summarized\"}"
+		},
+		{
+			"name": "anthropic_choice_auto",
+			"type": "AnthropicOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "anthropic_choice_none",
+			"type": "AnthropicOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "google_level_unspecified",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":true,\"level\":\"THINKING_LEVEL_UNSPECIFIED\"}}"
+		},
+		{
+			"name": "google_level_minimal",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":true,\"level\":\"MINIMAL\"}}"
+		},
+		{
+			"name": "google_level_low",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":true,\"level\":\"LOW\"}}"
+		},
+		{
+			"name": "google_level_medium",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":true,\"level\":\"MEDIUM\"}}"
+		},
+		{
+			"name": "google_level_high",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":true,\"level\":\"HIGH\"}}"
+		},
+		{
+			"name": "google_choice_auto",
+			"type": "GoogleOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "google_choice_none",
+			"type": "GoogleOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "mistral_effort_low",
+			"type": "MistralOptions",
+			"json": "{\"reasoningEffort\":\"low\"}"
+		},
+		{
+			"name": "mistral_effort_medium",
+			"type": "MistralOptions",
+			"json": "{\"reasoningEffort\":\"medium\"}"
+		},
+		{
+			"name": "mistral_effort_high",
+			"type": "MistralOptions",
+			"json": "{\"reasoningEffort\":\"high\"}"
+		},
+		{
+			"name": "mistral_choice_auto",
+			"type": "MistralOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "mistral_choice_none",
+			"type": "MistralOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "mistral_choice_any",
+			"type": "MistralOptions",
+			"json": "{\"toolChoice\":\"any\"}"
+		},
+		{
+			"name": "completions_choice_none",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "completions_choice_auto",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "completions_choice_required",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":\"required\"}"
+		},
+		{
+			"name": "pi_choice_auto",
+			"type": "PiMessagesOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "pi_choice_none",
+			"type": "PiMessagesOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "codex_choice_auto",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"toolChoice\":\"auto\"}"
+		},
+		{
+			"name": "codex_choice_none",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"toolChoice\":\"none\"}"
+		},
+		{
+			"name": "cache_retention_none",
+			"type": "StreamOptions",
+			"json": "{\"cacheRetention\":\"none\"}"
+		},
+		{
+			"name": "cache_retention_short",
+			"type": "StreamOptions",
+			"json": "{\"cacheRetention\":\"short\"}"
+		},
+		{
+			"name": "deferred_window_15m",
+			"type": "SimpleStreamOptions",
+			"json": "{\"deferred\":{\"window\":\"15m\"}}"
+		},
+		{
+			"name": "thinking_levels_all",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"minimal\"}"
+		},
+		{
+			"name": "thinking_level_low",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"low\"}"
+		},
+		{
+			"name": "thinking_level_medium",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"medium\"}"
+		},
+		{
+			"name": "thinking_level_high",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"high\"}"
+		},
+		{
+			"name": "thinking_level_max",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"max\"}"
+		},
+		{
+			"name": "constrained_prefer",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"p\",\"toolsAdded\":[{\"name\":\"t\",\"description\":\"d\",\"parameters\":{\"type\":\"object\"},\"constrainedSampling\":{\"type\":\"json_schema\",\"strict\":\"prefer\"}}],\"timestamp\":0}"
+		},
+		{
+			"name": "constrained_disabled",
+			"type": "SystemMessage",
+			"json": "{\"role\":\"system\",\"content\":\"p\",\"toolsAdded\":[{\"name\":\"t\",\"description\":\"d\",\"parameters\":{\"type\":\"object\"},\"constrainedSampling\":false}],\"timestamp\":0}"
+		},
+		{
+			"name": "text_signature_commentary",
+			"type": "TextSignatureV1",
+			"json": "{\"v\":1,\"id\":\"msg_1\",\"phase\":\"commentary\"}"
+		},
+		{
+			"name": "text_signature_final",
+			"type": "TextSignatureV1",
+			"json": "{\"v\":1,\"id\":\"msg_2\",\"phase\":\"final_answer\"}"
+		},
+		{
+			"name": "text_signature_bare",
+			"type": "TextSignatureV1",
+			"json": "{\"v\":1,\"id\":\"msg_3\"}"
+		},
+		{
+			"name": "json_numbers",
+			"type": "JsonValue",
+			"json": "[0,-1,3,0.1,0.000001,1e-7,1e+21,2.5e-8,123.45,9007199254740991]"
+		},
+		{
+			"name": "json_nested",
+			"type": "JsonValue",
+			"json": "{\"a\":null,\"b\":true,\"c\":false,\"d\":[],\"e\":{},\"f\":[[1],[2,[3]]],\"g\":{\"h\":{\"i\":\"deep\"}}}"
+		},
+		{
+			"name": "json_integer_like_keys",
+			"type": "JsonObject",
+			"json": "{\"2\":2,\"10\":4,\"b\":1,\"a\":3}"
+		},
+		{
+			"name": "options_empty_stream",
+			"type": "StreamOptions",
+			"json": "{}"
+		},
+		{
+			"name": "options_stream_full",
+			"type": "StreamOptions",
+			"json": "{\"apiKey\":\"sk-test\",\"env\":{\"AWS_REGION\":\"us-east-1\"},\"headers\":{\"x-api-key\":null,\"accept\":\"application/json\"},\"identity\":{\"userAgent\":\"short\",\"attribution\":{\"name\":\"app\",\"url\":\"https://app.test\",\"categories\":[\"cli-agent\"]},\"version\":\"9.9.9\"},\"timeoutMs\":60000,\"maxRetries\":2,\"maxRetryDelayMs\":0,\"temperature\":0.7,\"samplingParams\":{\"top_p\":0.9,\"top_k\":40},\"maxTokens\":8192,\"transport\":\"websocket-cached\",\"cacheRetention\":\"long\",\"sessionId\":\"sess-1\",\"disableContinuation\":true,\"websocketConnectTimeoutMs\":5000,\"metadata\":{\"user_id\":\"u1\",\"extra\":{\"nested\":true}}}"
+		},
+		{
+			"name": "options_identity_attribution_null",
+			"type": "StreamOptions",
+			"json": "{\"identity\":{\"attribution\":null}}"
+		},
+		{
+			"name": "options_identity_empty",
+			"type": "ClientIdentity",
+			"json": "{}"
+		},
+		{
+			"name": "options_simple",
+			"type": "SimpleStreamOptions",
+			"json": "{\"toolChoice\":\"none\",\"reasoning\":\"xhigh\",\"deferred\":{\"window\":\"24h\"},\"thinkingBudgets\":{\"minimal\":1024,\"low\":2048,\"medium\":8192,\"high\":16384}}"
+		},
+		{
+			"name": "options_simple_deferred_false",
+			"type": "SimpleStreamOptions",
+			"json": "{\"reasoning\":\"minimal\",\"deferred\":false}"
+		},
+		{
+			"name": "options_simple_deferred_true",
+			"type": "SimpleStreamOptions",
+			"json": "{\"deferred\":true}"
+		},
+		{
+			"name": "options_deferred_fetch",
+			"type": "DeferredFetchOptions",
+			"json": "{\"apiKey\":\"k\",\"wait\":30000}"
+		},
+		{
+			"name": "options_provider_request",
+			"type": "ProviderRequestOptions",
+			"json": "{\"headers\":{\"authorization\":null},\"timeoutMs\":1000,\"maxRetries\":0}"
+		},
+		{
+			"name": "anthropic_full",
+			"type": "AnthropicOptions",
+			"json": "{\"apiKey\":\"k\",\"temperature\":1,\"maxTokens\":16000,\"thinkingEnabled\":true,\"thinkingBudgetTokens\":8192,\"effort\":\"xhigh\",\"thinkingDisplay\":\"omitted\",\"interleavedThinking\":false,\"toolChoice\":{\"type\":\"tool\",\"name\":\"read\"}}"
+		},
+		{
+			"name": "anthropic_tool_choice_preset",
+			"type": "AnthropicOptions",
+			"json": "{\"thinkingEnabled\":false,\"toolChoice\":\"any\"}"
+		},
+		{
+			"name": "bedrock_full",
+			"type": "BedrockOptions",
+			"json": "{\"region\":\"us-east-1\",\"profile\":\"default\",\"toolChoice\":\"auto\",\"reasoning\":\"medium\",\"thinkingBudgets\":{\"low\":1024},\"interleavedThinking\":true,\"thinkingDisplay\":\"summarized\",\"requestMetadata\":{\"team\":\"eng\",\"costcenter\":\"1234\"},\"bearerToken\":\"token\"}"
+		},
+		{
+			"name": "google_full",
+			"type": "GoogleOptions",
+			"json": "{\"toolChoice\":\"any\",\"thinking\":{\"enabled\":true,\"budgetTokens\":-1,\"level\":\"XHIGH\"}}"
+		},
+		{
+			"name": "google_thinking_budget_zero",
+			"type": "GoogleOptions",
+			"json": "{\"thinking\":{\"enabled\":false,\"budgetTokens\":0}}"
+		},
+		{
+			"name": "google_vertex_full",
+			"type": "GoogleVertexOptions",
+			"json": "{\"toolChoice\":\"none\",\"thinking\":{\"enabled\":true},\"project\":\"proj\",\"location\":\"us-central1\"}"
+		},
+		{
+			"name": "mistral_full",
+			"type": "MistralOptions",
+			"json": "{\"toolChoice\":{\"type\":\"function\",\"function\":{\"name\":\"f\"}},\"promptMode\":\"reasoning\",\"reasoningEffort\":\"max\"}"
+		},
+		{
+			"name": "mistral_tool_choice_preset",
+			"type": "MistralOptions",
+			"json": "{\"toolChoice\":\"required\",\"reasoningEffort\":\"none\"}"
+		},
+		{
+			"name": "openai_responses_full",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningEffort\":\"xhigh\",\"reasoningSummary\":\"detailed\",\"serviceTier\":\"fast\",\"toolChoice\":{\"type\":\"function\",\"name\":\"read\"}}"
+		},
+		{
+			"name": "openai_responses_nulls",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"reasoningSummary\":null,\"serviceTier\":null}"
+		},
+		{
+			"name": "openai_responses_hosted_tool",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"computer_use_preview\"}}"
+		},
+		{
+			"name": "openai_responses_allowed_tools",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"allowed_tools\",\"mode\":\"required\",\"tools\":[{\"type\":\"function\",\"name\":\"a\"},{\"type\":\"mcp\",\"server_label\":\"s\"}]}}"
+		},
+		{
+			"name": "openai_responses_tagged_tool",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"apply_patch\"}}"
+		},
+		{
+			"name": "openai_responses_mcp_choice",
+			"type": "OpenAIResponsesOptions",
+			"json": "{\"toolChoice\":{\"type\":\"mcp\",\"server_label\":\"deepwiki\",\"name\":null}}"
+		},
+		{
+			"name": "azure_responses_full",
+			"type": "AzureOpenAIResponsesOptions",
+			"json": "{\"azureApiVersion\":\"v1\",\"azureResourceName\":\"my-resource\",\"azureBaseUrl\":\"https://r.openai.azure.com/openai/v1\",\"azureDeploymentName\":\"gpt-5\",\"reasoningEffort\":\"high\",\"toolChoice\":\"auto\",\"reasoningSummary\":\"auto\"}"
+		},
+		{
+			"name": "azure_endpoint",
+			"type": "AzureEndpointOptions",
+			"json": "{\"apiKey\":\"k\",\"azureDeploymentName\":\"d\"}"
+		},
+		{
+			"name": "codex_full",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"reasoningEffort\":\"none\",\"reasoningSummary\":\"off\",\"serviceTier\":\"priority\",\"textVerbosity\":\"high\",\"toolChoice\":\"required\"}"
+		},
+		{
+			"name": "codex_summary_on",
+			"type": "OpenAICodexResponsesOptions",
+			"json": "{\"reasoningEffort\":\"max\",\"reasoningSummary\":\"on\"}"
+		},
+		{
+			"name": "completions_full",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":{\"type\":\"function\",\"function\":{\"name\":\"read\"}},\"reasoningEffort\":\"xhigh\",\"thinkingBudgets\":{\"high\":32000}}"
+		},
+		{
+			"name": "completions_allowed",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":{\"type\":\"allowed_tools\",\"allowed_tools\":{\"mode\":\"auto\",\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"f\"}}]}}}"
+		},
+		{
+			"name": "completions_custom",
+			"type": "OpenAICompletionsOptions",
+			"json": "{\"toolChoice\":{\"type\":\"custom\",\"custom\":{\"name\":\"grammar_tool\"}}}"
+		},
+		{
+			"name": "pi_messages_full",
+			"type": "PiMessagesOptions",
+			"json": "{\"reasoning\":\"minimal\",\"toolChoice\":{\"function\":{\"name\":\"f\"}},\"debug\":true}"
+		},
+		{
+			"name": "pi_messages_preset",
+			"type": "PiMessagesOptions",
+			"json": "{\"toolChoice\":\"required\",\"debug\":false}"
+		},
+		{
+			"name": "model_chat_minimal",
+			"type": "Model",
+			"json": "{\"id\":\"claude-sonnet-4-5\",\"name\":\"Claude Sonnet 4.5\",\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"baseUrl\":\"https://api.anthropic.com\",\"input\":[\"text\",\"image\"],\"cost\":{\"input\":3,\"output\":15,\"cacheRead\":0.3,\"cacheWrite\":3.75},\"reasoning\":true,\"contextWindow\":200000,\"maxTokens\":64000}"
+		},
+		{
+			"name": "model_chat_full",
+			"type": "Model",
+			"json": "{\"type\":\"chat\",\"id\":\"gpt-5.1\",\"name\":\"GPT-5.1\",\"api\":\"openai-responses\",\"provider\":\"openai\",\"baseUrl\":\"https://api.openai.com/v1\",\"input\":[\"text\"],\"inputLimits\":{\"maxRequestBytes\":10485760,\"images\":{\"resize\":{\"maxWidth\":2048,\"maxHeight\":2048,\"maxBytes\":4000000,\"jpegQuality\":85},\"maxPerMessage\":10,\"maxPerRequest\":50}},\"cost\":{\"input\":1.25,\"output\":10,\"cacheRead\":0.125,\"cacheWrite\":0,\"tiers\":[{\"inputTokensAbove\":200000,\"input\":2.5,\"output\":20,\"cacheRead\":0.25,\"cacheWrite\":0}]},\"headers\":{\"x-custom\":\"1\"},\"reasoning\":true,\"thinkingLevelMap\":{\"off\":null,\"minimal\":\"minimal\",\"low\":\"low\",\"high\":\"high\",\"xhigh\":\"xhigh\",\"max\":\"max\"},\"promptCache\":{\"short\":300,\"long\":86400},\"contextWindow\":400000,\"maxTokens\":128000,\"samplingParams\":{\"top_p\":1},\"samplingParamsByThinkingLevel\":{\"high\":{\"temperature\":1},\"low\":{\"temperature\":0.3}},\"compat\":{\"supportsReasoningEffort\":true,\"supportsDeveloperRole\":false,\"supportsStrictMode\":true}}"
+		},
+		{
+			"name": "model_image",
+			"type": "ImageModel",
+			"json": "{\"type\":\"image\",\"id\":\"flux-pro\",\"name\":\"FLUX Pro\",\"api\":\"openrouter-images\",\"provider\":\"openrouter\",\"baseUrl\":\"https://openrouter.ai/api/v1\",\"input\":[\"text\"],\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0},\"output\":[\"image\",\"text\"]}"
+		},
+		{
+			"name": "model_classifier",
+			"type": "ClassifierModel",
+			"json": "{\"type\":\"classifier\",\"id\":\"guard\",\"name\":\"Guard\",\"api\":\"pi-decision\",\"provider\":\"pi\",\"baseUrl\":\"https://pi.test\",\"input\":[\"text\",\"image\"],\"cost\":{\"input\":0.1,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0},\"contextWindow\":8192,\"compat\":{\"imageInput\":\"assets\",\"sendImageOptInHeader\":true}}"
+		},
+		{
+			"name": "context_public",
+			"type": "Context",
+			"json": "{\"systemPrompt\":\"You are pi.\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1}],\"tools\":[{\"name\":\"read\",\"description\":\"d\",\"parameters\":{\"type\":\"object\"}}]}"
+		},
+		{
+			"name": "transcript_context",
+			"type": "TranscriptContext",
+			"json": "{\"messages\":[{\"role\":\"system\",\"content\":\"p\",\"timestamp\":0},{\"role\":\"user\",\"content\":\"u\",\"timestamp\":1}]}"
+		},
+		{
+			"name": "assistant_images",
+			"type": "AssistantImages",
+			"json": "{\"api\":\"openrouter-images\",\"provider\":\"openrouter\",\"model\":\"flux-pro\",\"output\":[{\"type\":\"image\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==\",\"mimeType\":\"image/png\"},{\"type\":\"text\",\"text\":\"a cat\"}],\"responseId\":\"img_1\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "assistant_images_error",
+			"type": "AssistantImages",
+			"json": "{\"api\":\"openrouter-images\",\"provider\":\"openrouter\",\"model\":\"flux-pro\",\"output\":[],\"stopReason\":\"error\",\"errorMessage\":\"quota\",\"timestamp\":1}"
+		},
+		{
+			"name": "model_thinking_level_off",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"thinkingLevel\":\"off\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "model_thinking_level_xhigh",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"thinkingLevel\":\"xhigh\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "stop_reason_pending",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "stop_reason_tooluse",
+			"type": "AssistantMessage",
+			"json": "{\"role\":\"assistant\",\"content\":[{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"toolUse\",\"timestamp\":1731000000000}"
+		},
+		{
+			"name": "event_start",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_text_start",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"text_start\",\"contentIndex\":0,\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_text_delta",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"Here is\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_text_end",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"text_end\",\"contentIndex\":0,\"content\":\"Here is the file.\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_thinking_start",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"thinking_start\",\"contentIndex\":1,\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_thinking_delta",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"thinking_delta\",\"contentIndex\":1,\"delta\":\"The user\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_thinking_end",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"thinking_end\",\"contentIndex\":1,\"content\":\"The user wants the contents.\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_toolcall_start",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"toolcall_start\",\"contentIndex\":2,\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_toolcall_delta",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"toolcall_delta\",\"contentIndex\":2,\"delta\":\"{\\\"path\\\":\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_toolcall_end",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"toolcall_end\",\"contentIndex\":2,\"toolCall\":{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}},\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_done_stop",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_done_length",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"done\",\"reason\":\"length\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"length\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_done_tool_use",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"done\",\"reason\":\"toolUse\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"toolCall\",\"id\":\"toolu_01ABC\",\"name\":\"read\",\"arguments\":{\"path\":\"src/types.ts\",\"options\":{\"limit\":2000,\"encoding\":\"utf8\"},\"tags\":[\"a\",\"b\"]}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"toolUse\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_done_deferred",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"done\",\"reason\":\"deferred\",\"message\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"deferred\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_error",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"error\",\"errorMessage\":\"Overloaded\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "event_aborted",
+			"type": "AssistantMessageEvent",
+			"json": "{\"type\":\"error\",\"reason\":\"aborted\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"aborted\",\"errorMessage\":\"Request was aborted\",\"timestamp\":1731000000000}}"
+		}
+	],
+	"streams": {
+		"success": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"text_start\",\"contentIndex\":0,\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"Here is\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"text_end\",\"contentIndex\":0,\"content\":\"Here is the file.\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start",
+				"text_start",
+				"text_delta",
+				"text_end",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000
+			},
+			"durationMs": "absent"
+		},
+		"error_only": {
+			"pushedJson": [
+				"{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"error\",\"errorMessage\":\"Overloaded\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "error",
+				"errorMessage": "Overloaded",
+				"timestamp": 1731000000000
+			},
+			"durationMs": "absent"
+		},
+		"start_then_error": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"Here is\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"error\",\"errorMessage\":\"Overloaded\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start",
+				"text_delta",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "error",
+				"errorMessage": "Overloaded",
+				"timestamp": 1731000000000
+			},
+			"durationMs": "absent"
+		},
+		"aborted": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"error\",\"reason\":\"aborted\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"aborted\",\"errorMessage\":\"Request was aborted\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "aborted",
+				"errorMessage": "Request was aborted",
+				"timestamp": 1731000000000
+			},
+			"durationMs": "absent"
+		},
+		"after_terminal_dropped": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"Here is\",\"partial\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}",
+				"{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"error\",\"errorMessage\":\"Overloaded\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000
+			},
+			"durationMs": "absent"
+		},
+		"end_without_result": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start"
+			],
+			"result": "<pending>",
+			"durationMs": "absent"
+		},
+		"end_with_result": {
+			"pushedJson": [
+				"{\"type\":\"start\",\"partial\":{\"role\":\"assistant\",\"content\":[],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+			],
+			"observed": [
+				"start"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "aborted",
+				"timestamp": 1731000000000,
+				"errorMessage": "aborted by caller"
+			},
+			"durationMs": "absent"
+		},
+		"forwarded_untimed": {
+			"pushedJson": [
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1}}"
+			],
+			"observed": [
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1
+			},
+			"durationMs": "absent"
+		},
+		"fresh_timed": {
+			"pushedJson": [
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1795746529098,\"durationMs\":0}}"
+			],
+			"observed": [
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1795746529098,
+				"durationMs": "number"
+			},
+			"durationMs": "number"
+		},
+		"already_timed": {
+			"pushedJson": [
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1795746529098,\"durationMs\":4242}}"
+			],
+			"observed": [
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is the file."
+					}
+				],
+				"api": "anthropic-messages",
+				"provider": "anthropic",
+				"model": "claude-sonnet-4-5",
+				"usage": {
+					"input": 1200,
+					"output": 34,
+					"cacheRead": 1000,
+					"cacheWrite": 0,
+					"totalTokens": 1234,
+					"cost": {
+						"input": 0.0036,
+						"output": 0.00051,
+						"cacheRead": 0.0003,
+						"cacheWrite": 0,
+						"total": 0.00411
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1795746529098,
+				"durationMs": "number"
+			},
+			"durationMs": "number"
+		}
+	}
+}

@@ -1,0 +1,39 @@
+[package]
+name = "pi-mcp"
+description = "Standalone Model Context Protocol client, ported from @earendil-works/pi-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Async is unavoidable: an MCP client owns a network/stdio connection whose replies arrive on a
+# different task than the call that waits for them. tokio is the runtime the workspace uses; the
+# library only needs its rt, sync, time, io and process primitives, and never starts a runtime.
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+url = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+libc = { workspace = true }
+reqwest = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+base64 = { workspace = true }
+
+[features]
+default = ["http"]
+# The Streamable HTTP transport talks to the network through the `McpFetch` trait. This feature
+# supplies a reqwest-backed implementation; without it a caller injects its own.
+http = ["dep:reqwest"]
+
+# A trivial stdio MCP server, used by the integration test and by `verify-oracles.sh`. It is a test
+# fixture, not part of the library.
+[[bin]]
+name = "pi-mcp-stdio-fixture"
+path = "tests/fixtures/stdio_server.rs"
+required-features = []

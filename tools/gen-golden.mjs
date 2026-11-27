@@ -24,6 +24,9 @@ const SUITES = {
 	wheel_scroll: () => import("./suites/wheel_scroll.mjs"),
 	render: () => import("./suites/render.mjs"),
 	terminal_image: () => import("./suites/terminal_image.mjs"),
+	mcp: () => import("./suites/mcp.mjs"),
+	telemetry: () => import("./suites/telemetry.mjs"),
+	ai_types: () => import("./suites/ai_types.mjs"),
 };
 
 const name = process.argv[2];
