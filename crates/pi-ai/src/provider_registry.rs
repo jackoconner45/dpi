@@ -33,6 +33,7 @@ use pi_ai_core::{AnyModel, Model, ModelType, TranscriptContext};
 use crate::apply_auth::ComposedRequest;
 use crate::auth::ProviderAuth;
 use crate::lazy_stream::lazy_stream;
+use crate::models_facade::ProviderDispatch as _;
 
 /// A provider's streaming implementation: the per-api member set.
 ///
@@ -212,29 +213,51 @@ impl Provider {
         simple: bool,
         cancelled: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
     ) -> AssistantMessageEventStream {
+        self.dispatch(
+            if simple {
+                crate::models_facade::StreamKind::Simple
+            } else {
+                crate::models_facade::StreamKind::Full
+            },
+            model,
+            context,
+            options,
+            cancelled,
+        )
+    }
+}
+
+impl crate::models_facade::ProviderDispatch for Provider {
+    fn dispatch(
+        &self,
+        kind: crate::models_facade::StreamKind,
+        model: &Model,
+        transcript: &TranscriptContext,
+        options: ComposedRequest,
+        cancelled: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
+    ) -> AssistantMessageEventStream {
         let Some(streams) = self.api.for_model(model) else {
             let message = no_api_implementation_message(&self.id, model.api.as_str());
-            let id = self.id.clone();
-            let api = model.api.clone();
             return lazy_stream(
                 model,
-                move || async move {
-                    let _ = (id, api);
-                    Err(crate::lazy::ThrownValue::Message(message))
-                },
+                move || async move { Err(crate::lazy::ThrownValue::Message(message)) },
                 None,
                 cancelled,
                 now_millis,
             );
         };
-        let member = if simple {
-            Arc::clone(&streams.stream_simple)
-        } else {
-            Arc::clone(&streams.stream)
+        let member = match kind {
+            crate::models_facade::StreamKind::Full => Arc::clone(&streams.stream),
+            crate::models_facade::StreamKind::Simple => Arc::clone(&streams.stream_simple),
         };
         let model = model.clone();
-        let context = context.clone();
-        member(&model, &context, options)
+        let transcript = transcript.clone();
+        member(&model, &transcript, options)
+    }
+
+    /// Every provider serves both members, because `ProviderStreams` declares both required.
+    fn supports(&self, _kind: crate::models_facade::StreamKind) -> bool {
+        true
     }
 }
 

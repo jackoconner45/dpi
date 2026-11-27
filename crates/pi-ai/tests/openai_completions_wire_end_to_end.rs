@@ -17,8 +17,11 @@ use pi_ai_core::stream::AssistantMessageEventStream;
 use pi_ai_core::{AnyModel, Model};
 
 use pi_ai::apply_auth::CallerOptions;
+use pi_ai::auth::EmptyAuthContext;
+use pi_ai::auth::InMemoryCredentialStore;
 use pi_ai::auth::{ApiKeyAuth, AuthContext, AuthResult, ProviderAuth, Signal};
 use pi_ai::http::{HttpClient, HttpError, HttpRequest, HttpResponse};
+use pi_ai::models_facade::{FacadeDeps, FacadeProvider, ProviderDispatch, stream};
 use pi_ai::provider_registry::{ApiImplementations, CreateProviderOptions, Provider};
 
 fn chat_model() -> Model {
@@ -285,4 +288,124 @@ async fn the_caller_options_reach_the_adapter_with_the_composed_members_over_the
     );
 
     let _ = provider.stream(&chat_model(), &transcript, composed, false, None);
+}
+
+/// The whole path in one call: facade -> registry -> adapter -> wire.
+///
+/// This is the join the previous turns were building towards. Every earlier test either drove the
+/// facade with function doubles or drove the registry directly; here one `stream` call goes from a
+/// model and a credential through all four layers and the assertion is on the bytes that would have
+/// been sent.
+#[tokio::test]
+async fn one_call_runs_from_the_facade_to_the_wire() {
+    let client = RecordingClient::new();
+    let streams = pi_ai::openai_completions_provider::openai_completions_streams(adapter_context(
+        Arc::clone(&client),
+    ));
+    let provider = Arc::new(
+        Provider::create(CreateProviderOptions {
+            id: "openai".to_string(),
+            name: None,
+            models: vec![AnyModel::Chat(chat_model())],
+            auth: provider_auth(),
+            api: ApiImplementations::Single(streams),
+        })
+        .expect("provider creates"),
+    );
+
+    // The registry entry is what the facade dispatches to; no function doubles.
+    let registered = Arc::clone(&provider);
+    let deps = FacadeDeps {
+        provider: Arc::new(move |id: &str| {
+            if id == "openai" {
+                Some(Arc::new(FacadeProvider {
+                    id: "openai".to_string(),
+                    auth: provider_auth(),
+                    dispatch: Arc::clone(&registered) as Arc<dyn ProviderDispatch>,
+                }))
+            } else {
+                None
+            }
+        }),
+        credentials: Arc::new(InMemoryCredentialStore::new()),
+        auth_context: Arc::new(EmptyAuthContext),
+    };
+
+    let context: pi_ai_core::context::Context =
+        serde_json::from_str(r#"{"messages":[{"role":"user","content":"Hello","timestamp":1}]}"#)
+            .expect("context parses");
+    let options = CallerOptions {
+        provider_options: Some(pi_ai_core::OpenAICompletionsOptions {
+            max_tokens: Some(pi_ai_core::JsNumber::new(77.0)),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+
+    let stream = stream(&chat_model(), &context, options, &deps);
+    let result = settle(&stream).await.expect("a terminal message");
+
+    assert_eq!(client.calls(), 1, "exactly one request reached the wire");
+    let body = client.body();
+    assert!(body.contains(r#""model":"gpt-test""#), "model: {body}");
+    assert!(body.contains(r#""content":"Hello""#), "transcript: {body}");
+    assert!(
+        body.contains(r#""max_completion_tokens":77"#),
+        "the caller's provider option survived all four layers: {body}"
+    );
+    assert!(
+        result.content.iter().any(|block| matches!(
+            block,
+            pi_ai_core::content::AssistantContent::Text(text) if text.text == "hi"
+        )),
+        "the decoded text came back: {:?}",
+        result.content
+    );
+}
+
+/// A provider the facade knows but the registry does not serve for that api: the registry's refusal,
+/// not the facade's.
+#[tokio::test]
+async fn a_model_with_no_api_implementation_reports_through_the_registry() {
+    let client = RecordingClient::new();
+    let streams = pi_ai::openai_completions_provider::openai_completions_streams(adapter_context(
+        Arc::clone(&client),
+    ));
+    // Registered by one api id; the model asks for another.
+    let mut map = pi_ai_core::json::OrderedMap::new();
+    map.insert("something-else".to_string(), streams);
+    let provider = Arc::new(
+        Provider::create(CreateProviderOptions {
+            id: "openai".to_string(),
+            name: None,
+            models: vec![AnyModel::Chat(chat_model())],
+            auth: provider_auth(),
+            api: ApiImplementations::ByApi(map),
+        })
+        .expect("provider creates"),
+    );
+
+    let transcript: pi_ai_core::TranscriptContext =
+        serde_json::from_str(r#"{"messages":[{"role":"user","content":"Hello","timestamp":1}]}"#)
+            .expect("transcript parses");
+    let composed = pi_ai::openai_completions_provider::composed_from_auth(
+        &chat_model(),
+        &AuthResult {
+            auth: pi_ai::auth::ModelAuth {
+                api_key: Some("k".to_string()),
+                ..Default::default()
+            },
+            ..Default::default()
+        },
+        &CallerOptions::default(),
+    )
+    .expect("composes");
+
+    let stream = provider.stream(&chat_model(), &transcript, composed, false, None);
+    let result = settle(&stream).await.expect("a terminal message");
+    assert_eq!(
+        result.error_message.as_deref(),
+        Some("Provider openai has no API implementation for \"openai-completions\"")
+    );
+    assert_eq!(client.calls(), 0, "nothing was sent");
 }

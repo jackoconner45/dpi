@@ -22,7 +22,9 @@ use pi_ai_core::{AnyModel, Model};
 use pi_ai::apply_auth::{CallerOptions, ComposedRequest};
 use pi_ai::auth::{ApiKeyAuth, AuthContext, AuthResult, EmptyAuthContext, ProviderAuth, Signal};
 use pi_ai::auth::{CredentialStore, InMemoryCredentialStore};
-use pi_ai::models_facade::{FacadeDeps, FacadeProvider, StreamFn, stream, stream_simple};
+use pi_ai::models_facade::{
+    FacadeDeps, FacadeProvider, FunctionDispatch, StreamFn, stream, stream_simple,
+};
 
 fn chat_model(provider: &str) -> Model {
     let text = format!(
@@ -182,12 +184,14 @@ fn error_text(message: &pi_ai_core::message::AssistantMessage) -> String {
 async fn the_provider_is_not_called_until_the_stream_is_drained() {
     let recorder = Recorder::new();
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Configured),
-        stream: Some(recorder.stream_fn()),
-        stream_simple: Some(recorder.stream_fn()),
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Configured),
+        FunctionDispatch {
+            stream: Some(recorder.stream_fn()),
+            stream_simple: Some(recorder.stream_fn()),
+        },
+    );
     let model = chat_model("p");
     let stream = stream(
         &model,
@@ -206,12 +210,14 @@ async fn the_provider_is_not_called_until_the_stream_is_drained() {
 async fn the_provider_receives_the_normalised_transcript_and_composed_options() {
     let recorder = Recorder::new();
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Configured),
-        stream: Some(recorder.stream_fn()),
-        stream_simple: Some(recorder.stream_fn()),
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Configured),
+        FunctionDispatch {
+            stream: Some(recorder.stream_fn()),
+            stream_simple: Some(recorder.stream_fn()),
+        },
+    );
     let model = chat_model("p");
     let stream = stream(
         &model,
@@ -249,12 +255,14 @@ async fn the_provider_receives_the_normalised_transcript_and_composed_options() 
 #[tokio::test]
 async fn an_unknown_provider_ends_the_stream_with_its_message() {
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Configured),
-        stream: None,
-        stream_simple: None,
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Configured),
+        FunctionDispatch {
+            stream: None,
+            stream_simple: None,
+        },
+    );
     let model = chat_model("nope");
     let _ = provider;
     let deps = FacadeDeps {
@@ -272,12 +280,14 @@ async fn an_unknown_provider_ends_the_stream_with_its_message() {
 async fn an_unconfigured_provider_refuses_and_is_never_called() {
     let recorder = Recorder::new();
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Unconfigured),
-        stream: Some(recorder.stream_fn()),
-        stream_simple: Some(recorder.stream_fn()),
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Unconfigured),
+        FunctionDispatch {
+            stream: Some(recorder.stream_fn()),
+            stream_simple: Some(recorder.stream_fn()),
+        },
+    );
     let model = chat_model("p");
     let stream = stream(
         &model,
@@ -299,12 +309,14 @@ async fn an_unconfigured_provider_refuses_and_is_never_called() {
 async fn a_resolution_failure_keeps_the_provider_from_being_called() {
     let recorder = Recorder::new();
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Failing("store exploded".to_string())),
-        stream: Some(recorder.stream_fn()),
-        stream_simple: Some(recorder.stream_fn()),
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Failing("store exploded".to_string())),
+        FunctionDispatch {
+            stream: Some(recorder.stream_fn()),
+            stream_simple: Some(recorder.stream_fn()),
+        },
+    );
     let model = chat_model("p");
     let stream = stream(
         &model,
@@ -359,12 +371,14 @@ async fn stream_simple_uses_the_simple_member() {
         finished_stream()
     });
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Configured),
-        stream: Some(full_fn),
-        stream_simple: Some(simple_fn),
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Configured),
+        FunctionDispatch {
+            stream: Some(full_fn),
+            stream_simple: Some(simple_fn),
+        },
+    );
     let model = chat_model("p");
     let stream = stream_simple(
         &model,
@@ -387,12 +401,14 @@ async fn stream_simple_uses_the_simple_member() {
 async fn a_missing_simple_member_names_itself() {
     let recorder = Recorder::new();
     let store = Arc::new(InMemoryCredentialStore::new());
-    let provider = FacadeProvider {
-        id: "p".to_string(),
-        auth: provider_auth(FakeAuth::Configured),
-        stream: Some(recorder.stream_fn()),
-        stream_simple: None,
-    };
+    let provider = FacadeProvider::from_functions(
+        "p",
+        provider_auth(FakeAuth::Configured),
+        FunctionDispatch {
+            stream: Some(recorder.stream_fn()),
+            stream_simple: None,
+        },
+    );
     let model = chat_model("p");
     let stream = stream_simple(
         &model,

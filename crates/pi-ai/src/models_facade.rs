@@ -45,16 +45,86 @@ pub type StreamFn = Arc<
         + Sync,
 >;
 
+/// What the facade needs from a provider it has already resolved auth for.
+///
+/// This is the seam between the facade and whatever serves the request. `provider_registry::Provider`
+/// implements it by routing on the model's api; a test double implements it by recording the call.
+/// The trait exists so the facade does not have to know which of the two it holds - the join the
+/// previous turns were missing.
+pub trait ProviderDispatch: Send + Sync {
+    /// `stream` or `streamSimple`, by kind.
+    fn dispatch(
+        &self,
+        kind: StreamKind,
+        model: &Model,
+        transcript: &pi_ai_core::TranscriptContext,
+        composed: ComposedRequest,
+        cancelled: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
+    ) -> AssistantMessageEventStream;
+
+    /// Whether the member is declared at all, so the facade can refuse by name before dispatching.
+    fn supports(&self, kind: StreamKind) -> bool;
+}
+
+/// `ProviderDispatch` backed by two optional stream functions.
+///
+/// Used by the facade's own tests, and by a caller that has one function per member rather than a
+/// registry entry.
+pub struct FunctionDispatch {
+    /// `stream`.
+    pub stream: Option<StreamFn>,
+    /// `streamSimple`.
+    pub stream_simple: Option<StreamFn>,
+}
+
+impl std::fmt::Debug for FunctionDispatch {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("FunctionDispatch")
+            .field("stream", &self.stream.is_some())
+            .field("stream_simple", &self.stream_simple.is_some())
+            .finish()
+    }
+}
+
+impl ProviderDispatch for FunctionDispatch {
+    fn dispatch(
+        &self,
+        kind: StreamKind,
+        model: &Model,
+        transcript: &pi_ai_core::TranscriptContext,
+        composed: ComposedRequest,
+        _cancelled: Option<Arc<dyn Fn() -> bool + Send + Sync>>,
+    ) -> AssistantMessageEventStream {
+        match kind.pick(self) {
+            Some(member) => member(model, transcript, &composed),
+            // The facade checks `supports` first, so reaching here is a caller error rather than a
+            // provider outcome.
+            None => finished_stream(),
+        }
+    }
+
+    fn supports(&self, kind: StreamKind) -> bool {
+        kind.pick(self).is_some()
+    }
+}
+
+/// A stream that is already finished and carried nothing: the "cannot happen" fallback.
+fn finished_stream() -> AssistantMessageEventStream {
+    let (sender, stream) =
+        AssistantMessageEventStream::new(pi_ai_core::stream::StreamTiming::frozen());
+    sender.end(None);
+    stream
+}
+
 /// One provider as the facade needs it.
 pub struct FacadeProvider {
     /// The provider id models are keyed by.
     pub id: String,
     /// Its auth semantics. Always present in the original, even for a keyless local server.
     pub auth: ProviderAuth,
-    /// `stream`.
-    pub stream: Option<StreamFn>,
-    /// `streamSimple`.
-    pub stream_simple: Option<StreamFn>,
+    /// The request server: a registry entry, or a pair of functions.
+    pub dispatch: Arc<dyn ProviderDispatch>,
 }
 
 impl std::fmt::Debug for FacadeProvider {
@@ -62,9 +132,19 @@ impl std::fmt::Debug for FacadeProvider {
         formatter
             .debug_struct("FacadeProvider")
             .field("id", &self.id)
-            .field("stream", &self.stream.is_some())
-            .field("stream_simple", &self.stream_simple.is_some())
-            .finish()
+            .finish_non_exhaustive()
+    }
+}
+
+impl FacadeProvider {
+    /// A provider whose members come from two functions.
+    #[must_use]
+    pub fn from_functions(id: &str, auth: ProviderAuth, dispatch: FunctionDispatch) -> Self {
+        Self {
+            id: id.to_string(),
+            auth,
+            dispatch: Arc::new(dispatch),
+        }
     }
 }
 
@@ -109,10 +189,10 @@ impl StreamKind {
         }
     }
 
-    fn pick(self, provider: &FacadeProvider) -> Option<&StreamFn> {
+    fn pick(self, functions: &FunctionDispatch) -> Option<&StreamFn> {
         match self {
-            Self::Full => provider.stream.as_ref(),
-            Self::Simple => provider.stream_simple.as_ref(),
+            Self::Full => functions.stream.as_ref(),
+            Self::Simple => functions.stream_simple.as_ref(),
         }
     }
 }
@@ -192,15 +272,17 @@ fn stream_with(
             )
             .map_err(|error| ThrownValue::Message(error.message))?;
 
-            // Step 3c: the provider's own stream.
-            let stream_fn = kind.pick(&provider).ok_or_else(|| {
-                ThrownValue::Message(format!(
+            // Step 3c: the provider's own stream, through whatever serves it.
+            if !provider.dispatch.supports(kind) {
+                return Err(ThrownValue::Message(format!(
                     "Provider {} does not implement {}",
                     provider_id.as_str(),
                     kind.name()
-                ))
-            })?;
-            let inner = stream_fn(&model, &transcript, &composed);
+                )));
+            }
+            let inner = provider
+                .dispatch
+                .dispatch(kind, &model, &transcript, composed, None);
             Ok(LazySource {
                 stream: inner,
                 result: None,
