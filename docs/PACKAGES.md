@@ -30,7 +30,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 136k | 9 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision` (+ the shared `classifier` types) |
+| `ai (providers)` | 29,633 | 81,986 | 136k | 9 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision` and `openai-decisions` (+ the shared `classifier` types and transport) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
