@@ -114,6 +114,39 @@ W_IMAGE='targets = [(case, "sequence") for group in data.values() if isinstance(
 # that hold `renders` (one list of lines per width), and streaming steps that hold an `actual`.
 W_MDRENDER='targets = [(case, "renders") for case in data.values() if isinstance(case, dict) and "renders" in case] + [(case, "renders") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "renders" in case] + [(case, "actual") for case in data["streaming"]]'
 W_WHEEL='targets = [(case, "counts") for case in data["timing"]] + [(case, "counts") for case in data["directions"]] + [(case, "counts") for case in data["fixed"]] + [(case, "counts") for case in data["unaccelerated"]]'
+# The telemetry fixture's expected outputs: rendered text for hand-built spans, the recorded
+# render of every scripted tree, and the anchored clock's readings.
+W_TELEMETRY='targets = [(case, "expected") for case in data["render"]] + [(tree, "renders") for tree in data["trees"] if tree["renders"]] + [(data["clock"], "values")]'
+# The MCP fixture holds expected values in several shapes: each client case's recorded outcomes,
+# envelopes, notification dispatch, errors, progress, handler calls and close counts; every content
+# and output-limit case's converted result; the naming outputs; the validator's verdicts; and the
+# generated schemas and model content.
+W_MCP='targets = ([(case, "outcomes") for case in data["client"]]
+	+ [(case, "messages") for case in data["client"] if case["messages"]]
+	+ [(case, "notifications") for case in data["client"] if any(case["notifications"].values())]
+	+ [(case, "errors") for case in data["client"] if case["errors"]]
+	+ [(case, "progress") for case in data["client"] if case["progress"]]
+	+ [(case, "handlerCalls") for case in data["client"] if case["handlerCalls"]]
+	+ [(case, "finalCloseCount") for case in data["client"]]
+	+ [(case, "result") for case in data["content"]]
+	+ [(case, "saved") for case in data["outputLimit"] if case["saved"]]
+	+ [(case, "unsaved") for case in data["outputLimit"] if case["unsaved"]]
+	+ [(case, "failed") for case in data["outputLimit"] if case["failed"]]
+	+ [(case, "name") for case in data["naming"]["toolNameCases"]]
+	+ [(case, "namespace") for case in data["naming"]["namespaceCases"]]
+	+ [(case, "summary") for case in data["naming"]["summaryCases"]]
+	+ [(case, "kind") for case in data["config"]["cases"]]
+	+ [(case, "kind") for case in data["config"]["withCheck"]]
+	+ [(case, "override") for case in data["config"]["overrides"]]
+	+ [(case, "result") for case in data["schemas"]["inputSchemas"]]
+	+ [(case, "result") for case in data["schemas"]["resultSchemas"]]
+	+ [(case, "result") for case in data["schemas"]["modelContent"]])'
+# The ai_types fixture holds one list of cases; the corruption target is the recorded JSON text,
+# which is the expected value the Rust types must reproduce byte for byte. The stream scenarios are
+# separate: their `observed` list is the expected event order.
+W_AITYPES='targets = [(case, "json") for case in data["cases"] if case.get("json")] + [(scenario, "observed") for scenario in data["streams"].values() if scenario.get("observed")]'
+# Each row is `[code point, nfd, nfc]`, so tampering index 2 corrupts the expected NFC of one row.
+W_NFC='targets = [(row, 2) for row in data["singles"]] + [(row, 2) for row in data["staged"]]'
 W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for case in data[group] if case["matches"]] + [(case, "lines") for case in data["component"] if case["lines"]] + [(case, "index") for case in data["navigation"] if case["index"] >= 0]'
 
 check "width_oracle"             crates/pi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
@@ -131,6 +164,10 @@ check "terminal_image_oracle"    crates/pi-tui/tests/fixtures/terminal_image.jso
 check "markdown_render_oracle"   crates/pi-tui/tests/fixtures/markdown_render.json  "$W_MDRENDER"     -p pi-tui --test markdown_render_oracle
 check "alt_screen_search_oracle" crates/pi-tui/tests/fixtures/alt_screen_search.json "$W_SEARCH"      -p pi-tui --test alt_screen_search_oracle
 check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
+check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
+check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
+check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
+check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

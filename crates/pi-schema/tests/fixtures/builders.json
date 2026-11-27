@@ -1,0 +1,257 @@
+{
+	"read": {
+		"type": "object",
+		"properties": {
+			"path": {
+				"type": "string",
+				"description": "File path",
+				"minLength": 1
+			},
+			"offset": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"mode": {
+				"enum": [
+					"read",
+					"write"
+				]
+			}
+		},
+		"required": [
+			"path",
+			"mode"
+		],
+		"additionalProperties": false
+	},
+	"leaves": [
+		{
+			"type": "string"
+		},
+		{
+			"type": "number"
+		},
+		{
+			"type": "integer"
+		},
+		{
+			"type": "boolean"
+		},
+		{
+			"type": "null"
+		},
+		{},
+		{
+			"const": 3
+		},
+		{
+			"type": "bytes",
+			"maxLength": 8
+		}
+	],
+	"arr": {
+		"type": "array",
+		"items": {
+			"type": "string"
+		},
+		"maxItems": 2
+	},
+	"arrBounds": {
+		"type": "array",
+		"items": {
+			"type": "integer"
+		},
+		"minItems": 1,
+		"maxItems": 3,
+		"uniqueItems": true
+	},
+	"map": {
+		"type": "object",
+		"additionalProperties": {
+			"type": "number"
+		}
+	},
+	"tuple": {
+		"type": "array",
+		"prefixItems": [
+			{
+				"type": "string"
+			},
+			{
+				"type": "number"
+			}
+		],
+		"items": false,
+		"minItems": 2
+	},
+	"tupleEmpty": {
+		"type": "array",
+		"prefixItems": [],
+		"items": false,
+		"minItems": 0
+	},
+	"nullable": {
+		"anyOf": [
+			{
+				"type": "string"
+			},
+			{
+				"type": "null"
+			}
+		]
+	},
+	"openObject": {
+		"type": "object",
+		"properties": {
+			"a": {
+				"type": "string"
+			}
+		},
+		"required": [
+			"a"
+		]
+	},
+	"closedObject": {
+		"type": "object",
+		"properties": {
+			"a": {
+				"type": "string"
+			},
+			"b": {
+				"type": "number"
+			}
+		},
+		"required": [
+			"a"
+		],
+		"additionalProperties": false
+	},
+	"allOptional": {
+		"type": "object",
+		"properties": {
+			"a": {
+				"type": "string"
+			}
+		},
+		"additionalProperties": false
+	},
+	"emptyObject": {
+		"type": "object",
+		"properties": {},
+		"additionalProperties": false
+	},
+	"union": {
+		"anyOf": [
+			{
+				"type": "object",
+				"properties": {
+					"kind": {
+						"const": "text"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"text"
+				],
+				"additionalProperties": false
+			},
+			{
+				"type": "object",
+				"properties": {
+					"kind": {
+						"const": "image"
+					},
+					"url": {
+						"type": "string"
+					},
+					"alt": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"url"
+				],
+				"additionalProperties": false
+			}
+		]
+	},
+	"annotations": {
+		"type": "string",
+		"title": "T",
+		"description": "D",
+		"examples": [
+			"a"
+		],
+		"deprecated": true,
+		"default": "x"
+	},
+	"numberBounds": {
+		"type": "number",
+		"minimum": 0,
+		"maximum": 10,
+		"exclusiveMinimum": -1,
+		"exclusiveMaximum": 11,
+		"multipleOf": 2
+	},
+	"bigint": {
+		"type": "bigint",
+		"minimum": {
+			"$bigint": "0"
+		}
+	},
+	"bigintBounds": {
+		"type": "bigint",
+		"minimum": {
+			"$bigint": "0"
+		},
+		"maximum": {
+			"$bigint": "10"
+		},
+		"exclusiveMinimum": {
+			"$bigint": "-1"
+		},
+		"exclusiveMaximum": {
+			"$bigint": "11"
+		},
+		"multipleOf": {
+			"$bigint": "4"
+		}
+	},
+	"pattern": {
+		"type": "string",
+		"pattern": "^a+$",
+		"format": "email"
+	},
+	"recursive": {
+		"type": "object",
+		"properties": {
+			"name": {
+				"type": "string"
+			},
+			"children": {
+				"type": "array",
+				"items": {
+					"$ref": "Tree"
+				}
+			}
+		},
+		"required": [
+			"name",
+			"children"
+		],
+		"additionalProperties": false,
+		"$id": "Tree"
+	},
+	"unsafe": {
+		"type": "string",
+		"enum": [
+			"low",
+			"high"
+		]
+	},
+	"unsafeDefault": {}
+}

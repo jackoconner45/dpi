@@ -1,0 +1,18 @@
+[package]
+name = "pi-schema"
+description = "JSON Schema builders and validation for drafts 2020-12 and 7, ported from @earendil-works/pi-schema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# No runtime dependencies: the original has none either, and the alternative to a validator crate is
+# this crate. `serde_json` could provide a JSON value type, but it cannot hold the three TypeBox value
+# kinds the original validates (`bigint`, `undefined` and `bytes`), and its default map sorts keys,
+# which changes the order the original's `const`/`enum` messages print. So `src/value.rs` has its own
+# value type and `src/json.rs` its own parser and serializer; `serde_json` is a test dependency only,
+# where it checks that parser against another implementation.
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1.0"

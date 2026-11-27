@@ -1,0 +1,6489 @@
+{
+	"cases": [
+		{
+			"label": "string <- null",
+			"schema": {
+				"type": "string"
+			},
+			"value": null,
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "string <- {\"$undefined\":true}",
+			"schema": {
+				"type": "string"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "string <- true",
+			"schema": {
+				"type": "string"
+			},
+			"value": true,
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "string <- false",
+			"schema": {
+				"type": "string"
+			},
+			"value": false,
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "string <- 0",
+			"schema": {
+				"type": "string"
+			},
+			"value": 0,
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "string <- 1",
+			"schema": {
+				"type": "string"
+			},
+			"value": 1,
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "string <- -1",
+			"schema": {
+				"type": "string"
+			},
+			"value": -1,
+			"expected": "-1",
+			"error": null
+		},
+		{
+			"label": "string <- 3.7",
+			"schema": {
+				"type": "string"
+			},
+			"value": 3.7,
+			"expected": "3.7",
+			"error": null
+		},
+		{
+			"label": "string <- -3.7",
+			"schema": {
+				"type": "string"
+			},
+			"value": -3.7,
+			"expected": "-3.7",
+			"error": null
+		},
+		{
+			"label": "string <- \"\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "string <- \"0\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "string <- \"1\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "string <- \"42\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "string <- \"3.5\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "string <- \"-3.5\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "string <- \"true\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "string <- \"false\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "string <- \"null\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "string <- \"undefined\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "string <- \"12n\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "string <- \"12.9\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "string <- \"x\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "string <- []",
+			"schema": {
+				"type": "string"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "string <- [1]",
+			"schema": {
+				"type": "string"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "string <- {}",
+			"schema": {
+				"type": "string"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "string <- {\"a\":1}",
+			"schema": {
+				"type": "string"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "number <- null",
+			"schema": {
+				"type": "number"
+			},
+			"value": null,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- {\"$undefined\":true}",
+			"schema": {
+				"type": "number"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- true",
+			"schema": {
+				"type": "number"
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "number <- false",
+			"schema": {
+				"type": "number"
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- 0",
+			"schema": {
+				"type": "number"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- 1",
+			"schema": {
+				"type": "number"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "number <- -1",
+			"schema": {
+				"type": "number"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "number <- 3.7",
+			"schema": {
+				"type": "number"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "number <- -3.7",
+			"schema": {
+				"type": "number"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "number <- \"\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- \"0\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "0",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- \"1\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "number <- \"42\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "number <- \"3.5\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "3.5",
+			"expected": 3.5,
+			"error": null
+		},
+		{
+			"label": "number <- \"-3.5\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "-3.5",
+			"expected": -3.5,
+			"error": null
+		},
+		{
+			"label": "number <- \"true\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "number <- \"false\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "false",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "number <- \"null\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "number <- \"undefined\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "number <- \"12n\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "12n",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "number <- \"12.9\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "12.9",
+			"expected": 12.9,
+			"error": null
+		},
+		{
+			"label": "number <- \"x\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "number <- []",
+			"schema": {
+				"type": "number"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "number <- [1]",
+			"schema": {
+				"type": "number"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "number <- {}",
+			"schema": {
+				"type": "number"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "number <- {\"a\":1}",
+			"schema": {
+				"type": "number"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "integer <- null",
+			"schema": {
+				"type": "integer"
+			},
+			"value": null,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- {\"$undefined\":true}",
+			"schema": {
+				"type": "integer"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- true",
+			"schema": {
+				"type": "integer"
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "integer <- false",
+			"schema": {
+				"type": "integer"
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- 0",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- 1",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "integer <- -1",
+			"schema": {
+				"type": "integer"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "integer <- 3.7",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 3.7,
+			"expected": 3,
+			"error": null
+		},
+		{
+			"label": "integer <- -3.7",
+			"schema": {
+				"type": "integer"
+			},
+			"value": -3.7,
+			"expected": -3,
+			"error": null
+		},
+		{
+			"label": "integer <- \"\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- \"0\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "0",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- \"1\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "integer <- \"42\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "integer <- \"3.5\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "3.5",
+			"expected": 3,
+			"error": null
+		},
+		{
+			"label": "integer <- \"-3.5\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "-3.5",
+			"expected": -3,
+			"error": null
+		},
+		{
+			"label": "integer <- \"true\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "integer <- \"false\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "false",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "integer <- \"null\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "integer <- \"undefined\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "integer <- \"12n\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "12n",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "integer <- \"12.9\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "12.9",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "integer <- \"x\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "integer <- []",
+			"schema": {
+				"type": "integer"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "integer <- [1]",
+			"schema": {
+				"type": "integer"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "integer <- {}",
+			"schema": {
+				"type": "integer"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "integer <- {\"a\":1}",
+			"schema": {
+				"type": "integer"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "boolean <- null",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- {\"$undefined\":true}",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- true",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "boolean <- false",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- 0",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 0,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- 1",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 1,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "boolean <- -1",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "boolean <- 3.7",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "boolean <- -3.7",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "boolean <- \"\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"0\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "0",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- \"1\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "boolean <- \"42\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"3.5\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"-3.5\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"true\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "true",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "boolean <- \"false\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "false",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "boolean <- \"null\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"undefined\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"12n\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"12.9\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "boolean <- \"x\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "boolean <- []",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "boolean <- [1]",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "boolean <- {}",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "boolean <- {\"a\":1}",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "null <- null",
+			"schema": {
+				"type": "null"
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- {\"$undefined\":true}",
+			"schema": {
+				"type": "null"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- true",
+			"schema": {
+				"type": "null"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "null <- false",
+			"schema": {
+				"type": "null"
+			},
+			"value": false,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- 0",
+			"schema": {
+				"type": "null"
+			},
+			"value": 0,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- 1",
+			"schema": {
+				"type": "null"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "null <- -1",
+			"schema": {
+				"type": "null"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "null <- 3.7",
+			"schema": {
+				"type": "null"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "null <- -3.7",
+			"schema": {
+				"type": "null"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "null <- \"\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- \"0\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "0",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- \"1\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "null <- \"42\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "null <- \"3.5\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "null <- \"-3.5\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "null <- \"true\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "null <- \"false\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "null <- \"null\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "null",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- \"undefined\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "undefined",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "null <- \"12n\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "null <- \"12.9\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "null <- \"x\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "null <- []",
+			"schema": {
+				"type": "null"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "null <- [1]",
+			"schema": {
+				"type": "null"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "null <- {}",
+			"schema": {
+				"type": "null"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "null <- {\"a\":1}",
+			"schema": {
+				"type": "null"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- null",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": null,
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- {\"$undefined\":true}",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- true",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": true,
+			"expected": {
+				"$bigint": "1"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- false",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": false,
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- 0",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": 0,
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- 1",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": 1,
+			"expected": {
+				"$bigint": "1"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- -1",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": -1,
+			"expected": {
+				"$bigint": "-1"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- 3.7",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": 3.7,
+			"expected": {
+				"$bigint": "3"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- -3.7",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": -3.7,
+			"expected": {
+				"$bigint": "-3"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "bigint <- \"0\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "0",
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"1\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "1",
+			"expected": {
+				"$bigint": "1"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"42\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "42",
+			"expected": {
+				"$bigint": "42"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"3.5\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "3.5",
+			"expected": {
+				"$bigint": "3"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"-3.5\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "-3.5",
+			"expected": {
+				"$bigint": "-3"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"true\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "true",
+			"expected": {
+				"$bigint": "1"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"false\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "false",
+			"expected": {
+				"$bigint": "0"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"null\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "bigint <- \"undefined\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "bigint <- \"12n\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "12n",
+			"expected": {
+				"$bigint": "12"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"12.9\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "12.9",
+			"expected": {
+				"$bigint": "12"
+			},
+			"error": null
+		},
+		{
+			"label": "bigint <- \"x\"",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "bigint <- []",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "bigint <- [1]",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "bigint <- {}",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "bigint <- {\"a\":1}",
+			"schema": {
+				"type": "bigint"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- null",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": null,
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- {\"$undefined\":true}",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- true",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "undefined <- false",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": false,
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- 0",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": 0,
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- 1",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "undefined <- -1",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "undefined <- 3.7",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "undefined <- -3.7",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "undefined <- \"\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "",
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- \"0\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "0",
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- \"1\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"42\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"3.5\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"-3.5\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"true\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"false\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"null\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "null",
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- \"undefined\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "undefined",
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "undefined <- \"12n\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"12.9\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "undefined <- \"x\"",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "undefined <- []",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "undefined <- [1]",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "undefined <- {}",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "undefined <- {\"a\":1}",
+			"schema": {
+				"type": "undefined"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "array <- null",
+			"schema": {
+				"type": "array"
+			},
+			"value": null,
+			"expected": [
+				null
+			],
+			"error": null
+		},
+		{
+			"label": "array <- {\"$undefined\":true}",
+			"schema": {
+				"type": "array"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": [
+				{
+					"$undefined": true
+				}
+			],
+			"error": null
+		},
+		{
+			"label": "array <- true",
+			"schema": {
+				"type": "array"
+			},
+			"value": true,
+			"expected": [
+				true
+			],
+			"error": null
+		},
+		{
+			"label": "array <- false",
+			"schema": {
+				"type": "array"
+			},
+			"value": false,
+			"expected": [
+				false
+			],
+			"error": null
+		},
+		{
+			"label": "array <- 0",
+			"schema": {
+				"type": "array"
+			},
+			"value": 0,
+			"expected": [
+				0
+			],
+			"error": null
+		},
+		{
+			"label": "array <- 1",
+			"schema": {
+				"type": "array"
+			},
+			"value": 1,
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "array <- -1",
+			"schema": {
+				"type": "array"
+			},
+			"value": -1,
+			"expected": [
+				-1
+			],
+			"error": null
+		},
+		{
+			"label": "array <- 3.7",
+			"schema": {
+				"type": "array"
+			},
+			"value": 3.7,
+			"expected": [
+				3.7
+			],
+			"error": null
+		},
+		{
+			"label": "array <- -3.7",
+			"schema": {
+				"type": "array"
+			},
+			"value": -3.7,
+			"expected": [
+				-3.7
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "",
+			"expected": [
+				""
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"0\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "0",
+			"expected": [
+				"0"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"1\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "1",
+			"expected": [
+				"1"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"42\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "42",
+			"expected": [
+				"42"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"3.5\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "3.5",
+			"expected": [
+				"3.5"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"-3.5\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "-3.5",
+			"expected": [
+				"-3.5"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"true\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "true",
+			"expected": [
+				"true"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"false\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "false",
+			"expected": [
+				"false"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"null\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "null",
+			"expected": [
+				"null"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"undefined\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "undefined",
+			"expected": [
+				"undefined"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"12n\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "12n",
+			"expected": [
+				"12n"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"12.9\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "12.9",
+			"expected": [
+				"12.9"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- \"x\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "x",
+			"expected": [
+				"x"
+			],
+			"error": null
+		},
+		{
+			"label": "array <- []",
+			"schema": {
+				"type": "array"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "array <- [1]",
+			"schema": {
+				"type": "array"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "array <- {}",
+			"schema": {
+				"type": "array"
+			},
+			"value": {},
+			"expected": [
+				{}
+			],
+			"error": null
+		},
+		{
+			"label": "array <- {\"a\":1}",
+			"schema": {
+				"type": "array"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": [
+				{
+					"a": 1
+				}
+			],
+			"error": null
+		},
+		{
+			"label": "object <- null",
+			"schema": {
+				"type": "object"
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "object <- {\"$undefined\":true}",
+			"schema": {
+				"type": "object"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": {
+				"$undefined": true
+			},
+			"error": null
+		},
+		{
+			"label": "object <- true",
+			"schema": {
+				"type": "object"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "object <- false",
+			"schema": {
+				"type": "object"
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "object <- 0",
+			"schema": {
+				"type": "object"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "object <- 1",
+			"schema": {
+				"type": "object"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "object <- -1",
+			"schema": {
+				"type": "object"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "object <- 3.7",
+			"schema": {
+				"type": "object"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "object <- -3.7",
+			"schema": {
+				"type": "object"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "object <- \"\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "object <- \"0\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "object <- \"1\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "object <- \"42\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "object <- \"3.5\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "object <- \"-3.5\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "object <- \"true\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "object <- \"false\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "object <- \"null\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "object <- \"undefined\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "object <- \"12n\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "object <- \"12.9\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "object <- \"x\"",
+			"schema": {
+				"type": "object"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "object <- []",
+			"schema": {
+				"type": "object"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "object <- [1]",
+			"schema": {
+				"type": "object"
+			},
+			"value": [
+				1
+			],
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "object <- {}",
+			"schema": {
+				"type": "object"
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "object <- {\"a\":1}",
+			"schema": {
+				"type": "object"
+			},
+			"value": {
+				"a": 1
+			},
+			"expected": {
+				"a": 1
+			},
+			"error": null
+		},
+		{
+			"label": "const 1 <- 1",
+			"schema": {
+				"const": 1
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const 1 <- 0",
+			"schema": {
+				"const": 1
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 1 <- -1",
+			"schema": {
+				"const": 1
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"1\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"0\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"true\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"false\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const 1 <- \"null\"",
+			"schema": {
+				"const": 1
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const 1 <- null",
+			"schema": {
+				"const": 1
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const 1 <- true",
+			"schema": {
+				"const": 1
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const 1 <- false",
+			"schema": {
+				"const": 1
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const 1 <- 2",
+			"schema": {
+				"const": 1
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const 0 <- 1",
+			"schema": {
+				"const": 0
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const 0 <- 0",
+			"schema": {
+				"const": 0
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- -1",
+			"schema": {
+				"const": 0
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"1\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"0\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "0",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"true\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"false\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "false",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- \"null\"",
+			"schema": {
+				"const": 0
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const 0 <- null",
+			"schema": {
+				"const": 0
+			},
+			"value": null,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- true",
+			"schema": {
+				"const": 0
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const 0 <- false",
+			"schema": {
+				"const": 0
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const 0 <- 2",
+			"schema": {
+				"const": 0
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const -1 <- 1",
+			"schema": {
+				"const": -1
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const -1 <- 0",
+			"schema": {
+				"const": -1
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const -1 <- -1",
+			"schema": {
+				"const": -1
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"1\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"0\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"true\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"false\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const -1 <- \"null\"",
+			"schema": {
+				"const": -1
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const -1 <- null",
+			"schema": {
+				"const": -1
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const -1 <- true",
+			"schema": {
+				"const": -1
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const -1 <- false",
+			"schema": {
+				"const": -1
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const -1 <- 2",
+			"schema": {
+				"const": -1
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- 1",
+			"schema": {
+				"const": "1"
+			},
+			"value": 1,
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- 0",
+			"schema": {
+				"const": "1"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- -1",
+			"schema": {
+				"const": "1"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"1\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"0\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"true\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"false\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- \"null\"",
+			"schema": {
+				"const": "1"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- null",
+			"schema": {
+				"const": "1"
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- true",
+			"schema": {
+				"const": "1"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- false",
+			"schema": {
+				"const": "1"
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const \"1\" <- 2",
+			"schema": {
+				"const": "1"
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- 1",
+			"schema": {
+				"const": "x"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- 0",
+			"schema": {
+				"const": "x"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- -1",
+			"schema": {
+				"const": "x"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"1\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"0\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"true\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"false\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- \"null\"",
+			"schema": {
+				"const": "x"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- null",
+			"schema": {
+				"const": "x"
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- true",
+			"schema": {
+				"const": "x"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- false",
+			"schema": {
+				"const": "x"
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const \"x\" <- 2",
+			"schema": {
+				"const": "x"
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- 1",
+			"schema": {
+				"const": ""
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- 0",
+			"schema": {
+				"const": ""
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- -1",
+			"schema": {
+				"const": ""
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"1\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"0\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"true\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"false\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- \"null\"",
+			"schema": {
+				"const": ""
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const \"\" <- null",
+			"schema": {
+				"const": ""
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- true",
+			"schema": {
+				"const": ""
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- false",
+			"schema": {
+				"const": ""
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const \"\" <- 2",
+			"schema": {
+				"const": ""
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const true <- 1",
+			"schema": {
+				"const": true
+			},
+			"value": 1,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const true <- 0",
+			"schema": {
+				"const": true
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const true <- -1",
+			"schema": {
+				"const": true
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const true <- \"1\"",
+			"schema": {
+				"const": true
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const true <- \"0\"",
+			"schema": {
+				"const": true
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const true <- \"\"",
+			"schema": {
+				"const": true
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const true <- \"true\"",
+			"schema": {
+				"const": true
+			},
+			"value": "true",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const true <- \"false\"",
+			"schema": {
+				"const": true
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const true <- \"null\"",
+			"schema": {
+				"const": true
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const true <- null",
+			"schema": {
+				"const": true
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const true <- true",
+			"schema": {
+				"const": true
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const true <- false",
+			"schema": {
+				"const": true
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const true <- 2",
+			"schema": {
+				"const": true
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const false <- 1",
+			"schema": {
+				"const": false
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const false <- 0",
+			"schema": {
+				"const": false
+			},
+			"value": 0,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const false <- -1",
+			"schema": {
+				"const": false
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const false <- \"1\"",
+			"schema": {
+				"const": false
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const false <- \"0\"",
+			"schema": {
+				"const": false
+			},
+			"value": "0",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const false <- \"\"",
+			"schema": {
+				"const": false
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const false <- \"true\"",
+			"schema": {
+				"const": false
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const false <- \"false\"",
+			"schema": {
+				"const": false
+			},
+			"value": "false",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const false <- \"null\"",
+			"schema": {
+				"const": false
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const false <- null",
+			"schema": {
+				"const": false
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const false <- true",
+			"schema": {
+				"const": false
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const false <- false",
+			"schema": {
+				"const": false
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const false <- 2",
+			"schema": {
+				"const": false
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "const null <- 1",
+			"schema": {
+				"const": null
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "const null <- 0",
+			"schema": {
+				"const": null
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "const null <- -1",
+			"schema": {
+				"const": null
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "const null <- \"1\"",
+			"schema": {
+				"const": null
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "const null <- \"0\"",
+			"schema": {
+				"const": null
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "const null <- \"\"",
+			"schema": {
+				"const": null
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "const null <- \"true\"",
+			"schema": {
+				"const": null
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "const null <- \"false\"",
+			"schema": {
+				"const": null
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "const null <- \"null\"",
+			"schema": {
+				"const": null
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "const null <- null",
+			"schema": {
+				"const": null
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "const null <- true",
+			"schema": {
+				"const": null
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "const null <- false",
+			"schema": {
+				"const": null
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "const null <- 2",
+			"schema": {
+				"const": null
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- 1",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- 2",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- \"1\"",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- \"2\"",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": "2",
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- \"hello\"",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": "hello",
+			"expected": "hello",
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- true",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- false",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- null",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- 0",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "enum [1,2,\"hello\"] <- \"true\"",
+			"schema": {
+				"enum": [
+					1,
+					2,
+					"hello"
+				]
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- 1",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": 1,
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- 2",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": 2,
+			"expected": "2",
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- \"1\"",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- \"2\"",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": "2",
+			"expected": "2",
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- \"hello\"",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": "hello",
+			"expected": "hello",
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- true",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- false",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- null",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- 0",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "enum [\"1\",\"2\"] <- \"true\"",
+			"schema": {
+				"enum": [
+					"1",
+					"2"
+				]
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- 1",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": 1,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- 2",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- \"1\"",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- \"2\"",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": "2",
+			"expected": "2",
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- \"hello\"",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": "hello",
+			"expected": "hello",
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- true",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- false",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- null",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- 0",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": 0,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [true,false] <- \"true\"",
+			"schema": {
+				"enum": [
+					true,
+					false
+				]
+			},
+			"value": "true",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- 1",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- 2",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- \"1\"",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- \"2\"",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": "2",
+			"expected": "2",
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- \"hello\"",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": "hello",
+			"expected": "hello",
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- true",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- false",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- null",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- 0",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "enum [null,0] <- \"true\"",
+			"schema": {
+				"enum": [
+					null,
+					0
+				]
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- 1",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- 2",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": 2,
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- \"1\"",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- \"2\"",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": "2",
+			"expected": "2",
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- \"hello\"",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": "hello",
+			"expected": "hello",
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- true",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- false",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- null",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- 0",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "enum [1,\"1\"] <- \"true\"",
+			"schema": {
+				"enum": [
+					1,
+					"1"
+				]
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "array of number <- \"1\"",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				}
+			},
+			"value": "1",
+			"expected": [
+				1
+			],
+			"error": null
+		},
+		{
+			"label": "tuple <- \"1\"",
+			"schema": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					}
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "array no items <- \"1\"",
+			"schema": {
+				"type": "array"
+			},
+			"value": "1",
+			"expected": [
+				"1"
+			],
+			"error": null
+		},
+		{
+			"label": "array of number <- null",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				}
+			},
+			"value": null,
+			"expected": [
+				0
+			],
+			"error": null
+		},
+		{
+			"label": "tuple <- null",
+			"schema": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					}
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "array no items <- null",
+			"schema": {
+				"type": "array"
+			},
+			"value": null,
+			"expected": [
+				null
+			],
+			"error": null
+		},
+		{
+			"label": "array of number <- [1,\"2\"]",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				}
+			},
+			"value": [
+				1,
+				"2"
+			],
+			"expected": [
+				1,
+				2
+			],
+			"error": null
+		},
+		{
+			"label": "tuple <- [1,\"2\"]",
+			"schema": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					}
+				]
+			},
+			"value": [
+				1,
+				"2"
+			],
+			"expected": [
+				1,
+				"2"
+			],
+			"error": null
+		},
+		{
+			"label": "array no items <- [1,\"2\"]",
+			"schema": {
+				"type": "array"
+			},
+			"value": [
+				1,
+				"2"
+			],
+			"expected": [
+				1,
+				"2"
+			],
+			"error": null
+		},
+		{
+			"label": "array of number <- []",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				}
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "tuple <- []",
+			"schema": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					}
+				]
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "array no items <- []",
+			"schema": {
+				"type": "array"
+			},
+			"value": [],
+			"expected": [],
+			"error": null
+		},
+		{
+			"label": "array of number <- 5",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "number"
+				}
+			},
+			"value": 5,
+			"expected": [
+				5
+			],
+			"error": null
+		},
+		{
+			"label": "tuple <- 5",
+			"schema": {
+				"type": "array",
+				"prefixItems": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "boolean"
+					}
+				]
+			},
+			"value": 5,
+			"expected": 5,
+			"error": null
+		},
+		{
+			"label": "array no items <- 5",
+			"schema": {
+				"type": "array"
+			},
+			"value": 5,
+			"expected": [
+				5
+			],
+			"error": null
+		},
+		{
+			"label": "object <- {\"a\":\"1\",\"b\":\"true\",\"n_x\":\"2\",\"other\":7}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"a": {
+						"type": "number"
+					},
+					"b": {
+						"type": "boolean"
+					}
+				},
+				"patternProperties": {
+					"^n_": {
+						"type": "integer"
+					}
+				},
+				"additionalProperties": {
+					"type": "string"
+				}
+			},
+			"value": {
+				"a": "1",
+				"b": "true",
+				"n_x": "2",
+				"other": 7
+			},
+			"expected": {
+				"a": 1,
+				"b": true,
+				"n_x": 2,
+				"other": "7"
+			},
+			"error": null
+		},
+		{
+			"label": "object <- {\"a\":\"x\"}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"a": {
+						"type": "number"
+					},
+					"b": {
+						"type": "boolean"
+					}
+				},
+				"patternProperties": {
+					"^n_": {
+						"type": "integer"
+					}
+				},
+				"additionalProperties": {
+					"type": "string"
+				}
+			},
+			"value": {
+				"a": "x"
+			},
+			"expected": {
+				"a": "x"
+			},
+			"error": null
+		},
+		{
+			"label": "object <- {}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"a": {
+						"type": "number"
+					},
+					"b": {
+						"type": "boolean"
+					}
+				},
+				"patternProperties": {
+					"^n_": {
+						"type": "integer"
+					}
+				},
+				"additionalProperties": {
+					"type": "string"
+				}
+			},
+			"value": {},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "object <- {\"b\":null}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"a": {
+						"type": "number"
+					},
+					"b": {
+						"type": "boolean"
+					}
+				},
+				"patternProperties": {
+					"^n_": {
+						"type": "integer"
+					}
+				},
+				"additionalProperties": {
+					"type": "string"
+				}
+			},
+			"value": {
+				"b": null
+			},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"42\"",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"42\" (pass 2 only)",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"null\"",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "null",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"null\" (pass 2 only)",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "null",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"1\"",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- \"1\" (pass 2 only)",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- null",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- null (pass 2 only)",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- {\"a\":\"1\",\"b\":\"true\"}",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": "1",
+				"b": "true"
+			},
+			"error": null
+		},
+		{
+			"label": "union {\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]} <- {\"a\":\"1\",\"b\":\"true\"} (pass 2 only)",
+			"schema": {
+				"anyOf": [
+					{
+						"type": "number"
+					},
+					{
+						"type": "null"
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": "1",
+				"b": "true"
+			},
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"42\"",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"42\" (pass 2 only)",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"null\"",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"null\" (pass 2 only)",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"1\"",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- \"1\" (pass 2 only)",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- null",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- null (pass 2 only)",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- {\"a\":\"1\",\"b\":\"true\"}",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": "1",
+				"b": "true"
+			},
+			"error": null
+		},
+		{
+			"label": "union {\"oneOf\":[{\"type\":\"boolean\"},{\"type\":\"number\"}]} <- {\"a\":\"1\",\"b\":\"true\"} (pass 2 only)",
+			"schema": {
+				"oneOf": [
+					{
+						"type": "boolean"
+					},
+					{
+						"type": "number"
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": "1",
+				"b": "true"
+			},
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"42\"",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"42\" (pass 2 only)",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"null\"",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"null\" (pass 2 only)",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"1\"",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- \"1\" (pass 2 only)",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- null",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- null (pass 2 only)",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- {\"a\":\"1\",\"b\":\"true\"}",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": 1,
+				"b": true
+			},
+			"error": null
+		},
+		{
+			"label": "union {\"allOf\":[{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"number\"}}},{\"type\":\"object\",\"properties\":{\"b\":{\"type\":\"boolean\"}}}]} <- {\"a\":\"1\",\"b\":\"true\"} (pass 2 only)",
+			"schema": {
+				"allOf": [
+					{
+						"type": "object",
+						"properties": {
+							"a": {
+								"type": "number"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"properties": {
+							"b": {
+								"type": "boolean"
+							}
+						}
+					}
+				]
+			},
+			"value": {
+				"a": "1",
+				"b": "true"
+			},
+			"expected": {
+				"a": 1,
+				"b": true
+			},
+			"error": null
+		},
+		{
+			"label": "optional null dropped",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": []
+			},
+			"value": {
+				"name": null
+			},
+			"expected": {},
+			"error": null
+		},
+		{
+			"label": "optional null kept for a ref",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"v": {
+						"$ref": "#/$defs/v"
+					}
+				},
+				"$defs": {
+					"v": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"v": null
+			},
+			"expected": {
+				"v": null
+			},
+			"error": null
+		},
+		{
+			"label": "required null becomes 'null'",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"s": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"s"
+				]
+			},
+			"value": {
+				"s": null
+			},
+			"expected": {
+				"s": "null"
+			},
+			"error": null
+		},
+		{
+			"label": "nested optional nulls",
+			"schema": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"n": {
+							"type": "integer"
+						}
+					}
+				}
+			},
+			"value": [
+				{
+					"n": null
+				}
+			],
+			"expected": [
+				{}
+			],
+			"error": null
+		},
+		{
+			"label": "empty string to number",
+			"schema": {
+				"type": "number"
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "'1' to boolean",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "'42.1' to integer truncates",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "42.1",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "type array keeps a matching value",
+			"schema": {
+				"type": [
+					"number",
+					"string"
+				]
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "type array takes the first coercible type",
+			"schema": {
+				"type": [
+					"boolean",
+					"number"
+				]
+			},
+			"value": "2",
+			"expected": 2,
+			"error": null
+		},
+		{
+			"label": "type array integer or null",
+			"schema": {
+				"type": [
+					"integer",
+					"null"
+				]
+			},
+			"value": "5",
+			"expected": 5,
+			"error": null
+		},
+		{
+			"label": "nullable array with items",
+			"schema": {
+				"type": [
+					"array",
+					"null"
+				],
+				"items": {
+					"type": "string"
+				}
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "recursive tree <- {\"t\":[\"a\",[\"b\"]]}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"t": {
+						"$ref": "#/$defs/Tree"
+					}
+				},
+				"$defs": {
+					"Tree": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Tree"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"t": [
+					"a",
+					[
+						"b"
+					]
+				]
+			},
+			"expected": {
+				"t": [
+					"a",
+					[
+						"b"
+					]
+				]
+			},
+			"error": null
+		},
+		{
+			"label": "recursive tree <- {\"t\":5}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"t": {
+						"$ref": "#/$defs/Tree"
+					}
+				},
+				"$defs": {
+					"Tree": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Tree"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"t": 5
+			},
+			"expected": {
+				"t": "5"
+			},
+			"error": null
+		},
+		{
+			"label": "recursive tree <- {\"t\":[5]}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"t": {
+						"$ref": "#/$defs/Tree"
+					}
+				},
+				"$defs": {
+					"Tree": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Tree"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"t": [
+					5
+				]
+			},
+			"expected": {
+				"t": [
+					"5"
+				]
+			},
+			"error": null
+		},
+		{
+			"label": "recursive tree <- {\"t\":{}}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"t": {
+						"$ref": "#/$defs/Tree"
+					}
+				},
+				"$defs": {
+					"Tree": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Tree"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"t": {}
+			},
+			"expected": {
+				"t": {}
+			},
+			"error": null
+		},
+		{
+			"label": "recursive tree <- {\"t\":{\"a\":1}}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"t": {
+						"$ref": "#/$defs/Tree"
+					}
+				},
+				"$defs": {
+					"Tree": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Tree"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"t": {
+					"a": 1
+				}
+			},
+			"expected": {
+				"t": {
+					"a": 1
+				}
+			},
+			"error": null
+		},
+		{
+			"label": "recursive json <- {\"data\":{\"a\":[1,null]}}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"$ref": "#/$defs/Json"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"$defs": {
+					"Json": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "number"
+							},
+							{
+								"type": "boolean"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Json"
+								}
+							},
+							{
+								"type": "object",
+								"additionalProperties": {
+									"$ref": "#/$defs/Json"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"data": {
+					"a": [
+						1,
+						null
+					]
+				}
+			},
+			"expected": {
+				"data": {
+					"a": [
+						1,
+						"null"
+					]
+				}
+			},
+			"error": null
+		},
+		{
+			"label": "recursive json <- {\"data\":[1,\"2\",null]}",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"$ref": "#/$defs/Json"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"$defs": {
+					"Json": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "number"
+							},
+							{
+								"type": "boolean"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/$defs/Json"
+								}
+							},
+							{
+								"type": "object",
+								"additionalProperties": {
+									"$ref": "#/$defs/Json"
+								}
+							}
+						]
+					}
+				}
+			},
+			"value": {
+				"data": [
+					1,
+					"2",
+					null
+				]
+			},
+			"expected": {
+				"data": [
+					1,
+					"2",
+					"null"
+				]
+			},
+			"error": null
+		},
+		{
+			"label": "scalar or array that refers to itself",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"value": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/properties/value"
+								}
+							}
+						]
+					}
+				},
+				"required": [
+					"value"
+				]
+			},
+			"value": {
+				"value": "42"
+			},
+			"expected": {
+				"value": 42
+			},
+			"error": null
+		},
+		{
+			"label": "scalar or array that refers to itself, nested",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"value": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/properties/value"
+								}
+							}
+						]
+					}
+				},
+				"required": [
+					"value"
+				]
+			},
+			"value": {
+				"value": [
+					"1",
+					[
+						"2"
+					]
+				]
+			},
+			"expected": {
+				"value": [
+					1,
+					[
+						2
+					]
+				]
+			},
+			"error": null
+		},
+		{
+			"label": "ref at the root",
+			"schema": {
+				"type": "object",
+				"properties": {
+					"item": {
+						"$ref": "#/$defs/item"
+					}
+				},
+				"$defs": {
+					"item": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "integer"
+							}
+						}
+					}
+				}
+			},
+			"value": {
+				"item": {
+					"id": "7"
+				}
+			},
+			"expected": {
+				"item": {
+					"id": 7
+				}
+			},
+			"error": null
+		},
+		{
+			"label": "convert string <- null",
+			"schema": {
+				"type": "string"
+			},
+			"value": null,
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "convert string <- {\"$undefined\":true}",
+			"schema": {
+				"type": "string"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "convert string <- true",
+			"schema": {
+				"type": "string"
+			},
+			"value": true,
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "convert string <- false",
+			"schema": {
+				"type": "string"
+			},
+			"value": false,
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "convert string <- 0",
+			"schema": {
+				"type": "string"
+			},
+			"value": 0,
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "convert string <- 1",
+			"schema": {
+				"type": "string"
+			},
+			"value": 1,
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "convert string <- -1",
+			"schema": {
+				"type": "string"
+			},
+			"value": -1,
+			"expected": "-1",
+			"error": null
+		},
+		{
+			"label": "convert string <- 3.7",
+			"schema": {
+				"type": "string"
+			},
+			"value": 3.7,
+			"expected": "3.7",
+			"error": null
+		},
+		{
+			"label": "convert string <- -3.7",
+			"schema": {
+				"type": "string"
+			},
+			"value": -3.7,
+			"expected": "-3.7",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"0\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "0",
+			"expected": "0",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"1\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"42\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"3.5\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"-3.5\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"true\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"false\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"null\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"undefined\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"12n\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"12.9\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "convert string <- \"x\"",
+			"schema": {
+				"type": "string"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "convert number <- null",
+			"schema": {
+				"type": "number"
+			},
+			"value": null,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- {\"$undefined\":true}",
+			"schema": {
+				"type": "number"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- true",
+			"schema": {
+				"type": "number"
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert number <- false",
+			"schema": {
+				"type": "number"
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- 0",
+			"schema": {
+				"type": "number"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- 1",
+			"schema": {
+				"type": "number"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert number <- -1",
+			"schema": {
+				"type": "number"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "convert number <- 3.7",
+			"schema": {
+				"type": "number"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "convert number <- -3.7",
+			"schema": {
+				"type": "number"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"0\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "0",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"1\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"42\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"3.5\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "3.5",
+			"expected": 3.5,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"-3.5\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "-3.5",
+			"expected": -3.5,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"true\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"false\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "false",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"null\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "convert number <- \"undefined\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "convert number <- \"12n\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "12n",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"12.9\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "12.9",
+			"expected": 12.9,
+			"error": null
+		},
+		{
+			"label": "convert number <- \"x\"",
+			"schema": {
+				"type": "number"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "convert integer <- null",
+			"schema": {
+				"type": "integer"
+			},
+			"value": null,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- {\"$undefined\":true}",
+			"schema": {
+				"type": "integer"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- true",
+			"schema": {
+				"type": "integer"
+			},
+			"value": true,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert integer <- false",
+			"schema": {
+				"type": "integer"
+			},
+			"value": false,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- 0",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 0,
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- 1",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert integer <- -1",
+			"schema": {
+				"type": "integer"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "convert integer <- 3.7",
+			"schema": {
+				"type": "integer"
+			},
+			"value": 3.7,
+			"expected": 3,
+			"error": null
+		},
+		{
+			"label": "convert integer <- -3.7",
+			"schema": {
+				"type": "integer"
+			},
+			"value": -3.7,
+			"expected": -3,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"0\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "0",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"1\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "1",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"42\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "42",
+			"expected": 42,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"3.5\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "3.5",
+			"expected": 3,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"-3.5\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "-3.5",
+			"expected": -3,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"true\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "true",
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"false\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "false",
+			"expected": 0,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"null\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"undefined\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"12n\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "12n",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"12.9\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "12.9",
+			"expected": 12,
+			"error": null
+		},
+		{
+			"label": "convert integer <- \"x\"",
+			"schema": {
+				"type": "integer"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- null",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": null,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- {\"$undefined\":true}",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- true",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- false",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": false,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- 0",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 0,
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- 1",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 1,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- -1",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- 3.7",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- -3.7",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "",
+			"expected": "",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"0\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "0",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"1\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "1",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"42\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"3.5\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"-3.5\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"true\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "true",
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"false\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "false",
+			"expected": false,
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"null\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "null",
+			"expected": "null",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"undefined\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "undefined",
+			"expected": "undefined",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"12n\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"12.9\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "convert boolean <- \"x\"",
+			"schema": {
+				"type": "boolean"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		},
+		{
+			"label": "convert null <- null",
+			"schema": {
+				"type": "null"
+			},
+			"value": null,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- {\"$undefined\":true}",
+			"schema": {
+				"type": "null"
+			},
+			"value": {
+				"$undefined": true
+			},
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- true",
+			"schema": {
+				"type": "null"
+			},
+			"value": true,
+			"expected": true,
+			"error": null
+		},
+		{
+			"label": "convert null <- false",
+			"schema": {
+				"type": "null"
+			},
+			"value": false,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- 0",
+			"schema": {
+				"type": "null"
+			},
+			"value": 0,
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- 1",
+			"schema": {
+				"type": "null"
+			},
+			"value": 1,
+			"expected": 1,
+			"error": null
+		},
+		{
+			"label": "convert null <- -1",
+			"schema": {
+				"type": "null"
+			},
+			"value": -1,
+			"expected": -1,
+			"error": null
+		},
+		{
+			"label": "convert null <- 3.7",
+			"schema": {
+				"type": "null"
+			},
+			"value": 3.7,
+			"expected": 3.7,
+			"error": null
+		},
+		{
+			"label": "convert null <- -3.7",
+			"schema": {
+				"type": "null"
+			},
+			"value": -3.7,
+			"expected": -3.7,
+			"error": null
+		},
+		{
+			"label": "convert null <- \"\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- \"0\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "0",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- \"1\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "1",
+			"expected": "1",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"42\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "42",
+			"expected": "42",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"3.5\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "3.5",
+			"expected": "3.5",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"-3.5\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "-3.5",
+			"expected": "-3.5",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"true\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "true",
+			"expected": "true",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"false\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "false",
+			"expected": "false",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"null\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "null",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- \"undefined\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "undefined",
+			"expected": null,
+			"error": null
+		},
+		{
+			"label": "convert null <- \"12n\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "12n",
+			"expected": "12n",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"12.9\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "12.9",
+			"expected": "12.9",
+			"error": null
+		},
+		{
+			"label": "convert null <- \"x\"",
+			"schema": {
+				"type": "null"
+			},
+			"value": "x",
+			"expected": "x",
+			"error": null
+		}
+	]
+}
