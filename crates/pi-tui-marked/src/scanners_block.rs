@@ -689,7 +689,14 @@ fn table_body_row_stops(line: &str) -> bool {
     if hr(line).is_some() || atx_heading_start(line) || blockquote_start(line) {
         return true;
     }
-    if indent_code(line, 0).is_some() {
+    // The `code` alternative is `(?: {4}| {0,3}\t)[^\n]`, so an indent only stops a table row when a
+    // non-newline character follows it. A line holding just a tab is therefore a *row*: marked keeps
+    // consuming it into the table body. `indent_code` alone answers `Some` for a bare tab, which ended
+    // the table early and split it into extra tokens.
+    if let Some(text_start) = indent_code(line, 0)
+        && line.as_bytes().get(text_start) != Some(&b'\n')
+        && text_start < line.len()
+    {
         return true;
     }
     let Some(indent) = leading_up_to_three(line) else {
@@ -699,12 +706,27 @@ fn table_body_row_stops(line: &str) -> bool {
     if rest.starts_with("```") || rest.starts_with("~~~") {
         return true;
     }
-    if let Some(after) = bullet_marker(rest)
-        && matches!(rest.as_bytes().get(after), Some(b' ') | Some(b'\t'))
-    {
+    // The `list` alternative here is ` {0,3}(?:[*+-]|1[.)])[ \t]` - only a bullet or an ordered
+    // marker starting at **1**. `bullet_marker` accepts any number (`2) item` included), which ended
+    // the table where marked keeps the line in the body.
+    if line_starts_a_table_stopping_list(rest) {
         return true;
     }
     paragraph_html_interrupts(rest)
+}
+
+/// ` {0,3}(?:[*+-]|1[.)])[ \t]`: the list form that ends a table's rows.
+fn line_starts_a_table_stopping_list(rest: &str) -> bool {
+    match rest.as_bytes().first() {
+        Some(b'*') | Some(b'+') | Some(b'-') => {
+            matches!(rest.as_bytes().get(1), Some(b' ') | Some(b'\t'))
+        }
+        Some(b'1') => {
+            matches!(rest.as_bytes().get(1), Some(b'.') | Some(b')'))
+                && matches!(rest.as_bytes().get(2), Some(b' ') | Some(b'\t'))
+        }
+        _ => false,
+    }
 }
 
 /// ` {0,3}>`: a blockquote start.
@@ -1254,6 +1276,14 @@ fn interrupts_paragraph(line: &str, gfm: bool, blockquote: bool, table_interrupt
     if blank_line_terminated(line) {
         return true;
     }
+    // The table alternative is tested before the three-space guard, because its header line allows
+    // any amount of leading space (` *([^\n ].*)\n {0,3}delimiter`). A line indented by four is
+    // therefore a table header when a delimiter row follows, and the paragraph must be cut at it.
+    // Testing `table(rest)` after the guard missed exactly that, which is the divergence this fixed:
+    // `"a\n    b\n---"` is a paragraph cut at "a", then the `    b\n` code token merged in.
+    if table_interrupts && gfm && table(line).is_some() {
+        return true;
+    }
     let Some(indent) = leading_up_to_three(line) else {
         return false;
     };
@@ -1264,10 +1294,7 @@ fn interrupts_paragraph(line: &str, gfm: bool, blockquote: bool, table_interrupt
     if paragraph_list_interrupts(rest, blockquote) {
         return true;
     }
-    if paragraph_html_interrupts(rest) {
-        return true;
-    }
-    table_interrupts && gfm && table(rest).is_some()
+    paragraph_html_interrupts(rest)
 }
 
 /// `[ \t]+\n`: a line of spaces or tabs, terminated.
