@@ -44,7 +44,7 @@ and `tools/gen-*-tables.mjs` regenerate the Unicode, LaTeX and case-fold tables.
 | `pi-agent` | `packages/agent` | complete - 32 tests, 61 oracle cases |
 | `pi-ai` | `packages/ai` (providers) | in progress - 1 of ~14 providers, 101 tests |
 
-The workspace is 1,063 tests across nine crates and 24 oracle suites, all proven to compare. Eight
+The workspace is 1,063 tests across nine crates and 25 oracle suites, all proven to compare. Eight
 fail, all one documented difference: the original hands every streaming event a *reference* to its
 single output object and the oracle harness copies on a later microtask, so its recorded `partial`
 carries state the event did not have when it was pushed. See `docs/PACKAGES.md`.
