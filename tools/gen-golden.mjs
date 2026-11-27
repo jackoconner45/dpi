@@ -29,8 +29,10 @@ const SUITES = {
 	ai_types: () => import("./suites/ai_types.mjs"),
 	ai_utils: () => import("./suites/ai_utils.mjs"),
 	codemode: () => import("./suites/codemode.mjs"),
+	agent: () => import("./suites/agent.mjs"),
 	streaming_json: () => import("./suites/streaming_json.mjs"),
 	ai_pi_messages: () => import("./suites/ai_pi_messages.mjs"),
+	ai_mistral: () => import("./suites/ai_mistral.mjs"),
 };
 
 const name = process.argv[2];

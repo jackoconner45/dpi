@@ -166,6 +166,39 @@ W_CODEMODE='targets = ([(case["record"], "ok") for case in data["scripts"] if is
 	+ [(data, "signature")]
 	+ [(data, "sample")])'
 W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for case in data[group] if case["matches"]] + [(case, "lines") for case in data["component"] if case["lines"]] + [(case, "index") for case in data["navigation"] if case["index"] >= 0]'
+# The pi-messages fixture's expected values are, per scenario: the recorded body text (the request the
+# provider built), the recorded event list, and the recorded terminal message. The request's URL,
+# header names and options are inputs the test re-derives, so only these three are corrupted; the
+# guarded-index list is a list of scenarios, so it is walked one level deeper.
+W_AIPI='''targets = []
+for case in data["scenarios"].values():
+    cases = case if isinstance(case, list) else [case]
+    for entry in cases:
+        if entry.get("request") and entry["request"].get("bodyText"):
+            targets.append((entry["request"], "bodyText"))
+        if entry.get("events"):
+            targets.append((entry, "events"))
+        if entry.get("result"):
+            targets.append((entry, "result"))'''
+
+# The agent fixture's expected values, per group: every loop, continuation and agent case records its
+# event list, final transcript, termination reason and request summaries; every `runToolCall` case
+# records the outcome it produced; every proxy case records its event list and terminal result; and the
+# default identity and frozen clock are single expected values.
+W_AGENT='targets = ([(case["record"], "events") for group in ("loops", "continuations", "agents") for case in data[group] if case["record"].get("events")]
+	+ [(case["record"], "messages") for group in ("loops", "continuations") for case in data[group] if case["record"].get("messages")]
+	+ [(case["record"], "termination") for group in ("loops", "continuations", "agents") for case in data[group] if case["record"].get("termination")]
+	+ [(case["record"], "toolCallIds") for group in ("loops", "continuations") for case in data[group] if case["record"].get("toolCallIds")]
+	+ [(case["record"], "toolCalls") for group in ("loops", "continuations") for case in data[group] if case["record"].get("toolCalls")]
+	+ [(case["record"], "requests") for group in ("loops", "continuations", "agents") for case in data[group] if case["record"].get("requests")]
+	+ [(case["record"], "state") for case in data["agents"] if "state" in case["record"]]
+	+ [(case["record"], "counters") for case in data["agents"] if "counters" in case["record"]]
+	+ [(case["record"], "outcome") for case in data["toolCalls"]]
+	+ [(case["record"], "updates") for case in data["toolCalls"] if case["record"].get("updates")]
+	+ [(case["record"], "hookCalls") for case in data["toolCalls"] if case["record"].get("hookCalls")]
+	+ [(case["record"], "events") for case in data["proxies"] if case["record"].get("events")]
+	+ [(case["record"], "result") for case in data["proxies"] if case["record"].get("result")]
+	+ [(data["defaultIdentity"], "attribution"), (data["clock"], "epochMs")])'
 
 check "codemode_oracle"         crates/pi-codemode/tests/fixtures/codemode.json   "$W_CODEMODE"     -p pi-codemode --test codemode_oracle
 check "width_oracle"             crates/pi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
@@ -186,12 +219,14 @@ check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json 
 check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
+check "ai_pi_messages_oracle"    crates/pi-ai/tests/fixtures/pi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
 # The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
 # per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
 W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case, "steps") for case in data["snapshots"]] + [(case, "results") for case in data["streams"]] + [(case, "repaired") for case in data["jsonParse"]["repaired"]]'
 check "streaming_json_oracle"   crates/pi-ai-core/tests/fixtures/streaming_json.json "$W_STREAMING"   -p pi-ai-core --test streaming_json_oracle
 check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
+check "agent_oracle"             crates/pi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

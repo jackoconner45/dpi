@@ -7,7 +7,9 @@ members = [
     "crates/pi-telemetry",
     "crates/pi-schema",
     "crates/pi-ai-core",
+    "crates/pi-ai",
     "crates/pi-codemode",
+    "crates/pi-agent",
 ]
 
 [workspace.package]

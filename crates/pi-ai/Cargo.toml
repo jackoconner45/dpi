@@ -1,0 +1,34 @@
+[package]
+name = "pi-ai"
+description = "Provider HTTP layer of @earendil-works/pi-ai, ported to Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The message model, the option structs and the event stream the providers fill. Providers build
+# request bodies from these types, so nothing about them is repeated here.
+pi-ai-core = { path = "../pi-ai-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# `fetch` is async in the original and a streaming response body has to be read while the consumer
+# reads events, so the fetch contract is an async trait. tokio is the workspace's runtime (see
+# `pi-mcp`); this crate only needs its channel for the body and its single-thread scheduler in tests,
+# and it never starts a runtime itself.
+tokio = { workspace = true }
+async-trait = { workspace = true }
+# The reference HTTP client, behind the `http` feature. `stream` is what makes a response body
+# readable as it arrives: `bytes_stream()` yields chunks, so a provider hands them to the SSE
+# decoder as they come instead of buffering the whole reply first.
+reqwest = { workspace = true, optional = true }
+
+[dev-dependencies]
+# The oracle tests drive one stream with a scripted client, so they need a runtime and its macros but
+# nothing more.
+tokio = { workspace = true, features = ["rt", "macros", "sync"] }
+
+[features]
+default = ["http"]
+# Supplies `ReqwestClient`. Without it a caller injects its own `HttpClient`.
+http = ["dep:reqwest"]
