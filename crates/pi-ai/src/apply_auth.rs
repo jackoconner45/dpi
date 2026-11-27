@@ -25,6 +25,7 @@
 // Also measured: an unconfigured provider fails with `Provider is not configured: p`, not with a
 // generic error, so the message names the provider.
 
+use pi_ai_core::json::JsonValue;
 use pi_ai_core::{AnyModel, ProviderEnv, ProviderHeaders};
 
 use crate::auth::{AuthResult, ModelsError, ModelsErrorCode};
@@ -57,9 +58,9 @@ pub struct CallerOptions {
     ///
     /// The original spreads the caller's whole option object and then overrides `apiKey`, `headers`,
     /// `env` and `identity`, so every other member reaches the provider untouched. This is that
-    /// object; the four overridden members are set from the composition above rather than read from
-    /// here, matching the spread's precedence.
-    pub provider_options: Option<pi_ai_core::OpenAICompletionsOptions>,
+    /// object, untyped until an adapter reads it; the four overridden members are set from the
+    /// composition above rather than read from here, matching the spread's precedence.
+    pub provider_options: Option<pi_ai_core::json::JsonObject>,
 }
 
 impl std::fmt::Debug for CallerOptions {
@@ -87,9 +88,12 @@ pub struct ComposedRequest {
     pub env: Option<ProviderEnv>,
     /// The merged identity.
     pub identity: Option<pi_ai_core::ClientIdentity>,
-    /// The provider's own options with the composed members overlaid, which is what an adapter
-    /// takes. `None` when the caller supplied none and nothing was composed.
-    pub provider_options: Option<pi_ai_core::OpenAICompletionsOptions>,
+    /// The provider's own options with the composed members overlaid, as the adapter takes them.
+    ///
+    /// A `JsonObject` rather than a concrete options type because the original's `requestOptions` is
+    /// typed *per api*: `ApiStreamOptions<TApi>`. Each adapter deserialises what it expects, so the
+    /// composition does not have to know the adapter that will read it.
+    pub provider_options: Option<pi_ai_core::json::JsonObject>,
 }
 
 /// `applyAuth`'s composition, given the resolution the caller already obtained.
@@ -149,13 +153,15 @@ pub fn compose_request(
     let identity = merge_identity(facade_identity, options.identity.as_ref());
 
     // `{...providerOptions, apiKey, headers, env, identity}`: the caller's options first, then the
-    // four composed members over them. All 19 fields are `Option`, so a `Default` base merged field by
-    // field is the same as the spread followed by the overrides.
+    // four composed members over them. Done on the JSON object so it works for whatever api the
+    // adapter speaks; `null` is written for an absent member, matching a spread of `undefined` only
+    // in that the adapter sees no usable value either way - each adapter treats an explicit `null`
+    // in its options the same as an absent one, which the oracle fixtures pin.
     let mut provider_options = options.provider_options.clone().unwrap_or_default();
-    provider_options.api_key = api_key.clone();
-    provider_options.headers = headers.clone();
-    provider_options.env = env.clone();
-    provider_options.identity = identity.clone();
+    provider_options.insert("apiKey", json_option(api_key.as_deref()));
+    provider_options.insert("headers", json_headers(headers.as_ref()));
+    provider_options.insert("env", json_env(env.as_ref()));
+    provider_options.insert("identity", json_identity(identity.as_ref()));
     // The original also drops `transformHeaders` from the options it passes on, which this type
     // cannot carry in the first place.
 
@@ -167,6 +173,71 @@ pub fn compose_request(
         identity,
         provider_options: Some(provider_options),
     })
+}
+
+/// A typed options value as the untyped object the composition carries.
+///
+/// The conversion the original gets from `{...options}`: a caller has a per-api options value and the
+/// seam holds an object, so this is how one becomes the other without the caller writing JSON.
+pub fn options_object<T: serde::Serialize>(options: &T) -> Option<pi_ai_core::json::JsonObject> {
+    let text = serde_json::to_string(options).ok()?;
+    match JsonValue::parse(&text).ok()? {
+        JsonValue::Object(object) => Some(object),
+        _ => None,
+    }
+}
+
+/// A `String` as `JsonValue`, or `null`.
+fn json_option(value: Option<&str>) -> JsonValue {
+    match value {
+        Some(text) => JsonValue::from(text),
+        None => JsonValue::Null,
+    }
+}
+
+/// Headers as `JsonValue`, or `null`.
+fn json_headers(headers: Option<&ProviderHeaders>) -> JsonValue {
+    match headers {
+        Some(headers) => {
+            let mut object = pi_ai_core::json::JsonObject::new();
+            for (name, value) in headers.iter() {
+                object.insert(
+                    name,
+                    match value {
+                        Some(text) => JsonValue::from(text.as_str()),
+                        None => JsonValue::Null,
+                    },
+                );
+            }
+            JsonValue::Object(object)
+        }
+        None => JsonValue::Null,
+    }
+}
+
+/// Env as `JsonValue`, or `null`.
+fn json_env(env: Option<&ProviderEnv>) -> JsonValue {
+    match env {
+        Some(env) => {
+            let mut object = pi_ai_core::json::JsonObject::new();
+            for (name, value) in env.iter() {
+                object.insert(name, JsonValue::from(value.as_str()));
+            }
+            JsonValue::Object(object)
+        }
+        None => JsonValue::Null,
+    }
+}
+
+/// Identity as `JsonValue`, or `null`.
+fn json_identity(identity: Option<&pi_ai_core::ClientIdentity>) -> JsonValue {
+    match identity {
+        Some(identity) => serde_json::to_value(identity)
+            .ok()
+            .and_then(|value| JsonValue::parse(&value.to_string()).ok())
+            .unwrap_or(JsonValue::Null),
+        None => JsonValue::Null,
+    }
 }
 
 /// `getOpenCodeSessionHeaders`: the OpenCode-only session header.

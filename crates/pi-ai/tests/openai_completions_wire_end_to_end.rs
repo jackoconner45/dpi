@@ -159,10 +159,12 @@ async fn a_request_reaches_the_wire_through_the_registry() {
 
     let options = CallerOptions {
         api_key: Some("caller-key".to_string()),
-        provider_options: Some(pi_ai_core::OpenAICompletionsOptions {
-            max_tokens: Some(pi_ai_core::JsNumber::new(321.0)),
-            ..Default::default()
-        }),
+        provider_options: pi_ai::apply_auth::options_object(
+            &pi_ai_core::OpenAICompletionsOptions {
+                max_tokens: Some(pi_ai_core::JsNumber::new(321.0)),
+                ..Default::default()
+            },
+        ),
         ..Default::default()
     };
     let auth = AuthResult {
@@ -227,10 +229,12 @@ async fn the_caller_options_reach_the_adapter_with_the_composed_members_over_the
 
     let caller_options = CallerOptions {
         api_key: Some("caller-key".to_string()),
-        provider_options: Some(pi_ai_core::OpenAICompletionsOptions {
-            max_tokens: Some(pi_ai_core::JsNumber::new(123.0)),
-            ..Default::default()
-        }),
+        provider_options: pi_ai::apply_auth::options_object(
+            &pi_ai_core::OpenAICompletionsOptions {
+                max_tokens: Some(pi_ai_core::JsNumber::new(123.0)),
+                ..Default::default()
+            },
+        ),
         ..Default::default()
     };
 
@@ -258,16 +262,14 @@ async fn the_caller_options_reach_the_adapter_with_the_composed_members_over_the
     );
     assert_eq!(
         composed
-            .provider_options
-            .as_ref()
+            .completions_options()
             .and_then(|options| options.max_tokens.map(|tokens| tokens.get())),
         Some(123.0),
         "the caller's max tokens survived the spread"
     );
     assert_eq!(
         composed
-            .provider_options
-            .as_ref()
+            .completions_options()
             .and_then(|options| options.api_key.clone())
             .as_deref(),
         Some("caller-key"),
@@ -335,10 +337,12 @@ async fn one_call_runs_from_the_facade_to_the_wire() {
         serde_json::from_str(r#"{"messages":[{"role":"user","content":"Hello","timestamp":1}]}"#)
             .expect("context parses");
     let options = CallerOptions {
-        provider_options: Some(pi_ai_core::OpenAICompletionsOptions {
-            max_tokens: Some(pi_ai_core::JsNumber::new(77.0)),
-            ..Default::default()
-        }),
+        provider_options: pi_ai::apply_auth::options_object(
+            &pi_ai_core::OpenAICompletionsOptions {
+                max_tokens: Some(pi_ai_core::JsNumber::new(77.0)),
+                ..Default::default()
+            },
+        ),
         ..Default::default()
     };
 

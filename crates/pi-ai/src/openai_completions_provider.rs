@@ -75,10 +75,13 @@ pub fn openai_completions_streams(context: Arc<AdapterContext>) -> Arc<ProviderS
     let simple_context = Arc::clone(&context);
     let stream: StreamMember = Arc::new(
         move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            // The composed options are api-typed at the seam and deserialised here, so this adapter
+            // reads exactly the fields it knows and ignores the rest.
+            let options = composed.completions_options();
             openai_completions::stream(
                 model,
                 &context_transcript(transcript),
-                composed.provider_options.as_ref(),
+                options.as_ref(),
                 &context.request(),
             )
         },
@@ -148,6 +151,20 @@ impl ComposedRequest {
             identity: self.identity.clone(),
             ..Default::default()
         }
+    }
+}
+
+impl ComposedRequest {
+    /// The composed options as this adapter reads them.
+    ///
+    /// `None` when the caller supplied no options at all, so an adapter distinguishes "no options"
+    /// from "options that happen to be empty" - which matters because the original passes
+    /// `options | undefined` through rather than an empty object.
+    #[must_use]
+    pub fn completions_options(&self) -> Option<pi_ai_core::OpenAICompletionsOptions> {
+        let object = self.provider_options.as_ref()?;
+        let text = pi_ai_core::json::JsonValue::Object(object.clone()).to_json_text();
+        serde_json::from_str(&text).ok()
     }
 }
 
