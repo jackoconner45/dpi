@@ -12,6 +12,7 @@ use crate::extra::Extra;
 use crate::ids::{ClassifierApi, ProviderId};
 use crate::js_number::JsNumber;
 use crate::json::{JsonObject, OrderedMap};
+use crate::options::ProviderRequestOptions;
 use crate::usage::Usage;
 
 /// `pi-decision`.
@@ -123,6 +124,25 @@ pub struct ClassifierImage {
     /// Fields this crate does not name, retained for round-tripping.
     #[serde(flatten)]
     pub extra: Extra,
+}
+
+/// `PiDecisionOptions`: the classifier request options plus a session id.
+///
+/// `ClassifierOptions` itself is `ProviderRequestOptions<ClassifierModel>` plus `temperature`, so
+/// this is the whole option set for this adapter.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PiDecisionOptions {
+    /// Authentication and transport data.
+    #[serde(flatten)]
+    pub request: ProviderRequestOptions,
+    /// Divides the answer logits before normalisation. Unused by this adapter, which sends no
+    /// logits, but part of the shared option set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub temperature: Option<JsNumber>,
+    /// Optional session identifier for gateway correlation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session_id: Option<String>,
 }
 
 /// `ClassifierChoiceAnswer`.

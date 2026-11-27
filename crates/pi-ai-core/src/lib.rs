@@ -110,7 +110,7 @@ pub use classifier::{
     ClassifierAnswer, ClassifierBoolAnswer, ClassifierBoolCriteria,
     ClassifierBoolQuestion, ClassifierChoiceAnswer, ClassifierChoiceQuestion, ClassifierContext,
     ClassifierImage, ClassifierQuestion, ClassifierResult, ClassifierScoreAnswer,
-    ClassifierScoreQuestion, ClassifierStopReason,
+    ClassifierScoreQuestion, ClassifierStopReason, PiDecisionOptions,
 };
 pub use content::{ImageContent, TextContent, TextSignature, ThinkingContent, ToolCall};
 pub use context::{Context, TranscriptContext};

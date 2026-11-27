@@ -25,11 +25,32 @@
 // scores 0 or 1.
 
 use pi_ai_core::json::{JsonObject, JsonValue, OrderedMap};
+
+use crate::error_body::{format_provider_error, normalize_provider_error};
+use crate::headers::Headers;
+use crate::http::{HttpClient, HttpError, HttpRequest, HttpResponse};
+use crate::identity::{get_identity_headers, target_of};
+use crate::retry::{Jitter, ProviderRetryOptions, TokioSleeper, retry_provider_request};
+use pi_ai_core::RequestHooks;
+use pi_ai_core::options::ProviderResponse;
 use pi_ai_core::{
     ClassifierAnswer, ClassifierBoolAnswer, ClassifierChoiceAnswer, ClassifierContext,
     ClassifierModel, ClassifierQuestion, ClassifierResult, ClassifierScoreAnswer,
-    ClassifierStopReason, JsNumber, Usage, UsageCost,
+    ClassifierStopReason, JsNumber, PiDecisionOptions, Usage, UsageCost,
 };
+
+/// Everything one classifier request needs besides the model, the context and the options.
+#[derive(Clone)]
+pub struct ClassifierRequest {
+    /// The client to send through.
+    pub http: std::sync::Arc<dyn HttpClient>,
+    /// The caller's hooks: cancellation, `onPayload`, `onResponse`.
+    pub hooks: RequestHooks,
+    /// The runtime description the `User-Agent` reads.
+    pub runtime: Option<pi_ai_core::Runtime>,
+    /// The clock for a result's timestamp.
+    pub timestamp: f64,
+}
 
 /// The label every message carries.
 const LABEL: &str = "Pi Decision";
@@ -378,29 +399,236 @@ pub fn request_body(
     body
 }
 
-/// The result a failed call produces: no answers, no usage, the reason and its message.
-#[must_use]
-pub fn failure(
+/// The request the adapter sends, for a caller that preflights one and for the oracle's recording.
+///
+/// The header record is the adapter's own contribution - identity, then the bearer credential and
+/// `content-type`, then the model's headers, then the caller's - measured as
+/// `{"User-Agent":…,"authorization":"Bearer k","content-type":"application/json"}`.
+pub fn build_http_request(
     model: &ClassifierModel,
-    aborted: bool,
-    error_message: String,
-    timestamp: f64,
-) -> ClassifierResult {
-    ClassifierResult {
-        api: model.api.clone(),
-        provider: model.provider.clone(),
-        model: model.id.clone(),
-        answers: OrderedMap::new(),
-        usage: None,
-        response_id: None,
-        stop_reason: if aborted {
-            ClassifierStopReason::Aborted
-        } else {
-            ClassifierStopReason::Error
+    _context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    payload: &JsonObject,
+    identity: Option<&pi_ai_core::ClientIdentity>,
+    runtime: Option<&pi_ai_core::Runtime>,
+) -> HttpRequest {
+    let api_key = options
+        .and_then(|options| options.request.api_key.as_deref())
+        .unwrap_or_default();
+    let mut headers = Headers::new();
+    for (name, value) in get_identity_headers(
+        &target_of(model.provider.as_str(), &model.base_url),
+        identity,
+        runtime,
+    )
+    .iter()
+    {
+        headers.set(name, value);
+    }
+    headers.set("authorization", &format!("Bearer {api_key}"));
+    headers.set("content-type", "application/json");
+    if let Some(model_headers) = model.headers.as_ref() {
+        for (name, value) in model_headers.iter() {
+            headers.set(name, value);
+        }
+    }
+    if let Some(overrides) = options.and_then(|options| options.request.headers.as_ref()) {
+        for (name, value) in overrides.iter() {
+            match value {
+                Some(value) => headers.set(name, value),
+                None => headers.delete(name),
+            }
+        }
+    }
+    HttpRequest::post(
+        request_url(&model.base_url),
+        headers.to_record(),
+        JsonValue::Object(payload.clone()).to_json_text(),
+    )
+}
+
+/// `postClassifierRequest`: one JSON POST under the retry policy, returning the decoded body.
+///
+/// The `onResponse` hook fires *before* the body is read, so a body that never arrives still reports
+/// its status - which is why the report sits between the send and the status check here too.
+pub async fn post_classifier_request(
+    model: &ClassifierModel,
+    context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    payload: &JsonObject,
+    request: &ClassifierRequest,
+) -> Result<JsonValue, HttpError> {
+    let Some(api_key) = options.and_then(|options| options.request.api_key.as_deref()) else {
+        return Err(HttpError::Transport(format!(
+            "No API key for provider: {}",
+            model.provider
+        )));
+    };
+    let http_request = build_http_request(
+        model,
+        context,
+        options,
+        payload,
+        options.and_then(|options| options.request.identity.as_ref()),
+        request.runtime.as_ref(),
+    );
+    let policy = ProviderRetryOptions {
+        // The classifier's default is 2, where a stream adapter's is 0.
+        max_retries: options
+            .and_then(|options| options.request.max_retries)
+            .map_or(2, |retries| {
+                #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+                let retries = retries.get().max(0.0) as u32;
+                retries
+            }),
+        max_retry_delay_ms: options
+            .and_then(|options| options.request.max_retry_delay_ms)
+            .map(JsNumber::get),
+        cancel: request.hooks.cancel.clone(),
+        no_retry_statuses: Vec::new(),
+    };
+    let timeout = options
+        .and_then(|options| options.request.timeout_ms)
+        .map(|timeout| std::time::Duration::from_secs_f64(timeout.get() / 1000.0));
+    let _ = api_key;
+    let client = request.http.clone();
+    // A fresh timeout per attempt: the original builds `AbortSignal.timeout` inside the retry
+    // callback, so a slow first attempt does not consume the second's budget.
+    let attempts = policy.clone();
+    let mut attempt_request = http_request;
+    attempt_request.timeout = timeout;
+    retry_provider_request(
+        move || {
+            let client = client.clone();
+            let attempt = attempt_request.clone();
+            async move { classify_attempt(&client, attempt, request).await }
         },
-        error_message: Some(error_message),
-        timestamp: JsNumber::new(timestamp),
-        extra: Default::default(),
+        &attempts,
+        &TokioSleeper,
+        Jitter::Random,
+        |_| {},
+    )
+    .await
+}
+
+/// One attempt: send, report the status, refuse a non-2xx with the body, else decode.
+async fn classify_attempt(
+    client: &std::sync::Arc<dyn HttpClient>,
+    request: HttpRequest,
+    context: &ClassifierRequest,
+) -> Result<JsonValue, HttpError> {
+    let response = client.send(request).await?;
+    // Reported before the body is read, so a body that fails to arrive still reports its status.
+    if let Some(observe) = &context.hooks.on_response {
+        observe(&ProviderResponse {
+            status: JsNumber::from(i64::from(response.status)),
+            headers: response.headers.to_record(),
+            extra: Default::default(),
+        });
+    }
+    if !response.is_ok() {
+        let status = response.status;
+        let headers = response.headers.clone();
+        let body = read_body_text(response).await;
+        // The original's `httpError` sets the message to `${label} returned ${status}`, and
+        // `statusText` is never what a caller sees: with an empty body that line is the whole
+        // report, measured as "Pi Decision error (429): Pi Decision returned 429".
+        return Err(HttpError::Status {
+            status,
+            status_text: format!("{LABEL} returned {status}"),
+            headers,
+            body,
+        });
+    }
+    let text = read_body_text(response).await;
+    JsonValue::parse(&text)
+        .map_err(|_| HttpError::Transport("Error reading response: malformed JSON.".to_string()))
+}
+
+async fn read_body_text(response: HttpResponse) -> String {
+    let mut body = response.body;
+    let mut text = Vec::new();
+    while let Some(chunk) = body.recv().await {
+        match chunk {
+            Ok(chunk) => text.extend_from_slice(&chunk),
+            Err(_) => break,
+        }
+    }
+    String::from_utf8_lossy(&text).into_owned()
+}
+
+/// `classify`: the whole call - validate, send, parse - as one result.
+///
+/// A failure is a `ClassifierResult` with `stopReason: "error"` (or `"aborted"` when the caller
+/// cancelled) and the composed message, never a thrown error, because the original catches and
+/// returns. The messages were measured; see the module comment.
+pub async fn classify(
+    model: &ClassifierModel,
+    context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    request: &ClassifierRequest,
+) -> ClassifierResult {
+    let started = request.timestamp;
+    let base =
+        |answers: OrderedMap<ClassifierAnswer>, stop: ClassifierStopReason| ClassifierResult {
+            api: model.api.clone(),
+            provider: model.provider.clone(),
+            model: model.id.clone(),
+            answers,
+            usage: None,
+            response_id: None,
+            stop_reason: stop,
+            error_message: None,
+            timestamp: JsNumber::new(started),
+            extra: Default::default(),
+        };
+
+    let aborted = request
+        .hooks
+        .cancel
+        .as_ref()
+        .is_some_and(pi_ai_core::CancelToken::is_cancelled);
+
+    let fail = |message: String| {
+        let mut result = base(
+            OrderedMap::new(),
+            if aborted {
+                ClassifierStopReason::Aborted
+            } else {
+                ClassifierStopReason::Error
+            },
+        );
+        result.error_message = Some(message);
+        result
+    };
+
+    if let Err(message) = check_request(model, context) {
+        return fail(message);
+    }
+    let session_id = options.and_then(|options| options.session_id.as_deref());
+    let mut payload = request_body(model, context, session_id);
+    if let Some(inspect) = &request.hooks.on_payload
+        && let Some(replacement) = inspect(&payload)
+    {
+        payload = replacement;
+    }
+    let body = match post_classifier_request(model, context, options, &payload, request).await {
+        Ok(body) => body,
+        Err(error) => {
+            return fail(format_provider_error(
+                &normalize_provider_error(&error),
+                Some(&format!("{LABEL} error")),
+            ));
+        }
+    };
+    match parse_response(&body, context) {
+        Ok(parsed) => {
+            let mut result = base(parsed.answers, ClassifierStopReason::Stop);
+            result.usage = parsed.usage;
+            result.response_id = parsed.response_id;
+            result
+        }
+        Err(message) => fail(message),
     }
 }
 
