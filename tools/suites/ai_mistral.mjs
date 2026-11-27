@@ -13,6 +13,33 @@
 //
 // The transport is a scripted `fetch` and the clock is pinned, as in the pi-messages suite.
 
+import { registerHooks } from "node:module";
+
+// The provider imports the workspace packages, whose `exports` point at `dist/` - and a source
+// checkout has no `dist/`. Each has a `source` condition, so this is the resolution the workspace's
+// own vitest config uses. Registered before the dynamic imports below, which is why they are
+// dynamic: a static import would resolve before this module body runs.
+registerHooks({
+	resolve(specifier, context, nextResolve) {
+		if (specifier === "@earendil-works/pi-schema") {
+			return { url: "file:///home/malachi/pi/packages/schema/src/index.ts", shortCircuit: true };
+		}
+		if (specifier === "@earendil-works/pi-schema/formats") {
+			return {
+				url: "file:///home/malachi/pi/packages/schema/src/formats/index.ts",
+				shortCircuit: true,
+			};
+		}
+		if (specifier === "@earendil-works/pi-telemetry") {
+			return {
+				url: "file:///home/malachi/pi/packages/telemetry/src/index.ts",
+				shortCircuit: true,
+			};
+		}
+		return nextResolve(specifier, context);
+	},
+});
+
 const SOURCE = "/home/malachi/pi/packages/ai/src";
 const FIXED_NOW = 1731000000000;
 
@@ -128,6 +155,10 @@ export async function generate() {
 				requestCount: calls.length,
 				responseChunks,
 				options: optionsForRecord,
+				// The scenario's own context, so a replay builds the same transcript. Without it the
+				// port can only fall back to the base transcript, and every scenario that changes the
+				// messages compares its body against `Hello`.
+				context: JSON.parse(JSON.stringify(context)),
 				simple,
 				modelOverride: modelOverride === null ? null : JSON.parse(JSON.stringify(modelOverride)),
 				events: stripStacks(observed),

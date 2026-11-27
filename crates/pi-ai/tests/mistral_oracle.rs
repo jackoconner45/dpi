@@ -179,7 +179,14 @@ impl Fixture {
         } else {
             self.options(case)
         };
-        let stream = mistral::stream(&model, &self.context, options.as_ref(), &request);
+        // A scenario that changes the transcript records its own context; without one the base
+        // transcript is what the original sent, so that is the fallback.
+        let context: Context = match case.get("context") {
+            Some(value) if !value.is_null() => serde_json::from_value(value.clone())
+                .unwrap_or_else(|error| panic!("scenario context: {error}")),
+            _ => self.context.clone(),
+        };
+        let stream = mistral::stream(&model, &context, options.as_ref(), &request);
         let events = pi_ai::stream::collect_events(&stream)
             .await
             .iter()

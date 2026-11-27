@@ -198,6 +198,15 @@
 				"maxTokens": 100,
 				"temperature": 0.5
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -683,6 +692,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": {
 				"id": "mistral-large-latest",
@@ -1103,6 +1121,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -1370,6 +1397,15 @@
 					"x-custom": "1"
 				}
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": {
 				"id": "mistral-large-latest",
@@ -1515,6 +1551,15 @@
 			"options": {
 				"apiKey": "test-key",
 				"reasoning": "medium"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": true,
 			"modelOverride": {
@@ -1667,6 +1712,15 @@
 			"options": {
 				"apiKey": "test-key",
 				"reasoning": "high"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": true,
 			"modelOverride": {
@@ -1853,6 +1907,53 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "system",
+						"content": "You are pi.",
+						"toolsAdded": [
+							{
+								"name": "read",
+								"description": "Read a file",
+								"parameters": {
+									"type": "object",
+									"properties": {
+										"path": {
+											"type": "string"
+										},
+										"limit": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"path"
+									]
+								}
+							},
+							{
+								"name": "grep",
+								"description": "Search",
+								"parameters": {
+									"type": "object",
+									"properties": {},
+									"additionalProperties": false
+								},
+								"constrainedSampling": {
+									"type": "json_schema",
+									"strict": "prefer"
+								}
+							}
+						],
+						"timestamp": 0
+					},
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": {
 				"id": "mistral-large-latest",
@@ -2025,6 +2126,47 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "go",
+						"timestamp": 1700000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call_abc1234",
+								"name": "read",
+								"arguments": {
+									"path": "a"
+								}
+							}
+						],
+						"api": "mistral-conversations",
+						"provider": "mistral",
+						"model": "mistral-large-latest",
+						"usage": {
+							"input": 1,
+							"output": 1,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 2,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1700000000001
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -2175,6 +2317,60 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "go",
+						"timestamp": 1700000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "toolu_01ABCdefGHIjklMNO|very-long",
+								"name": "read",
+								"arguments": {
+									"path": "a"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 1,
+							"output": 1,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 2,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1700000000001
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "toolu_01ABCdefGHIjklMNO|very-long",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "contents"
+							}
+						],
+						"isError": false,
+						"timestamp": 1700000000002
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -2299,6 +2495,15 @@
 			],
 			"options": {
 				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": false,
 			"modelOverride": null,
@@ -2551,6 +2756,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -2788,6 +3002,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -2885,6 +3108,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -2979,6 +3211,15 @@
 			"responseChunks": [],
 			"options": {
 				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": false,
 			"modelOverride": null,
@@ -3076,6 +3317,15 @@
 			],
 			"options": {
 				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": false,
 			"modelOverride": null,
@@ -3202,6 +3452,15 @@
 			],
 			"options": {
 				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
 			},
 			"simple": false,
 			"modelOverride": null,
@@ -3442,6 +3701,15 @@
 			"options": {
 				"apiKey": "test-key"
 			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [
@@ -3536,6 +3804,15 @@
 			"requestCount": 0,
 			"responseChunks": [],
 			"options": {},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
 			"simple": false,
 			"modelOverride": null,
 			"events": [

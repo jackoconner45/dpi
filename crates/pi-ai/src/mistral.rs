@@ -44,9 +44,13 @@
 // Reproducing the recorded form would mean handing every event an `Rc<RefCell<AssistantMessage>>`
 // and serialising on drain, which changes `AssistantMessageEvent` for every provider in the crate.
 // That is a decision for the whole streaming layer, not for one adapter, so it is left as a
-// documented difference: `mistral_oracle`'s event comparisons on `partial` fail for exactly the
-// cases whose turn mutates `output` after the event is pushed (10 of 19 scenarios), while every
-// request body, URL, header and terminal message matches.
+// documented difference: `mistral_oracle`'s event comparisons on `partial` fail for the cases whose
+// turn mutates `output` after the event is pushed (8 of 19 scenarios, listed in the fixture's
+// `eventTypes` order), while every request body, URL, header and terminal message matches.
+//
+// Note the recorded state is *not* uniformly the end of the turn: `start` shows `pending`, because
+// it is pushed before any usage or stop reason is written. That is another sign the difference is a
+// timing artefact of when the harness copied, not a semantic the code path decides.
 //
 // The remap renames keys and drops the camelCase ones, and `messages[].content` is an array of chunks
 // that are themselves remapped (`imageUrl` to `image_url`). Building that through `serde_json::Value`
