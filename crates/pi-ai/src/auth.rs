@@ -44,8 +44,8 @@
 //     is the opt-in form and the default is [`EmptyAuthContext`]. `fileExists("~…")` expansion is in
 //     `ProcessAuthContext` and absent from the empty one.
 
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use pi_ai_core::json::OrderedMap;
@@ -405,15 +405,25 @@ pub trait CredentialStore: Send + Sync {
 }
 
 /// The default store: everything in memory, lost when the process exits.
+///
+/// Storage is one map, but writes are serialized **per provider** rather than globally: the original
+/// keeps one promise chain per provider, so a slow write for one provider does not block another.
+/// Measured on the original: two `modify` calls for the same provider run one after the other
+/// (`first:start, first:end, second:start`), while writes for different providers interleave
+/// (`a:start, b:start, a:end`). A single global lock would make the second case serial, which is the
+/// difference this struct exists to avoid.
 #[derive(Debug)]
 pub struct InMemoryCredentialStore {
     credentials: AsyncMutex<OrderedMap<Credential>>,
+    /// One lock per provider, created on first use.
+    chains: AsyncMutex<OrderedMap<Arc<AsyncMutex<()>>>>,
 }
 
 impl Default for InMemoryCredentialStore {
     fn default() -> Self {
         Self {
             credentials: AsyncMutex::new(OrderedMap::new()),
+            chains: AsyncMutex::new(OrderedMap::new()),
         }
     }
 }
@@ -423,6 +433,17 @@ impl InMemoryCredentialStore {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// The per-provider lock, created on first use.
+    async fn provider_lock(&self, provider_id: &str) -> Arc<AsyncMutex<()>> {
+        let mut chains = self.chains.lock().await;
+        if let Some(chain) = chains.get(provider_id) {
+            return Arc::clone(chain);
+        }
+        let chain = Arc::new(AsyncMutex::new(()));
+        chains.insert(provider_id, Arc::clone(&chain));
+        chain
     }
 }
 
@@ -450,11 +471,18 @@ impl CredentialStore for InMemoryCredentialStore {
         provider_id: &str,
         mutation: &dyn CredentialMutation,
     ) -> Result<Option<Credential>, ModelsError> {
-        // One lock spans the read, the mutation and the write, which is the original's per-provider
-        // chain applied to every provider.
-        let mut guard = self.credentials.lock().await;
-        let current = guard.get(provider_id).cloned();
+        // The per-provider chain spans the read, the mutation and the write, so two writes for one
+        // provider cannot interleave while another provider's write proceeds.
+        //
+        // The map lock is taken only for the read and the write, never across the mutation's await:
+        // holding it there would serialize every provider, which is exactly what the original's
+        // per-provider chains avoid. Measured consequence: with the map lock held across the
+        // mutation, a write for `b` blocks behind a write for `a`.
+        let chain = self.provider_lock(provider_id).await;
+        let _held = chain.lock().await;
+        let current = self.credentials.lock().await.get(provider_id).cloned();
         let next = mutation.apply(current.clone()).await?;
+        let mut guard = self.credentials.lock().await;
         match next {
             Some(credential) => {
                 guard.insert(provider_id, credential.clone());
@@ -465,6 +493,8 @@ impl CredentialStore for InMemoryCredentialStore {
     }
 
     async fn delete(&self, provider_id: &str) -> Result<(), ModelsError> {
+        let chain = self.provider_lock(provider_id).await;
+        let _held = chain.lock().await;
         self.credentials.lock().await.remove(provider_id);
         Ok(())
     }
@@ -1479,6 +1509,75 @@ mod tests {
             9_999_999_999_999.0
         );
         let _ = oauth;
+    }
+
+    /// Measured on the original: writes for *different* providers do not block each other. A single
+    /// global lock would serialize them, which is the difference this pins.
+    #[tokio::test]
+    async fn a_write_for_one_provider_does_not_block_another() {
+        use tokio::sync::oneshot;
+
+        // A mutation for `a` that announces itself, then waits for permission to finish.
+        struct Gate {
+            entered: tokio::sync::Mutex<Option<oneshot::Sender<()>>>,
+            release: tokio::sync::Mutex<Option<oneshot::Receiver<()>>>,
+        }
+
+        #[async_trait]
+        impl CredentialMutation for Gate {
+            async fn apply(&self, _current: Option<Credential>) -> CredentialMutationResult {
+                // Both guards are taken and dropped before any await, so the future stays `Send`.
+                let entered = self.entered.lock().await.take();
+                if let Some(entered) = entered {
+                    entered.send(()).expect("signals");
+                    let release = self.release.lock().await.take().expect("a release channel");
+                    release.await.expect("released");
+                }
+                Ok(None)
+            }
+        }
+
+        let (entered_tx, entered_rx) = oneshot::channel();
+        let (release_tx, release_rx) = oneshot::channel();
+        let gate = std::sync::Arc::new(Gate {
+            entered: tokio::sync::Mutex::new(Some(entered_tx)),
+            release: tokio::sync::Mutex::new(Some(release_rx)),
+        });
+
+        let store = std::sync::Arc::new(InMemoryCredentialStore::new());
+        let writer = std::sync::Arc::clone(&store);
+        let task = tokio::spawn(async move { writer.modify("a", gate.as_ref()).await });
+
+        // Wait until `a` is inside its mutation.
+        entered_rx.await.expect("a entered its mutation");
+
+        // While `a` holds its provider, `b` must be writable.
+        let written = tokio::time::timeout(
+            std::time::Duration::from_secs(5),
+            store.modify(
+                "b",
+                &SetCredential {
+                    credential: Credential::ApiKey {
+                        key: Some("kb".to_string()),
+                        env: None,
+                        extra: Extra::new(),
+                    },
+                },
+            ),
+        )
+        .await;
+        assert!(written.is_ok(), "b was blocked by a");
+        assert_eq!(
+            store.read("b").await.expect("reads"),
+            Some(Credential::ApiKey {
+                key: Some("kb".to_string()),
+                env: None,
+                extra: Extra::new(),
+            })
+        );
+
+        release_tx.send(()).expect("releases a");
+        let _ = task.await.expect("a finished");
     }
 
     /// A key auth that also reports headers, so the model-header merge has something to merge onto.

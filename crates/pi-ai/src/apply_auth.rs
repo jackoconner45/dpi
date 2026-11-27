@@ -28,24 +28,42 @@
 use pi_ai_core::{AnyModel, ProviderEnv, ProviderHeaders};
 
 use crate::auth::{AuthResult, ModelsError, ModelsErrorCode};
+use std::sync::Arc;
+
 use crate::dispatch::merge_headers;
 
 /// `ModelRequestTransforms`: the Models-only options that are not part of a provider's own options.
 pub type HeaderTransform = Box<dyn Fn(ProviderHeaders) -> ProviderHeaders + Send + Sync>;
 
 /// What a caller passed, as far as composition cares.
-#[derive(Default)]
-pub struct CallerOptions<'a> {
+///
+/// Owns its values rather than borrowing: `stream` hands these to a task that outlives the call, so
+/// a borrowed caller's `&str` or `&ProviderHeaders` could not cross the spawn.
+#[derive(Default, Clone)]
+pub struct CallerOptions {
     /// An explicit key, which wins over the resolved one.
-    pub api_key: Option<&'a str>,
+    pub api_key: Option<String>,
     /// Provider-scoped env, merged over the resolved env per key.
-    pub env: Option<&'a ProviderEnv>,
+    pub env: Option<ProviderEnv>,
     /// Caller headers, merged last of the three header layers.
-    pub headers: Option<&'a ProviderHeaders>,
+    pub headers: Option<ProviderHeaders>,
     /// A Models-only transform that runs after every other header layer and replaces the result.
-    pub transform_headers: Option<&'a HeaderTransform>,
+    pub transform_headers: Option<Arc<HeaderTransform>>,
     /// The caller's identity overrides, merged over the facade's.
-    pub identity: Option<&'a pi_ai_core::ClientIdentity>,
+    pub identity: Option<pi_ai_core::ClientIdentity>,
+}
+
+impl std::fmt::Debug for CallerOptions {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("CallerOptions")
+            .field("api_key", &self.api_key.as_ref().map(|_| "<set>"))
+            .field("env", &self.env)
+            .field("headers", &self.headers)
+            .field("transform_headers", &self.transform_headers.is_some())
+            .field("identity", &self.identity)
+            .finish()
+    }
 }
 
 /// The composed request: the model to ask, and the options to ask with.
@@ -70,12 +88,12 @@ pub fn compose_request(
     model: &AnyModel,
     auth: &AuthResult,
     facade_identity: Option<&pi_ai_core::ClientIdentity>,
-    options: &CallerOptions<'_>,
+    options: &CallerOptions,
 ) -> Result<ComposedRequest, ModelsError> {
     // `options?.apiKey ?? auth.apiKey`: the caller's key wins per field.
     let api_key = options
         .api_key
-        .map(str::to_string)
+        .clone()
         .or_else(|| auth.auth.api_key.clone());
 
     // `auth.baseUrl ? {...model, baseUrl: auth.baseUrl} : model`: the auth's URL replaces the
@@ -86,16 +104,16 @@ pub fn compose_request(
     };
 
     // Three layers, each merged over the previous, so the caller's spelling wins.
-    let mut headers = merge_headers(auth.auth.headers.as_ref(), options.headers);
+    let mut headers = merge_headers(auth.auth.headers.as_ref(), options.headers.as_ref());
     // `transformHeaders` replaces rather than merges; measured as `{X-Only:"transformed"}` from a
     // transform that ignored its input.
-    if let Some(transform) = options.transform_headers {
+    if let Some(transform) = options.transform_headers.as_ref() {
         headers = Some(transform(headers.unwrap_or_default()));
     }
 
     // `resolution.env || options?.env ? {...resolution.env, ...options.env} : undefined`: present
     // only when at least one side has env, and the caller wins per key.
-    let env = match (auth.env.as_ref(), options.env) {
+    let env = match (auth.env.as_ref(), options.env.as_ref()) {
         (Some(resolved), Some(caller)) => {
             let mut merged = resolved.clone();
             for (key, value) in caller.iter() {
@@ -108,7 +126,7 @@ pub fn compose_request(
         (None, None) => None,
     };
 
-    let identity = merge_identity(facade_identity, options.identity);
+    let identity = merge_identity(facade_identity, options.identity.as_ref());
 
     Ok(ComposedRequest {
         model: request_model,
@@ -227,7 +245,7 @@ mod tests {
             &auth,
             None,
             &CallerOptions {
-                api_key: Some("request-key"),
+                api_key: Some("request-key".to_string()),
                 ..Default::default()
             },
         )
@@ -274,7 +292,7 @@ mod tests {
             &auth,
             None,
             &CallerOptions {
-                headers: Some(&caller),
+                headers: Some(caller),
                 ..Default::default()
             },
         )
@@ -305,8 +323,8 @@ mod tests {
             &auth,
             None,
             &CallerOptions {
-                headers: Some(&caller),
-                transform_headers: Some(&transform),
+                headers: Some(caller),
+                transform_headers: Some(Arc::new(transform)),
                 ..Default::default()
             },
         )
@@ -331,7 +349,7 @@ mod tests {
             &auth,
             None,
             &CallerOptions {
-                env: Some(&caller),
+                env: Some(caller),
                 ..Default::default()
             },
         )
@@ -365,7 +383,7 @@ mod tests {
                 &auth,
                 None,
                 &CallerOptions {
-                    env: Some(&caller),
+                    env: Some(caller.clone()),
                     ..Default::default()
                 }
             )
@@ -391,7 +409,7 @@ mod tests {
             &auth_with("k"),
             None,
             &CallerOptions {
-                transform_headers: Some(&transform),
+                transform_headers: Some(Arc::new(transform)),
                 ..Default::default()
             },
         )

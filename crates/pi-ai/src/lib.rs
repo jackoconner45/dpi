@@ -62,7 +62,6 @@ pub mod azure_openai_responses;
 /// The clocks a request path reads, injected so a body and a timestamp are reproducible.
 pub mod clock;
 pub mod codex_retry;
-pub mod credential_store;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
 pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
@@ -89,6 +88,7 @@ pub mod llama_cpp_classify;
 pub mod mistral;
 /// The model helpers a request path reads: cost, thinking levels, base options.
 pub mod models;
+pub mod models_facade;
 pub mod models_registry;
 pub mod models_store;
 /// The OpenAI chat-completions adapter.
