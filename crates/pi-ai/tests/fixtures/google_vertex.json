@@ -1,0 +1,4698 @@
+{
+	"fixedNow": 1731000000000,
+	"model": {
+		"id": "gemini-2.5-flash",
+		"name": "Gemini 2.5 Flash",
+		"api": "google-vertex",
+		"provider": "google-vertex",
+		"baseUrl": "https://{location}-aiplatform.googleapis.com",
+		"reasoning": true,
+		"input": [
+			"text",
+			"image"
+		],
+		"cost": {
+			"input": 0.3,
+			"output": 2.5,
+			"cacheRead": 0.075,
+			"cacheWrite": 0
+		},
+		"contextWindow": 1048576,
+		"maxTokens": 65536
+	},
+	"modelOverrides": {
+		"stream_simple_level": {
+			"id": "gemini-3-pro-preview",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://{location}-aiplatform.googleapis.com",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		},
+		"tool_declarations": {
+			"id": "gemini-3-pro-preview",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://{location}-aiplatform.googleapis.com",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		},
+		"merged_tool_results": {
+			"id": "gemini-3-pro-preview",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://{location}-aiplatform.googleapis.com",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		},
+		"tool_result_image_multimodal": {
+			"id": "gemini-3-pro-preview",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://{location}-aiplatform.googleapis.com",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		},
+		"custom_base_url_with_version": {
+			"id": "gemini-2.5-flash",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://proxy.example.com/v1",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		},
+		"custom_base_url_without_version": {
+			"id": "gemini-2.5-flash",
+			"name": "Gemini 2.5 Flash",
+			"api": "google-vertex",
+			"provider": "google-vertex",
+			"baseUrl": "https://proxy.example.com/genai",
+			"reasoning": true,
+			"input": [
+				"text",
+				"image"
+			],
+			"cost": {
+				"input": 0.3,
+				"output": 2.5,
+				"cacheRead": 0.075,
+				"cacheWrite": 0
+			},
+			"contextWindow": 1048576,
+			"maxTokens": 65536
+		}
+	},
+	"context": {
+		"messages": [
+			{
+				"role": "user",
+				"content": "Hello",
+				"timestamp": 1700000000000
+			}
+		]
+	},
+	"scenarios": {
+		"text_only": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiSGVsIn0seyJ0ZXh0IjoibG8ifV0sInJvbGUiOiJtb2RlbCJ9fV19Cgo=",
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiIn1dLCJyb2xlIjoibW9kZWwifSwiZmluaXNoUmVhc29uIjoiU1RPUCJ9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50IjoxMCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjIsInRvdGFsVG9rZW5Db3VudCI6MTJ9LCJyZXNwb25zZUlkIjoicmVzcC12MSJ9Cgo="
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "Hel",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "lo",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 10,
+							"output": 2,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"reasoning": 0,
+							"totalTokens": 12,
+							"cost": {
+								"input": 0.000003,
+								"output": 0.000005,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.000008000000000000001,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp-v1",
+						"rawStopReason": "STOP"
+					}
+				},
+				{
+					"type": "text_end",
+					"contentIndex": 0,
+					"content": "Hello",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 10,
+							"output": 2,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"reasoning": 0,
+							"totalTokens": 12,
+							"cost": {
+								"input": 0.000003,
+								"output": 0.000005,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.000008000000000000001,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp-v1",
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hello"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 10,
+							"output": 2,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"reasoning": 0,
+							"totalTokens": 12,
+							"cost": {
+								"input": 0.000003,
+								"output": 0.000005,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.000008000000000000001,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp-v1",
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"text_start",
+				"text_delta",
+				"text_delta",
+				"text_delta",
+				"text_end",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Hello"
+					}
+				],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 10,
+					"output": 2,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"reasoning": 0,
+					"totalTokens": 12,
+					"cost": {
+						"input": 0.000003,
+						"output": 0.000005,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0.000008000000000000001,
+						"totalFromProvider": false
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"responseId": "resp-v1",
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"thinking_then_text": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiTGV0IG1lICIsInRob3VnaHQiOnRydWUsInRob3VnaHRTaWduYXR1cmUiOiJjMmxuYm1GMGRYSmwifV0sInJvbGUiOiJtb2RlbCJ9fV19Cgo=",
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoidGhpbmsuIiwidGhvdWdodCI6dHJ1ZX1dLCJyb2xlIjoibW9kZWwifX1dfQoK",
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiQW5zd2VyIn1dLCJyb2xlIjoibW9kZWwifSwiZmluaXNoUmVhc29uIjoiU1RPUCJ9XSwidXNhZ2VNZXRhZGF0YSI6eyJwcm9tcHRUb2tlbkNvdW50IjoxMCwiY2FuZGlkYXRlc1Rva2VuQ291bnQiOjIsInRob3VnaHRzVG9rZW5Db3VudCI6NDAsImNhY2hlZENvbnRlbnRUb2tlbkNvdW50Ijo0LCJ0b3RhbFRva2VuQ291bnQiOjUyfX0KCg=="
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "thinking_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me ",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "thinking_delta",
+					"contentIndex": 0,
+					"delta": "Let me ",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me ",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "thinking_delta",
+					"contentIndex": 0,
+					"delta": "think.",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "thinking_end",
+					"contentIndex": 0,
+					"content": "Let me think.",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							},
+							{
+								"type": "text",
+								"text": "Answer"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 6,
+							"output": 42,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"reasoning": 40,
+							"totalTokens": 52,
+							"cost": {
+								"input": 0.0000018,
+								"output": 0.000105,
+								"cacheRead": 3e-7,
+								"cacheWrite": 0,
+								"total": 0.0001071,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP"
+					}
+				},
+				{
+					"type": "text_start",
+					"contentIndex": 1,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							},
+							{
+								"type": "text",
+								"text": "Answer"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 6,
+							"output": 42,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"reasoning": 40,
+							"totalTokens": 52,
+							"cost": {
+								"input": 0.0000018,
+								"output": 0.000105,
+								"cacheRead": 3e-7,
+								"cacheWrite": 0,
+								"total": 0.0001071,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 1,
+					"delta": "Answer",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							},
+							{
+								"type": "text",
+								"text": "Answer"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 6,
+							"output": 42,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"reasoning": 40,
+							"totalTokens": 52,
+							"cost": {
+								"input": 0.0000018,
+								"output": 0.000105,
+								"cacheRead": 3e-7,
+								"cacheWrite": 0,
+								"total": 0.0001071,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "text_end",
+					"contentIndex": 1,
+					"content": "Answer",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							},
+							{
+								"type": "text",
+								"text": "Answer"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 6,
+							"output": 42,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"reasoning": 40,
+							"totalTokens": 52,
+							"cost": {
+								"input": 0.0000018,
+								"output": 0.000105,
+								"cacheRead": 3e-7,
+								"cacheWrite": 0,
+								"total": 0.0001071,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Let me think.",
+								"thinkingSignature": "c2lnbmF0dXJl"
+							},
+							{
+								"type": "text",
+								"text": "Answer"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 6,
+							"output": 42,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"reasoning": 40,
+							"totalTokens": 52,
+							"cost": {
+								"input": 0.0000018,
+								"output": 0.000105,
+								"cacheRead": 3e-7,
+								"cacheWrite": 0,
+								"total": 0.0001071,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"thinking_start",
+				"thinking_delta",
+				"thinking_delta",
+				"thinking_end",
+				"text_start",
+				"text_delta",
+				"text_end",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "thinking",
+						"thinking": "Let me think.",
+						"thinkingSignature": "c2lnbmF0dXJl"
+					},
+					{
+						"type": "text",
+						"text": "Answer"
+					}
+				],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 6,
+					"output": 42,
+					"cacheRead": 4,
+					"cacheWrite": 0,
+					"reasoning": 40,
+					"totalTokens": 52,
+					"cost": {
+						"input": 0.0000018,
+						"output": 0.000105,
+						"cacheRead": 3e-7,
+						"cacheWrite": 0,
+						"total": 0.0001071,
+						"totalFromProvider": false
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"tool_call_with_id": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiUmVhZGluZy4ifSx7ImZ1bmN0aW9uQ2FsbCI6eyJpZCI6ImNhbGxfcHJvdmlkZWQiLCJuYW1lIjoicmVhZCIsImFyZ3MiOnsicGF0aCI6ImEudHh0In19LCJ0aG91Z2h0U2lnbmF0dXJlIjoiYzJsbiJ9XSwicm9sZSI6Im1vZGVsIn19XX0KCg==",
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "Reading.",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_end",
+					"contentIndex": 0,
+					"content": "Reading.",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "toolcall_start",
+					"contentIndex": 1,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "toolcall_delta",
+					"contentIndex": 1,
+					"delta": "{\"path\":\"a.txt\"}",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP"
+					}
+				},
+				{
+					"type": "toolcall_end",
+					"contentIndex": 1,
+					"toolCall": {
+						"type": "toolCall",
+						"id": "call_provided",
+						"name": "read",
+						"arguments": {
+							"path": "a.txt"
+						},
+						"thoughtSignature": "c2ln"
+					},
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "done",
+					"reason": "toolUse",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Reading."
+							},
+							{
+								"type": "toolCall",
+								"id": "call_provided",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "c2ln"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"text_start",
+				"text_delta",
+				"text_end",
+				"toolcall_start",
+				"toolcall_delta",
+				"toolcall_end",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "Reading."
+					},
+					{
+						"type": "toolCall",
+						"id": "call_provided",
+						"name": "read",
+						"arguments": {
+							"path": "a.txt"
+						},
+						"thoughtSignature": "c2ln"
+					}
+				],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "toolUse",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"tool_call_without_id": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJmdW5jdGlvbkNhbGwiOnsibmFtZSI6InJlYWQiLCJhcmdzIjp7InBhdGgiOiJhLnR4dCJ9fX1dLCJyb2xlIjoibW9kZWwifX1dfQoK",
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "toolcall_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "read_1731000000000_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "toolcall_delta",
+					"contentIndex": 0,
+					"delta": "{\"path\":\"a.txt\"}",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "read_1731000000000_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "toolcall_end",
+					"contentIndex": 0,
+					"toolCall": {
+						"type": "toolCall",
+						"id": "read_1731000000000_1",
+						"name": "read",
+						"arguments": {
+							"path": "a.txt"
+						}
+					},
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "read_1731000000000_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "toolUse",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "read_1731000000000_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"toolcall_start",
+				"toolcall_delta",
+				"toolcall_end",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "toolCall",
+						"id": "read_1731000000000_1",
+						"name": "read",
+						"arguments": {
+							"path": "a.txt"
+						}
+					}
+				],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "toolUse",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"full_options": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-custom": "1",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-custom",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {
+						"temperature": 0.5,
+						"maxOutputTokens": 100,
+						"thinkingConfig": {
+							"includeThoughts": true,
+							"thinkingBudget": 2048
+						}
+					}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{\"temperature\":0.5,\"maxOutputTokens\":100,\"thinkingConfig\":{\"includeThoughts\":true,\"thinkingBudget\":2048}}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key",
+				"temperature": 0.5,
+				"maxTokens": 100,
+				"toolChoice": "none",
+				"thinking": {
+					"enabled": true,
+					"budgetTokens": 2048
+				},
+				"headers": {
+					"x-custom": "1"
+				}
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"stream_simple_budget": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {
+						"maxOutputTokens": 65536,
+						"thinkingConfig": {
+							"includeThoughts": true,
+							"thinkingBudget": 8192
+						}
+					}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{\"maxOutputTokens\":65536,\"thinkingConfig\":{\"includeThoughts\":true,\"thinkingBudget\":8192}}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key",
+				"reasoning": "medium"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": true,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"stream_simple_level": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3-pro-preview:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {
+						"maxOutputTokens": 65536,
+						"thinkingConfig": {
+							"includeThoughts": true,
+							"thinkingLevel": "HIGH"
+						}
+					}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{\"maxOutputTokens\":65536,\"thinkingConfig\":{\"includeThoughts\":true,\"thinkingLevel\":\"HIGH\"}}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key",
+				"reasoning": "high"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": true,
+			"modelOverride": {
+				"id": "gemini-3-pro-preview",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://{location}-aiplatform.googleapis.com",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-3-pro-preview",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"tool_declarations": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3-pro-preview:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"systemInstruction": {
+						"parts": [
+							{
+								"text": "You are pi."
+							}
+						],
+						"role": "user"
+					},
+					"tools": [
+						{
+							"functionDeclarations": [
+								{
+									"name": "read",
+									"description": "Read a file",
+									"parametersJsonSchema": {
+										"type": "object",
+										"properties": {
+											"path": {
+												"type": "string",
+												"enum": [
+													"fixed"
+												]
+											},
+											"limit": {
+												"anyOf": [
+													{
+														"type": "number"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"path",
+											"limit"
+										],
+										"additionalProperties": false
+									}
+								}
+							]
+						}
+					],
+					"toolConfig": {
+						"functionCallingConfig": {
+							"mode": "ANY"
+						}
+					},
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"systemInstruction\":{\"parts\":[{\"text\":\"You are pi.\"}],\"role\":\"user\"},\"tools\":[{\"functionDeclarations\":[{\"name\":\"read\",\"description\":\"Read a file\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\",\"enum\":[\"fixed\"]},\"limit\":{\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}]}},\"required\":[\"path\",\"limit\"],\"additionalProperties\":false}}]}],\"toolConfig\":{\"functionCallingConfig\":{\"mode\":\"ANY\"}},\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key",
+				"toolChoice": "any"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "system",
+						"content": "You are pi.",
+						"toolsAdded": [
+							{
+								"name": "read",
+								"description": "Read a file",
+								"parameters": {
+									"type": "object",
+									"properties": {
+										"path": {
+											"type": "string",
+											"const": "fixed"
+										},
+										"limit": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"path"
+									]
+								},
+								"constrainedSampling": {
+									"type": "json_schema",
+									"strict": "require"
+								}
+							}
+						],
+						"timestamp": 0
+					},
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": {
+				"id": "gemini-3-pro-preview",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://{location}-aiplatform.googleapis.com",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-3-pro-preview",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"transcript_parts": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "go"
+								}
+							],
+							"role": "user"
+						},
+						{
+							"parts": [
+								{
+									"text": "Plan.",
+									"thought": true,
+									"thoughtSignature": "dGhpbms="
+								},
+								{
+									"text": "Reading.",
+									"thoughtSignature": "dGV4dA=="
+								},
+								{
+									"functionCall": {
+										"name": "read",
+										"args": {
+											"path": "a.txt"
+										}
+									},
+									"thoughtSignature": "dGNhbGw="
+								}
+							],
+							"role": "model"
+						},
+						{
+							"parts": [
+								{
+									"functionResponse": {
+										"name": "read",
+										"response": {
+											"output": "contents"
+										}
+									}
+								}
+							],
+							"role": "user"
+						}
+					],
+					"systemInstruction": {
+						"parts": [
+							{
+								"text": "You are pi."
+							}
+						],
+						"role": "user"
+					},
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"go\"}],\"role\":\"user\"},{\"parts\":[{\"text\":\"Plan.\",\"thought\":true,\"thoughtSignature\":\"dGhpbms=\"},{\"text\":\"Reading.\",\"thoughtSignature\":\"dGV4dA==\"},{\"functionCall\":{\"name\":\"read\",\"args\":{\"path\":\"a.txt\"}},\"thoughtSignature\":\"dGNhbGw=\"}],\"role\":\"model\"},{\"parts\":[{\"functionResponse\":{\"name\":\"read\",\"response\":{\"output\":\"contents\"}}}],\"role\":\"user\"}],\"systemInstruction\":{\"parts\":[{\"text\":\"You are pi.\"}],\"role\":\"user\"},\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "system",
+						"content": "You are pi.",
+						"timestamp": 0
+					},
+					{
+						"role": "user",
+						"content": "go",
+						"timestamp": 1700000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "thinking",
+								"thinking": "Plan.",
+								"thinkingSignature": "dGhpbms="
+							},
+							{
+								"type": "text",
+								"text": "Reading.",
+								"textSignature": "dGV4dA=="
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								},
+								"thoughtSignature": "dGNhbGw="
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 1,
+							"output": 1,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 2,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1700000000001
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "call_1",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "contents"
+							}
+						],
+						"isError": false,
+						"timestamp": 1700000000002
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"merged_tool_results": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3-pro-preview:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "go"
+								}
+							],
+							"role": "user"
+						},
+						{
+							"parts": [
+								{
+									"functionCall": {
+										"name": "read",
+										"args": {
+											"path": "a"
+										},
+										"id": "call_a"
+									}
+								},
+								{
+									"functionCall": {
+										"name": "read",
+										"args": {
+											"path": "b"
+										},
+										"id": "call_b"
+									}
+								}
+							],
+							"role": "model"
+						},
+						{
+							"parts": [
+								{
+									"functionResponse": {
+										"id": "call_a",
+										"name": "read",
+										"response": {
+											"output": "A"
+										}
+									}
+								},
+								{
+									"functionResponse": {
+										"id": "call_b",
+										"name": "read",
+										"response": {
+											"error": "B"
+										}
+									}
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"go\"}],\"role\":\"user\"},{\"parts\":[{\"functionCall\":{\"name\":\"read\",\"args\":{\"path\":\"a\"},\"id\":\"call_a\"}},{\"functionCall\":{\"name\":\"read\",\"args\":{\"path\":\"b\"},\"id\":\"call_b\"}}],\"role\":\"model\"},{\"parts\":[{\"functionResponse\":{\"id\":\"call_a\",\"name\":\"read\",\"response\":{\"output\":\"A\"}}},{\"functionResponse\":{\"id\":\"call_b\",\"name\":\"read\",\"response\":{\"error\":\"B\"}}}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "go",
+						"timestamp": 1700000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call_a",
+								"name": "read",
+								"arguments": {
+									"path": "a"
+								}
+							},
+							{
+								"type": "toolCall",
+								"id": "call_b",
+								"name": "read",
+								"arguments": {
+									"path": "b"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 1,
+							"output": 1,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 2,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1700000000001
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "call_a",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "A"
+							}
+						],
+						"isError": false,
+						"timestamp": 1700000000002
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "call_b",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "B"
+							}
+						],
+						"isError": true,
+						"timestamp": 1700000000003
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": {
+				"id": "gemini-3-pro-preview",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://{location}-aiplatform.googleapis.com",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-3-pro-preview",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"tool_result_image_multimodal": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3-pro-preview:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "go"
+								}
+							],
+							"role": "user"
+						},
+						{
+							"parts": [
+								{
+									"functionCall": {
+										"name": "read",
+										"args": {
+											"path": "a"
+										},
+										"id": "call_1"
+									}
+								}
+							],
+							"role": "model"
+						},
+						{
+							"parts": [
+								{
+									"functionResponse": {
+										"id": "call_1",
+										"name": "read",
+										"parts": [
+											{
+												"inlineData": {
+													"mimeType": "image/png",
+													"data": "aGVsbG8="
+												}
+											}
+										],
+										"response": {
+											"output": "see this"
+										}
+									}
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"go\"}],\"role\":\"user\"},{\"parts\":[{\"functionCall\":{\"name\":\"read\",\"args\":{\"path\":\"a\"},\"id\":\"call_1\"}}],\"role\":\"model\"},{\"parts\":[{\"functionResponse\":{\"id\":\"call_1\",\"name\":\"read\",\"parts\":[{\"inlineData\":{\"mimeType\":\"image/png\",\"data\":\"aGVsbG8=\"}}],\"response\":{\"output\":\"see this\"}}}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "go",
+						"timestamp": 1700000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a"
+								}
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 1,
+							"output": 1,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 2,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1700000000001
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "call_1",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "see this"
+							},
+							{
+								"type": "image",
+								"mimeType": "image/png",
+								"data": "aGVsbG8="
+							}
+						],
+						"isError": false,
+						"timestamp": 1700000000002
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": {
+				"id": "gemini-3-pro-preview",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://{location}-aiplatform.googleapis.com",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-3-pro-preview",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-3-pro-preview",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"custom_base_url_with_version": {
+			"request": {
+				"url": "https://proxy.example.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": {
+				"id": "gemini-2.5-flash",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://proxy.example.com/v1",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"custom_base_url_without_version": {
+			"request": {
+				"url": "https://proxy.example.com/genai/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJmaW5pc2hSZWFzb24iOiJTVE9QIn1dfQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": {
+				"id": "gemini-2.5-flash",
+				"name": "Gemini 2.5 Flash",
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"baseUrl": "https://proxy.example.com/genai",
+				"reasoning": true,
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.3,
+					"output": 2.5,
+					"cacheRead": 0.075,
+					"cacheWrite": 0
+				},
+				"contextWindow": 1048576,
+				"maxTokens": 65536
+			},
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"rawStopReason": "STOP",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"done"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"rawStopReason": "STOP",
+				"durationMs": 0
+			}
+		},
+		"missing_credentials": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Vertex AI requires a project ID. Set GOOGLE_CLOUD_PROJECT/GCLOUD_PROJECT or pass project in options.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Vertex AI requires a project ID. Set GOOGLE_CLOUD_PROJECT/GCLOUD_PROJECT or pass project in options.",
+				"durationMs": 0
+			}
+		},
+		"missing_project": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"location": "us-central1"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Vertex AI requires a project ID. Set GOOGLE_CLOUD_PROJECT/GCLOUD_PROJECT or pass project in options.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Vertex AI requires a project ID. Set GOOGLE_CLOUD_PROJECT/GCLOUD_PROJECT or pass project in options.",
+				"durationMs": 0
+			}
+		},
+		"missing_location": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"project": "my-project"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+				"durationMs": 0
+			}
+		},
+		"placeholder_api_key": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "<api-key>",
+				"project": "my-project"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+				"durationMs": 0
+			}
+		},
+		"credentials_marker": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "gcp-vertex-credentials",
+				"project": "my-project"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Vertex AI requires a location. Set GOOGLE_CLOUD_LOCATION or pass location in options.",
+				"durationMs": 0
+			}
+		},
+		"blank_api_key": {
+			"request": null,
+			"requestCount": 0,
+			"responseChunks": [],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "   ",
+				"project": "my-project",
+				"location": "us-central1"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.",
+				"durationMs": 0
+			}
+		},
+		"prompt_blocked": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJwcm9tcHRGZWVkYmFjayI6eyJibG9ja1JlYXNvbiI6IlNBRkVUWSIsInNhZmV0eVJhdGluZ3MiOlt7ImNhdGVnb3J5IjoiSEFSTV9DQVRFR09SWV9IQVRFX1NQRUVDSCIsInByb2JhYmlsaXR5IjoiSElHSCJ9XX19Cgo="
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Google Vertex prompt blocked: SAFETY. Safety rating: HARM_CATEGORY_HATE_SPEECH (HIGH)",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Google Vertex prompt blocked: SAFETY. Safety rating: HARM_CATEGORY_HATE_SPEECH (HIGH)",
+				"durationMs": 0
+			}
+		},
+		"no_finish_reason": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbeyJ0ZXh0IjoiaGkifV19fV19Cgo="
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Google Vertex stream ended without a finish reason after receiving 1 chunk",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "text_end",
+					"contentIndex": 0,
+					"content": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Google Vertex stream ended without a finish reason after receiving 1 chunk",
+						"durationMs": 0
+					}
+				},
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Google Vertex stream ended without a finish reason after receiving 1 chunk",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"text_start",
+				"text_delta",
+				"text_end",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "hi"
+					}
+				],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Google Vertex stream ended without a finish reason after receiving 1 chunk",
+				"durationMs": 0
+			}
+		},
+		"in_stream_error": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJlcnJvciI6eyJjb2RlIjo0MjksIm1lc3NhZ2UiOiJxdW90YSIsInN0YXR1cyI6IlJFU09VUkNFX0VYSEFVU1RFRCJ9fQoK"
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "got status: RESOURCE_EXHAUSTED. {\"error\":{\"code\":429,\"message\":\"quota\",\"status\":\"RESOURCE_EXHAUSTED\"}}",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "got status: RESOURCE_EXHAUSTED. {\"error\":{\"code\":429,\"message\":\"quota\",\"status\":\"RESOURCE_EXHAUSTED\"}}",
+				"durationMs": 0
+			}
+		},
+		"http_error_json": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"eyJlcnJvciI6eyJjb2RlIjo0MDAsIm1lc3NhZ2UiOiJiYWQiLCJzdGF0dXMiOiJJTlZBTElEX0FSR1VNRU5UIn19"
+			],
+			"responseStatus": 400,
+			"responseStatusText": "Bad Request",
+			"responseHeaders": {
+				"content-type": "application/json"
+			},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "{\"error\":{\"code\":400,\"message\":\"bad\",\"status\":\"INVALID_ARGUMENT\"}}",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "{\"error\":{\"code\":400,\"message\":\"bad\",\"status\":\"INVALID_ARGUMENT\"}}",
+				"durationMs": 0
+			}
+		},
+		"unknown_finish_reason": {
+			"request": {
+				"url": "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+				"method": "POST",
+				"headers": {
+					"content-type": "application/json",
+					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"x-goog-api-client": "google-genai-sdk/3.6.1 gl-node/v26.7.0",
+					"x-goog-api-key": "test-key"
+				},
+				"headerNames": [
+					"content-type",
+					"user-agent",
+					"x-goog-api-client",
+					"x-goog-api-key"
+				],
+				"body": {
+					"contents": [
+						{
+							"parts": [
+								{
+									"text": "Hello"
+								}
+							],
+							"role": "user"
+						}
+					],
+					"generationConfig": {}
+				},
+				"bodyText": "{\"contents\":[{\"parts\":[{\"text\":\"Hello\"}],\"role\":\"user\"}],\"generationConfig\":{}}"
+			},
+			"requestCount": 1,
+			"responseChunks": [
+				"ZGF0YTogeyJjYW5kaWRhdGVzIjpbeyJjb250ZW50Ijp7InBhcnRzIjpbXX0sImZpbmlzaFJlYXNvbiI6IlNPTUVUSElOR19ORVcifV19Cgo="
+			],
+			"responseStatus": 200,
+			"responseStatusText": "OK",
+			"responseHeaders": {},
+			"options": {
+				"apiKey": "test-key"
+			},
+			"context": {
+				"messages": [
+					{
+						"role": "user",
+						"content": "Hello",
+						"timestamp": 1700000000000
+					}
+				]
+			},
+			"simple": false,
+			"modelOverride": null,
+			"events": [
+				{
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				},
+				{
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "google-vertex",
+						"provider": "google-vertex",
+						"model": "gemini-2.5-flash",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"rawStopReason": "SOMETHING_NEW",
+						"errorMessage": "Unhandled stop reason: SOMETHING_NEW",
+						"durationMs": 0
+					}
+				}
+			],
+			"eventTypes": [
+				"start",
+				"error"
+			],
+			"result": {
+				"role": "assistant",
+				"content": [],
+				"api": "google-vertex",
+				"provider": "google-vertex",
+				"model": "gemini-2.5-flash",
+				"usage": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 0,
+					"cost": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0
+					}
+				},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"rawStopReason": "SOMETHING_NEW",
+				"errorMessage": "Unhandled stop reason: SOMETHING_NEW",
+				"durationMs": 0
+			}
+		}
+	}
+}

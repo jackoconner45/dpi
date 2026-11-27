@@ -30,12 +30,12 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 66k | 3 of ~14 (`mistral`, `pi-messages`, `openai-completions`) |
+| `ai (providers)` | 29,633 | 81,986 | 66k | 4 of ~14 (`mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
 | `chord` | 70,548 | 189,259 | 12,058 | foundation + delta (ops, pieces, tracker, watch); see `crates/chord/docs/STATUS.md` |
-| `coding-agent` | 79,258 | 162,728 | 1,547 | started: 11 of 90 planned modules; the 176 that reach `pi-tui`/`pi-codemode`/the missing `pi-ai` facade are excluded, see `crates/pi-coding-agent/src/lib.rs` |
+| `coding-agent` | 79,258 | 162,728 | 17,608 | 45 of 90 planned modules; 175 rely on `pi-tui`/`pi-codemode`/the unported `pi-ai` facade and are excluded, see `crates/pi-coding-agent/docs/STATUS.md` |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
@@ -106,8 +106,17 @@ is documented at the point it occurs; collected here so a later pass can find th
 | `pi-ai-core` | `parse_json_with_repair`'s error wording | same reason; success/failure and the `Received arguments:` block match |
 | `pi-codemode` | engine version 0.16 vs 0.17, host timezone, wall-clock interrupts | wasm QuickJS cannot be reused; its interrupt budget needs no timer, and a Rust host always has one |
 | `pi-mcp` | ordered `Json` wire type | `serde_json`'s map sorts, so field order needs a type that preserves it |
-| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and its async queue copies only on dequeue, so a recorded `partial` carries the accumulated text, usage and stop reason the turn wrote after the event was pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. Named per scenario in `PARTIAL_ALIASING_CASES` (7 of 19 Mistral, 9 of 29 openai-completions), asserted exactly so the gap cannot grow |
+| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and its async queue copies only on dequeue, so a recorded `partial` carries the accumulated text, usage and stop reason the turn wrote after the event was pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. Named per scenario in `PARTIAL_ALIASING_CASES` (7 of 19 Mistral, 9 of 29 openai-completions, 0 of 33 anthropic-messages, whose recorded events the port reproduces exactly), asserted exactly so the gap cannot grow |
 | `pi-ai` | the `openai` SDK's request construction is reproduced, not imported | the adapter talks through the SDK, whose URL join, `Headers` merge and `x-stainless-*` telemetry are observable in a request. Reproducing them keeps the body and header record byte-comparable; the SDK's `x-stainless-*` values come from the caller's `Runtime` because the SDK reads `process.platform`/`arch`, which a library must not read |
+| `pi-ai` | the `anthropic-messages` adapter's workload identity federation is not ported | the SDK performs the OIDC exchange over its own HTTP client and caches the token; a model configured for it fails with a message naming the unsupported path instead of a fabricated request |
+| `pi-ai` | an Anthropic SSE parse failure reports a different engine sentence | the original's text is V8's (`Unexpected token 'n', "{not json" is not valid JSON`); the event name and the quoted `data=…; raw=…` frame match, and `PARSE_ERROR_CASES` names the scenario |
+| `pi-ai` | `AnthropicOptions.client` is absent | injecting a live SDK client is a hook, not data, and there is no SDK to inject |
+| `coding-agent` | `pi_ai_core::CancelToken` replaces the DOM `AbortSignal` in `utils/abort.ts` and `utils/sleep.ts` | the token is a one-way flag with no listener registry or waker, so a cancel-aware wait polls it every 10 ms; a cancelled race drops the future instead of leaving a promise to settle unseen, and it cannot carry a caller-supplied `signal.reason` |
+| `coding-agent` | `utils/mime.ts`'s file entry point is synchronous | `tokio`'s `fs` feature is not enabled for this crate, so the header read is one `std::fs` read on the caller's thread; the byte-level decision is the same function as the in-memory one |
+| `coding-agent` | the file mutation queue is a per-key `tokio::sync::Mutex`, not a promise chain | key resolution is a blocking canonicalize, so registration is synchronous and there is no await between reading the registry and replacing its entry; the entry is dropped when the last waiter releases it |
+| `coding-agent` | `utils/shell.ts` signals through `kill(1)`, and `get_shell_env` takes the bin directory | `libc` is not a dependency and `unsafe` is denied; `getBinDir()` lives in `config.ts`, which is a different pending module. The `which`/`where` lookup also has no timeout, because `std::process` has none |
+| `coding-agent` | `core/tools/path-utils.ts` omits the NFD variant | producing a decomposed filename needs Unicode tables this crate has no dependency for; the narrow no-break space and curly-apostrophe variants are plain character replacements and are kept |
+| `coding-agent` | `utils/child-process.ts` collects the child's pipes into the wait's result | a Rust `AsyncRead` cannot be shared with a caller's `data` listeners; the idle-grace rule after exit and the exit code are the same. `cross-spawn` has no counterpart, so Windows callers must invoke `cmd /C` themselves |
 
 ## Adding a package
 

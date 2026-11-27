@@ -32,12 +32,20 @@ const SUITES = {
 	agent: () => import("./suites/agent.mjs"),
 	streaming_json: () => import("./suites/streaming_json.mjs"),
 	ai_pi_messages: () => import("./suites/ai_pi_messages.mjs"),
+	ai_google_generative_ai: () => import("./suites/ai_google_generative_ai.mjs"),
+	ai_google_vertex: () => import("./suites/ai_google_vertex.mjs"),
 	ai_mistral: () => import("./suites/ai_mistral.mjs"),
 	ai_openai_completions: () => import("./suites/ai_openai_completions.mjs"),
 	ai_openai_responses: () => import("./suites/ai_openai_responses.mjs"),
 	ai_anthropic: () => import("./suites/ai_anthropic.mjs"),
 	chord_foundation: () => import("./suites/chord_foundation.mjs"),
 	chord_tracker: () => import("./suites/chord_tracker.mjs"),
+	chord_documents: () => import("./suites/chord_documents.mjs"),
+	coding_agent_mcp: () => import("./suites/coding_agent_mcp.mjs"),
+	coding_agent_messages: () => import("./suites/coding_agent_messages.mjs"),
+	coding_agent_leaf: () => import("./suites/coding_agent_leaf.mjs"),
+	coding_agent_tools: () => import("./suites/coding_agent_tools.mjs"),
+	coding_agent_config: () => import("./suites/coding_agent_config.mjs"),
 };
 
 /**
@@ -47,7 +55,7 @@ const SUITES = {
  * resolves to a missing `index.js`. Run these as `node --conditions=source tools/gen-golden.mjs <suite>`;
  * the registry cannot set conditions for its own process, so it re-executes itself with them.
  */
-const SOURCE_CONDITIONS = new Set(["chord_foundation", "chord_tracker"]);
+const SOURCE_CONDITIONS = new Set(["chord_foundation", "chord_tracker", "chord_documents"]);
 
 const name = process.argv[2];
 if (!name || !SUITES[name]) {

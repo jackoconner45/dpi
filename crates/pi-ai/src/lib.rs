@@ -49,12 +49,20 @@
 
 #![deny(unsafe_code)]
 
+/// The Anthropic Messages adapter: `api/anthropic-messages.ts`.
+pub mod anthropic;
 /// The clocks a request path reads, injected so a body and a timestamp are reproducible.
 pub mod clock;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
 pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
 pub mod error_body;
+/// The Gemini (Generative Language API) adapter.
+pub mod google_generative_ai;
+/// The `Google` request/response conversion both Google adapters share.
+pub mod google_shared;
+/// The Vertex AI adapter.
+pub mod google_vertex;
 /// `Headers` and the provider header merger.
 pub mod headers;
 /// The `fetch` contract and the reference reqwest client.
@@ -69,6 +77,10 @@ pub mod mistral;
 pub mod models;
 /// The OpenAI chat-completions adapter.
 pub mod openai_completions;
+/// The OpenAI Responses adapter.
+pub mod openai_responses;
+/// The `openai` SDK's request construction, shared by the OpenAI adapters.
+pub mod openai_sdk;
 /// The pi-messages gateway adapter.
 pub mod pi_messages;
 /// The OpenAI/Anthropic SDK retry policy, interruptible.

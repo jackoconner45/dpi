@@ -64,7 +64,7 @@ use std::collections::HashMap;
 use pi_ai_core::content::{
     AssistantContent, TextKind, ThinkingKind, ToolCall, ToolCallKind, UserContentBlock,
 };
-use pi_ai_core::json::{JsonObject, JsonValue, OrderedMap};
+use pi_ai_core::json::{JsonObject, JsonValue};
 use pi_ai_core::message::{Message, UserContent};
 use pi_ai_core::model::{Model, ModelInputModality, ModelThinkingLevel};
 use pi_ai_core::provider_options::{
@@ -92,7 +92,7 @@ use crate::sse::SseDecoder;
 pub const API: &str = "openai-completions";
 
 /// The pinned `openai` SDK version, which its `x-stainless-package-version` header reports.
-pub const OPENAI_SDK_VERSION: &str = "7.59.0";
+pub const OPENAI_SDK_VERSION: &str = crate::openai_sdk::OPENAI_SDK_VERSION;
 
 /// `OPENAI_PROMPT_CACHE_KEY_MAX_LENGTH`: OpenAI rejects a longer key.
 const PROMPT_CACHE_KEY_MAX_LENGTH: usize = 64;
@@ -229,33 +229,6 @@ pub fn simple_options(
         thinking_budgets: options.thinking_budgets.clone(),
         extra: Extra::new(),
     }
-}
-
-/// `getClientApiKey`: the caller's key, `"unused"` when a header carries auth, else the failure.
-///
-/// `hasHeader` ignores an empty value, so a blank `authorization` does not count as auth.
-fn client_api_key(
-    provider: &str,
-    api_key: Option<&str>,
-    headers: Option<&OrderedMap<Option<String>>>,
-) -> Result<String, String> {
-    if let Some(api_key) = api_key {
-        return Ok(api_key.to_string());
-    }
-    let has = |target: &str| {
-        headers.is_some_and(|headers| {
-            headers.iter().any(|(name, value)| {
-                name.eq_ignore_ascii_case(target)
-                    && value
-                        .as_ref()
-                        .is_some_and(|value| !js::trim(value).is_empty())
-            })
-        })
-    };
-    if has("authorization") || has("cf-aig-authorization") {
-        return Ok("unused".to_string());
-    }
-    Err(format!("No API key for provider: {provider}"))
 }
 
 /// The grammar input property per declared tool, from the caller's transcript.
@@ -1956,12 +1929,7 @@ fn allowed_tools_json(
 /// agree while `https://x/v1//` keeps both.
 #[must_use]
 pub fn chat_completions_url(base_url: &str) -> String {
-    let path = "/chat/completions";
-    if base_url.ends_with('/') {
-        format!("{base_url}{}", &path[1..])
-    } else {
-        format!("{base_url}{path}")
-    }
+    crate::openai_sdk::sdk_url(base_url, "/chat/completions")
 }
 
 /// `hasCopilotVisionInput`: whether any user or tool-result message carries an image.
@@ -1986,75 +1954,6 @@ fn copilot_initiator(messages: &[Message]) -> &'static str {
     match messages.last() {
         Some(Message::User(_)) | None => "user",
         Some(_) => "agent",
-    }
-}
-
-/// The `x-stainless-*` headers the SDK adds, from the caller's [`Runtime`].
-///
-/// The SDK reads `process.platform`, `process.arch` and `process.version`, normalising the first two
-/// to the names the header carries. `docs/PLAN.md` forbids a library from reading those globals, so
-/// the caller's [`Runtime`] supplies them; a runtime that names none gets the SDK's `unknown` branch.
-fn stainless_headers(runtime: Option<&Runtime>) -> Vec<(&'static str, String)> {
-    let platform = runtime.map(|runtime| normalize_platform(&runtime.platform));
-    let arch = runtime.map(|runtime| normalize_arch(&runtime.arch));
-    let runtime_name = runtime
-        .and_then(|runtime| runtime.runtime.as_ref())
-        .map(|(name, _)| name.clone());
-    let runtime_version = runtime
-        .and_then(|runtime| runtime.runtime.as_ref())
-        .map(|(_, version)| version.clone());
-    vec![
-        ("X-Stainless-Lang", "js".to_string()),
-        (
-            "X-Stainless-Package-Version",
-            OPENAI_SDK_VERSION.to_string(),
-        ),
-        (
-            "X-Stainless-OS",
-            platform.unwrap_or_else(|| "Unknown".to_string()),
-        ),
-        (
-            "X-Stainless-Arch",
-            arch.unwrap_or_else(|| "unknown".to_string()),
-        ),
-        (
-            "X-Stainless-Runtime",
-            runtime_name.unwrap_or_else(|| "unknown".to_string()),
-        ),
-        (
-            "X-Stainless-Runtime-Version",
-            runtime_version.unwrap_or_else(|| "unknown".to_string()),
-        ),
-    ]
-}
-
-/// `normalizePlatform`: `process.platform` as the SDK's header carries it.
-fn normalize_platform(platform: &str) -> String {
-    let lowered = platform.to_lowercase();
-    if lowered.contains("ios") {
-        return "iOS".to_string();
-    }
-    match lowered.as_str() {
-        "android" => "Android".to_string(),
-        "darwin" => "MacOS".to_string(),
-        "win32" => "Windows".to_string(),
-        "freebsd" => "FreeBSD".to_string(),
-        "openbsd" => "OpenBSD".to_string(),
-        "linux" => "Linux".to_string(),
-        "" => "Unknown".to_string(),
-        other => format!("Other:{other}"),
-    }
-}
-
-/// `normalizeArch`: `process.arch` as the SDK's header carries it.
-fn normalize_arch(arch: &str) -> String {
-    match arch {
-        "x32" => "x32".to_string(),
-        "x86_64" | "x64" => "x64".to_string(),
-        "arm" => "arm".to_string(),
-        "aarch64" | "arm64" => "arm64".to_string(),
-        "" => "unknown".to_string(),
-        other => format!("other:{other}"),
     }
 }
 
@@ -2117,50 +2016,13 @@ fn build_headers(
         }
     }
 
-    // The SDK's own defaults come *before* the adapter's record in its merge order, so a name the
-    // adapter set wins; the body headers come after and win over both.
-    let mut sdk = crate::headers::Headers::new();
-    sdk.set("Accept", "application/json");
-    // The SDK's `User-Agent` is its own product string; the adapter's identity one overrides it.
-    if !headers.contains("user-agent") {
-        sdk.set("User-Agent", "OpenAI/JS 7.59.0");
-    }
-    sdk.set("X-Stainless-Retry-Count", "0");
-    if let Some(timeout) = options
-        .and_then(|options| options.timeout_ms)
-        .map(JsNumber::get)
-        .filter(|timeout| *timeout > 0.0)
-    {
-        #[allow(clippy::cast_possible_truncation)]
-        let seconds = (timeout / 1000.0).trunc() as i64;
-        sdk.set("X-Stainless-Timeout", &seconds.to_string());
-    }
-    for (name, value) in stainless_headers(runtime) {
-        sdk.set(name, &value);
-    }
-    let mut merged = sdk.clone();
-    for (name, value) in headers.iter_insertion() {
-        merged.set(name, value);
-    }
-    if !merged.contains("authorization") && !api_key.is_empty() {
-        // `bearerAuth` is part of the SDK's merge, after its defaults and before the adapter's own
-        // record, so an explicit `authorization` header still wins.
-        merged.set("Authorization", &format!("Bearer {api_key}"));
-    }
-    // The body headers: `content-type` for a JSON body, which the SDK sets last.
-    merged.set("Content-Type", "application/json");
-    // A `null` override is applied to the *merged* set, not only to the adapter's record: the SDK's
-    // `buildHeaders` deletes the name from the target as it iterates the override map, so
-    // `accept: null` removes its own default. The content-type step is after that in the SDK's
-    // order, which is why a nulled `content-type` is restored above rather than here.
-    if let Some(overrides) = options.and_then(|options| options.headers.as_ref()) {
-        for (name, value) in overrides.iter_in_property_order() {
-            if value.is_none() && !name.eq_ignore_ascii_case("content-type") {
-                merged.delete(name);
-            }
-        }
-    }
-    merged
+    crate::openai_sdk::sdk_request_headers(
+        &headers,
+        api_key,
+        options.and_then(|options| options.headers.as_ref()),
+        options.and_then(|options| options.timeout_ms),
+        runtime,
+    )
 }
 
 /// The request the adapter builds, before it is sent.
@@ -2172,7 +2034,7 @@ pub fn build_request(
     runtime: Option<&Runtime>,
     hooks: &RequestHooks,
 ) -> Result<HttpRequest, String> {
-    let api_key = client_api_key(
+    let api_key = crate::openai_sdk::client_api_key(
         model.provider.as_str(),
         options.and_then(|options| options.api_key.as_deref()),
         options.and_then(|options| options.headers.as_ref()),
@@ -3153,7 +3015,7 @@ fn is_valid_cost(value: Option<&JsonValue>) -> Option<f64> {
 }
 
 /// `applyOpenRouterReportedCost`: replace the catalog total with OpenRouter's billed cost.
-fn apply_open_router_reported_cost(usage: &mut Usage, reported: &JsonObject) {
+pub fn apply_open_router_reported_cost(usage: &mut Usage, reported: &JsonObject) {
     let Some(cost) = is_valid_cost(reported.get("cost")) else {
         return;
     };

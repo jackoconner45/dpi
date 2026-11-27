@@ -43,8 +43,10 @@ SUITES = {
     "ai_pi_messages": ("crates/pi-ai/tests/fixtures/pi_messages.json", "pi-ai"),
     "ai_mistral": ("crates/pi-ai/tests/fixtures/mistral.json", "pi-ai"),
     "ai_openai_completions": ("crates/pi-ai/tests/fixtures/openai_completions.json", "pi-ai"),
+    "ai_anthropic": ("crates/pi-ai/tests/fixtures/anthropic.json", "pi-ai"),
     "chord_foundation": ("crates/chord/tests/fixtures/chord_foundation.json", "chord"),
     "chord_tracker": ("crates/chord/tests/fixtures/chord_tracker.json", "chord"),
+    "chord_documents": ("crates/chord/tests/fixtures/chord_documents.json", "chord"),
 }
 
 

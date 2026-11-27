@@ -196,10 +196,30 @@ W_CHORD='targets = (
 # The tracker fixture: every scripted step records its emitted ops as JSON text, its materialized value
 # as text, and the revision after the step, so the ops text is the field corruption must reach.
 W_TRACKER='targets = [(record, "ops") for script in data["scripts"] for record in script["records"] if record.get("ops") is not None] + [(record, "value") for script in data["scripts"] for record in script["records"] if record.get("value") is not None]'
+# The documents fixture: every scripted step records its addresses' values as text, the frames their
+# watches got (each frame's ops and value), the commit's counts and whether it threw. Corrupt exactly
+# those: a step's recorded value, a frame's ops, a recorded count, and a recorded error code.
+W_DOCUMENTS='targets = (
+  [(address, "value") for script in data["scripts"] for record in script["records"] for address in record["addresses"] if address.get("value")]
+  + [(frame, "ops") for script in data["scripts"] for record in script["records"] for frame in record["frames"] if frame.get("ops")]
+  + [(frame, "value") for script in data["scripts"] for record in script["records"] for frame in record["frames"] if frame.get("value")]
+  + [(record["stats"], "ops") for script in data["scripts"] for record in script["records"] if record.get("stats")]
+  + [(record["error"], "code") for script in data["scripts"] for record in script["records"] if record.get("error")])'
 W_MISTRAL='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
+# The Google fixtures share one shape: per scenario the recorded body text (the request contract its
+# converters fix the member order of), the event list, the terminal message and the response chunks.
+W_GOOGLE='targets = [(case["request"], "bodyText") for case in data["scenarios"].values() if case.get("request")] + [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 # The OpenAI chat-completions fixture: the recorded body text is the request contract, so it is the
 # first target; then the event list, the terminal message and the response chunks.
 W_OPENAI_COMPLETIONS='targets = [(case["request"], "bodyText") for case in data["scenarios"].values() if case.get("request")] + [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
+# The OpenAI Responses fixture records the same three things; the body text comes first because its
+# member order is the request contract, and the response chunks are what the scripted fetch returns.
+# The Anthropic fixture records every request of a scenario (`requests`, and `request` as the first),
+# so the body text of each is the request contract; then the event list, the terminal message and the
+# response chunks. A multi-request scenario's chunks live under `passes`, so `responseChunks` is only
+# a target where it was recorded.
+W_ANTHROPIC='targets = [(request, "bodyText") for case in data["scenarios"].values() for request in case["requests"]] + [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values() if case.get("responseChunks")]'
+W_OPENAI_RESPONSES='targets = [(case["request"], "bodyText") for case in data["scenarios"].values() if case.get("request")] + [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 
 # The agent fixture's expected values, per group: every loop, continuation and agent case records its
 # event list, final transcript, termination reason and request summaries; every `runToolCall` case
@@ -240,8 +260,12 @@ check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json        
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
 check "mistral_oracle"          crates/pi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
+check "google_generative_ai_oracle" crates/pi-ai/tests/fixtures/google_generative_ai.json "$W_GOOGLE" -p pi-ai --test google_generative_ai_oracle
+check "google_vertex_oracle"     crates/pi-ai/tests/fixtures/google_vertex.json     "$W_GOOGLE" -p pi-ai --test google_vertex_oracle
 check "ai_pi_messages_oracle"    crates/pi-ai/tests/fixtures/pi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
 check "openai_completions_oracle" crates/pi-ai/tests/fixtures/openai_completions.json "$W_OPENAI_COMPLETIONS" -p pi-ai --test openai_completions_oracle
+check "openai_responses_oracle"  crates/pi-ai/tests/fixtures/openai_responses.json  "$W_OPENAI_RESPONSES"  -p pi-ai --test openai_responses_oracle
+check "anthropic_oracle"       crates/pi-ai/tests/fixtures/anthropic.json     "$W_ANTHROPIC"    -p pi-ai --test anthropic_oracle
 # The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
 # per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
 W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case, "steps") for case in data["snapshots"]] + [(case, "results") for case in data["streams"]] + [(case, "repaired") for case in data["jsonParse"]["repaired"]]'
@@ -250,7 +274,104 @@ check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json          
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 check "chord_oracle"           crates/chord/tests/fixtures/chord_foundation.json   "$W_CHORD"    -p chord --test chord_foundation
 check "chord_tracker"        crates/chord/tests/fixtures/chord_tracker.json      "$W_TRACKER"     -p chord --test chord_tracker
+check "chord_documents"      crates/chord/tests/fixtures/chord_documents.json    "$W_DOCUMENTS"   -p chord --test chord_documents
 check "agent_oracle"             crates/pi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
+# The coding agent's transcript entries and conversion. The expected values are the recorded entry
+# objects, the rendered texts and the converted message list; the inputs are the case names.
+W_CODING_AGENT_MESSAGES='targets = [(case["message"], "content") for case in data["bash"] if "content" in case["message"]] + [(case, "text") for case in data["bash"]] + [(case, "truncationNote") for case in data["bash"]] + [(case, "message") for case in data["custom"]] + [(data["convert"], "converted") for _ in [0]]'
+# The coding agent's MCP configuration, trust store and session cwd. Every group has its own expected
+# values: the validator's verdict and the entry it returns, the per-tool exposure, the matcher's
+# results, the log lines, the loaded servers and their errors, the byte-exact text of an edited
+# `mcp.json`, the radius plan, the trust store's options and its written file, and the session-cwd
+# messages. Corrupting an `error` or a `text` is what separates a real comparison from a vacuous one.
+W_CODING_AGENT_MCP='targets = ([(case, "error") for case in data["validation"]]
+	+ [(case, "config") for case in data["validation"] if case["config"] is not None]
+	+ [(case, "kind") for case in data["validation"] if case["kind"] is not None]
+	+ [(case, "exposure") for case in data["toolExposure"]]
+	+ [(case, "results") for case in data["matcher"]]
+	+ [(case, "isMcp") for case in data["isMcpToolName"]]
+	+ [(case, "ok") for case in data["cwdCallback"]]
+	+ [(case, "errors") for case in data["loadConfig"] if case["errors"]]
+	+ [(case, "servers") for case in data["loadConfig"] if case["servers"]]
+	+ [(case, "autoEnableCodemode") for case in data["loadConfig"] if case["autoEnableCodemode"] is not None]
+	+ [(case, "projectConfig") for case in data["loadConfig"] if case["projectConfig"] is not None]
+	+ [(case, "text") for case in data["edit"] if case["text"] is not None]
+	+ [(case, "error") for case in data["edit"] if case["error"] is not None]
+	+ [(case, "result") for case in data["edit"] if case["result"] is not None]
+	+ [(case, "line") for case in data["log"]]
+	+ [(case, "plan") for case in data["radius"] if case["plan"] is not None]
+	+ [(case, "options") for case in data["trustOptions"]]
+	+ [(case, "parent") for case in data["trustParent"]]
+	+ [(case, "decision") for case in data["trustLookup"]["queries"]]
+	+ [(case, "path") for case in data["trustLookup"]["queries"] if case["path"] is not None]
+	+ [(data["trustWrite"], "text")]
+	+ [(data["trustWrite"], "after")]
+	+ [(case, "queries") for case in [data["trustResources"]]]
+	+ [(case, "issue") for case in data["sessionCwd"] if case["issue"] is not None]
+	+ [(case, "error") for case in data["sessionCwd"] if case["error"] is not None]
+	+ [(case, "options") for case in data["sessionCwd"] if case["options"] is not None])'
+check "coding_agent_messages"   crates/pi-coding-agent/tests/fixtures/coding_agent_messages.json "$W_CODING_AGENT_MESSAGES" -p pi-coding-agent --test coding_agent_messages
+# The coding agent's leaf utilities. The expected values live in seven groups, each a different
+# shape: the conversion results, the decoded entities, the rebuilt links, the comparison results and
+# the parsed git sources. Every group's output field is a target, so no group can pass vacuously.
+W_CODING_AGENT_LEAF='targets = (
+  [(case, "html") for case in data["ansi"]]
+  + [(case, "stripped") for case in data["ansi"]]
+  + [(case, "decoded") for case in data["html"]["entities"] if case["decoded"] is not None]
+  + [(case, "results") for case in data["html"]["at"]]
+  + [(case, "entries") for case in data["changelog"]["parse"]]
+  + [(case, "result") for case in data["changelog"]["links"]]
+  + [(case, "result") for case in data["changelog"]["compare"]]
+  + [(case, "result") for case in data["changelog"]["newEntries"] if case["result"] is not None]
+  + [(case, "result") for case in data["versions"]["compare"]]
+  + [(case, "result") for case in data["versions"]["newer"]]
+  + [(case, "result") for case in data["versions"]["errorText"]]
+  + [(case, "result") for case in data["git"] if case["result"] is not None]
+  + [(case, "result") for case in data["bugReport"]["redactUrls"]]
+  + [(case, "result") for case in data["bugReport"]["redactJson"]]
+  + [(case, "files") for case in data["bugReport"]["files"]]
+  + [(case, "result") for case in data["bugReport"]["archiveNames"]]
+  + [(case, "result") for case in data["httpDispatcher"]["parse"] if case["result"] is not None]
+  + [(case, "result") for case in data["httpDispatcher"]["format"]]
+  + [(case, "result") for case in data["syntaxHighlight"]]
+  + [(case, "calls") for case in data["managementHttp"]["retryable"]]
+  + [(case, "calls") for case in data["managementHttp"]["retryCounts"]]
+  + [(case, "calls") for case in data["managementHttp"]["transportFailureCounts"]])'
+check "coding_agent_leaf"   crates/pi-coding-agent/tests/fixtures/coding_agent_leaf.json "$W_CODING_AGENT_LEAF" -p pi-coding-agent --test coding_agent_leaf
+check "coding_agent_mcp"        crates/pi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP" -p pi-coding-agent --test coding_agent_mcp
+
+# The file-tools fixture: every group is a list of cases and every case records its answer as JSON
+# text under `expected`, so one walker covers truncation, the ANSI scanner, the JSON stripper, the
+# signature sniffing, the paths, the shell configuration, the output files and the accumulator.
+W_CODING_AGENT_TOOLS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
+check "coding_agent_tools"    crates/pi-coding-agent/tests/fixtures/coding_agent_tools.json "$W_CODING_AGENT_TOOLS" -p pi-coding-agent --test coding_agent_tools
+
+# The configuration fixture: the two schema texts, every settings verdict, every models.json error,
+# every config-value resolution and header map, every provider match and sort order, the gateway
+# rule, the defaults object, the manifests and the install instructions. Each of those is an expected
+# value, so the walker names them all.
+W_CODING_AGENT_CONFIG='targets = (
+  [(data, "settingsSchema"), (data, "modelSchema"), (data, "radiusMcpUrl")]
+  + [(case, "valid") for case in data["settingsCases"]]
+  + [(case, "errors") for case in data["settingsCases"] if case["errors"]]
+  + [(case, "error") for case in data["modelCases"] if case["error"]]
+  + [(case, "providers") for case in data["modelCases"]]
+  + [(case, "resolved") for case in data["configValueCases"] if case["resolved"] is not None]
+  + [(case, "resolvedUncached") for case in data["configValueCases"] if case["resolvedUncached"] is not None]
+  + [(case, "thrown") for case in data["configValueCases"] if case["thrown"] is not None]
+  + [(case, "envVarNames") for case in data["configValueCases"]]
+  + [(case, "resolved") for case in data["headerCases"] if case["resolved"] is not None]
+  + [(case, "matched") for case in data["providerCases"]["matchCases"] if case["matched"]]
+  + [(case, "sorted") for case in data["providerCases"]["sortCases"]]
+  + [(case, "normalized") for case in data["radiusCases"]]
+  + [(case, "resolved") for case in data["radiusGatewayCases"]]
+  + [(data["defaults"], "defaultThinkingLevel"), (data["defaults"], "thinkingLevelOptions")]
+  + [(data["defaults"], "settings")]
+  + [(case, "manifest") for case in data["manifestCases"] if case["manifest"] is not None]
+  + [(data["install"], "updateInstruction"), (data["install"], "shareViewerUrl")]
+  + [(case, "expanded") for case in data["install"]["tildeCases"]]
+  + [(case["step"], "display") for case in data["install"]["stepCases"]])'
+check "coding_agent_config"   crates/pi-coding-agent/tests/fixtures/coding_agent_config.json "$W_CODING_AGENT_CONFIG" -p pi-coding-agent --test coding_agent_config_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

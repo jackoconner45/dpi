@@ -78,11 +78,28 @@ pub enum StrictDecision {
     Impossible,
 }
 
+/// A per-provider veto on a schema keyword the provider's strict mode cannot take.
+///
+/// The original's `UnsupportedStrictSchemaKeywordCheck`: called with each key and value of a schema
+/// node, in property order, and `true` means the node is unsupported. Anthropic uses it for the
+/// numeric and string-format keywords its strict tool use rejects.
+pub type UnsupportedStrictSchemaKeywordCheck<'a> = &'a dyn Fn(&str, &JsonValue) -> bool;
+
 /// `resolveJsonSchemaStrictSampling`: decide, and report the schema that blocks a required tool.
 #[must_use]
 pub fn resolve_json_schema_strict_sampling(
     tool: &Tool,
     supports_strict_mode: bool,
+) -> StrictDecision {
+    resolve_json_schema_strict_sampling_with(tool, supports_strict_mode, None)
+}
+
+/// `resolveJsonSchemaStrictSampling` with the provider's keyword veto.
+#[must_use]
+pub fn resolve_json_schema_strict_sampling_with(
+    tool: &Tool,
+    supports_strict_mode: bool,
+    check: Option<UnsupportedStrictSchemaKeywordCheck<'_>>,
 ) -> StrictDecision {
     let Some(ConstrainedSampling::Config(ConstrainedSamplingConfig::JsonSchema { strict, .. })) =
         &tool.constrained_sampling
@@ -91,7 +108,7 @@ pub fn resolve_json_schema_strict_sampling(
     };
     let required = *strict == SchemaStrictness::Require;
     if supports_strict_mode {
-        match make_strict_json_schema(&tool.parameters) {
+        match make_strict_json_schema_with(&tool.parameters, check) {
             Ok(_) => StrictDecision::Strict,
             Err(_) if required => StrictDecision::Impossible,
             Err(_) => StrictDecision::NotStrict,
@@ -101,6 +118,20 @@ pub fn resolve_json_schema_strict_sampling(
     } else {
         StrictDecision::NotStrict
     }
+}
+
+/// `prefersJsonSchemaStrictSampling`: whether a tool asks for strict mode only when possible.
+#[must_use]
+pub fn prefers_json_schema_strict_sampling(tool: &Tool) -> bool {
+    matches!(
+        &tool.constrained_sampling,
+        Some(ConstrainedSampling::Config(
+            ConstrainedSamplingConfig::JsonSchema {
+                strict: SchemaStrictness::Prefer,
+                ..
+            }
+        ))
+    )
 }
 
 /// The message the original throws for a tool that requires strict mode it cannot have.
@@ -134,8 +165,16 @@ pub fn json_schema_tool_parameters(tool: &Tool, strict: bool) -> JsonObject {
 
 /// `makeStrictJsonSchema`: rewrite a tool schema into the strict subset.
 pub fn make_strict_json_schema(schema: &JsonObject) -> Result<JsonObject, UnsupportedStrictSchema> {
+    make_strict_json_schema_with(schema, None)
+}
+
+/// `makeStrictJsonSchema` with the provider's keyword veto.
+pub fn make_strict_json_schema_with(
+    schema: &JsonObject,
+    check: Option<UnsupportedStrictSchemaKeywordCheck<'_>>,
+) -> Result<JsonObject, UnsupportedStrictSchema> {
     let mut cloned = schema.clone();
-    make_node_strict(&mut cloned)?;
+    make_node_strict(&mut cloned, check)?;
     if cloned.get("type").and_then(JsonValue::as_str) != Some("object") {
         return Err(UnsupportedStrictSchema(
             "root schema must have type object".to_string(),
@@ -144,12 +183,25 @@ pub fn make_strict_json_schema(schema: &JsonObject) -> Result<JsonObject, Unsupp
     Ok(cloned)
 }
 
-fn make_node_strict(schema: &mut JsonObject) -> Result<(), UnsupportedStrictSchema> {
+fn make_node_strict(
+    schema: &mut JsonObject,
+    check: Option<UnsupportedStrictSchemaKeywordCheck<'_>>,
+) -> Result<(), UnsupportedStrictSchema> {
     for key in UNSUPPORTED_STRICT_KEYS {
         if schema.contains_key(key) {
             return Err(UnsupportedStrictSchema(format!(
                 "{key} schemas are unsupported"
             )));
+        }
+    }
+    if let Some(check) = check {
+        for (key, value) in schema.iter_in_property_order() {
+            if check(key, value) {
+                return Err(UnsupportedStrictSchema(format!(
+                    "{key}: {} is unsupported",
+                    value.to_json_text()
+                )));
+            }
         }
     }
     // A node with no type, no `anyOf` and no `enum` is rejected: a bare `enum` counts as typed, a
@@ -183,7 +235,7 @@ fn make_node_strict(schema: &mut JsonObject) -> Result<(), UnsupportedStrictSche
                     "boolean schemas are unsupported".to_string(),
                 ));
             };
-            make_node_strict(&mut variant)?;
+            make_node_strict(&mut variant, check)?;
         }
     }
 
@@ -193,7 +245,7 @@ fn make_node_strict(schema: &mut JsonObject) -> Result<(), UnsupportedStrictSche
                 "tuple schemas are unsupported".to_string(),
             ));
         };
-        make_node_strict(&mut items)?;
+        make_node_strict(&mut items, check)?;
         schema.insert("items", JsonValue::Object(items));
     }
 
@@ -254,7 +306,7 @@ fn make_node_strict(schema: &mut JsonObject) -> Result<(), UnsupportedStrictSche
                 "boolean schemas are unsupported".to_string(),
             ));
         };
-        make_node_strict(&mut property)?;
+        make_node_strict(&mut property, check)?;
         if required.contains(&key.to_string())
             || schema_allows_null(&JsonValue::Object(property.clone()))
         {
