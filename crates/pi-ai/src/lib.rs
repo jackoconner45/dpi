@@ -93,6 +93,7 @@ pub mod openai_responses;
 /// The `openai` SDK's request construction, shared by the OpenAI adapters.
 pub mod openai_sdk;
 /// The pi-messages gateway adapter.
+pub mod openrouter_cost;
 pub mod pi_decision;
 pub mod pi_messages;
 /// The OpenAI/Anthropic SDK retry policy, interruptible.

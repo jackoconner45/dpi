@@ -3003,51 +3003,36 @@ impl StreamState {
 /// `isOpenRouterModel`: by provider id, which survives a base-URL override, or by host.
 #[must_use]
 pub fn is_open_router_model(model: &Model) -> bool {
-    model.provider.as_str() == "openrouter" || model.base_url.contains("openrouter.ai")
+    crate::openrouter_cost::is_openrouter_model(model.provider.as_str(), &model.base_url)
 }
 
-/// `isValidCost`: a finite, non-negative number.
-fn is_valid_cost(value: Option<&JsonValue>) -> Option<f64> {
-    value
-        .and_then(JsonValue::as_number)
-        .map(JsNumber::get)
-        .filter(|cost| cost.is_finite() && *cost >= 0.0)
-}
-
-/// `applyOpenRouterReportedCost`: replace the catalog total with OpenRouter's billed cost.
+/// `applyOpenRouterReportedCost`: the rule lives in [`crate::openrouter_cost`], which is the single
+/// implementation; this reads the wire's JSON into it.
+///
+/// Both adapters reach the same rule, and keeping one copy is what stops them disagreeing about a
+/// cost. The `Option`-typed fields distinguish an absent member from a JSON `null`, which the rule
+/// treats differently only for `is_byok`.
 pub fn apply_open_router_reported_cost(usage: &mut Usage, reported: &JsonObject) {
-    let Some(cost) = is_valid_cost(reported.get("cost")) else {
-        return;
-    };
-    match reported.get("is_byok").and_then(JsonValue::as_bool) {
-        Some(false) => {
-            usage.cost.total = JsNumber::new(cost);
-            usage.cost.total_from_provider = Some(true);
-        }
-        Some(true) => {
-            let Some(details) = reported.get("cost_details").and_then(JsonValue::as_object) else {
-                return;
-            };
-            let upstream = match details.get("upstream_inference_cost") {
-                Some(JsonValue::Null) | None => {
-                    let prompt = is_valid_cost(details.get("upstream_inference_prompt_cost"));
-                    let completions =
-                        is_valid_cost(details.get("upstream_inference_completions_cost"));
-                    match (prompt, completions) {
-                        (Some(prompt), Some(completions)) => prompt + completions,
-                        _ => return,
-                    }
-                }
-                value => match is_valid_cost(value) {
-                    Some(cost) => cost,
-                    None => return,
-                },
-            };
-            usage.cost.total = JsNumber::new(cost + upstream);
-            usage.cost.total_from_provider = Some(true);
-        }
-        None => {}
-    }
+    let number =
+        |value: Option<&JsonValue>| value.and_then(JsonValue::as_number).map(JsNumber::get);
+    let details = reported
+        .get("cost_details")
+        .and_then(JsonValue::as_object)
+        .map(|details| crate::openrouter_cost::UpstreamDetails {
+            upstream_inference_cost: number(details.get("upstream_inference_cost")),
+            upstream_inference_prompt_cost: number(details.get("upstream_inference_prompt_cost")),
+            upstream_inference_completions_cost: number(
+                details.get("upstream_inference_completions_cost"),
+            ),
+        });
+    crate::openrouter_cost::apply_reported_cost(
+        usage,
+        &crate::openrouter_cost::ReportedCost {
+            cost: number(reported.get("cost")),
+            is_byok: reported.get("is_byok").and_then(JsonValue::as_bool),
+            details,
+        },
+    );
 }
 
 /// `parseChunkUsage`: the usage a chunk reports, priced from the model's rates.
