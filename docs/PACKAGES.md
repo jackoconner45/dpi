@@ -30,7 +30,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 139k | 11 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision`, `openai-decisions` and `llama-cpp-classify` (+ the shared `classifier` types) |
+| `ai (providers)` | 29,633 | 81,986 | 146k | 11 of ~14 adapters, plus 4 partial:  `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision`, `openai-decisions` and `llama-cpp-classify` (+ the shared `classifier` types); `openai-codex-responses` (URL + retry policy), `bedrock-converse-stream` (capabilities, stop reasons, errors), `lazy` (setup-failure message), `system-one-shared` (wire request + `noul` mapping) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
