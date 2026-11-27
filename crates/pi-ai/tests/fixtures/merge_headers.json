@@ -1,0 +1,75 @@
+[
+ {
+  "label": "replace content-type -> Content-Type",
+  "base": {
+   "content-type": "a",
+   "keep": "k"
+  },
+  "override": {
+   "Content-Type": "b"
+  },
+  "merged": {
+   "keep": "k",
+   "Content-Type": "b"
+  }
+ },
+ {
+  "label": "append new",
+  "base": {
+   "a": "1"
+  },
+  "override": {
+   "b": "2"
+  },
+  "merged": {
+   "a": "1",
+   "b": "2"
+  }
+ },
+ {
+  "label": "override only",
+  "override": {
+   "b": "2"
+  },
+  "merged": {
+   "b": "2"
+  }
+ },
+ {
+  "label": "base only",
+  "base": {
+   "a": "1"
+  },
+  "merged": {
+   "a": "1"
+  }
+ },
+ {
+  "label": "null value kept",
+  "base": {
+   "a": "1",
+   "b": "2"
+  },
+  "override": {
+   "a": null
+  },
+  "merged": {
+   "b": "2",
+   "a": null
+  }
+ },
+ {
+  "label": "same spelling replace",
+  "base": {
+   "a": "1",
+   "b": "2"
+  },
+  "override": {
+   "a": "9"
+  },
+  "merged": {
+   "b": "2",
+   "a": "9"
+  }
+ }
+]

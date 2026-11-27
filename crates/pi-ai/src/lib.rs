@@ -64,6 +64,7 @@ pub mod codex_retry;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
 pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
+pub mod dispatch;
 pub mod error_body;
 /// The Gemini (Generative Language API) adapter.
 pub mod google_generative_ai;
