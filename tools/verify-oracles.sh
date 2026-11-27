@@ -186,6 +186,10 @@ check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json 
 check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
+# The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
+# per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
+W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case, "steps") for case in data["snapshots"]] + [(case, "results") for case in data["streams"]] + [(case, "repaired") for case in data["jsonParse"]["repaired"]]'
+check "streaming_json_oracle"   crates/pi-ai-core/tests/fixtures/streaming_json.json "$W_STREAMING"   -p pi-ai-core --test streaming_json_oracle
 check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 
