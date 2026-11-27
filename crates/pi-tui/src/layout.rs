@@ -12,11 +12,16 @@
 // Deviation: the original caches by object identity (`Map<Component, Map<number, lines>>`). A
 // `SharedComponent` is an `Rc`, so identity is the pointer, and the cache is keyed by that.
 
+use crate::ansi::{extract_ansi_code, get_active_background_ansi};
 use crate::component::{Component, SharedComponent};
+use crate::components::scroll_view::{ScrollView, ScrollViewScrollbar};
 use crate::layout_node::{LayoutNode, LayoutViewport, StackAlign};
 use crate::stack::allocate_stack_sizes;
-use crate::transform::{slice_by_column, visible_width};
-use crate::width::graphemes;
+use crate::terminal_image::{
+    crop_kitty_image_line, get_kitty_image_metadata, get_max_kitty_image_rows, is_image_line,
+};
+use crate::transform::{get_grapheme_cell_range, slice_by_column};
+use crate::width::{graphemes, visible_width};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -66,6 +71,11 @@ pub struct LayoutBox {
     pub line_offset: usize,
     /// Painting order; higher layers paint last.
     pub layer: u32,
+    /// The scroll view when this box is one, for scrollbars and hit testing.
+    pub scroll_view: Option<SharedComponent>,
+    /// The child's rendered lines at the scroll content width, before scrolling, for search,
+    /// selection and image cropping.
+    pub scroll_content_lines: Option<Vec<String>>,
 }
 
 impl LayoutBox {
@@ -100,7 +110,20 @@ pub struct LayoutFrame {
     pub width: usize,
     pub height: usize,
     pub lines: Vec<String>,
+    /// The scroll view the viewport keys scroll, or the first one laid out.
+    pub primary_scroll_view: Option<SharedComponent>,
     pub render_cache: LayoutRenderCache,
+}
+
+/// The scrollbar's position, in the same shape as `getScrollbarGeometry`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ScrollbarGeometry {
+    pub column: isize,
+    pub track_top: isize,
+    pub track_height: usize,
+    pub thumb_top: isize,
+    pub thumb_height: usize,
+    pub max_scroll_top: usize,
 }
 
 /// Everything a walk needs besides the tree.
@@ -109,6 +132,7 @@ struct LayoutContext<'a> {
     render_cache: LayoutRenderCache,
     /// Output from an earlier frame with unchanged content; copied into the cache when used.
     reusable: Option<&'a LayoutRenderCache>,
+    primary_scroll_view: Option<SharedComponent>,
 }
 
 impl LayoutContext<'_> {
@@ -153,12 +177,32 @@ impl LayoutContext<'_> {
     }
 }
 
+/// Run `f` on a component that is a scroll view, if it is one.
+///
+/// The scroll state is a `ScrollView` implementation detail, so the walker reaches it through the
+/// downcast hook rather than through the component trait.
+pub fn with_scroll_view<R>(
+    component: &SharedComponent,
+    f: impl FnOnce(&mut ScrollView) -> R,
+) -> Option<R> {
+    let mut borrowed = component.borrow_mut();
+    borrowed.as_any_mut().downcast_mut::<ScrollView>().map(f)
+}
+
 /// Recompute clips for a subtree after a move.
 fn update_clips(box_: &mut LayoutBox, parent_clip: LayoutRect) {
     box_.clip = parent_clip.intersect(&box_.rect);
     for child in &mut box_.children {
         let clip = box_.clip;
         update_clips(child, clip);
+    }
+}
+
+/// Move a subtree vertically, as a scroll view does when its offset changes.
+fn translate_box(box_: &mut LayoutBox, delta_y: isize) {
+    box_.rect.y += delta_y;
+    for child in &mut box_.children {
+        translate_box(child, delta_y);
     }
 }
 
@@ -209,16 +253,42 @@ fn layout_component(
             lines: Some(lines),
             line_offset,
             layer: 0,
+            scroll_view: None,
+            scroll_content_lines: None,
         };
     };
 
     match node {
         LayoutNode::Scroll(scroll) => {
-            let content_width = scroll.component.borrow().scroll_content_width(safe_width);
-            let mut child_box =
-                layout_component(context, &scroll.component, x, y, content_width, None, clip);
+            let previous_scroll_top =
+                with_scroll_view(component, |view| view.scroll_top()).unwrap_or(0);
+            // The content width excludes a scrollbar that takes a column, and the child is
+            // positioned at the current offset so painting a row costs no per-row arithmetic.
+            let content_width = component.borrow().scroll_content_width(safe_width);
+            let mut child_box = layout_component(
+                context,
+                &scroll.component,
+                x,
+                y - previous_scroll_top as isize,
+                content_width,
+                None,
+                clip,
+            );
             let content_height = child_box.rect.height;
             let viewport_height = height.unwrap_or(content_height);
+            let scroll_top = with_scroll_view(component, |view| {
+                view.update_layout(content_height, viewport_height);
+                view.scroll_top()
+            })
+            .unwrap_or(previous_scroll_top);
+            translate_box(
+                &mut child_box,
+                previous_scroll_top as isize - scroll_top as isize,
+            );
+            let is_primary = with_scroll_view(component, |view| view.primary).unwrap_or(false);
+            if is_primary || context.primary_scroll_view.is_none() {
+                context.primary_scroll_view = Some(Rc::clone(component));
+            }
             let rect = LayoutRect {
                 x,
                 y,
@@ -227,6 +297,7 @@ fn layout_component(
             };
             let child_clip = clip.intersect(&rect);
             update_clips(&mut child_box, child_clip);
+            let content_lines = context.render(&scroll.component, content_width);
             LayoutBox {
                 component: Rc::clone(component),
                 rect,
@@ -235,6 +306,8 @@ fn layout_component(
                 lines: None,
                 line_offset: 0,
                 layer: 0,
+                scroll_view: Some(Rc::clone(component)),
+                scroll_content_lines: Some(content_lines),
             }
         }
         LayoutNode::Vertical(stack) => {
@@ -284,6 +357,8 @@ fn layout_component(
                 lines: None,
                 line_offset: 0,
                 layer: 0,
+                scroll_view: None,
+                scroll_content_lines: None,
             }
         }
         LayoutNode::Horizontal(stack) => {
@@ -359,6 +434,8 @@ fn layout_component(
                         lines: None,
                         line_offset: 0,
                         layer: 0,
+                        scroll_view: None,
+                        scroll_content_lines: None,
                     });
                 } else {
                     children.push(layout_component(
@@ -381,6 +458,8 @@ fn layout_component(
                 lines: None,
                 line_offset: 0,
                 layer: 0,
+                scroll_view: None,
+                scroll_content_lines: None,
             }
         }
     }
@@ -399,11 +478,23 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
                 continue;
             };
             // OSC 133 prompt markers are for the terminal's prompt navigation, not for display.
-            let line = strip_osc133_zone_prefix(source);
+            let mut line = strip_osc133_zone_prefix(source);
+            // A Kitty image extends downward from its line; rows past the box's clip are cut off.
+            if let Some(metadata) = get_kitty_image_metadata(&line) {
+                let clip_bottom =
+                    (screen.len() as isize).min(box_.clip.y + box_.clip.height as isize);
+                let visible_rows = (metadata.rows as isize).min(clip_bottom - row).max(0);
+                if (visible_rows as usize) < metadata.rows {
+                    line = crop_kitty_image_line(&line, 0, visible_rows as i64);
+                }
+            }
             let target = &mut screen[row as usize];
             // A full-width box painting onto an untouched row can be assigned directly; compositing
             // would rebuild the row through segmentation every frame.
-            if box_.rect.x == 0 && box_.rect.width >= total_width && target.is_empty() {
+            if box_.rect.x == 0
+                && box_.rect.width >= total_width
+                && (is_image_line(&line) || target.is_empty())
+            {
                 *target = line;
             } else {
                 *target = crate::composite::composite_line(
@@ -418,6 +509,196 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
     }
     for child in &box_.children {
         paint_box(child, screen, total_width);
+    }
+
+    if let (Some(scroll_view), Some(content_lines)) =
+        (&box_.scroll_view, &box_.scroll_content_lines)
+    {
+        let scroll_top = with_scroll_view(scroll_view, |view| view.scroll_top()).unwrap_or(0);
+        if scroll_top > 0 && box_.rect.height > 0 {
+            // Find the nearest image line above the viewport. Placeholder rows below an image line
+            // may contain padding, borders or side-by-side text, so the search is bounded by the
+            // tallest registered image rather than by row content.
+            let min_row = scroll_top.saturating_sub(get_max_kitty_image_rows());
+            for image_row in (min_row..scroll_top).rev() {
+                let image_line = content_lines
+                    .get(image_row)
+                    .map(String::as_str)
+                    .unwrap_or("");
+                if !is_image_line(image_line) {
+                    continue;
+                }
+                let Some(metadata) = get_kitty_image_metadata(image_line) else {
+                    continue;
+                };
+                let hidden_rows = scroll_top - image_row;
+                if hidden_rows < metadata.rows {
+                    let visible_rows = box_.rect.height.min(metadata.rows - hidden_rows);
+                    let cropped =
+                        crop_kitty_image_line(image_line, hidden_rows as i64, visible_rows as i64);
+                    if box_.rect.x == 0 && box_.rect.width >= total_width {
+                        if let Some(row) = screen.get_mut(box_.rect.y.max(0) as usize) {
+                            *row = cropped;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    paint_scrollbar(box_, screen, total_width);
+}
+
+/// Replace one cell of a row with a scrollbar glyph, keeping the row's styling.
+fn replace_scrollbar_cell(
+    line: &str,
+    column: usize,
+    total_width: usize,
+    replacement: &str,
+    preserve_target_background: bool,
+) -> String {
+    if is_image_line(line) {
+        return line.to_string();
+    }
+
+    let grapheme = get_grapheme_cell_range(line, column);
+    let start = grapheme.map(|range| range.0).unwrap_or(column);
+    let end = grapheme.map(|range| range.1).unwrap_or(column + 1);
+    let before = slice_by_column(line, 0, start, true);
+    let target = slice_by_column(line, start, end - start, true);
+    let after = slice_by_column(line, end, total_width.saturating_sub(end), true);
+
+    // Every code the target cell started inside must be replayed before the glyph, so the
+    // scrollbar keeps the background the row already had.
+    let mut target_prefix = String::new();
+    let mut target_index = 0usize;
+    while target_index < target.len() {
+        let Some(ansi) = extract_ansi_code(&target, target_index) else {
+            break;
+        };
+        target_prefix.push_str(ansi.code);
+        target_index += ansi.len;
+    }
+    let before_padding = " ".repeat(start.saturating_sub(visible_width(&before)));
+    let cell_padding_before = " ".repeat(column.saturating_sub(start));
+    let cell_padding_after = " ".repeat(end.saturating_sub(column + 1));
+    let target_style = format!(
+        "\x1b[0m\x1b]8;;\x07{}",
+        if preserve_target_background {
+            get_active_background_ansi(&target_prefix)
+        } else {
+            String::new()
+        }
+    );
+    format!(
+        "{before}{before_padding}{target_style}{cell_padding_before}{replacement}{cell_padding_after}{after}"
+    )
+}
+
+/// Where a scroll view's scrollbar sits, or `None` when it is not drawn.
+///
+/// `include_hidden_auto` reports the geometry of an auto-hidden scrollbar too, which is what hit
+/// testing needs: the column is still interactive while the transient glyphs are hidden.
+pub fn get_scrollbar_geometry(
+    box_: &LayoutBox,
+    include_hidden_auto: bool,
+) -> Option<ScrollbarGeometry> {
+    let scroll_view = box_.scroll_view.as_ref()?;
+    if box_.rect.width == 0 || box_.rect.height == 0 {
+        return None;
+    }
+
+    let content_height = box_
+        .children
+        .first()
+        .map(|child| child.rect.height)
+        .or_else(|| box_.scroll_content_lines.as_ref().map(Vec::len))
+        .unwrap_or(0);
+    let track_height = box_.rect.height;
+    let state = with_scroll_view(scroll_view, |view| {
+        (
+            view.scrollbar(),
+            view.is_scrollbar_visible(),
+            view.scroll_top(),
+        )
+    })?;
+    let (mode, visible, scroll_top) = state;
+    let can_reveal_hidden_auto =
+        include_hidden_auto && mode == ScrollViewScrollbar::Auto && content_height > track_height;
+    if !visible && !can_reveal_hidden_auto {
+        return None;
+    }
+
+    let min_thumb_height = 2.min(track_height);
+    let thumb_height = min_thumb_height.max(track_height.min(
+        ((track_height as f64 * track_height as f64) / content_height as f64).round() as usize,
+    ));
+    let max_scroll_top = content_height.saturating_sub(track_height);
+    let max_thumb_top = track_height - thumb_height;
+    let thumb_offset = if max_scroll_top == 0 {
+        0
+    } else {
+        ((scroll_top as f64 / max_scroll_top as f64) * max_thumb_top as f64).round() as usize
+    };
+    let column = box_.rect.x + box_.rect.width as isize - 1;
+    if column < box_.clip.x || column >= box_.clip.x + box_.clip.width as isize {
+        return None;
+    }
+
+    Some(ScrollbarGeometry {
+        column,
+        track_top: box_.rect.y,
+        track_height,
+        thumb_top: box_.rect.y + thumb_offset as isize,
+        thumb_height,
+        max_scroll_top,
+    })
+}
+
+/// Paint a scroll view's track and thumb over the rows it occupies.
+fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
+    let Some(geometry) = get_scrollbar_geometry(box_, false) else {
+        return;
+    };
+    let Some(scroll_view) = box_.scroll_view.as_ref() else {
+        return;
+    };
+    let Some((mode, active, track_style, thumb_style)) = with_scroll_view(scroll_view, |view| {
+        (
+            view.scrollbar(),
+            view.is_scrollbar_active(),
+            Rc::clone(view.scrollbar_track_style()),
+            Rc::clone(view.scrollbar_thumb_style()),
+        )
+    }) else {
+        return;
+    };
+
+    for offset in 0..geometry.track_height {
+        let row = geometry.track_top + offset as isize;
+        if row < box_.clip.y
+            || row >= box_.clip.y + box_.clip.height as isize
+            || row < 0
+            || row as usize >= screen.len()
+        {
+            continue;
+        }
+        let is_thumb =
+            row >= geometry.thumb_top && row < geometry.thumb_top + geometry.thumb_height as isize;
+        let replacement = if is_thumb {
+            thumb_style(if active { "█" } else { "┃" })
+        } else {
+            track_style("│")
+        };
+        let index = row as usize;
+        screen[index] = replace_scrollbar_cell(
+            &screen[index],
+            geometry.column.max(0) as usize,
+            total_width,
+            &replacement,
+            mode != ScrollViewScrollbar::Always,
+        );
     }
 }
 
@@ -467,6 +748,7 @@ pub fn render_layout_frame(
         },
         render_cache: LayoutRenderCache::new(),
         reusable,
+        primary_scroll_view: None,
     };
     let root_box = layout_component(
         &mut context,
@@ -489,6 +771,7 @@ pub fn render_layout_frame(
         width: safe_width,
         height: safe_height,
         lines,
+        primary_scroll_view: context.primary_scroll_view,
         render_cache: context.render_cache,
     }
 }
@@ -514,6 +797,56 @@ pub fn boxes_at(frame: &LayoutFrame, x: isize, y: isize) -> Vec<&LayoutBox> {
     visit(&frame.root, x, y, 0, &mut result);
     result.sort_by(|a, b| b.1.cmp(&a.1).then(b.2.cmp(&a.2)));
     result.into_iter().map(|(box_, _, _)| box_).collect()
+}
+
+/// The box belonging to a scroll view.
+pub fn get_scroll_view_box<'a>(
+    frame: &'a LayoutFrame,
+    scroll_view: &SharedComponent,
+) -> Option<&'a LayoutBox> {
+    fn visit<'a>(box_: &'a LayoutBox, scroll_view: &SharedComponent) -> Option<&'a LayoutBox> {
+        if box_
+            .scroll_view
+            .as_ref()
+            .is_some_and(|view| Rc::ptr_eq(view, scroll_view))
+        {
+            return Some(box_);
+        }
+        for child in &box_.children {
+            if let Some(found) = visit(child, scroll_view) {
+                return Some(found);
+            }
+        }
+        None
+    }
+    visit(&frame.root, scroll_view)
+}
+
+/// Scroll views under a point, innermost first.
+pub fn get_scroll_views_at(frame: &LayoutFrame, x: isize, y: isize) -> Vec<SharedComponent> {
+    let mut result: Vec<(SharedComponent, usize)> = Vec::new();
+    fn visit(
+        box_: &LayoutBox,
+        x: isize,
+        y: isize,
+        depth: usize,
+        out: &mut Vec<(SharedComponent, usize)>,
+    ) {
+        if !box_.clip.contains(x, y) {
+            return;
+        }
+        if let Some(scroll_view) = &box_.scroll_view {
+            if box_.rect.contains(x, y) {
+                out.push((Rc::clone(scroll_view), depth));
+            }
+        }
+        for child in &box_.children {
+            visit(child, x, y, depth + 1, out);
+        }
+    }
+    visit(&frame.root, x, y, 0, &mut result);
+    result.sort_by_key(|entry| std::cmp::Reverse(entry.1));
+    result.into_iter().map(|(view, _)| view).collect()
 }
 
 /// Re-export the cell-range helper the scrollbar painter needs, so callers of this module do not

@@ -565,6 +565,17 @@ impl Component for VStack {
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
     }
+
+    fn layout_node(&self) -> Option<crate::layout_node::LayoutNode> {
+        Some(crate::layout_node::LayoutNode::Vertical(
+            crate::layout_node::StackNode {
+                entries: self.entries.clone(),
+                gap: self.gap,
+                // A vertical stack never aligns on its main axis; `stretch` is the original's default.
+                align: crate::layout_node::StackAlign::Stretch,
+            },
+        ))
+    }
 }
 
 /// A horizontal stack that lays children out side by side.
@@ -680,5 +691,15 @@ impl Component for HStack {
 
     fn as_any_mut(&mut self) -> &mut dyn Any {
         self
+    }
+
+    fn layout_node(&self) -> Option<crate::layout_node::LayoutNode> {
+        Some(crate::layout_node::LayoutNode::Horizontal(
+            crate::layout_node::StackNode {
+                entries: self.entries.clone(),
+                gap: self.gap,
+                align: self.align,
+            },
+        ))
     }
 }

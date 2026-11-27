@@ -36,6 +36,11 @@ pub enum OracleStep {
     SetLines(Vec<String>),
     /// Nothing: the next frame must find the content unchanged.
     Nothing,
+    /// Deliver input without painting; the next `ScheduledFrame` step paints what it caused.
+    InputOnly(String),
+    /// Let the renderer's own scheduled frame paint, so a view-only frame (the one that reuses the
+    /// previous layout cache) is what gets recorded.
+    ScheduledFrame,
 }
 
 /// Terminal size shared with the replay loop, which resizes it between frames.
@@ -322,13 +327,286 @@ fn replay_scenario(
                     .ok_or_else(|| "SetLines on a scenario without a changing tree".to_string())?
                     .set_lines(lines.clone());
             }
-            OracleStep::Nothing => {}
+            // Layout-only steps: the legacy families never use them.
+            OracleStep::Nothing | OracleStep::InputOnly(_) | OracleStep::ScheduledFrame => {}
         }
         base.borrow_mut().invalidate();
         output.borrow_mut().clear();
         base.borrow_mut().render_frame();
         frames.push(output.borrow().clone());
     }
+    Ok(frames)
+}
+
+/// A document of fixed lines, the content a scroll view scrolls.
+struct StaticDocument {
+    lines: Vec<String>,
+}
+
+impl Component for StaticDocument {
+    fn render(&self, _width: usize) -> Vec<String> {
+        self.lines.clone()
+    }
+
+    fn invalidate(&mut self) {}
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// A document that embeds how many times it rendered, so a cache-reusing frame is visible in bytes.
+struct CountingDocument {
+    calls: std::cell::Cell<usize>,
+}
+
+impl Component for CountingDocument {
+    fn render(&self, _width: usize) -> Vec<String> {
+        let calls = self.calls.get() + 1;
+        self.calls.set(calls);
+        (0..8)
+            .map(|index| format!("render {calls} line {index}"))
+            .collect()
+    }
+
+    fn invalidate(&mut self) {}
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+}
+
+/// How a layout scenario's root is built, mirroring `buildLayoutTree` in the suite.
+#[derive(Debug, Clone)]
+pub struct LayoutTree {
+    /// A document taller than the viewport, in order.
+    pub lines: Option<Vec<String>>,
+    /// A document whose output shows its render count, for the cache-reuse scenario.
+    pub counting: bool,
+    pub follow: crate::components::scroll_view::ScrollFollow,
+    pub overscroll: crate::components::scroll_view::ScrollOverscroll,
+    pub scrollbar: crate::components::scroll_view::ScrollViewScrollbar,
+    /// An outer scroll view around a `VStack` of header, inner scroll view and footer.
+    pub nested: Option<NestedLayout>,
+    /// A Kitty image to register before the frame, as `(image_id, columns, rows)`.
+    pub kitty: Option<(u64, usize, usize)>,
+    /// Whether the terminal advertises Kitty images.
+    pub kitty_capable: bool,
+}
+
+/// The three-part layout an overscroll scenario scrolls.
+#[derive(Debug, Clone)]
+pub struct NestedLayout {
+    pub header: Vec<String>,
+    pub inner: Vec<String>,
+    pub footer: Vec<String>,
+    pub inner_basis: usize,
+}
+
+impl Default for LayoutTree {
+    fn default() -> Self {
+        Self {
+            lines: None,
+            counting: false,
+            follow: crate::components::scroll_view::ScrollFollow::None,
+            overscroll: crate::components::scroll_view::ScrollOverscroll::Chain,
+            scrollbar: crate::components::scroll_view::ScrollViewScrollbar::Hidden,
+            nested: None,
+            kitty: None,
+            kitty_capable: false,
+        }
+    }
+}
+
+/// Things a layout scenario can turn on.
+#[derive(Debug, Clone, Default)]
+pub struct LayoutOptions {
+    pub copy_on_select: Option<bool>,
+    pub scroll_to_end_indicator: Option<String>,
+}
+
+/// Replay a layout-pipeline scenario and return what each frame wrote.
+pub fn replay_layout(
+    tree: &LayoutTree,
+    options: &LayoutOptions,
+    width: usize,
+    height: usize,
+    steps: &[OracleStep],
+) -> Vec<String> {
+    replay_layout_scenario(tree, options, width, height, steps)
+        .unwrap_or_else(|error| panic!("{error}"))
+}
+
+fn layout_root(tree: &LayoutTree) -> SharedComponent {
+    use crate::components::basic::VStack;
+    use crate::components::scroll_view::{ScrollView, ScrollViewOptions};
+
+    if let Some(nested) = &tree.nested {
+        let inner_document: SharedComponent = Rc::new(RefCell::new(StaticDocument {
+            lines: nested.inner.clone(),
+        }));
+        // The inner view is primary, which is what makes `contain` observable: a wheel it cannot
+        // consume breaks the chain, and the primary fallback is skipped because it is in the loop.
+        let inner_view: SharedComponent = Rc::new(RefCell::new(ScrollView::new(
+            inner_document,
+            ScrollViewOptions {
+                overscroll: tree.overscroll,
+                primary: true,
+                ..ScrollViewOptions::default()
+            },
+        )));
+        let stack = VStack::with_entries(
+            vec![
+                crate::layout_node::StackEntry {
+                    basis: Some(nested.header.len()),
+                    ..crate::layout_node::StackEntry::new(Rc::new(RefCell::new(StaticDocument {
+                        lines: nested.header.clone(),
+                    })))
+                },
+                crate::layout_node::StackEntry {
+                    basis: Some(nested.inner_basis),
+                    ..crate::layout_node::StackEntry::new(inner_view)
+                },
+                crate::layout_node::StackEntry {
+                    basis: Some(nested.footer.len()),
+                    ..crate::layout_node::StackEntry::new(Rc::new(RefCell::new(StaticDocument {
+                        lines: nested.footer.clone(),
+                    })))
+                },
+            ],
+            0,
+        );
+        let stack: SharedComponent = Rc::new(RefCell::new(stack));
+        return Rc::new(RefCell::new(ScrollView::new(
+            stack,
+            ScrollViewOptions {
+                overscroll: tree.overscroll,
+                ..ScrollViewOptions::default()
+            },
+        )));
+    }
+
+    if let Some((image_id, columns, rows)) = tree.kitty {
+        crate::terminal_image::register_kitty_image_metadata(
+            crate::terminal_image::KittyImageMetadata {
+                image_id,
+                columns,
+                rows,
+                width_px: columns * 9,
+                height_px: rows * 18,
+            },
+        );
+    }
+    let document: SharedComponent = if tree.counting {
+        Rc::new(RefCell::new(CountingDocument {
+            calls: std::cell::Cell::new(0),
+        }))
+    } else {
+        Rc::new(RefCell::new(StaticDocument {
+            lines: tree.lines.clone().unwrap_or_default(),
+        }))
+    };
+    Rc::new(RefCell::new(ScrollView::new(
+        document,
+        ScrollViewOptions {
+            follow: tree.follow,
+            primary: true,
+            overscroll: tree.overscroll,
+            scrollbar: tree.scrollbar,
+            ..ScrollViewOptions::default()
+        },
+    )))
+}
+
+fn replay_layout_scenario(
+    tree: &LayoutTree,
+    options: &LayoutOptions,
+    width: usize,
+    height: usize,
+    steps: &[OracleStep],
+) -> Result<Vec<String>, String> {
+    use crate::terminal_image::TerminalCapabilities;
+
+    let size: SharedSize = Rc::new((Cell::new(width), Cell::new(height)));
+    let output: SharedOutput = Rc::new(RefCell::new(String::new()));
+    let input: SharedInput = Rc::new(RefCell::new(None));
+    // The suite records under this capability answer for every layout scenario; a scenario that
+    // wants the Kitty path asks for it explicitly. Restoring it afterwards keeps one scenario from
+    // changing the next.
+    let previous_capabilities = crate::terminal_image::capabilities();
+    crate::terminal_image::set_capabilities(if tree.kitty_capable {
+        TerminalCapabilities {
+            images: Some(crate::terminal_image::ImageProtocol::Kitty),
+            true_color: true,
+            hyperlinks: true,
+        }
+    } else {
+        TerminalCapabilities {
+            images: None,
+            true_color: false,
+            hyperlinks: false,
+        }
+    });
+
+    let terminal = Box::new(OracleTerminal::new(
+        Rc::clone(&size),
+        Rc::clone(&output),
+        Rc::clone(&input),
+    ));
+    let mut settings = crate::tui_alt_screen::AltScreenOptions::default();
+    if let Some(copy_on_select) = options.copy_on_select {
+        settings.copy_on_select = Some(copy_on_select);
+    }
+    if let Some(label) = &options.scroll_to_end_indicator {
+        let label = label.clone();
+        settings.scroll_to_end_indicator = Some(Rc::new(move || label.clone()));
+    }
+    let base = TuiAltScreen::alt_screen_with_options(terminal, settings);
+    base.borrow().set_layout_root(Some(layout_root(tree)));
+    base.borrow().set_mouse_enabled(false);
+    crate::tui::TuiBase::start(&base);
+    size.0.set(width);
+    size.1.set(height);
+
+    let mut frames = Vec::with_capacity(steps.len());
+    for step in steps {
+        output.borrow_mut().clear();
+        match step {
+            OracleStep::Resize(columns, rows) => {
+                size.0.set(*columns);
+                size.1.set(*rows);
+            }
+            OracleStep::Input(data) => {
+                if let Some(handler) = input.borrow_mut().as_mut() {
+                    handler(data);
+                }
+            }
+            OracleStep::InputOnly(data) => {
+                if let Some(handler) = input.borrow_mut().as_mut() {
+                    handler(data);
+                }
+                output.borrow_mut().clear();
+                continue;
+            }
+            OracleStep::ScheduledFrame => {
+                // The renderer scheduled its own frame (a scroll, or a scrollbar hiding). The host
+                // advances the clock past the transient-scrollbar deadline and past the 16 ms frame
+                // throttle, then lets that frame paint; because the content flag is clear, it reuses
+                // the previous layout cache. `invalidate` is deliberately not called here - calling
+                // it would force a re-render and defeat the path this scenario records.
+                base.borrow().tick(u64::MAX / 2);
+                std::thread::sleep(std::time::Duration::from_millis(25));
+                base.borrow().run_due_work();
+                frames.push(output.borrow().clone());
+                continue;
+            }
+            OracleStep::SetLines(_) | OracleStep::Nothing => {}
+        }
+        base.borrow().invalidate();
+        base.borrow().render_now(false);
+        frames.push(output.borrow().clone());
+    }
+    crate::terminal_image::set_capabilities(previous_capabilities);
     Ok(frames)
 }
 

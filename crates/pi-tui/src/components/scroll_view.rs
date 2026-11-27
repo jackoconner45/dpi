@@ -135,6 +135,11 @@ impl ScrollView {
         self.render_handle = handle;
     }
 
+    /// Whether the view already has a renderer to ask for frames.
+    pub fn has_render_handle(&self) -> bool {
+        self.render_handle.is_some()
+    }
+
     /// The current scroll offset in lines.
     pub fn scroll_top(&self) -> usize {
         self.current_scroll_top
@@ -143,6 +148,11 @@ impl ScrollView {
     /// Whether the view is pinned to the content end.
     pub fn is_following_end(&self) -> bool {
         self.following_end
+    }
+
+    /// Whether the view is configured to pin to the content end, i.e. `follow: "end"`.
+    pub fn follow_end(&self) -> bool {
+        self.follow_end
     }
 
     /// The last viewport height the layout walker reported.

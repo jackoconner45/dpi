@@ -14,6 +14,7 @@ pub mod alt_screen_search;
 pub mod ansi;
 pub mod autocomplete;
 pub mod base64;
+pub mod clipboard;
 pub mod colors;
 pub mod component;
 pub mod components;
@@ -139,15 +140,16 @@ pub use latex::{RenderLatexOptions, render_latex, render_latex_with_options};
 
 // Native platform integration
 //
-// Not ported: `native-platform.ts`, `native-modifiers.ts` and `native-module-path.ts`, plus the
-// `oklabToOkhslLightness` line `index.ts` exports from this section by accident. The native files
-// load a Node N-API addon (`native-module-path.ts` resolves its `.node` binary) that wraps the
-// system clipboard and the platform's modifier-key state. A pure-Rust crate has no addon to load,
-// so the equivalent belongs here as host-provided capabilities: a clipboard trait the caller
-// implements, and modifier state passed in with each input event. Neither exists yet because
-// nothing in the ported renderers requires them; `copySelection` and `isNativeModifierPressed` are
-// the seams they would plug into. `oklabToOkhslLightness` is exported from `crate::oklab`.
-pub use oklab::oklab_to_okhsl_lightness;
+// The original resolves a compiled N-API addon (`native-platform.ts`, `native-modifiers.ts`,
+// `native-module-path.ts`) for the system clipboard and the platform's modifier-key state. A
+// pure-Rust crate has no addon to load, so the clipboard is a trait with a command-backed
+// implementation for Linux, macOS and Windows ([`clipboard::native_clipboard`]) and a headless
+// fallback; a caller with a better source implements the trait. Modifier state is not a library
+// concern here: it travels with each input event, so `isNativeModifierPressed` has no equivalent to
+// port. `oklabToOkhslLightness` is exported from `crate::oklab`.
+pub use clipboard::{
+    ClipboardContent, ClipboardError, NativeClipboard, NoClipboard, native_clipboard,
+};
 
 // Program resume reporting (OSC 7577)
 //
@@ -293,22 +295,3 @@ pub use oklab::{
     CHANNEL_EPSILON, Vector, linear_srgb_to_rgb, okhsl_to_rgb, oklab_to_linear_srgb, rgb_to_okhsl,
     rgb_to_oklab,
 };
-
-// =============================================================================
-// Not ported
-// =============================================================================
-//
-// `native-platform.ts`, `native-modifiers.ts` and `native-module-path.ts` load a Node N-API addon
-// for the system clipboard and for modifier-key detection. A pure-Rust crate has no addon to load,
-// so these are host capabilities rather than library code: the clipboard belongs to whoever owns
-// the event loop, and modifier state travels with the input event. The seams are
-// `TuiAltScreen`'s copy callback and the keys parsed in `crate::keys`.
-//
-// `flattenLines` is also absent, and deliberately: it exists to flatten V8 rope strings, which a
-// contiguous Rust `String` cannot be. `crate::transform` documents that.
-//
-// `isAppleTerminalSession`, `flattenLines` and the native addon are the only omissions.
-// `TuiAltScreenOptions` and `TuiMainScreenRenderState` exist in spirit as
-// [`tui_alt_screen::TuiAltScreen`]'s constructors and [`tui_main_screen::MainScreenRenderState`],
-// and every other name `index.ts` exports either appears above under the same name or as the Rust
-// type the section comments name.

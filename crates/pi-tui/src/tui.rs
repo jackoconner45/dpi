@@ -141,6 +141,15 @@ pub trait Screen: Sized {
 
     /// Draw one frame.
     fn draw(&mut self, base: &TuiBase<Self>);
+
+    /// Handle input that belongs to the viewport, before it reaches the focused component.
+    ///
+    /// The original registers this as an input listener in the fullscreen renderer's constructor,
+    /// which makes it run first: scrolling keys, mouse wheel, selection and search all act before
+    /// the focused component sees the key. Returning `true` consumes the input.
+    fn viewport_input(&mut self, _base: &TuiBase<Self>, _data: &str) -> bool {
+        false
+    }
 }
 
 /// Options for releasing an overlay's focus, mirroring `OverlayUnfocusOptions`.
@@ -1316,6 +1325,12 @@ impl<S: Screen + 'static> TuiBase<S> {
             return;
         }
 
+        // The fullscreen renderer's viewport input runs first, as the original's input listener
+        // does: scrolling keys, the wheel, selection and search act before the focused component.
+        if self.screen.borrow_mut().viewport_input(self, data) {
+            return;
+        }
+
         let mut current = data.to_string();
         if !self.input_listeners.borrow().is_empty() {
             let mut listeners = self.input_listeners.borrow_mut();
@@ -1558,8 +1573,15 @@ impl<S: Screen + 'static> TuiBase<S> {
         }
     }
 
-    /// Dispatch to the visually topmost overlay under the pointer.
-    fn overlay_component_at(&self, screen_x: isize, screen_y: isize) -> Option<SharedComponent> {
+    /// The visually topmost overlay component under the pointer, if one is there.
+    ///
+    /// The fullscreen renderer needs the hit test itself, not just the dispatch: whether an overlay
+    /// was hit decides if scrollbar dragging and text selection run at all.
+    pub fn overlay_component_at(
+        &self,
+        screen_x: isize,
+        screen_y: isize,
+    ) -> Option<SharedComponent> {
         let layouts = self.rendered_overlays.borrow();
         layouts
             .iter()

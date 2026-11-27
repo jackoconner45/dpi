@@ -36,6 +36,11 @@ impl AltScreenFlash {
         }
     }
 
+    /// Give the container a handle to ask for frames when entries change.
+    pub fn set_render_handle(&mut self, render_handle: Option<RenderHandle>) {
+        self.render_handle = render_handle;
+    }
+
     /// Show `message` for `duration_ms`, starting at `now_ms` on the host's clock.
     pub fn flash(&mut self, message: impl Into<String>, duration_ms: u64, now_ms: u64) {
         let id = self.next_id;

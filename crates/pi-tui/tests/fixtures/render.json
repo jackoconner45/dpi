@@ -339,6 +339,793 @@
 				"\u001b[?2026h\u001b[1;1H\u001b[2Ktyped: x\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
 				"\u001b[?2026h\u001b[1;1H\u001b[2Ktyped: hello\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
 			]
+		},
+		{
+			"name": "alt-layout-scroll-20x6",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 20,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 20,
+					"height": 6
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[1;5F"
+				},
+				{
+					"input": "\u001b[1;5H"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 1 of the docume\u001b[2;1H\u001b[2Kline 2 of the docume\u001b[3;1H\u001b[2Kline 3 of the docume\u001b[4;1H\u001b[2Kline 4 of the docume\u001b[5;1H\u001b[2Kline 5 of the docume\u001b[6;1H\u001b[2Kline 6 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the docume\u001b[2;1H\u001b[2Kline 4 of the docume\u001b[3;1H\u001b[2Kline 5 of the docume\u001b[4;1H\u001b[2Kline 6 of the docume\u001b[5;1H\u001b[2Kline 7 of the docume\u001b[6;1H\u001b[2Kline 8 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 5 of the docume\u001b[2;1H\u001b[2Kline 6 of the docume\u001b[3;1H\u001b[2Kline 7 of the docume\u001b[4;1H\u001b[2Kline 8 of the docume\u001b[5;1H\u001b[2Kline 9 of the docume\u001b[6;1H\u001b[2Kline 10 of the docum\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the docume\u001b[2;1H\u001b[2Kline 4 of the docume\u001b[3;1H\u001b[2Kline 5 of the docume\u001b[4;1H\u001b[2Kline 6 of the docume\u001b[5;1H\u001b[2Kline 7 of the docume\u001b[6;1H\u001b[2Kline 8 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 7 of the docume\u001b[2;1H\u001b[2Kline 8 of the docume\u001b[3;1H\u001b[2Kline 9 of the docume\u001b[4;1H\u001b[2Kline 10 of the docum\u001b[5;1H\u001b[2Kline 11 of the docum\u001b[6;1H\u001b[2Kline 12 of the docum\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 1 of the docume\u001b[2;1H\u001b[2Kline 2 of the docume\u001b[3;1H\u001b[2Kline 3 of the docume\u001b[4;1H\u001b[2Kline 4 of the docume\u001b[5;1H\u001b[2Kline 5 of the docume\u001b[6;1H\u001b[2Kline 6 of the docume\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-scroll-40x8",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 40,
+			"height": 8,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 40,
+					"height": 8
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[1;5F"
+				},
+				{
+					"input": "\u001b[1;5H"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 1 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 2 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 1 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 2 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 1 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 2 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-scroll-10x4",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 10,
+			"height": 4,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 10,
+					"height": 4
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[1;5F"
+				},
+				{
+					"input": "\u001b[1;5H"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 1 of \u001b[2;1H\u001b[2Kline 2 of \u001b[3;1H\u001b[2Kline 3 of \u001b[4;1H\u001b[2Kline 4 of \u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 2 of \u001b[2;1H\u001b[2Kline 3 of \u001b[3;1H\u001b[2Kline 4 of \u001b[4;1H\u001b[2Kline 5 of \u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of \u001b[2;1H\u001b[2Kline 4 of \u001b[3;1H\u001b[2Kline 5 of \u001b[4;1H\u001b[2Kline 6 of \u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 2 of \u001b[2;1H\u001b[2Kline 3 of \u001b[3;1H\u001b[2Kline 4 of \u001b[4;1H\u001b[2Kline 5 of \u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 9 of \u001b[2;1H\u001b[2Kline 10 of\u001b[3;1H\u001b[2Kline 11 of\u001b[4;1H\u001b[2Kline 12 of\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 1 of \u001b[2;1H\u001b[2Kline 2 of \u001b[3;1H\u001b[2Kline 3 of \u001b[4;1H\u001b[2Kline 4 of \u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-wheel",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 20,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 20,
+					"height": 6
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				},
+				{
+					"input": "\u001b[<64;5;3M"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 1 of the docume\u001b[2;1H\u001b[2Kline 2 of the docume\u001b[3;1H\u001b[2Kline 3 of the docume\u001b[4;1H\u001b[2Kline 4 of the docume\u001b[5;1H\u001b[2Kline 5 of the docume\u001b[6;1H\u001b[2Kline 6 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 2 of the docume\u001b[2;1H\u001b[2Kline 3 of the docume\u001b[3;1H\u001b[2Kline 4 of the docume\u001b[4;1H\u001b[2Kline 5 of the docume\u001b[5;1H\u001b[2Kline 6 of the docume\u001b[6;1H\u001b[2Kline 7 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the docume\u001b[2;1H\u001b[2Kline 4 of the docume\u001b[3;1H\u001b[2Kline 5 of the docume\u001b[4;1H\u001b[2Kline 6 of the docume\u001b[5;1H\u001b[2Kline 7 of the docume\u001b[6;1H\u001b[2Kline 8 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 4 of the docume\u001b[2;1H\u001b[2Kline 5 of the docume\u001b[3;1H\u001b[2Kline 6 of the docume\u001b[4;1H\u001b[2Kline 7 of the docume\u001b[5;1H\u001b[2Kline 8 of the docume\u001b[6;1H\u001b[2Kline 9 of the docume\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the docume\u001b[2;1H\u001b[2Kline 4 of the docume\u001b[3;1H\u001b[2Kline 5 of the docume\u001b[4;1H\u001b[2Kline 6 of the docume\u001b[5;1H\u001b[2Kline 7 of the docume\u001b[6;1H\u001b[2Kline 8 of the docume\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-follow",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				],
+				"follow": "end"
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 6
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[1;5F"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-scrollbar-always",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				],
+				"scrollbar": "always"
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 6
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"input": "\u001b[6~"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 1 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 2 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 3 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 4 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 5 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 6 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 3 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 4 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 5 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 6 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 7 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 8 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 5 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 6 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 7 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 8 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 9 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 7 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 8 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 9 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2K\u001b[0m\u001b]8;;\u0007line 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-scrollbar-auto",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				],
+				"scrollbar": "auto"
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 6
+				},
+				{
+					"input": "\u001b[6~"
+				},
+				{
+					"kind": "scheduled-frame",
+					"wait": 1200
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 1 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 2 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 4 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 5 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 6 of the document \u001b[0m\u001b]8;;\u0007\u001b[37m┃\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 7 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 8 of the document \u001b[0m\u001b]8;;\u0007\u001b[90m│\u001b[39m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 3 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 4 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-overscroll-chain",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 8,
+			"treeOptions": {
+				"overscroll": "chain",
+				"nested": {
+					"header": [
+						"header one",
+						"header two"
+					],
+					"inner": [
+						"inner 1",
+						"inner 2",
+						"inner 3",
+						"inner 4",
+						"inner 5",
+						"inner 6"
+					],
+					"innerBasis": 4,
+					"footer": [
+						"footer 1",
+						"footer 2",
+						"footer 3",
+						"footer 4",
+						"footer 5",
+						"footer 6"
+					]
+				}
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 8
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kheader one\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kheader two\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kinner 1\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 2\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kfooter 1\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kfooter 2\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Kinner 2\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 6\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kheader two\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 6\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kfooter 1\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kfooter 2\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kfooter 3\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 6\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kfooter 1\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kfooter 2\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kfooter 3\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kfooter 4\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-overscroll-contain",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 8,
+			"treeOptions": {
+				"overscroll": "contain",
+				"nested": {
+					"header": [
+						"header one",
+						"header two"
+					],
+					"inner": [
+						"inner 1",
+						"inner 2",
+						"inner 3",
+						"inner 4",
+						"inner 5",
+						"inner 6"
+					],
+					"innerBasis": 4,
+					"footer": [
+						"footer 1",
+						"footer 2",
+						"footer 3",
+						"footer 4",
+						"footer 5",
+						"footer 6"
+					]
+				}
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 8
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				},
+				{
+					"input": "\u001b[<65;4;4M"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kheader one\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kheader two\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kinner 1\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 2\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kfooter 1\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kfooter 2\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Kinner 2\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Kinner 3\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kinner 4\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kinner 5\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kinner 6\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-selection-drag",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"alpha beta gamma",
+					"delta epsilon zeta",
+					"eta theta iota",
+					"kappa lambda mu",
+					"nu xi omicron",
+					"pi rho sigma",
+					"tau upsilon phi",
+					"chi psi omega",
+					"alpha again here",
+					"second alpha row",
+					"third alpha row",
+					"last line of text"
+				]
+			},
+			"options": {
+				"copyOnSelect": false
+			},
+			"steps": [
+				{
+					"width": 24,
+					"height": 6
+				},
+				{
+					"input": "\u001b[<0;3;2M"
+				},
+				{
+					"input": "\u001b[<32;10;4M"
+				},
+				{
+					"input": "\u001b[<0;10;4m"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kalpha beta gamma\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kdelta epsilon zeta\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta theta iota\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa lambda mu\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Knu xi omicron\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kpi rho sigma\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[2;1H\u001b[2Kde\u001b[7mlta epsilon zeta\u001b[27m\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2K\u001b[7meta theta iota\u001b[27m\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2K\u001b[7mkappa lamb\u001b[27mda mu\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-selection-word",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"alpha beta gamma",
+					"delta epsilon zeta",
+					"eta theta iota",
+					"kappa lambda mu",
+					"nu xi omicron",
+					"pi rho sigma",
+					"tau upsilon phi",
+					"chi psi omega",
+					"alpha again here",
+					"second alpha row",
+					"third alpha row",
+					"last line of text"
+				]
+			},
+			"options": {
+				"copyOnSelect": false
+			},
+			"steps": [
+				{
+					"width": 24,
+					"height": 6
+				},
+				{
+					"input": "\u001b[<0;4;1M"
+				},
+				{
+					"input": "\u001b[<0;4;1m"
+				},
+				{
+					"input": "\u001b[<0;4;1M"
+				},
+				{
+					"input": "\u001b[<0;4;1m"
+				},
+				{
+					"input": "\u001b[<0;4;1M"
+				},
+				{
+					"input": "\u001b[<0;4;1m"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kalpha beta gamma\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kdelta epsilon zeta\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta theta iota\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa lambda mu\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Knu xi omicron\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kpi rho sigma\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[7malpha\u001b[27m beta gamma\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[7malpha beta gamma\u001b[27m\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-search-matches",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 40,
+			"height": 8,
+			"treeOptions": {
+				"lines": [
+					"alpha beta gamma",
+					"delta epsilon zeta",
+					"eta theta iota",
+					"kappa lambda mu",
+					"nu xi omicron",
+					"pi rho sigma",
+					"tau upsilon phi",
+					"chi psi omega",
+					"alpha again here",
+					"second alpha row",
+					"third alpha row",
+					"last line of text"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 40,
+					"height": 8
+				},
+				{
+					"input": "\u001b[102;6u"
+				},
+				{
+					"input": "alpha"
+				},
+				{
+					"input": "\r"
+				},
+				{
+					"input": "\u001b"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kalpha beta gamma\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kdelta epsilon zeta\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta theta iota\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa lambda mu\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Knu xi omicron\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kpi rho sigma\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Ktau upsilon phi\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kchi psi omega\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?25l\u001b[?2026h\u001b[2;1H\u001b[2Kdelta e\u001b[0m\u001b]8;;\u0007┌──────────────────────────────┐\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta the\u001b[0m\u001b]8;;\u0007│ \u001b[7m\u001b[2mF\u001b[22m\u001b[27m\u001b[2mind in transcript\u001b[22m           │\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa l\u001b[0m\u001b]8;;\u0007└──── ↑ Shift+Enter · ↓ Enter ─┘\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;10H\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2K\u001b[1;7malpha\u001b[22;27m beta gamma\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta the\u001b[0m\u001b]8;;\u0007│ alpha\u001b[7m \u001b[27m                  \u001b[2m 1/4 \u001b[22m│\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;15H\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Knu xi omicron\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kpi rho \u001b[0m\u001b]8;;\u0007┌──────────────────────────────┐\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Ktau ups\u001b[0m\u001b]8;;\u0007│ alpha\u001b[7m \u001b[27m                  \u001b[2m 2/4 \u001b[22m│\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kchi psi\u001b[0m\u001b]8;;\u0007└──── ↑ Shift+Enter · ↓ Enter ─┘\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2K\u001b[1;7malpha\u001b[22;27m again here\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Ksecond \u001b[4malpha\u001b[24m row\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kthird \u001b[4malpha\u001b[24m row\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Klast line of text\u001b[0m\u001b]8;;\u0007\u001b[3;15H\u001b[?25l\u001b[?2026l",
+				"\u001b[?25l\u001b[?2026h\u001b[2;1H\u001b[2Kpi rho sigma\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Ktau upsilon phi\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kchi psi omega\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kalpha again here\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Ksecond alpha row\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Kthird alpha row\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-search-none",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 40,
+			"height": 8,
+			"treeOptions": {
+				"lines": [
+					"alpha beta gamma",
+					"delta epsilon zeta",
+					"eta theta iota",
+					"kappa lambda mu",
+					"nu xi omicron",
+					"pi rho sigma",
+					"tau upsilon phi",
+					"chi psi omega",
+					"alpha again here",
+					"second alpha row",
+					"third alpha row",
+					"last line of text"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 40,
+					"height": 8
+				},
+				{
+					"input": "\u001b[102;6u"
+				},
+				{
+					"input": "zzz"
+				},
+				{
+					"input": "\r"
+				},
+				{
+					"input": "\u001b"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kalpha beta gamma\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kdelta epsilon zeta\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta theta iota\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa lambda mu\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Knu xi omicron\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kpi rho sigma\u001b[0m\u001b]8;;\u0007\u001b[7;1H\u001b[2Ktau upsilon phi\u001b[0m\u001b]8;;\u0007\u001b[8;1H\u001b[2Kchi psi omega\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?25l\u001b[?2026h\u001b[2;1H\u001b[2Kdelta e\u001b[0m\u001b]8;;\u0007┌──────────────────────────────┐\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta the\u001b[0m\u001b]8;;\u0007│ \u001b[7m\u001b[2mF\u001b[22m\u001b[27m\u001b[2mind in transcript\u001b[22m           │\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa l\u001b[0m\u001b]8;;\u0007└──── ↑ Shift+Enter · ↓ Enter ─┘\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;10H\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;1H\u001b[2Keta the\u001b[0m\u001b]8;;\u0007│ zzz\u001b[7m \u001b[27m             \u001b[2m No matches \u001b[22m│\u001b[0m\u001b]8;;\u0007 \u001b[0m\u001b]8;;\u0007\u001b[3;13H\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[3;13H\u001b[?25l\u001b[?2026l",
+				"\u001b[?25l\u001b[?2026h\u001b[2;1H\u001b[2Kdelta epsilon zeta\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Keta theta iota\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kkappa lambda mu\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-jump-to-end",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 30,
+			"height": 6,
+			"treeOptions": {
+				"lines": [
+					"line 1 of the document",
+					"line 2 of the document",
+					"line 3 of the document",
+					"line 4 of the document",
+					"line 5 of the document",
+					"line 6 of the document",
+					"line 7 of the document",
+					"line 8 of the document",
+					"line 9 of the document",
+					"line 10 of the document",
+					"line 11 of the document",
+					"line 12 of the document"
+				],
+				"follow": "end"
+			},
+			"options": {
+				"scrollToEndIndicatorLabel": "jump to end"
+			},
+			"steps": [
+				{
+					"width": 30,
+					"height": 6
+				},
+				{
+					"input": "\u001b[5~"
+				},
+				{
+					"input": "\u001b[1;5F"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 5 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 6 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 10 o\u001b[0m\u001b]8;;\u0007jump to end\u001b[0m\u001b]8;;\u0007ent       \u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Kline 7 of the document\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Kline 8 of the document\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Kline 9 of the document\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Kline 10 of the document\u001b[0m\u001b]8;;\u0007\u001b[5;1H\u001b[2Kline 11 of the document\u001b[0m\u001b]8;;\u0007\u001b[6;1H\u001b[2Kline 12 of the document\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-kitty-crop",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 24,
+			"height": 5,
+			"treeOptions": {
+				"capabilities": "kitty",
+				"kitty": {
+					"imageId": 42,
+					"columns": 20,
+					"rows": 6,
+					"widthPx": 180,
+					"heightPx": 108
+				},
+				"lines": [
+					"\u001b_Ga=T,f=100,q=2,i=42;AAAA\u001b\\",
+					"text one",
+					"text two",
+					"text three",
+					"text four",
+					"text five",
+					"text six",
+					"text seven"
+				]
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 24,
+					"height": 5
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				},
+				{
+					"input": "\u001b[<65;5;3M"
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b_Ga=d,d=A,q=2\u001b\\\u001b[2J\u001b[1;1H\u001b[2K\u001b[2;1H\u001b[2K\u001b[3;1H\u001b[2K\u001b[4;1H\u001b[2K\u001b[5;1H\u001b[2K\u001b[2;1Htext one\u001b[0m\u001b]8;;\u0007\u001b[3;1Htext two\u001b[0m\u001b]8;;\u0007\u001b[4;1Htext three\u001b[0m\u001b]8;;\u0007\u001b[5;1Htext four\u001b[0m\u001b]8;;\u0007\u001b[1;1H\u001b_Ga=T,f=100,q=2,i=42,y=0,h=90,r=5;AAAA\u001b\\\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b_Ga=d,d=a,q=2\u001b\\\u001b[1;1H\u001b[2K\u001b[2;1H\u001b[2K\u001b[3;1H\u001b[2K\u001b[4;1H\u001b[2K\u001b[5;1H\u001b[2K\u001b[2;1Htext two\u001b[0m\u001b]8;;\u0007\u001b[3;1Htext three\u001b[0m\u001b]8;;\u0007\u001b[4;1Htext four\u001b[0m\u001b]8;;\u0007\u001b[5;1Htext five\u001b[0m\u001b]8;;\u0007\u001b[1;1H\u001b_Ga=p,q=2,i=42,y=18,h=90,r=5\u001b\\\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b_Ga=d,d=a,q=2\u001b\\\u001b[1;1H\u001b[2K\u001b[2;1H\u001b[2K\u001b[3;1H\u001b[2K\u001b[4;1H\u001b[2K\u001b[5;1H\u001b[2K\u001b[2;1Htext three\u001b[0m\u001b]8;;\u0007\u001b[3;1Htext four\u001b[0m\u001b]8;;\u0007\u001b[4;1Htext five\u001b[0m\u001b]8;;\u0007\u001b[5;1Htext six\u001b[0m\u001b]8;;\u0007\u001b[1;1H\u001b_Ga=p,q=2,i=42,y=36,h=72,r=4\u001b\\\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b_Ga=d,d=a,q=2\u001b\\\u001b[1;1H\u001b[2K\u001b[2;1H\u001b[2K\u001b[3;1H\u001b[2K\u001b[4;1H\u001b[2K\u001b[5;1H\u001b[2K\u001b[2;1Htext four\u001b[0m\u001b]8;;\u0007\u001b[3;1Htext five\u001b[0m\u001b]8;;\u0007\u001b[4;1Htext six\u001b[0m\u001b]8;;\u0007\u001b[5;1Htext seven\u001b[0m\u001b]8;;\u0007\u001b[1;1H\u001b_Ga=p,q=2,i=42,y=54,h=54,r=3\u001b\\\u001b[?25l\u001b[?2026l"
+			]
+		},
+		{
+			"name": "alt-layout-reuse",
+			"renderer": "alt",
+			"tree": "layout",
+			"width": 20,
+			"height": 4,
+			"treeOptions": {
+				"counting": true
+			},
+			"options": {},
+			"steps": [
+				{
+					"width": 20,
+					"height": 4
+				},
+				{
+					"input": "\u001b[6~",
+					"kind": "input-only"
+				},
+				{
+					"kind": "scheduled-frame",
+					"wait": 60
+				}
+			],
+			"frames": [
+				"\u001b[?2026h\u001b[2J\u001b[1;1H\u001b[2Krender 1 line 0\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Krender 1 line 1\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Krender 1 line 2\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Krender 1 line 3\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l",
+				"\u001b[?2026h\u001b[1;1H\u001b[2Krender 1 line 1\u001b[0m\u001b]8;;\u0007\u001b[2;1H\u001b[2Krender 1 line 2\u001b[0m\u001b]8;;\u0007\u001b[3;1H\u001b[2Krender 1 line 3\u001b[0m\u001b]8;;\u0007\u001b[4;1H\u001b[2Krender 1 line 4\u001b[0m\u001b]8;;\u0007\u001b[?25l\u001b[?2026l"
+			]
 		}
 	]
 }
