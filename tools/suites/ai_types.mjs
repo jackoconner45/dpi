@@ -877,12 +877,14 @@ async function recordStreams() {
 			},
 		]),
 		// A message stamped at or after the stream's creation is timed: `durationMs` is set from the
-		// monotonic clock, rounded and floored at 0.
+		// monotonic clock, rounded and floored at 0. The stamp is a pinned future value rather than
+		// `Date.now()`: a live clock made every regeneration differ, so the fixture could never be
+		// checked against the original and the suite looked green while proving nothing.
 		fresh_timed: await run([
 			{
 				type: "done",
 				reason: "stop",
-				message: { ...assistantBase, content: [textBlock], timestamp: Date.now() + 1 },
+				message: { ...assistantBase, content: [textBlock], timestamp: 4102444800000 },
 			},
 		]),
 		// An already-timed forwarded message keeps its own duration instead of being re-timed.
@@ -890,7 +892,7 @@ async function recordStreams() {
 			{
 				type: "done",
 				reason: "stop",
-				message: { ...assistantBase, content: [textBlock], timestamp: Date.now() + 1, durationMs: 4242 },
+				message: { ...assistantBase, content: [textBlock], timestamp: 4102444800000, durationMs: 4242 },
 			},
 		]),
 	};

@@ -34,12 +34,33 @@ const SUITES = {
 	ai_pi_messages: () => import("./suites/ai_pi_messages.mjs"),
 	ai_mistral: () => import("./suites/ai_mistral.mjs"),
 	ai_openai_completions: () => import("./suites/ai_openai_completions.mjs"),
+	ai_anthropic: () => import("./suites/ai_anthropic.mjs"),
+	chord_foundation: () => import("./suites/chord_foundation.mjs"),
 };
+
+/**
+ * Suites that must run with `--conditions=source`.
+ *
+ * A workspace package that ships TypeScript only in this checkout has no `dist/`, so a plain `import`
+ * resolves to a missing `index.js`. Run these as `node --conditions=source tools/gen-golden.mjs <suite>`;
+ * the registry cannot set conditions for its own process, so it re-executes itself with them.
+ */
+const SOURCE_CONDITIONS = new Set(["chord_foundation"]);
 
 const name = process.argv[2];
 if (!name || !SUITES[name]) {
 	console.error(`usage: node tools/gen-golden.mjs <${Object.keys(SUITES).join("|")}>`);
 	process.exit(1);
+}
+
+if (SOURCE_CONDITIONS.has(name) && !process.execArgv.some((arg) => arg.includes("source"))) {
+	const { spawnSync } = await import("node:child_process");
+	const result = spawnSync(
+		process.execPath,
+		["--conditions=source", ...process.execArgv, process.argv[1], ...process.argv.slice(2)],
+		{ stdio: "inherit" },
+	);
+	process.exit(result.status ?? 1);
 }
 
 const suite = await SUITES[name]();

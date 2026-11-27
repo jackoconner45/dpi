@@ -277,25 +277,22 @@ try {
 	canonicalRefusal = { refused: true, message: error.message, code: error.code, reason: error.reason };
 }
 
-process.stdout.write(
-	JSON.stringify(
-		{
-			normalFormVersion,
-			protocolVersion,
-			errorTable,
-			contracts,
-			hashes,
-			errors,
-			badEnvelopes,
-			params,
-			refusals,
-			addresses,
-			canonical,
-			principals,
-			joinKeys,
-			canonicalRefusal,
-		},
-		null,
-		"\t",
-	),
-);
+/** The recorded values, as `tools/gen-golden.mjs` expects them. */
+export async function generate() {
+	return {
+		normalFormVersion,
+		protocolVersion,
+		errorTable,
+		contracts,
+		hashes,
+		errors,
+		badEnvelopes,
+		params,
+		refusals,
+		addresses,
+		canonical,
+		principals,
+		joinKeys,
+		canonicalRefusal,
+	};
+}

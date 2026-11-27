@@ -1175,7 +1175,7 @@
 		},
 		"fresh_timed": {
 			"pushedJson": [
-				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1795746529098,\"durationMs\":0}}"
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":4102444800000,\"durationMs\":0}}"
 			],
 			"observed": [
 				"done"
@@ -1206,14 +1206,14 @@
 					}
 				},
 				"stopReason": "stop",
-				"timestamp": 1795746529098,
+				"timestamp": 4102444800000,
 				"durationMs": "number"
 			},
 			"durationMs": "number"
 		},
 		"already_timed": {
 			"pushedJson": [
-				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":1795746529098,\"durationMs\":4242}}"
+				"{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Here is the file.\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-sonnet-4-5\",\"usage\":{\"input\":1200,\"output\":34,\"cacheRead\":1000,\"cacheWrite\":0,\"totalTokens\":1234,\"cost\":{\"input\":0.0036,\"output\":0.00051,\"cacheRead\":0.0003,\"cacheWrite\":0,\"total\":0.00411}},\"stopReason\":\"stop\",\"timestamp\":4102444800000,\"durationMs\":4242}}"
 			],
 			"observed": [
 				"done"
@@ -1244,7 +1244,7 @@
 					}
 				},
 				"stopReason": "stop",
-				"timestamp": 1795746529098,
+				"timestamp": 4102444800000,
 				"durationMs": "number"
 			},
 			"durationMs": "number"

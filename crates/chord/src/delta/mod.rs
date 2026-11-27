@@ -16,9 +16,11 @@
 pub mod op;
 pub mod pending;
 pub mod pieces;
+pub mod tracker;
 
 pub use op::{
     Op, OpError, Path, RESERVED_SEGMENTS, Seg, apply, apply_immutable, assert_safe_path, is_base,
     is_replace,
 };
 pub use pending::{MAX_PENDING_OPS, PendingOps, PendingTake};
+pub use tracker::{Change, Draft, Prepared, Tracker, TrackerError};
