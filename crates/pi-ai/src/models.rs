@@ -232,6 +232,21 @@ pub fn clamp_max_tokens_to_context(
     max_tokens.min(room.max(MIN_MAX_TOKENS))
 }
 
+/// `clampMaxTokensToContext` as the original is called: from a transcript, not a token count.
+///
+/// The original's signature takes the context because that is what it estimates from; the lower-level
+/// [`clamp_max_tokens_to_context`] here takes the number so it can be tested without building a
+/// transcript. This wrapper is what an adapter should call.
+#[must_use]
+pub fn clamp_max_tokens_for_context(
+    model: &Model,
+    context: &pi_ai_core::TranscriptContext,
+    max_tokens: f64,
+) -> f64 {
+    let estimated = crate::estimate::estimate_context_tokens(&context.messages).tokens;
+    clamp_max_tokens_to_context(model, estimated, max_tokens)
+}
+
 /// `resolveSamplingParams`: the model's defaults, its level-specific overrides, then the request's.
 ///
 /// Later sources win per key, and `None` when all three are empty, which is what the original returns

@@ -435,6 +435,21 @@ pub enum Message {
 }
 
 impl Message {
+    /// This message's timestamp, in milliseconds.
+    ///
+    /// Every variant carries one, so a caller that only needs ordering (`estimateContextTokens`'
+    /// "was a newer prefix message inserted after this response?") does not have to match on the
+    /// variant to reach it.
+    #[must_use]
+    pub fn timestamp(&self) -> &JsNumber {
+        match self {
+            Self::System(message) => &message.timestamp,
+            Self::User(message) => &message.timestamp,
+            Self::Assistant(message) => &message.timestamp,
+            Self::ToolResult(message) => &message.timestamp,
+        }
+    }
+
     /// The `role` string the original reads off arbitrary transcript entries.
     #[must_use]
     pub fn role(&self) -> &'static str {

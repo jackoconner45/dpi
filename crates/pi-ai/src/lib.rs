@@ -67,6 +67,7 @@ pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
 pub mod dispatch;
 pub mod error_body;
+pub mod estimate;
 /// The Gemini (Generative Language API) adapter.
 pub mod google_generative_ai;
 /// The `Google` request/response conversion both Google adapters share.
