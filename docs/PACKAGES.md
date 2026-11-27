@@ -34,13 +34,13 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
-| `chord` | 70,548 | 189,259 | 12,058 | foundation + delta (ops, pieces, tracker, watch); see `crates/chord/docs/STATUS.md` |
+| `chord` | 70,548 | 189,259 | 16,497 | foundation + delta (ops, pieces, tracker, watch) + documents; see `crates/chord/docs/STATUS.md` |
 | `coding-agent` | 79,258 | 162,728 | 17,608 | 45 of 90 planned modules; 175 rely on `pi-tui`/`pi-codemode`/the unported `pi-ai` facade and are excluded, see `crates/pi-coding-agent/docs/STATUS.md` |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
-**Where the port stands, measured.** 62,676 of the 261,403 TypeScript source lines are ported -
-24% of the packages, by the measure above. That number understates the work done, because the port
+**Where the port stands, measured.** 67,115 of the 261,403 TypeScript source lines are ported -
+26% of the packages, by the measure above. That number understates the work done, because the port
 started with the hardest to verify (the TUI's renderers, the schema validator against the official
 conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
 the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
