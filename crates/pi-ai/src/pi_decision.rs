@@ -412,6 +412,26 @@ pub fn build_http_request(
     identity: Option<&pi_ai_core::ClientIdentity>,
     runtime: Option<&pi_ai_core::Runtime>,
 ) -> HttpRequest {
+    build_http_request_at(
+        model,
+        options,
+        payload,
+        identity,
+        runtime,
+        &request_url(&model.base_url),
+    )
+}
+
+/// The request for an endpoint path the caller supplies, so a sibling adapter with a different path
+/// shares this code rather than copying it.
+pub fn build_http_request_at(
+    model: &ClassifierModel,
+    options: Option<&PiDecisionOptions>,
+    payload: &JsonObject,
+    identity: Option<&pi_ai_core::ClientIdentity>,
+    runtime: Option<&pi_ai_core::Runtime>,
+    url: &str,
+) -> HttpRequest {
     let api_key = options
         .and_then(|options| options.request.api_key.as_deref())
         .unwrap_or_default();
@@ -441,7 +461,7 @@ pub fn build_http_request(
         }
     }
     HttpRequest::post(
-        request_url(&model.base_url),
+        url,
         headers.to_record(),
         JsonValue::Object(payload.clone()).to_json_text(),
     )
@@ -458,19 +478,53 @@ pub async fn post_classifier_request(
     payload: &JsonObject,
     request: &ClassifierRequest,
 ) -> Result<JsonValue, HttpError> {
+    post_classifier_request_with(model, context, options, payload, request, &[]).await
+}
+
+/// `postClassifierRequest` with statuses that fail at once, which `openai-decisions` needs for 504.
+pub async fn post_classifier_request_with(
+    model: &ClassifierModel,
+    context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    payload: &JsonObject,
+    request: &ClassifierRequest,
+    no_retry_statuses: &[u16],
+) -> Result<JsonValue, HttpError> {
+    post_classifier_request_at(
+        model,
+        context,
+        options,
+        payload,
+        request,
+        no_retry_statuses,
+        &request_url(&model.base_url),
+    )
+    .await
+}
+
+/// [`post_classifier_request_with`] at a URL the caller supplies.
+pub async fn post_classifier_request_at(
+    model: &ClassifierModel,
+    _context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    payload: &JsonObject,
+    request: &ClassifierRequest,
+    no_retry_statuses: &[u16],
+    url: &str,
+) -> Result<JsonValue, HttpError> {
     let Some(api_key) = options.and_then(|options| options.request.api_key.as_deref()) else {
         return Err(HttpError::Transport(format!(
             "No API key for provider: {}",
             model.provider
         )));
     };
-    let http_request = build_http_request(
+    let http_request = build_http_request_at(
         model,
-        context,
         options,
         payload,
         options.and_then(|options| options.request.identity.as_ref()),
         request.runtime.as_ref(),
+        url,
     );
     let policy = ProviderRetryOptions {
         // The classifier's default is 2, where a stream adapter's is 0.
@@ -485,7 +539,7 @@ pub async fn post_classifier_request(
             .and_then(|options| options.request.max_retry_delay_ms)
             .map(JsNumber::get),
         cancel: request.hooks.cancel.clone(),
-        no_retry_statuses: Vec::new(),
+        no_retry_statuses: no_retry_statuses.to_vec(),
     };
     let timeout = options
         .and_then(|options| options.request.timeout_ms)

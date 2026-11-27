@@ -83,6 +83,7 @@ pub mod mistral;
 pub mod models;
 /// The OpenAI chat-completions adapter.
 pub mod openai_completions;
+pub mod openai_decisions;
 /// The OpenAI Responses adapter.
 pub mod openai_responses;
 /// The `openai` SDK's request construction, shared by the OpenAI adapters.
