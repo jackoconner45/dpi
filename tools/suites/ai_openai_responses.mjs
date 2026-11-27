@@ -746,6 +746,21 @@ export async function generate() {
 			},
 		});
 
+		// `streamSimple` clamps `maxOutputTokens` against the estimated input size, which only shows in
+		// the body when the context window is small enough for the clamp to bind.
+		scenarios.simple_clamped = await run({
+			events: [
+				{ type: "response.created", response: { id: "resp_c", status: "in_progress" } },
+				{ type: "response.completed", response: { id: "resp_c", status: "completed" } },
+			],
+			options: { apiKey: "sk-test-key" },
+			simple: true,
+			model_: { ...model, contextWindow: 8000, maxTokens: 4000 },
+			context: {
+				messages: [{ role: "user", content: "a".repeat(10000), timestamp: 1700000000000 }],
+			},
+		});
+
 		scenarios.simple_off = await run({
 			events: [
 				{ type: "response.created", response: { id: "resp_o", status: "in_progress" } },

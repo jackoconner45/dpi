@@ -191,6 +191,7 @@ impl Fixture {
         case: &Value,
         simple: bool,
         model: &Model,
+        estimated_input_tokens: f64,
     ) -> Option<OpenAICompletionsOptions> {
         if case["options"].is_null() {
             return None;
@@ -202,7 +203,7 @@ impl Fixture {
                 model,
                 &simple,
                 Some("test-key".to_string()),
-                0.0,
+                estimated_input_tokens,
             ));
         }
         Some(ordered(&self.text, &pointer))
@@ -227,13 +228,19 @@ impl Fixture {
         };
         let model = self.model(name);
         let simple = case["simple"].as_bool().unwrap_or(false);
-        let options = self.options(name, case, simple, &model);
+        // The context is resolved first: `streamSimple` estimates its input size, and that estimate
+        // clamps `maxTokens`. Measured on the original, a 10000-character transcript in an 8000-token
+        // window yields `max_completion_tokens: 1046` where an estimate of 0 would yield 3904, so the
+        // estimate is observable whenever the window is small enough for the clamp to bind.
         let context: Context = match case.get("context") {
             Some(value) if !value.is_null() => {
                 ordered_context(&self.text, &format!("scenarios.{name}.context"))
             }
             _ => self.context.clone(),
         };
+        let estimated_input_tokens =
+            pi_ai::estimate::estimate_context_tokens(&context.messages).tokens;
+        let options = self.options(name, case, simple, &model, estimated_input_tokens);
         let stream = openai_completions::stream(&model, &context, options.as_ref(), &request);
         let events = pi_ai::stream::collect_events(&stream)
             .await
@@ -510,6 +517,14 @@ async fn cache_control() {
 #[tokio::test(flavor = "current_thread")]
 async fn simple_effort() {
     check(&Fixture::load(), "simple_effort", 200, "OK").await;
+}
+
+/// `streamSimple` clamps `maxTokens` against the estimated input size. A 10000-character transcript
+/// in an 8000-token window produces `max_completion_tokens: 1046`; an estimate of 0 would produce
+/// 3904, so this scenario fails unless the estimate is threaded through.
+#[tokio::test(flavor = "current_thread")]
+async fn simple_clamped() {
+    check(&Fixture::load(), "simple_clamped", 200, "OK").await;
 }
 
 #[tokio::test(flavor = "current_thread")]

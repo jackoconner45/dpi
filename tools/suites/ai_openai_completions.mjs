@@ -595,6 +595,20 @@ export async function generate() {
 			},
 		});
 
+		// `streamSimple` clamps `maxTokens` against the *estimated* input size, so a small context
+		// window makes that estimate visible in the body. Without such a scenario the oracle cannot
+		// see the estimate at all: with a 400000-token window the clamp never binds, and a port that
+		// passed 0 as the estimate would produce an identical body.
+		scenarios.simple_clamped = await run({
+			events: [{ id: "c", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] }],
+			options: { apiKey: "test-key" },
+			simple: true,
+			model_: { ...model, contextWindow: 8000, maxTokens: 4000 },
+			context: {
+				messages: [{ role: "user", content: "a".repeat(10000), timestamp: 1700000000000 }],
+			},
+		});
+
 		scenarios.simple_off = await run({
 			events: [{ id: "c", choices: [{ index: 0, delta: {}, finish_reason: "stop" }] }],
 			options: { apiKey: "test-key", reasoning: "high" },

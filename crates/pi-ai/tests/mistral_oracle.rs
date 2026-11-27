@@ -195,18 +195,6 @@ impl Fixture {
         // `streamSimple`; only that path derives `max_tokens` and `promptMode` from the model.
         // Deserialising it as `MistralOptions` silently dropped both, so the body lost them.
         let model = self.model(name);
-        let options = if case["simple"].as_bool().unwrap_or(false) {
-            let simple: pi_ai_core::SimpleStreamOptions =
-                serde_json::from_value(case["options"].clone()).expect("simple options");
-            Some(mistral::simple_options(
-                &model,
-                &simple,
-                Some("test-key".to_string()),
-                0.0,
-            ))
-        } else {
-            self.options(case)
-        };
         // A scenario that changes the transcript records its own context; without one the base
         // transcript is what the original sent, so that is the fallback.
         let context: Context = match case.get("context") {
@@ -214,6 +202,22 @@ impl Fixture {
                 ordered_context(&self.text, &format!("scenarios.{name}.context"))
             }
             _ => self.context.clone(),
+        };
+        // The estimate comes from the resolved context: `streamSimple` clamps `maxTokens` against it,
+        // so passing a constant would hide the rule wherever the window is small enough to bind.
+        let estimated_input_tokens =
+            pi_ai::estimate::estimate_context_tokens(&context.messages).tokens;
+        let options = if case["simple"].as_bool().unwrap_or(false) {
+            let simple: pi_ai_core::SimpleStreamOptions =
+                serde_json::from_value(case["options"].clone()).expect("simple options");
+            Some(mistral::simple_options(
+                &model,
+                &simple,
+                Some("test-key".to_string()),
+                estimated_input_tokens,
+            ))
+        } else {
+            self.options(case)
         };
         let stream = mistral::stream(&model, &context, options.as_ref(), &request);
         let events = pi_ai::stream::collect_events(&stream)
@@ -449,6 +453,12 @@ async fn full_options() {
 #[tokio::test(flavor = "current_thread")]
 async fn stream_simple_effort() {
     check(&Fixture::load(), "stream_simple_effort", 200, "OK").await;
+}
+
+/// `streamSimple` clamps `max_tokens` against the estimated input size.
+#[tokio::test(flavor = "current_thread")]
+async fn stream_simple_clamped() {
+    check(&Fixture::load(), "stream_simple_clamped", 200, "OK").await;
 }
 
 #[tokio::test(flavor = "current_thread")]

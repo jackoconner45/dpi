@@ -192,6 +192,7 @@ impl Fixture {
         case: &Value,
         simple: bool,
         model: &Model,
+        estimated_input_tokens: f64,
     ) -> Option<OpenAIResponsesOptions> {
         if case["options"].is_null() {
             return None;
@@ -203,7 +204,7 @@ impl Fixture {
                 model,
                 &simple,
                 simple.api_key.clone(),
-                0.0,
+                estimated_input_tokens,
             ));
         }
         Some(ordered(&self.text, &pointer))
@@ -240,13 +241,16 @@ impl Fixture {
         };
         let model = self.model(name);
         let simple = case["simple"].as_bool().unwrap_or(false);
-        let options = self.options(name, case, simple, &model);
         let context: Context = match case.get("context") {
             Some(value) if !value.is_null() => {
                 ordered_context(&self.text, &format!("scenarios.{name}.context"))
             }
             _ => self.context.clone(),
         };
+        // The estimate comes from the resolved context: `streamSimple` clamps `maxTokens` against it.
+        let estimated_input_tokens =
+            pi_ai::estimate::estimate_context_tokens(&context.messages).tokens;
+        let options = self.options(name, case, simple, &model, estimated_input_tokens);
         let stream = openai_responses::stream(&model, &context, options.as_ref(), &request);
         let events = pi_ai::stream::collect_events(&stream)
             .await
@@ -550,6 +554,12 @@ async fn usage_and_tier() {
 #[tokio::test(flavor = "current_thread")]
 async fn simple_effort() {
     check(&Fixture::load(), "simple_effort", 200, "OK").await;
+}
+
+/// `streamSimple` clamps `maxOutputTokens` against the estimated input size.
+#[tokio::test(flavor = "current_thread")]
+async fn simple_clamped() {
+    check(&Fixture::load(), "simple_clamped", 200, "OK").await;
 }
 
 #[tokio::test(flavor = "current_thread")]

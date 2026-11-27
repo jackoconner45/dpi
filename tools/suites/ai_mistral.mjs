@@ -273,6 +273,18 @@ export async function generate() {
 			},
 		});
 
+		// `streamSimple` clamps `max_tokens` against the estimated input size, which only shows in the
+		// body when the context window is small enough for the clamp to bind.
+		scenarios.stream_simple_clamped = await run({
+			events: [{ choices: [{ finish_reason: "stop", delta: {} }] }],
+			options: { apiKey: "test-key" },
+			simple: true,
+			model_: { ...model, contextWindow: 8000, maxTokens: 4000 },
+			context: {
+				messages: [{ role: "user", content: "a".repeat(10000), timestamp: 1700000000000 }],
+			},
+		});
+
 		// `streamSimple` on a reasoning model without a map: `prompt_mode: "reasoning"`.
 		scenarios.stream_simple_prompt_mode = await run({
 			events: [{ choices: [{ finish_reason: "stop", delta: {} }] }],
