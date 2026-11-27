@@ -26,8 +26,8 @@ explicit.
 | `mcp` | 4,935 | 30 | `crates/pi-mcp` | 11,336 | **complete** |
 | `ai` (types + utils) | 1,602 | 7 | `crates/pi-ai-core` | 9,008 | **complete** |
 | `codemode` | 3,051 | 17 | `crates/pi-codemode` | 3,942 | **complete** |
-| `agent` | 2,549 | 6 | `crates/pi-agent` | — | in progress |
-| `ai` (providers) | 28,691 | 214 | `crates/pi-ai` | — | in progress |
+| `agent` | 2,549 | 6 | `crates/pi-agent` | 6,645 | **complete** |
+| `ai` (providers) | 28,691 | 214 | `crates/pi-ai` | — | 1 of ~14 providers; see below |
 | `env` | 2,573 | 9 | — | — | needs `chord` + `durable` |
 | `evals` | 1,447 | — | — | — | later |
 | `durable` | 35,915 | — | — | — | later |
@@ -73,6 +73,21 @@ explicit.
   each documented in the crate.
 - **`chord` / `durable`** — the largest and most intricate packages, and the only ones with a design
   document (`packages/chord/docs/`) that the port must follow rather than merely mirror.
+
+## Known deviations, per crate
+
+A deviation is a place where the port cannot be the original and says so, rather than a bug. Each
+is documented at the point it occurs; collected here so a later pass can find them.
+
+| Crate | Difference | Why it cannot match |
+| --- | --- | --- |
+| `pi-tui` | no native clipboard / `flattenLines` absent | a Node N-API addon and V8 rope flattening have no Rust counterpart; the clipboard is a trait with command backends instead |
+| `pi-schema` | `typebox-static.ts` not ported | `Static<S>` is a compile-time type function; a Rust caller already has a type |
+| `pi-schema` | V8's `JSON.parse` error text | the message comes from the engine; the decision and the reported path match |
+| `pi-ai-core` | `parse_json_with_repair`'s error wording | same reason; success/failure and the `Received arguments:` block match |
+| `pi-codemode` | engine version 0.16 vs 0.17, host timezone, wall-clock interrupts | wasm QuickJS cannot be reused; its interrupt budget needs no timer, and a Rust host always has one |
+| `pi-mcp` | ordered `Json` wire type | `serde_json`'s map sorts, so field order needs a type that preserves it |
+| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and the harness copies on a later microtask, so its recorded `partial` also carries the end-of-turn stop reason. Matching that would mean `Rc<RefCell<AssistantMessage>>` in the shared streaming type, for every provider |
 
 ## Adding a package
 
