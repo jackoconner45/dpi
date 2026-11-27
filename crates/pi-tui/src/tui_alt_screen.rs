@@ -21,8 +21,11 @@
 //   * Timer-driven work is host-driven, as elsewhere in this crate. [`TuiBase::tick`] advances the
 //     clock that hides transient scrollbars and expires flashes; [`TuiBase::selection_auto_scroll_step`]
 //     performs one step of drag auto-scroll, which the original schedules every 50 ms.
-//   * The clipboard is a host callback ([`AltScreenOptions::copy_selection`]), because this crate has
-//     no native clipboard. Without one, a copy falls back to the original's OSC 52 write.
+//   * The clipboard is a host callback ([`AltScreenOptions::copy_selection`]). The crate does provide a
+//     command-backed clipboard ([`crate::clipboard::native_clipboard`]), but a renderer is the wrong
+//     place to choose one: the host knows whether it is on a desktop, in a container, or on a
+//     terminal that only speaks OSC 52. Without a callback a copy falls back to the original's OSC 52
+//     write, which needs no clipboard at all.
 //   * Mouse dispatch reports `handled`/`changed` (see [`crate::component::MouseResult`]) rather than
 //     the original's focus/capture metadata, so gesture capture is owned here.
 //   * The viewport's input handling is a [`Screen`] hook rather than an input listener, because a
@@ -241,6 +244,16 @@ impl Default for SearchState {
     }
 }
 
+/// A component a mouse gesture is being delivered to, with the bounds to translate into.
+///
+/// The original's `TuiMouseDispatchTarget` carries the origin captured when the gesture started and
+/// retargets every later event with it, so a drag keeps addressing the component it pressed.
+#[derive(Clone)]
+struct MouseTarget {
+    component: SharedComponent,
+    bounds: crate::component::Bounds,
+}
+
 /// The last click that reached a component, for post-release click events.
 struct ComponentClick {
     timestamp: u64,
@@ -290,8 +303,8 @@ pub struct AltScreen {
     active_search: Option<Rc<RefCell<SearchState>>>,
     search_overlay: Option<OverlayHandle>,
     pressed_url: Option<String>,
-    mouse_capture: Option<SharedComponent>,
-    mouse_press_target: Option<SharedComponent>,
+    mouse_capture: Option<MouseTarget>,
+    mouse_press_target: Option<MouseTarget>,
     mouse_press_point: Option<(isize, isize)>,
     mouse_press_moved: bool,
     last_component_click: Option<ComponentClick>,
@@ -1868,11 +1881,11 @@ impl AltScreen {
                 self.mouse_press_moved = true;
                 self.last_component_click = None;
             }
-            let result = target.borrow_mut().handle_mouse(event.retarget(
-                event.x,
-                event.y,
-                event.width,
-                event.height,
+            let result = target.component.borrow_mut().handle_mouse(event.retarget(
+                event.screen_x - target.bounds.x,
+                event.screen_y - target.bounds.y,
+                target.bounds.width,
+                target.bounds.height,
             ));
             let mut render = mouse_result_needs_render(event_type, result);
             if raw.release {
@@ -1880,7 +1893,8 @@ impl AltScreen {
                     && self.mouse_press_point == Some((raw.x, raw.y))
                     && self.mouse_press_point.is_some()
                 {
-                    let click_count = self.get_component_click_count(&target, raw.x, raw.y);
+                    let click_count =
+                        self.get_component_click_count(&target.component, raw.x, raw.y);
                     let click_event = self.create_mouse_event(
                         MouseEventType::Click,
                         raw.button,
@@ -1889,7 +1903,7 @@ impl AltScreen {
                         None,
                         Some(click_count),
                     );
-                    let click_result = target.borrow_mut().handle_mouse(click_event);
+                    let click_result = target.component.borrow_mut().handle_mouse(click_event);
                     render =
                         mouse_result_needs_render(MouseEventType::Click, click_result) || render;
                 }
@@ -2015,7 +2029,7 @@ impl AltScreen {
     fn dispatch_mouse_to_layout(
         &mut self,
         event: MouseEvent,
-    ) -> Option<(MouseResult, SharedComponent)> {
+    ) -> Option<(MouseResult, MouseTarget)> {
         let layout = self.current_layout.as_ref()?;
         let boxes = boxes_at(layout, event.screen_x, event.screen_y);
         let mut visited: Vec<SharedComponent> = Vec::new();
@@ -2040,7 +2054,18 @@ impl AltScreen {
             );
             let result = box_.component.borrow_mut().handle_mouse(local);
             if result.handled {
-                return Some((result, Rc::clone(&box_.component)));
+                return Some((
+                    result,
+                    MouseTarget {
+                        component: Rc::clone(&box_.component),
+                        bounds: crate::component::Bounds {
+                            x: box_.rect.x,
+                            y: box_.rect.y,
+                            width: box_.rect.width,
+                            height: box_.rect.height,
+                        },
+                    },
+                ));
             }
         }
         None
@@ -2050,10 +2075,7 @@ impl AltScreen {
     ///
     /// The original does this in `dispatchMouseToOverlay`, which translates the event by the
     /// overlay's row and column before the component sees it.
-    fn dispatch_mouse_to_overlay(
-        &self,
-        event: MouseEvent,
-    ) -> Option<(MouseResult, SharedComponent)> {
+    fn dispatch_mouse_to_overlay(&self, event: MouseEvent) -> Option<(MouseResult, MouseTarget)> {
         let base = self.self_ref.upgrade()?;
         let (component, bounds) = {
             let base = base.borrow();
@@ -2068,7 +2090,7 @@ impl AltScreen {
             bounds.height,
         );
         let result = component.borrow_mut().handle_mouse(local);
-        Some((result, component))
+        Some((result, MouseTarget { component, bounds }))
     }
 
     fn dispatch_mouse_click_to_targets(&mut self, event: MouseEvent) -> Option<bool> {
@@ -2077,7 +2099,12 @@ impl AltScreen {
             .clone()
             .or_else(|| self.mouse_press_target.clone())
         {
-            let result = target.borrow_mut().handle_mouse(event);
+            let result = target.component.borrow_mut().handle_mouse(event.retarget(
+                event.screen_x - target.bounds.x,
+                event.screen_y - target.bounds.y,
+                target.bounds.width,
+                target.bounds.height,
+            ));
             return Some(mouse_result_needs_render(MouseEventType::Click, result));
         }
         if let Some((result, _)) = self.dispatch_mouse_to_overlay(event) {
@@ -2878,9 +2905,13 @@ impl Screen for AltScreen {
         // Leaving the alternate screen restores the main screen, so the document is reprinted there
         // to leave the session's output behind.
         let width = base.columns().max(1);
+        // A layout root replaces the mounted children as the document, as `render(width)` does.
+        let document_lines = match &self.layout_root {
+            Some(root) => root.borrow().render(width),
+            None => base.render(width),
+        };
         let mut document = base.resolve_fake_cursors(
-            &base
-                .render(width)
+            &document_lines
                 .into_iter()
                 .map(|line| strip_osc133_zone_prefix(&line))
                 .collect::<Vec<_>>(),
