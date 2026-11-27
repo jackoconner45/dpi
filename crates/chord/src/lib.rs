@@ -17,9 +17,11 @@
 //! | [`contracts`] | `src/contracts` | object types: declarations, snapshots, fingerprints, evolution |
 //! | [`delta`] | `src/delta` | the transactional JSON tracker's operations and applier |
 //! | [`watch`] | `src/watch.ts` | the one watch lifecycle, shared with Durable |
+//! | [`documents`] | `src/documents` | document definitions, slots, transactions, address sources |
 //!
 //! Not yet ported: the host (`src/host`, the largest module), links and relays (`src/link`), the
-//! store (`src/store`), documents and state, jobs, registries, and the Node components. See
+//! store (`src/store`), state, jobs, registries, and the Node components. The documents layer is in
+//! memory only: persisted documents, jobs' staged changes and table writes need the store. See
 //! `docs/STATUS.md`.
 //!
 //! ## Conventions this crate inherits from the design
@@ -41,6 +43,8 @@ pub mod context;
 pub mod contracts;
 pub mod data;
 pub mod delta;
+/// Documents, transactions and the slots they rest on (`src/documents`).
+pub mod documents;
 
 pub mod json;
 pub mod metrics;

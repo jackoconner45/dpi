@@ -1,0 +1,2597 @@
+{
+	"kinds": [
+		{
+			"name": "session",
+			"fields": [
+				{
+					"name": "id"
+				}
+			]
+		}
+	],
+	"definitions": [
+		{
+			"id": "counter",
+			"name": "counter",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "number"
+					},
+					"label": {
+						"type": "string"
+					},
+					"meta": {
+						"type": "object",
+						"properties": {
+							"seen": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"seen"
+						],
+						"additionalProperties": false
+					},
+					"list": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"count"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+		},
+		{
+			"id": "profile",
+			"name": "profile",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"name\":\"\",\"tags\":[]}"
+		},
+		{
+			"id": "notes",
+			"name": "notes",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"pinned": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"text\":\"\",\"pinned\":false}",
+			"keyed": "keys"
+		},
+		{
+			"id": "sessions",
+			"name": "sessions",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"n": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"n"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"n\":0}",
+			"keyed": "session"
+		},
+		{
+			"id": "counter2",
+			"name": "counter",
+			"version": 2,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"count"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"count\":0}",
+			"migrate": "n_to_count"
+		},
+		{
+			"id": "notes2",
+			"name": "notes",
+			"version": 2,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"pinned": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"text\":\"\",\"pinned\":true}",
+			"keyed": "keys",
+			"migrate": "rename_text"
+		},
+		{
+			"id": "counterKeyed",
+			"name": "counter",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"count"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"count\":0}",
+			"keyed": "keys"
+		},
+		{
+			"id": "counterOlder",
+			"name": "counter",
+			"version": 0,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"count"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"count\":0}"
+		},
+		{
+			"id": "counterOtherSchema",
+			"name": "counter",
+			"version": 1,
+			"schema": {
+				"type": "object",
+				"properties": {
+					"other": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"other"
+				],
+				"additionalProperties": false
+			},
+			"initial": "{\"other\":0}"
+		}
+	],
+	"scripts": [
+		{
+			"name": "createReadAndWrite",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "1"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "2"
+								}
+							]
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":1,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],1]]",
+							"value": "{\"count\":1,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":1,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":1,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 2
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],2]]",
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "severalWritesOneCommit",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "5"
+								},
+								{
+									"op": "set",
+									"path": [
+										"label"
+									],
+									"value": "\"five\""
+								},
+								{
+									"op": "set",
+									"path": [
+										"meta",
+										"seen"
+									],
+									"value": "3"
+								},
+								{
+									"op": "push",
+									"path": [
+										"list"
+									],
+									"items": [
+										"\"d\""
+									]
+								},
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "6"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":6,\"meta\":{\"seen\":3},\"list\":[\"a\",\"b\",\"c\",\"d\"],\"label\":\"five\"}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],6],[\"s\",[\"label\"],\"five\"],[\"s\",[\"meta\",\"seen\"],3],[\"p\",[\"list\"],3,0,[\"d\"]]]",
+							"value": "{\"count\":6,\"meta\":{\"seen\":3},\"list\":[\"a\",\"b\",\"c\",\"d\"],\"label\":\"five\"}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 4
+					},
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":6,\"meta\":{\"seen\":3},\"list\":[\"a\",\"b\",\"c\",\"d\"],\"label\":\"five\"}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":6,\"meta\":{\"seen\":3},\"list\":[\"a\",\"b\",\"c\",\"d\"],\"label\":\"five\"}",
+							"revision": 1
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "nestedObjectWrite",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"meta",
+										"seen"
+									],
+									"value": "7"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"meta"
+									],
+									"value": "{\"seen\":9,\"extra\":true}"
+								}
+							]
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0,\"meta\":{\"seen\":7},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"meta\",\"seen\"],7]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":7},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0,\"meta\":{\"seen\":9,\"extra\":true},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 2
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"meta\"],{\"seen\":9,\"extra\":true}]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":9,\"extra\":true},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "arraySplice",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "splice",
+									"path": [
+										"list"
+									],
+									"start": 1,
+									"delete": 1,
+									"items": [
+										"\"x\""
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "push",
+									"path": [
+										"list"
+									],
+									"items": [
+										"\"y\"",
+										"\"z\""
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "splice",
+									"path": [
+										"list"
+									],
+									"start": 0,
+									"delete": 2,
+									"items": []
+								}
+							]
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"x\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"p\",[\"list\"],1,1,[]],[\"p\",[\"list\"],1,0,[\"x\"]]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"x\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 2
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"x\",\"c\",\"y\",\"z\"]}",
+							"revision": 2
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"p\",[\"list\"],3,0,[\"y\",\"z\"]]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"x\",\"c\",\"y\",\"z\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"c\",\"y\",\"z\"]}",
+							"revision": 3
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"p\",[\"list\"],0,2,[]]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"c\",\"y\",\"z\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "twoDocumentsOneTransaction",
+			"declared": [
+				"counter",
+				"profile"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				},
+				{
+					"document": "profile",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				},
+				{
+					"document": "profile",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "2"
+								}
+							]
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"name"
+									],
+									"value": "\"ada\""
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "value",
+					"document": "profile",
+					"key": null
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": true,
+							"value": "{\"name\":\"ada\",\"tags\":[]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],2]]",
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						},
+						{
+							"address": "profile",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"a\",[\"name\"],\"ada\"]]",
+							"value": "{\"name\":\"ada\",\"tags\":[]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 2,
+						"ops": 2
+					},
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": true,
+							"value": "{\"name\":\"ada\",\"tags\":[]}",
+							"revision": 1
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"name\":\"ada\",\"tags\":[]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":2,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": true,
+							"value": "{\"name\":\"ada\",\"tags\":[]}",
+							"revision": 1
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "noopTransaction",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": []
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "0"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 0,
+						"ops": 0
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 0,
+						"ops": 0
+					},
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "retireAndRecreate",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "4"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "retire",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "retire",
+					"document": "counter",
+					"key": null
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "8"
+								}
+							]
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":4,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],4]]",
+							"value": "{\"count\":4,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "retire",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"r\",{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}]]",
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": true
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 0
+					},
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}"
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "retire",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 0,
+						"ops": 0
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":8,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],8]]",
+							"value": "{\"count\":8,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "retireThenDraftInOneTransaction",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "9"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "retireAndDraft",
+					"document": "counter",
+					"key": null,
+					"writes": [
+						{
+							"op": "set",
+							"path": [
+								"count"
+							],
+							"value": "11"
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":3,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],3]]",
+							"value": "{\"count\":3,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":9,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 2
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],9]]",
+							"value": "{\"count\":9,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "retireAndDraft",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":11,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"r\",{\"count\":11,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}]]",
+							"value": "{\"count\":11,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": true
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "keyedDocuments",
+			"declared": [
+				"notes"
+			],
+			"addresses": [
+				{
+					"document": "notes",
+					"key": "a"
+				},
+				{
+					"document": "notes",
+					"key": "b"
+				},
+				{
+					"document": "notes",
+					"key": "missing"
+				}
+			],
+			"watches": [],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "notes",
+							"key": "a",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"text"
+									],
+									"value": "\"first\""
+								}
+							]
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"text"
+									],
+									"value": "\"second\""
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "keys",
+					"document": "notes"
+				},
+				{
+					"kind": "value",
+					"document": "notes",
+					"key": "a"
+				},
+				{
+					"kind": "value",
+					"document": "notes",
+					"key": "missing"
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "notes",
+							"key": "a",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"text"
+									],
+									"value": "\"one\""
+								}
+							]
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"pinned"
+									],
+									"value": "true"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "watch",
+					"document": "notes",
+					"key": "a"
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "notes",
+							"key": "a",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"text"
+									],
+									"value": "\"watched\""
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "retire",
+					"document": "notes",
+					"key": "b"
+				},
+				{
+					"kind": "keys",
+					"document": "notes"
+				},
+				{
+					"kind": "value",
+					"document": "notes",
+					"key": "b"
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"first\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 2,
+						"ops": 2
+					},
+					"error": null
+				},
+				{
+					"step": "keys",
+					"result": {
+						"keys": [
+							"a",
+							"b"
+						]
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"first\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"text\":\"first\",\"pinned\":false}"
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"first\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": null
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"first\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"one\",\"pinned\":true}",
+							"revision": 2
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 1,
+						"ops": 2
+					},
+					"error": null
+				},
+				{
+					"step": "watch",
+					"result": {
+						"watching": true
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"one\",\"pinned\":true}",
+							"revision": 2
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"watched\",\"pinned\":true}",
+							"revision": 3
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": true,
+							"value": "{\"text\":\"second\",\"pinned\":false}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [
+						{
+							"address": "notes",
+							"key": "a",
+							"kind": "value",
+							"ops": "[[\"s\",[\"text\"],\"watched\"]]",
+							"value": "{\"text\":\"watched\",\"pinned\":true}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "retire",
+					"result": null,
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"watched\",\"pinned\":true}",
+							"revision": 3
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": false,
+							"value": null,
+							"revision": null
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 1,
+						"ops": 0
+					},
+					"error": null
+				},
+				{
+					"step": "keys",
+					"result": {
+						"keys": [
+							"a"
+						]
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"watched\",\"pinned\":true}",
+							"revision": 3
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": false,
+							"value": null,
+							"revision": null
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": null
+					},
+					"addresses": [
+						{
+							"document": "notes",
+							"key": "a",
+							"present": true,
+							"value": "{\"text\":\"watched\",\"pinned\":true}",
+							"revision": 3
+						},
+						{
+							"document": "notes",
+							"key": "b",
+							"present": false,
+							"value": null,
+							"revision": null
+						},
+						{
+							"document": "notes",
+							"key": "missing",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "addressKeys",
+			"declared": [
+				"sessions",
+				"notes"
+			],
+			"addresses": [
+				{
+					"document": "sessions",
+					"key": {
+						"kind": "session",
+						"params": {
+							"id": "S1"
+						}
+					}
+				},
+				{
+					"document": "notes",
+					"key": "a"
+				}
+			],
+			"watches": [],
+			"steps": [
+				{
+					"kind": "keyOf",
+					"document": "sessions",
+					"key": {
+						"kind": "session",
+						"params": {
+							"id": "S1"
+						}
+					}
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"n"
+									],
+									"value": "3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "keys",
+					"document": "sessions"
+				},
+				{
+					"kind": "value",
+					"document": "sessions",
+					"key": {
+						"kind": "session",
+						"params": {
+							"id": "S1"
+						}
+					}
+				},
+				{
+					"kind": "keyOf",
+					"document": "sessions",
+					"key": "S1"
+				},
+				{
+					"kind": "keyOf",
+					"document": "notes",
+					"key": "a\u0000b"
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "notes",
+							"key": "a\u0000b",
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"text"
+									],
+									"value": "\"x\""
+								}
+							]
+						}
+					]
+				}
+			],
+			"records": [
+				{
+					"step": "keyOf",
+					"result": {
+						"key": "session|S1"
+					},
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": false,
+							"value": null,
+							"revision": null
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": {
+						"documents": 1,
+						"ops": 1
+					},
+					"error": null
+				},
+				{
+					"step": "keys",
+					"result": {
+						"keys": [
+							{
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								},
+								"key": "session|S1"
+							}
+						]
+					},
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": {
+						"value": "{\"n\":3}"
+					},
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "keyOf",
+					"result": null,
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": "invalid",
+						"reason": "args",
+						"kind": "chord",
+						"message": "sessions: key: expected an address of session"
+					}
+				},
+				{
+					"step": "keyOf",
+					"result": {
+						"key": "a\u0000b"
+					},
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "sessions",
+							"key": {
+								"kind": "session",
+								"params": {
+									"id": "S1"
+								}
+							},
+							"present": true,
+							"value": "{\"n\":3}",
+							"revision": 1
+						},
+						{
+							"document": "notes",
+							"key": "a",
+							"present": false,
+							"value": null,
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": "invalid",
+						"reason": "args",
+						"kind": "chord",
+						"message": "notes: key: text may not contain NUL"
+					}
+				}
+			]
+		},
+		{
+			"name": "definitionChecks",
+			"declared": [
+				"counter"
+			],
+			"addresses": [],
+			"watches": [],
+			"steps": [
+				{
+					"kind": "declare",
+					"definition": "counterOtherSchema"
+				},
+				{
+					"kind": "declare",
+					"definition": "counterOlder"
+				},
+				{
+					"kind": "declare",
+					"definition": "counterKeyed"
+				},
+				{
+					"kind": "declare",
+					"definition": "counter2"
+				}
+			],
+			"records": [
+				{
+					"step": "declare",
+					"result": null,
+					"addresses": [],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": null,
+						"reason": null,
+						"kind": "declaration",
+						"message": "counter: the schema changed without a version bump (version 1)"
+					}
+				},
+				{
+					"step": "declare",
+					"result": null,
+					"addresses": [],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": null,
+						"reason": null,
+						"kind": "declaration",
+						"message": "counter: version 0 is older than its documents' (1)"
+					}
+				},
+				{
+					"step": "declare",
+					"result": null,
+					"addresses": [],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": null,
+						"reason": null,
+						"kind": "declaration",
+						"message": "counter: declared keyed, its documents are not"
+					}
+				},
+				{
+					"step": "declare",
+					"result": {
+						"declared": true
+					},
+					"addresses": [],
+					"frames": [],
+					"stats": null,
+					"error": null
+				}
+			]
+		},
+		{
+			"name": "hydrateMigrates",
+			"declared": [
+				"counter",
+				"profile"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				},
+				{
+					"document": "profile",
+					"key": null
+				}
+			],
+			"watches": [
+				{
+					"document": "counter",
+					"key": null
+				},
+				{
+					"document": "profile",
+					"key": null
+				}
+			],
+			"steps": [
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "12"
+								}
+							]
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"name"
+									],
+									"value": "\"grace\""
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "hydrate",
+					"definitions": [
+						"counter2"
+					]
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				}
+			],
+			"records": [
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":12,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": 1
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": true,
+							"value": "{\"name\":\"grace\",\"tags\":[]}",
+							"revision": 1
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"s\",[\"count\"],12]]",
+							"value": "{\"count\":12,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"retired": false
+						},
+						{
+							"address": "profile",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"a\",[\"name\"],\"grace\"]]",
+							"value": "{\"name\":\"grace\",\"tags\":[]}",
+							"retired": false
+						}
+					],
+					"stats": {
+						"documents": 2,
+						"ops": 2
+					},
+					"error": null
+				},
+				{
+					"step": "hydrate",
+					"result": {
+						"hydrated": true
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0}",
+							"revision": 0
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": false,
+							"value": "{\"name\":\"\",\"tags\":[]}",
+							"revision": null
+						}
+					],
+					"frames": [
+						{
+							"address": "counter",
+							"key": null,
+							"kind": "value",
+							"ops": "[[\"r\",{\"count\":0}]]",
+							"value": "{\"count\":0}",
+							"retired": false
+						}
+					],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": true,
+							"value": "{\"count\":0}",
+							"revision": 0
+						},
+						{
+							"document": "profile",
+							"key": null,
+							"present": false,
+							"value": "{\"name\":\"\",\"tags\":[]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": "released",
+						"reason": "version",
+						"kind": "chord",
+						"message": "counter: a handle of version 1; the documents are at version 2"
+					}
+				}
+			]
+		},
+		{
+			"name": "sealAndEnd",
+			"declared": [
+				"counter"
+			],
+			"addresses": [
+				{
+					"document": "counter",
+					"key": null
+				}
+			],
+			"watches": [],
+			"steps": [
+				{
+					"kind": "fence"
+				},
+				{
+					"kind": "tx",
+					"changes": [
+						{
+							"document": "counter",
+							"key": null,
+							"writes": [
+								{
+									"op": "set",
+									"path": [
+										"count"
+									],
+									"value": "1"
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "end"
+				},
+				{
+					"kind": "value",
+					"document": "counter",
+					"key": null
+				}
+			],
+			"records": [
+				{
+					"step": "fence",
+					"result": {
+						"sealed": true
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "tx",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": "{\"count\":0,\"meta\":{\"seen\":0},\"list\":[\"a\",\"b\",\"c\"]}",
+							"revision": null
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": "released",
+						"reason": "ended",
+						"kind": "chord",
+						"message": "oracle: ended"
+					}
+				},
+				{
+					"step": "end",
+					"result": {
+						"ended": true
+					},
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": null,
+							"revision": null,
+							"error": {
+								"code": "released",
+								"reason": "ended",
+								"kind": "chord",
+								"message": "oracle: ended"
+							}
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": null
+				},
+				{
+					"step": "value",
+					"result": null,
+					"addresses": [
+						{
+							"document": "counter",
+							"key": null,
+							"present": false,
+							"value": null,
+							"revision": null,
+							"error": {
+								"code": "released",
+								"reason": "ended",
+								"kind": "chord",
+								"message": "oracle: ended"
+							}
+						}
+					],
+					"frames": [],
+					"stats": null,
+					"error": {
+						"code": "released",
+						"reason": "ended",
+						"kind": "chord",
+						"message": "oracle: ended"
+					}
+				}
+			]
+		}
+	]
+}
