@@ -1,79 +1,85 @@
-# Markdown oracle: known divergences
+# Markdown oracle: the three rules that were wrong, and how they were found
 
-The token-tree oracle (`crates/pi-tui-marked/tests/markdown_oracle.rs`) compares the port's lexer
-against marked for every document in `tools/suites/markdown-corpus.mjs`. The corpus now holds 3,395
-documents; **the committed fixture holds 1,062**, so the oracle currently asserts against 31% of its
-designed coverage.
+This file used to record divergences deliberately left unfixed. Both are fixed, and the oracle now
+compares the port against marked for **every** document in `tools/suites/markdown-corpus.mjs`: 6,790
+comparisons over 3,395 documents, with `python3 tools/check-fixtures.py` reporting `ok markdown`, so the
+fixture regenerates byte-identically from the original.
 
-Regenerating it (`node tools/gen-golden.mjs markdown`) makes 10 of 6,790 comparisons fail. The two
-causes below are the whole of it. Until both are fixed the fixture is deliberately left as it was:
-green while covering less, rather than red. `tools/check-fixtures.py` reports the drift so it cannot
-be forgotten.
+The record is kept because each rule took more than one wrong guess to get right, and the wrong guesses
+are the useful part.
 
-## 1. An indented line after a paragraph is merged as a code token, not swallowed
+## The starting point: the fixture was stale
 
-The one reachable with no table involved:
+The corpus grew from 1,062 to 3,395 documents and the committed fixture was never regenerated, so the
+oracle was asserting against 31% of what the suite generates. Nothing about that is visible from a green
+test run. `tools/check-fixtures.py` — which regenerates every suite and compares — is what found it, and
+regenerating exposed 10 failing comparisons.
 
-    "windows\n    indented code\n---"
+## Rule 1: a paragraph is cut at a table header that follows it
 
-    marked: paragraph.text = "windows\nindented code\n"
-    port:   paragraph.text = "windows\n    indented code"
+Symptom:
 
-**Mechanism, established from the live regex** (`node_modules/marked/lib/marked.esm.js.map` carries
-the original `rules.ts`, and the built tokenizer's own regex can be printed). The gfm paragraph rule
-substitutes the *table* rule in, and gfmTable's second alternative is a bare code-indent line:
+    "a\n    b\n---"
+    marked: paragraph.text = "a\nb\n"
+    port:   paragraph.text = "a\n    b"
 
-    (?: {4}| {0,3}\t)[^\n]
+**Wrong guess #1**: marked dedents an indented continuation line. Measured — it does not. `***`, `===`,
+`# h`, `> q` and `* item` all leave the line alone; only `---` changed anything.
 
-So an indented line **interrupts a paragraph in gfm**, with no delimiter row needed. Measured:
+**Wrong guess #2**: that a few lines of marked were wrong, from reading a regex fragment out of the
+sourcemap in isolation.
 
-    rules.block.paragraph.exec("a\n    b\n---")  ->  cap[1] === "a"
+**Wrong guess #3**, committed to this file before being tested: that the *code-indent* alternative
+interrupts the paragraph, so any four-space line should cut it. Implementing exactly that made **315 of
+6,790** comparisons differ instead of 10. It was reverted.
 
-The paragraph is cut at `"a"`; the code token for `    b\n` is then merged in by `blockTokens`
-(Lexer.ts:151-159), contributing `\n` + its already-dedented text `b\n`. That is the whole result.
+**The answer**, found by instrumenting the live tokenizer to print the paragraph regex's `cap[1]` for
+three inputs that differ only in what follows the indented line:
 
-The port's `interrupts_paragraph` checks `table(rest)`, which requires a delimiter row, so it answers
-`false` for `    b` and the paragraph swallows the line. `table_is_interrupt` should answer `true`
-for any line starting `    ` or `\t`.
+    "a\n    b\n"           -> cap[1] = "a\n    b"      no cut
+    "a\n    b\n---"        -> cap[1] = "a"             cut
+    "a\n    b\n    c\n---" -> cap[1] = "a\n    b"      cut before "    c"
 
-## Why it is still not fixed
+That pattern is a **table**. The gfm paragraph rule substitutes the table rule in, and gfmTable's header
+alternative is ` *([^\n ].*)\n {0,3}delimiter` — ` *`, unbounded leading space. So `    b\n---` is a
+table header plus delimiter row, and the paragraph must end before it.
 
-A first attempt adding exactly that (`table_interrupts_paragraph`) made **315 of 6,790** comparisons
-differ instead of 10: it fired in cases where marked's regex does *not* cut, because the cut depends
-on what follows the indented line, not on the line alone. marked expresses cut-then-merge in one
-regex; the port has a separate scanner and a merge, so the interrupt needs the same lookahead the
-regex has. Expressing it as a per-line predicate is wrong, and the attempt was reverted.
+The port checked `table()` only after `leading_up_to_three`, which returns `None` for a four-space
+indent, so the check never ran for exactly the lines that needed it. The fix tests `table(line)` before
+the guard. `blockTokens` then merges the `    b\n` code token into the cut paragraph — a path the port
+already had — supplying `b\n` already dedented.
 
-The next attempt should restructure `paragraph()` to find the cut position the way the regex does -
-scanning forward for the first line that ends the paragraph, including a code-indent line - rather
-than asking "does this next line interrupt?" one line at a time.
+## Rule 2: a bare tab line does not end a table's rows
 
-Measured, to pin the rule rather than describe it:
+Symptom: a table followed by `"\t\n"` and more text produced `[table, space, paragraph]` where marked
+produces one `table`.
 
-| input | marked | port |
-| --- | --- | --- |
-| `"a\n    b\n"` | text `"a\n    b"` | text `"a\n    b"` (agree) |
-| `"a\n    b\n---"` | text `"a\nb\n"` | text `"a\n    b"` |
-| `"a\n    b\n    c\n---"` | text `"a\n    b\n  c\n"` | differs |
+The row-stop's `code` alternative is `(?: {4}| {0,3}\t)[^\n]` — the indent **and a non-newline
+character**. `indent_code` answers `Some` for the indent alone, so a line holding only a tab ended the
+table. The fix requires a character to follow the indent.
 
-Note the first row: with nothing after it, both agree — the code rule never gets a chance. This is
-why matching the 10 failing documents by pattern would not have been a fix.
+## Rule 3: a table's rows are ended by a list starting at 1 only
 
-## 2. A table document emits more top-level tokens than marked
+Symptom: `"| a | c |\n|---|---|\n2) item\n"` produced `[table, list]` where marked produces `[table]`.
 
-Four documents that contain a table (`| a\|b | c |`) produce a longer top-level token list than
-marked's. Not yet isolated to a rule; the failing documents are enumerated by running the oracle
-against a regenerated fixture.
+The row-stop's `list` alternative is ` {0,3}(?:[*+-]|1[.)])[ \t]` — a bullet, or an ordered marker
+whose number is exactly **1**. `bullet_marker` accepts any number, so `2) item` ended the table. The
+row-stop now has its own narrower check; `bullet_marker` keeps its wider meaning for lists.
 
-The five failing documents start with a table `raw` whose pipe escaping and following lines differ
-from marked's split. That points at table row parsing, but the token *count* difference means
-something is being emitted that marked merges — verify before assuming.
+## What to take from it
 
-## How to finish it
+All three were found by asking the original and measuring, not by reading its code:
 
-1. `node tools/gen-golden.mjs markdown > /tmp/markdown.json`
-2. Copy it over `crates/pi-tui-marked/tests/fixtures/markdown.json`.
-3. `cargo test -p pi-tui-marked --test markdown_oracle` — the assertion lists every differing document
-   with the exact path into the tree, e.g. `.tokens.len: expected 3, got 5`.
-4. Fix, then confirm with `python3 tools/check-fixtures.py` that the fixture regenerates identically
-   from the original.
+- `node -e` with the real `Marked` for behaviour;
+- `Tokenizer.prototype` instrumentation to print the regex captures;
+- the `marked.esm.js.map` sourcemap to read `rules.ts` when the bundle itself is minified.
+
+Two of the three wrong guesses came from reasoning about a regex fragment in isolation. A fragment says
+nothing until it is run against the input that matters.
+
+## How to re-check it
+
+```sh
+cargo test -p pi-tui-marked --test markdown_oracle   # 6,790 comparisons
+python3 tools/check-fixtures.py                      # the fixture still comes from the original
+```
