@@ -38,6 +38,8 @@ pub enum OracleStep {
     Nothing,
     /// Deliver input without painting; the next `ScheduledFrame` step paints what it caused.
     InputOnly(String),
+    /// Show a transient flash and paint the frame that displays it.
+    Flash(String),
     /// Let the renderer's own scheduled frame paint, so a view-only frame (the one that reuses the
     /// previous layout cache) is what gets recorded.
     ScheduledFrame,
@@ -328,7 +330,10 @@ fn replay_scenario(
                     .set_lines(lines.clone());
             }
             // Layout-only steps: the legacy families never use them.
-            OracleStep::Nothing | OracleStep::InputOnly(_) | OracleStep::ScheduledFrame => {}
+            OracleStep::Nothing
+            | OracleStep::InputOnly(_)
+            | OracleStep::ScheduledFrame
+            | OracleStep::Flash(_) => {}
         }
         base.borrow_mut().invalidate();
         output.borrow_mut().clear();
@@ -580,6 +585,9 @@ fn replay_layout_scenario(
                 if let Some(handler) = input.borrow_mut().as_mut() {
                     handler(data);
                 }
+            }
+            OracleStep::Flash(message) => {
+                base.borrow().flash(message.clone());
             }
             OracleStep::InputOnly(data) => {
                 if let Some(handler) = input.borrow_mut().as_mut() {

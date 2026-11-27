@@ -271,6 +271,7 @@ async function recordLayoutScenario({ width, height, treeOptions = {}, options =
 			terminal.resize(step.width ?? terminal.columns, step.height ?? terminal.rows);
 		}
 		if (step.input !== undefined) terminal.sendInput(step.input);
+		if (step.flash !== undefined) tui.flash(step.flash, step.flashDurationMs);
 		const kind = step.kind ?? "frame";
 		if (kind === "scheduled-frame") {
 			// Long enough for both the renderer's 16 ms throttle and any transient-scrollbar deadline.
@@ -604,6 +605,36 @@ export async function generate() {
 			{ width: 30, height: 6 },
 			{ input: "\x1b[5~" },
 			{ input: "\x1b[1;5F" },
+		],
+	});
+
+	/** A transient flash: painted right-aligned, then expired by the host clock. */
+	await layoutScenario("alt-layout-flash", {
+		width: 24,
+		height: 6,
+		treeOptions: { lines: document },
+		steps: [
+			{ width: 24, height: 6 },
+			{ flash: "saved" },
+			{ input: "\x1b[6~" },
+			// Past the one-second default: the flash timer's own frame clears the label.
+			{ kind: "scheduled-frame", wait: 1200 },
+		],
+	});
+
+	/**
+	 * Copy on release: with no host clipboard the selection goes out as an OSC 52 write and a
+	 * "Copied!" flash, both of which land in the recorded frame.
+	 */
+	await layoutScenario("alt-layout-copy", {
+		width: 24,
+		height: 6,
+		treeOptions: { lines: words },
+		steps: [
+			{ width: 24, height: 6 },
+			{ input: "\x1b[<0;1;1M" },
+			{ input: "\x1b[<32;6;1M" },
+			{ input: "\x1b[<0;6;1m" },
 		],
 	});
 

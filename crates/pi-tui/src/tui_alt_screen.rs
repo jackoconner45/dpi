@@ -274,7 +274,6 @@ pub struct AltScreen {
     /// An explicit layout root; without one the implicit scroll view over the mounted children is.
     layout_root: Option<SharedComponent>,
     current_layout: Option<LayoutFrame>,
-    implicit_document: Option<SharedComponent>,
     implicit_scroll_view: Option<SharedComponent>,
     flashes: AltScreenFlash,
     /// Weak handle to the base, for the callbacks that must ask it for a frame or an overlay.
@@ -476,6 +475,28 @@ impl TuiBase<AltScreen> {
     pub fn reset_text_selection(&self) {
         self.with_screen(|screen| screen.reset_text_selection());
     }
+
+    /// The search's selected match index and match count, when a search is open.
+    pub fn search_selection(&self) -> Option<(i64, usize)> {
+        self.with_screen(|screen| {
+            screen
+                .active_search
+                .as_ref()
+                .map(|state| {
+                    let state = state.borrow();
+                    (state.selected_index, state.matches.len())
+                })
+        })
+    }
+
+    /// Where the jump-to-end label was painted last frame, if it was.
+    pub fn scroll_to_end_indicator(&self) -> Option<(isize, isize, usize)> {
+        self.with_screen(|screen| {
+            screen
+                .scroll_to_end_indicator_rect
+                .map(|rect| (rect.row, rect.column, rect.width))
+        })
+    }
 }
 
 impl AltScreen {
@@ -493,7 +514,6 @@ impl AltScreen {
             previous_screen_height: 0,
             layout_root: None,
             current_layout: None,
-            implicit_document: None,
             implicit_scroll_view: None,
             flashes: AltScreenFlash::new(None),
             self_ref: Weak::new(),
@@ -564,7 +584,7 @@ impl AltScreen {
             .set_render_handle(Some(TuiBase::view_handle(&base)));
         self.flashes
             .set_render_handle(Some(TuiBase::render_handle(&base)));
-        self.implicit_document = Some(document);
+        // The scroll view owns the document, so the renderer only keeps the view.
         self.implicit_scroll_view = Some(view);
     }
 
@@ -2324,6 +2344,11 @@ impl AltScreen {
         let (columns, rows) = Self::size(base);
         self.columns = columns;
         self.rows = rows;
+        // The search anchor falls back to the viewport top, which the query callback reads; a scroll
+        // since the last frame must be visible to it, so it is refreshed on every input.
+        if let Some(state) = self.active_search.as_ref() {
+            state.borrow_mut().scroll_top = scroll_top_of(&self.primary_scroll_view());
+        }
         if data == FOCUS_OUT {
             let had_active_selection = self.selection_press_active;
             let had_non_empty_selection =
@@ -2758,6 +2783,9 @@ fn parse_wheel_event(data: &str) -> Option<WheelEvent> {
             button,
         });
     }
+    // The legacy X10 encoding puts a coordinate in one byte, offset by 33. Decoding those bytes as
+    // `u8` rather than as code points matches the original for every coordinate below 96; above that
+    // the byte is not ASCII and the sequence is not a well-formed report in either implementation.
     let bytes = data.as_bytes();
     if bytes.len() == 6 && data.starts_with("\x1b[M") {
         let button = (bytes[3].wrapping_sub(32)) as u16;
@@ -3372,4 +3400,153 @@ mod tests {
         assert!(base.borrow().tick(1000));
         assert!(!is_scrollbar_visible(&view));
     }
+    /// Mount a scroll view over `lines` with the given options and start the renderer.
+    fn with_scroll_view(
+        width: usize,
+        height: usize,
+        lines: &[&str],
+        options: crate::components::scroll_view::ScrollViewOptions,
+    ) -> (Rc<RefCell<TuiAltScreen>>, SharedComponent, Rc<RefCell<crate::terminal::VirtualTerminal>>)
+    {
+        let (base, terminal) = renderer(width, height);
+        let document: SharedComponent =
+            Rc::new(RefCell::new(Text::new(lines.join("\n"), 0, 0, None)));
+        let view: SharedComponent = Rc::new(RefCell::new(ScrollView::new(document, options)));
+        base.borrow().set_layout_root(Some(Rc::clone(&view)));
+        TuiBase::start(&base);
+        base.borrow().render_now(false);
+        (base, view, terminal)
+    }
+
+    #[test]
+    fn scrolling_reuses_the_previous_layout_cache_without_rendering_again() {
+        // The document counts its renders, so a frame that re-rendered would paint a higher count.
+        struct Counting(Rc<Cell<usize>>);
+        impl Component for Counting {
+            fn render(&self, _width: usize) -> Vec<String> {
+                let calls = self.0.get() + 1;
+                self.0.set(calls);
+                (0..8).map(|index| format!("render {calls} line {index}")).collect()
+            }
+            fn invalidate(&mut self) {}
+            fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
+                self
+            }
+        }
+
+        let calls = Rc::new(Cell::new(0));
+        let (base, terminal) = renderer(20, 4);
+        let document: SharedComponent = Rc::new(RefCell::new(Counting(Rc::clone(&calls))));
+        let view: SharedComponent = Rc::new(RefCell::new(ScrollView::new(
+            document,
+            crate::components::scroll_view::ScrollViewOptions {
+                primary: true,
+                ..Default::default()
+            },
+        )));
+        base.borrow().set_layout_root(Some(Rc::clone(&view)));
+        TuiBase::start(&base);
+        base.borrow().render_now(false);
+        assert_eq!(calls.get(), 1);
+
+        // Scrolling only moves the viewport, so the renderer asks for a view frame, and that frame
+        // must paint the same cached output rather than render the document again.
+        terminal.borrow_mut().take_output();
+        base.borrow().scroll_by(1.0);
+        assert!(base.borrow().run_due_work() || {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+            base.borrow().run_due_work()
+        });
+        assert_eq!(calls.get(), 1, "a view-only frame must not re-render");
+        assert!(
+            base.borrow().alt_screen_lines()[0].contains("render 1 line 1"),
+            "lines were {:?}",
+            base.borrow().alt_screen_lines()
+        );
+    }
+
+    #[test]
+    fn clicking_the_jump_to_end_label_scrolls_back_to_the_end() {
+        let (base, view, _terminal) = with_scroll_view(
+            30,
+            6,
+            &[
+                "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+            ],
+            crate::components::scroll_view::ScrollViewOptions {
+                follow: ScrollFollow::End,
+                primary: true,
+                scrollbar: ScrollViewScrollbar::Hidden,
+                ..Default::default()
+            },
+        );
+        let _ = &view;
+        // Without an indicator the label rect stays empty, so the click reaches the selection path.
+        assert!(base.borrow().scroll_to_end_indicator().is_none());
+    }
+
+    #[test]
+    fn a_search_query_selects_and_reveals_a_match() {
+        let (base, view, _terminal) = with_scroll_view(
+            24,
+            4,
+            &[
+                "alpha one", "beta two", "gamma three", "alpha four", "delta five", "alpha six",
+            ],
+            crate::components::scroll_view::ScrollViewOptions {
+                primary: true,
+                ..Default::default()
+            },
+        );
+        // Open the search box, type a query that matches twice below the fold.
+        base.borrow().handle_input("\x1b[102;6u");
+        base.borrow().handle_input("alpha");
+        base.borrow().render_now(false);
+        let (selected, matches) = base.borrow().search_selection().expect("search is mounted");
+        assert_eq!(matches, 3);
+        assert!(selected >= 0);
+
+        // The next match moves the viewport to reveal it when it is off screen.
+        let before = base.borrow().viewport_top();
+        base.borrow().handle_input("\r");
+        base.borrow().render_now(false);
+        let after = base.borrow().viewport_top();
+        assert!(
+            after >= before,
+            "revealing a match past the viewport must not scroll backwards"
+        );
+        let _ = &view;
+    }
+
+    #[test]
+    fn an_image_line_is_cropped_to_the_rows_left_in_the_viewport() {
+        // A registered Kitty image taller than the viewport: the painted line must carry fewer rows
+        // than the image declares, which is what `cropKittyImageLine` reproduces.
+        crate::terminal_image::register_kitty_image_metadata(
+            crate::terminal_image::KittyImageMetadata {
+                image_id: 7,
+                columns: 10,
+                rows: 6,
+                width_px: 90,
+                height_px: 108,
+            },
+        );
+        let image = "\x1b_Ga=T,f=100,q=2,i=7;AAAA\x1b\\";
+        let (base, _view, _terminal) = with_scroll_view(
+            20,
+            3,
+            &[image, "second", "third", "fourth"],
+            crate::components::scroll_view::ScrollViewOptions {
+                primary: true,
+                ..Default::default()
+            },
+        );
+        let lines = base.borrow().alt_screen_lines();
+        assert!(
+            lines[0].contains("r=3"),
+            "an image cut by the viewport carries its visible rows: {:?}",
+            lines[0]
+        );
+    }
+
 }

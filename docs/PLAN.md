@@ -62,7 +62,7 @@ Never hand-write an expected string in a fixture. Generate it.
 | `terminal_image_oracle` | capability detection, encoders, cell sizing, dimension parsers | generated matrix |
 | `alt_screen_search_oracle` | match finding, navigation, highlighting | generated matrix |
 | `wheel_scroll_oracle` | wheel burst, gesture and acceleration timing | generated matrix |
-| `render_oracle` | **both renderers, full byte streams** | 48 scenarios, 125 frames |
+| `render_oracle` | **both renderers, full byte streams** | 50 scenarios, 134 frames |
 | `markdown_oracle` (marked) | full token tree vs marked 18 | 1,062 documents x 2 tokenizers |
 
 `render_oracle` is the top-level proof: it replays scripted scenarios through both renderers
@@ -72,9 +72,11 @@ typed input) and compares the emitted byte stream.
 Every suite is proven to compare rather than pass vacuously by `tools/verify-oracles.sh`, which
 corrupts an expected value in each fixture and requires the matching test to fail.
 
-The fullscreen renderer now runs the layout-frame pipeline, and the oracle covers scrolling, wheel,
-follow-end, nested overscroll, the scroll-only cache-reuse path, selection, search with and without
-matches, and a scrolled image.
+The fullscreen renderer runs the layout-frame pipeline, and the oracle covers scrolling at three
+sizes, the wheel, follow-end, scrollbars (`always`, `auto` and its host-clock hide), nested
+overscroll chaining versus containment, the scroll-only cache-reuse path (its frame must show the
+previous render count), drag/word/line selection, search with and without matches, the jump-to-end
+label, a flash, copy-on-release through OSC 52, and a Kitty image cropped as it scrolls out of view.
 
 ## Layout
 

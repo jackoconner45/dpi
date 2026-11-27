@@ -177,11 +177,13 @@ fn layout_steps(value: &Value) -> Vec<OracleStep> {
             let width = step["width"].as_u64().map(|value| value as usize);
             let height = step["height"].as_u64().map(|value| value as usize);
             let input = step["input"].as_str().map(str::to_string);
+            let flash = step["flash"].as_str().map(str::to_string);
             match step["kind"].as_str() {
                 Some("input-only") => OracleStep::InputOnly(input.expect("input")),
                 Some("scheduled-frame") => OracleStep::ScheduledFrame,
-                _ => match (width, height, input) {
-                    (_, _, Some(input)) => OracleStep::Input(input),
+                _ => match (width, height, input, flash) {
+                    (_, _, _, Some(flash)) => OracleStep::Flash(flash),
+                    (_, _, Some(input), None) => OracleStep::Input(input),
                     _ => OracleStep::Resize(width.unwrap_or(1), height.unwrap_or(1)),
                 },
             }
