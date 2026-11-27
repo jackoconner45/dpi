@@ -197,7 +197,12 @@ fn payload(case: &Value) -> String {
 fn iterm2_dimension(value: &Value) -> Iterm2Dimension {
     match value {
         Value::Number(number) => {
-            Iterm2Dimension::Cells(number.as_u64().expect("cell count") as usize)
+            // `usize::try_from` rather than `as usize`: a cell count is small, and a silent
+            // truncation on a 32-bit target would be a wrong sequence rather than a loud failure.
+            Iterm2Dimension::Cells(
+                usize::try_from(number.as_u64().expect("cell count"))
+                    .expect("cell count fits usize"),
+            )
         }
         Value::String(name) if name == "auto" => Iterm2Dimension::Auto,
         other => panic!("unexpected iTerm2 dimension {other}"),
