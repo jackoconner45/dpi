@@ -1,0 +1,26 @@
+[package]
+name = "chord"
+description = "Objects across processes with reloadable plugins, ported from @earendil-works/chord"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# `pi-schema` is the workspace's JSON Schema implementation, the same library Chord's original
+# declares its contracts and checks its params with. Its `Value` is Chord's JSON value type as well:
+# object property order, number text and `JSON.stringify` all have to be JavaScript's, because a
+# contract's fingerprint is a hash of that text.
+#
+# `pi-telemetry` is what a `Context` carries: the current span, and through it the metrics the cost
+# counters are recorded on (design §30).
+[dependencies]
+pi-schema = { path = "../pi-schema" }
+pi-telemetry = { path = "../pi-telemetry" }
+
+[dev-dependencies]
+# Reading the oracle fixture. No `preserve_order`: features unify across a workspace, and enabling it
+# would change `serde_json`'s map for every other crate's tests too. It is not needed here either --
+# the two places where property order decides a result (an error envelope and a principal's wire
+# text) carry their fields as ordered pairs in the fixture, and every other comparison is
+# order-insensitive.
+serde_json = "1.0"

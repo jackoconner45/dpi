@@ -34,7 +34,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
-| `chord` | 70,548 | 189,259 | — | in progress |
+| `chord` | 70,548 | 189,259 | 10,400 | foundation landed; see `crates/chord/docs/STATUS.md` |
 | `coding-agent` | 79,258 | 162,728 | — | last of the packages |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |

@@ -1,0 +1,546 @@
+{
+	"normalFormVersion": 2,
+	"protocolVersion": 2,
+	"errorTable": [
+		{
+			"code": "invalid",
+			"reasons": [
+				"args",
+				"params",
+				"member",
+				"host_address",
+				"reentrant",
+				"read_after_bulk",
+				"cycle"
+			]
+		},
+		{
+			"code": "contract_mismatch",
+			"reasons": [
+				"updating"
+			]
+		},
+		{
+			"code": "forbidden",
+			"reasons": [
+				"revoked"
+			]
+		},
+		{
+			"code": "gone",
+			"reasons": []
+		},
+		{
+			"code": "not_ready",
+			"reasons": []
+		},
+		{
+			"code": "released",
+			"reasons": [
+				"ended",
+				"closed",
+				"settled",
+				"version",
+				"discarded"
+			]
+		},
+		{
+			"code": "too_large",
+			"reasons": [
+				"part"
+			]
+		},
+		{
+			"code": "unavailable",
+			"reasons": [
+				"locked",
+				"park_timeout",
+				"busy",
+				"storage_failed",
+				"undeclared",
+				"version",
+				"reload_cycle"
+			]
+		},
+		{
+			"code": "aborted",
+			"reasons": []
+		}
+	],
+	"contracts": {
+		"notes": {
+			"name": "notes",
+			"kind": "remote",
+			"version": 1,
+			"fingerprint": "02c6a0d2064e8a71"
+		},
+		"bare": {
+			"name": "bare",
+			"kind": "remote",
+			"version": 1,
+			"fingerprint": "3926c66a3e2cd97b"
+		},
+		"store": {
+			"name": "store",
+			"kind": "local",
+			"version": 3,
+			"fingerprint": "91f300a77036ed7e"
+		},
+		"evolved": {
+			"v1": {
+				"name": "evolved",
+				"kind": "local",
+				"version": 1,
+				"fingerprint": "a4bb7fb32a91c250"
+			},
+			"v2": {
+				"name": "evolved",
+				"kind": "local",
+				"version": 2,
+				"fingerprint": "7efe260bdd1e8046"
+			},
+			"v3": {
+				"name": "evolved",
+				"kind": "local",
+				"version": 3,
+				"fingerprint": "0125fc03a37b285a"
+			}
+		},
+		"schemas": {
+			"plain": "a9d5d9bf5ec4dc50",
+			"annotated": "a9d5d9bf5ec4dc50",
+			"withDefault": "c180ee3ca9ef4267",
+			"withBounds": "b360aa54fd19a0df",
+			"withFormat": "dcb21f6e7c7de5ab",
+			"unionOne": "f05e09cc8355576d",
+			"unionOther": "a2b0639a07ed3a8b",
+			"closedObj": "c3ec348fdb225fb6",
+			"openObj": "46de79c8c9e368f7",
+			"readOnly": "c87ff0cf8c201a40",
+			"withBytes": "7ec3b6d11c681990",
+			"nullable": "edd3f9279c9b9cec",
+			"sortedRequired": "917865a1c73d3736",
+			"sortedRequiredOther": "917865a1c73d3736",
+			"oneOfLiterals": "3b5a136cc88955bd",
+			"oneOfOtherOrder": "0ccd36523571c73f"
+		},
+		"paramOrder": {
+			"ab": {
+				"name": "n",
+				"kind": "remote",
+				"version": 1,
+				"fingerprint": "0a1670d2e487ca5f"
+			},
+			"ba": {
+				"name": "n",
+				"kind": "remote",
+				"version": 1,
+				"fingerprint": "6c7902ba83945b8b"
+			}
+		},
+		"nameAndVersion": {
+			"a1": {
+				"name": "a",
+				"kind": "remote",
+				"version": 1,
+				"fingerprint": "3926c66a3e2cd97b"
+			},
+			"b7": {
+				"name": "b",
+				"kind": "remote",
+				"version": 7,
+				"fingerprint": "3926c66a3e2cd97b"
+			}
+		}
+	},
+	"hashes": [
+		{
+			"text": "",
+			"hash": "cbf29ce4811c9dc5"
+		},
+		{
+			"text": "abc",
+			"hash": "83b0d2fc1a47e90b"
+		},
+		{
+			"text": "a|b",
+			"hash": "acab014d294c7dd6"
+		},
+		{
+			"text": "{\"normalFormVersion\":2,\"value\":{}}",
+			"hash": "c23ed8f0cea7ec19"
+		},
+		{
+			"text": "héllo 🙂",
+			"hash": "7da6bc41ddcd92ea"
+		}
+	],
+	"errors": [
+		{
+			"json": {
+				"code": "invalid",
+				"reason": "args",
+				"message": "args/x: expected string"
+			},
+			"code": "invalid",
+			"reason": "args",
+			"rebuild": {
+				"code": "invalid",
+				"reason": "args",
+				"message": "args/x: expected string"
+			},
+			"expectCode": "invalid",
+			"expectReason": "args"
+		},
+		{
+			"json": {
+				"code": "invalid",
+				"reason": "cycle",
+				"message": "a cycle"
+			},
+			"code": "invalid",
+			"reason": "cycle",
+			"rebuild": {
+				"code": "invalid",
+				"reason": "cycle",
+				"message": "a cycle"
+			},
+			"expectCode": "invalid",
+			"expectReason": "cycle"
+		},
+		{
+			"json": {
+				"code": "forbidden",
+				"message": "no access"
+			},
+			"code": "forbidden",
+			"reason": null,
+			"rebuild": {
+				"code": "forbidden",
+				"message": "no access"
+			},
+			"expectCode": "forbidden",
+			"expectReason": null
+		},
+		{
+			"json": {
+				"code": "forbidden",
+				"reason": "revoked",
+				"message": "revoked",
+				"details": {
+					"message": {
+						"namespace": "n",
+						"key": "k",
+						"params": []
+					}
+				}
+			},
+			"code": "forbidden",
+			"reason": "revoked",
+			"rebuild": {
+				"code": "forbidden",
+				"reason": "revoked",
+				"message": "revoked",
+				"details": {
+					"message": {
+						"namespace": "n",
+						"key": "k",
+						"params": []
+					}
+				}
+			},
+			"expectCode": "forbidden",
+			"expectReason": "revoked"
+		}
+	],
+	"badEnvelopes": [
+		{
+			"raw": {
+				"code": "gone",
+				"reason": "args",
+				"message": "m"
+			},
+			"refused": true
+		},
+		{
+			"raw": {
+				"code": "invalid",
+				"message": "m"
+			},
+			"refused": true
+		},
+		{
+			"raw": {
+				"code": "nope",
+				"message": "m"
+			},
+			"refused": true
+		},
+		{
+			"raw": {
+				"code": "gone",
+				"message": "m",
+				"stack": "s"
+			},
+			"refused": true
+		},
+		{
+			"raw": {
+				"code": "gone",
+				"message": 1
+			},
+			"refused": true
+		},
+		{
+			"raw": {
+				"reason": "args",
+				"message": "m"
+			},
+			"refused": true
+		}
+	],
+	"params": [
+		{
+			"input": {
+				"session": "S1",
+				"shard": 2
+			},
+			"ok": true,
+			"key": "S1|2",
+			"expectOk": true,
+			"identity": "notes|S1\\|2|guest\\|S1",
+			"localIdentity": "notes|S1\\|2"
+		},
+		{
+			"input": {
+				"session": "S1"
+			},
+			"ok": false,
+			"message": "params/shard: missing",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		},
+		{
+			"input": {
+				"session": "S1",
+				"shard": 2,
+				"extra": 1
+			},
+			"ok": false,
+			"message": "params/extra: unknown field",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		},
+		{
+			"input": {
+				"session": 1,
+				"shard": 2
+			},
+			"ok": false,
+			"message": "params/session: expected string, got integer",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		},
+		{
+			"input": {
+				"session": "a|b",
+				"shard": 2
+			},
+			"ok": true,
+			"key": "a\\|b|2",
+			"expectOk": true,
+			"identity": "notes|a\\\\\\|b\\|2|guest\\|S1",
+			"localIdentity": "notes|a\\\\\\|b\\|2"
+		}
+	],
+	"refusals": [
+		{
+			"input": {
+				"session": "S1"
+			},
+			"ok": false,
+			"message": "params/shard: missing",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		},
+		{
+			"input": {
+				"session": "S1",
+				"shard": 2,
+				"extra": 1
+			},
+			"ok": false,
+			"message": "params/extra: unknown field",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		},
+		{
+			"input": {
+				"session": 1,
+				"shard": 2
+			},
+			"ok": false,
+			"message": "params/session: expected string, got integer",
+			"code": "invalid",
+			"reason": "params",
+			"expectOk": false
+		}
+	],
+	"addresses": [
+		{
+			"kind": "session",
+			"input": {
+				"id": "S1"
+			},
+			"key": "session|S1",
+			"expectKind": "session"
+		},
+		{
+			"kind": "session",
+			"input": {
+				"id": "a|b"
+			},
+			"key": "session|a\\|b",
+			"expectKind": "session"
+		},
+		{
+			"kind": "server",
+			"input": {},
+			"key": "server",
+			"expectKind": "server"
+		}
+	],
+	"canonical": [
+		{
+			"input": {
+				"b": 1,
+				"a": 2
+			},
+			"text": "{\"a\":2,\"b\":1}"
+		},
+		{
+			"input": [
+				1,
+				"x",
+				null,
+				true
+			],
+			"text": "[1,\"x\",null,true]"
+		},
+		{
+			"input": {
+				"nested": {
+					"z": 1,
+					"a": [
+						{
+							"y": 1,
+							"b": 2
+						}
+					]
+				}
+			},
+			"text": "{\"nested\":{\"a\":[{\"b\":2,\"y\":1}],\"z\":1}}"
+		},
+		{
+			"input": 0,
+			"text": "0"
+		},
+		{
+			"input": "a\"b\\c\n\u0001",
+			"text": "\"a\\\"b\\\\c\\n\\u0001\""
+		}
+	],
+	"principals": [
+		{
+			"pairs": [
+				[
+					"kind",
+					"guest"
+				],
+				[
+					"session",
+					"S1"
+				]
+			],
+			"key": "{\"kind\":\"guest\",\"session\":\"S1\"}",
+			"wire": "{\"kind\":\"guest\",\"session\":\"S1\"}"
+		},
+		{
+			"pairs": [
+				[
+					"session",
+					"S1"
+				],
+				[
+					"kind",
+					"guest"
+				]
+			],
+			"key": "{\"kind\":\"guest\",\"session\":\"S1\"}",
+			"wire": "{\"session\":\"S1\",\"kind\":\"guest\"}"
+		},
+		{
+			"pairs": [
+				[
+					"kind",
+					"owner"
+				],
+				[
+					"access",
+					"local"
+				]
+			],
+			"key": "{\"access\":\"local\",\"kind\":\"owner\"}",
+			"wire": "{\"kind\":\"owner\",\"access\":\"local\"}"
+		}
+	],
+	"joinKeys": [
+		{
+			"parts": [
+				"a",
+				"b"
+			],
+			"key": "a|b"
+		},
+		{
+			"parts": [
+				"a|b",
+				"c"
+			],
+			"key": "a\\|b|c"
+		},
+		{
+			"parts": [
+				"a",
+				"b|c"
+			],
+			"key": "a|b\\|c"
+		},
+		{
+			"parts": [
+				"a\\b",
+				"c"
+			],
+			"key": "a\\\\b|c"
+		},
+		{
+			"parts": [
+				"notes",
+				"S1",
+				"guest|S1"
+			],
+			"key": "notes|S1|guest\\|S1"
+		}
+	],
+	"canonicalRefusal": {
+		"refused": true,
+		"message": "a query's arguments are JSON only, not undefined",
+		"code": "invalid",
+		"reason": "args"
+	}
+}

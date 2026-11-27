@@ -171,6 +171,28 @@ W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for cas
 # header names and options are inputs the test re-derives, so only these three are corrupted; the
 # guarded-index list is a list of scenarios, so it is walked one level deeper.
 W_AIPI='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
+# The chord fixture's expected values: contract fingerprints (single values, and the `evolved` and
+# `schemas` maps one level deeper), `hash64` outputs, error envelopes and the code/reason each rebuilds
+# to, every refusal's message, address keys, canonical texts, principal keys and wire texts, join keys and
+# the canonical-only refusal.
+W_CHORD='targets = (
+  [(data["contracts"]["notes"], "fingerprint"), (data["contracts"]["bare"], "fingerprint"),
+   (data["contracts"]["store"], "fingerprint"), (data["contracts"]["paramOrder"]["ab"], "fingerprint"),
+   (data["contracts"]["paramOrder"]["ba"], "fingerprint")]
+  + [(case, "fingerprint") for case in data["contracts"]["evolved"].values()]
+  + [(case, "fingerprint") for case in data["contracts"]["schemas"].values() if isinstance(data["contracts"]["schemas"], dict)]
+  + [(case, "hash") for case in data["hashes"]]
+  + [(case, "code") for case in data["errors"]]
+  + [(case, "rebuild") for case in data["errors"]]
+  + [(case, "refused") for case in data["badEnvelopes"]]
+  + [(case, "ok") for case in data["params"]]
+  + [(case, "key") for case in data["params"] if case.get("key")]
+  + [(case, "message") for case in data["params"] if case.get("message")]
+  + [(case, "key") for case in data["addresses"]]
+  + [(case, "text") for case in data["canonical"]]
+  + [(case, "key") for case in data["principals"]]
+  + [(case, "key") for case in data["joinKeys"]]
+  + [(data["canonicalRefusal"], "refused")])'
 W_MISTRAL='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 
 # The agent fixture's expected values, per group: every loop, continuation and agent case records its
@@ -219,6 +241,7 @@ W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case,
 check "streaming_json_oracle"   crates/pi-ai-core/tests/fixtures/streaming_json.json "$W_STREAMING"   -p pi-ai-core --test streaming_json_oracle
 check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
+check "chord_oracle"           crates/chord/tests/fixtures/chord_foundation.json   "$W_CHORD"    -p chord --test chord_foundation
 check "agent_oracle"             crates/pi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
