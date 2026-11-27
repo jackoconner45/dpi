@@ -136,6 +136,57 @@ const CONFIGURATION_UPDATE_REQUEST_EFFORT: &str = "medium";
 /// `getResponsesToolSupport`'s "changes" notice, before every later tools item.
 const INCREMENTAL_TOOLS_NOTICE: &str = "This is an incremental tools update. Previously declared tools remain available unless explicitly marked unavailable. A tool declared again here is available again, and its latest definition replaces the earlier one.";
 
+/// How a provider varies the shared Responses request.
+///
+/// The original has a separate `buildParams` for Azure, and the difference is behavioural, not only
+/// member order: Azure sends `max_output_tokens` and `temperature` without the compat gate the plain
+/// adapter applies, ignores `cacheRetention` for the cache key, and has no `prompt_cache_retention`
+/// or `prompt_cache_options` fields. Carrying those three facts here lets one builder serve both
+/// without copying 150 lines, which is where the two copies would drift.
+#[derive(Clone, Debug)]
+pub struct WireProfile {
+    /// The `model` member's value, when it is not the model id. Azure sends the deployment name.
+    pub model_field: Option<String>,
+    /// Azure's parameter rules: ungated sampling fields, no cache-retention fields.
+    pub azure_params: bool,
+    /// A complete request URL, when the provider does not simply append `/responses`.
+    pub url: Option<String>,
+    /// Send the credential as `api-key: <key>` instead of `authorization: Bearer <key>`.
+    pub api_key_header: bool,
+    /// The `supportsStrictMode` default when the model names none: Azure uses `true`, plain `false`.
+    pub strict_mode_default: Option<bool>,
+    /// Whether the session-affinity headers are sent. Azure's client sets none.
+    pub session_affinity_headers: bool,
+}
+
+impl Default for WireProfile {
+    /// The plain adapter's wire: no overrides, and the session-affinity headers are sent.
+    ///
+    /// `session_affinity_headers` is `true` here rather than derived, because a derived `false`
+    /// silently changes the plain adapter's headers - the plain oracle caught exactly that.
+    fn default() -> Self {
+        Self {
+            model_field: None,
+            azure_params: false,
+            url: None,
+            api_key_header: false,
+            strict_mode_default: None,
+            session_affinity_headers: true,
+        }
+    }
+}
+
+/// The compat rules and wire profile a request path reads together.
+///
+/// Bundled rather than passed separately because they travel through every builder and together
+/// push two of them past the argument limit.
+pub struct WireContext<'a> {
+    /// The model's compat rules, already adjusted by the wire profile.
+    pub compat: &'a Compat,
+    /// How this provider varies the wire.
+    pub wire: &'a WireProfile,
+}
+
 /// Everything one request needs besides the model, the context and the options.
 #[derive(Clone)]
 pub struct OpenAIResponsesRequest {
@@ -147,6 +198,8 @@ pub struct OpenAIResponsesRequest {
     pub hooks: RequestHooks,
     /// The runtime description: the `User-Agent` and the SDK's platform headers both read it.
     pub runtime: Option<Runtime>,
+    /// How this provider varies the shared request.
+    pub wire: WireProfile,
 }
 
 impl std::fmt::Debug for OpenAIResponsesRequest {
@@ -595,20 +648,25 @@ fn tool_support(compat: &Compat) -> pi_ai_core::TranscriptToolSupport {
 
 /// `ConvertResponsesToolsOptions`: how a tool declaration is rendered.
 #[derive(Clone, Copy, Debug, Default)]
-struct ToolOptions {
-    /// `strict` for a tool whose own config says nothing.
-    strict: Option<bool>,
+pub(crate) struct ToolOptions {
+    /// `strict` for a tool whose own config says nothing: `None` is the original's `undefined`, and
+    /// `Some(None)` is an explicit `null`, which the Codex adapter passes so the wire carries
+    /// `"strict":null` until a tool's own constrained-sampling config decides.
+    pub(crate) strict: Option<Option<bool>>,
     /// Whether the API accepts `strict`.
-    supports_strict_mode: bool,
+    pub(crate) supports_strict_mode: bool,
     /// Whether a grammar tool becomes a `custom` tool.
-    supports_open_ai_grammar_tools: bool,
+    pub(crate) supports_open_ai_grammar_tools: bool,
     /// Whether the declaration is part of a `tool_search_output` item.
-    tool_search_result: bool,
+    pub(crate) tool_search_result: bool,
 }
 
 /// `convertResponsesTools`: the top-level `tools` declarations and in-place tools items.
-fn convert_responses_tools(tools: &[Tool], options: ToolOptions) -> Result<Vec<JsonValue>, String> {
-    let default_strict = options.strict.unwrap_or(false);
+pub(crate) fn convert_responses_tools(
+    tools: &[Tool],
+    options: ToolOptions,
+) -> Result<Vec<JsonValue>, String> {
+    let default_strict = options.strict.unwrap_or(Some(false));
     let mut converted = Vec::with_capacity(tools.len());
     for tool in tools {
         if let Some(grammar) =
@@ -630,8 +688,10 @@ fn convert_responses_tools(tools: &[Tool], options: ToolOptions) -> Result<Vec<J
             continue;
         }
 
+        // `resolveJsonSchemaStrictSampling(...) ?? defaultStrict`: a tool's own config decides, and
+        // `null` is a value that reaches the wire when nothing does.
         let strict = match resolve_json_schema_strict_sampling(tool, options.supports_strict_mode) {
-            StrictDecision::Strict => true,
+            StrictDecision::Strict => Some(true),
             StrictDecision::NotStrict => default_strict,
             StrictDecision::Impossible => {
                 return Err(strict_mode_error(tool, options.supports_strict_mode, None));
@@ -643,13 +703,19 @@ fn convert_responses_tools(tools: &[Tool], options: ToolOptions) -> Result<Vec<J
         declaration.insert("description", JsonValue::from(tool.description.clone()));
         declaration.insert(
             "parameters",
-            JsonValue::Object(json_schema_tool_parameters(tool, strict)),
+            JsonValue::Object(json_schema_tool_parameters(tool, strict == Some(true))),
         );
         if options.tool_search_result {
             declaration.insert("defer_loading", JsonValue::from(true));
         }
         if options.supports_strict_mode {
-            declaration.insert("strict", JsonValue::from(strict));
+            declaration.insert(
+                "strict",
+                match strict {
+                    Some(value) => JsonValue::from(value),
+                    None => JsonValue::Null,
+                },
+            );
         }
         converted.push(JsonValue::Object(declaration));
     }
@@ -1069,10 +1135,12 @@ fn build_headers(
     context: &TranscriptContext,
     api_key: &str,
     options: Option<&OpenAIResponsesOptions>,
-    compat: &Compat,
+    wire_context: &WireContext<'_>,
     cache_session_id: Option<&str>,
     runtime: Option<&Runtime>,
 ) -> Headers {
+    let compat = wire_context.compat;
+    let wire = wire_context.wire;
     let mut headers = Headers::new();
     for (name, value) in get_identity_headers(
         &target_of(model.provider.as_str(), &model.base_url),
@@ -1095,7 +1163,9 @@ fn build_headers(
             headers.set("Copilot-Vision-Request", "true");
         }
     }
-    if let Some(session_id) = cache_session_id {
+    if let Some(session_id) = cache_session_id
+        && wire.session_affinity_headers
+    {
         match compat.session_affinity_format {
             SessionAffinityFormat::OpenRouter => headers.set("x-session-id", session_id),
             SessionAffinityFormat::OpenAi => {
@@ -1155,11 +1225,13 @@ fn build_params(
     model: &Model,
     context: &TranscriptContext,
     options: Option<&OpenAIResponsesOptions>,
-    compat: &Compat,
+    wire_context: &WireContext<'_>,
     grammar_tool_input_properties: &HashMap<String, String>,
     configuration_update_effort: Option<&str>,
     clock: Clock,
 ) -> Result<JsonObject, String> {
+    let compat = wire_context.compat;
+    let wire = wire_context.wire;
     let prepared = prepare_responses_prompt(
         model,
         context,
@@ -1182,7 +1254,8 @@ fn build_params(
         options.and_then(|options| options.cache_retention),
         options.and_then(|options| options.env.as_ref()),
     );
-    let send_prompt_cache_key = cache_retention != CacheRetention::None
+    // Azure reads `promptCacheKeyMode` only: `cacheRetention` does not suppress the key there.
+    let send_prompt_cache_key = (wire.azure_params || cache_retention != CacheRetention::None)
         && compat.prompt_cache_key_mode != PromptCacheKeyMode::Disabled;
     // Sign in with ChatGPT rejects these request fields.
     let omit_unsupported_fields = is_chatgpt_sign_in(
@@ -1191,7 +1264,10 @@ fn build_params(
     );
 
     let mut params = JsonObject::new();
-    params.insert("model", JsonValue::from(model.id.clone()));
+    params.insert(
+        "model",
+        JsonValue::from(wire.model_field.clone().unwrap_or_else(|| model.id.clone())),
+    );
     params.insert("input", JsonValue::Array(prepared.input));
     params.insert("stream", JsonValue::from(true));
     if send_prompt_cache_key
@@ -1200,7 +1276,7 @@ fn build_params(
     {
         params.insert("prompt_cache_key", JsonValue::from(key));
     }
-    if !omit_unsupported_fields {
+    if !omit_unsupported_fields && !wire.azure_params {
         if let Some(retention) = prompt_cache_retention(compat, cache_retention) {
             params.insert("prompt_cache_retention", JsonValue::from(retention));
         }
@@ -1213,7 +1289,7 @@ fn build_params(
     if let Some(max_tokens) = options
         .and_then(|options| options.max_tokens)
         .filter(|max_tokens| max_tokens.get() != 0.0)
-        && compat.supports_max_output_tokens
+        && (wire.azure_params || compat.supports_max_output_tokens)
         && !omit_unsupported_fields
     {
         params.insert(
@@ -1223,7 +1299,7 @@ fn build_params(
     }
     if let Some(temperature) = options
         .and_then(|options| options.temperature)
-        .filter(|_| !omit_unsupported_fields)
+        .filter(|_| wire.azure_params || !omit_unsupported_fields)
     {
         params.insert("temperature", JsonValue::from(temperature));
     }
@@ -1378,7 +1454,29 @@ pub fn build_request(
     runtime: Option<&Runtime>,
     hooks: &RequestHooks,
 ) -> Result<HttpRequest, String> {
-    build_request_with_tools(model, context, options, clock, runtime, hooks)
+    build_request_with_tools(
+        model,
+        context,
+        options,
+        clock,
+        runtime,
+        hooks,
+        &WireProfile::default(),
+    )
+    .map(|(request, _)| request)
+}
+
+/// [`build_request`] under a provider's [`WireProfile`], for an adapter that varies the wire.
+pub fn build_request_with_wire(
+    model: &Model,
+    context: &Context,
+    options: Option<&OpenAIResponsesOptions>,
+    clock: Clock,
+    runtime: Option<&Runtime>,
+    hooks: &RequestHooks,
+    wire: &WireProfile,
+) -> Result<HttpRequest, String> {
+    build_request_with_tools(model, context, options, clock, runtime, hooks, wire)
         .map(|(request, _)| request)
 }
 
@@ -1390,13 +1488,23 @@ fn build_request_with_tools(
     clock: Clock,
     runtime: Option<&Runtime>,
     hooks: &RequestHooks,
+    wire: &WireProfile,
 ) -> Result<(HttpRequest, HashMap<String, String>), String> {
     let api_key = openai_sdk::client_api_key(
         model.provider.as_str(),
         options.and_then(|options| options.api_key.as_deref()),
         options.and_then(|options| options.headers.as_ref()),
     )?;
-    let compat = get_compat(model);
+    let mut compat = get_compat(model);
+    if let Some(default) = wire.strict_mode_default
+        && model
+            .compat
+            .as_ref()
+            .and_then(|value| value.get("supportsStrictMode"))
+            .is_none()
+    {
+        compat.supports_strict_mode = default;
+    }
     let normalized = pi_ai_core::transcript::resolve_transcript(
         &TranscriptContext::normalize(context.clone()),
         Some(compat.supports_mid_convo_system_messages),
@@ -1415,11 +1523,15 @@ fn build_request_with_tools(
         options.and_then(|options| options.session_id.as_deref())
     };
     let configuration_update_effort = configuration_update_effort(model, options, &compat);
+    let wire_context = WireContext {
+        compat: &compat,
+        wire,
+    };
     let mut params = build_params(
         model,
         &normalized,
         options,
-        &compat,
+        &wire_context,
         &grammar_tool_input_properties,
         configuration_update_effort.as_deref(),
         clock,
@@ -1434,15 +1546,22 @@ fn build_request_with_tools(
         &normalized,
         &api_key,
         options,
-        &compat,
+        &wire_context,
         cache_session_id,
         runtime,
     );
-    let mut request = HttpRequest::post(
-        openai_sdk::sdk_url(&model.base_url, "/responses"),
-        headers.to_record(),
-        JsonValue::Object(params).to_json_text(),
-    );
+    let url = wire
+        .url
+        .clone()
+        .unwrap_or_else(|| openai_sdk::sdk_url(&model.base_url, "/responses"));
+    let mut record = headers.to_record();
+    if wire.api_key_header {
+        // Azure authenticates with `api-key`, and the SDK's bearer header must not also be sent:
+        // measured, the Azure request carries `api-key` and no `authorization`.
+        record.remove("authorization");
+        record.insert("api-key", api_key.clone());
+    }
+    let mut request = HttpRequest::post(url, record, JsonValue::Object(params).to_json_text());
     request.cancel = hooks.cancel.clone();
     request.timeout = options
         .and_then(|options| options.timeout_ms)

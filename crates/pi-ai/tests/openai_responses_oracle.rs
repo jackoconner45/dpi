@@ -236,6 +236,7 @@ impl Fixture {
             clock: self.clock.clone(),
             hooks,
             runtime: Some(runtime()),
+            wire: pi_ai::openai_responses::WireProfile::default(),
         };
         let model = self.model(name);
         let simple = case["simple"].as_bool().unwrap_or(false);

@@ -1,39 +1,44 @@
 // The Azure OpenAI Responses adapter: `api/azure-openai-responses.ts`.
 //
 // Azure serves the same Responses wire as `openai-responses`, so this adapter is a wrapper, not a
-// second implementation: it reuses [`crate::openai_responses::stream`] and overrides exactly the
-// three things Azure changes, each measured against the original rather than inferred.
+// second implementation: it reuses the shared builder and stream and overrides exactly what Azure
+// changes. Each override was measured from the original rather than inferred, and they are not all
+// cosmetic.
 //
-//   1. **The URL.** `<base>/responses?api-version=<version>`, where the base comes from
-//      [`crate::azure_openai_config::resolve_azure_config`]. The plain adapter appends `/responses`
-//      to `model.baseUrl`; Azure also appends the api-version query, which the SDK does.
-//   2. **The credential header.** `api-key: <key>` instead of `authorization: Bearer <key>`. This is
-//      the difference that makes an Azure request fail outright against the OpenAI endpoint.
-//   3. **The body order.** Azure's `buildParams` declares `model, input, stream, prompt_cache_key,
-//      store`, where `openai-responses` declares `model, input, stream, prompt_cache_key,
-//      prompt_cache_retention, prompt_cache_options, store, ...`. Member order is the tested
-//      contract for this port, so the Azure order is asserted separately.
+//   1. **The URL.** `<base>/responses?api-version=<version>`, from
+//      `azure_openai_config::resolve_azure_config`. The plain adapter appends `/responses` without a
+//      query.
+//   2. **The credential.** `api-key: <key>`, and *no* `authorization` header. Sending both, or a
+//      bearer token alone, is the difference that makes an Azure request fail outright.
+//   3. **The body.** Azure's `buildParams` sends `max_output_tokens` and `temperature` **ungated** -
+//      the plain adapter only sends them when `compat.supportsMaxOutputTokens` and the caller is not
+//      ChatGPT sign-in - and it has no `prompt_cache_retention` or `prompt_cache_options`. Its
+//      `prompt_cache_key` depends on `promptCacheKeyMode` alone, where plain also suppresses it when
+//      `cacheRetention` is `none`.
+//   4. **The model member.** The deployment name, not the model id.
 //
-// Everything else - the input item rendering, tool conversion, the `response.*` event machine,
-// usage, cost and stop reasons - is the shared implementation, because it is the same code in the
-// original too (`processResponsesStream` from `openai-responses-shared.ts`).
-//
-// Measured, for `model.baseUrl = "https://res.openai.azure.com/openai/v1"` and `sessionId = "s1"`:
+// Measured, for `model.baseUrl = "https://res.openai.azure.com/openai/v1"`, `sessionId = "s1"`, a
+// reasoning model and a tool declared on a system message:
 //
 //     URL      https://res.openai.azure.com/openai/v1/responses?api-version=v1
 //     headers  accept, api-key, content-type, user-agent, x-stainless-*
-//     body     {"model":…,"input":…,"stream":true,"prompt_cache_key":"s1","store":false}
+//     body     {"model":...,"input":[...],"stream":true,"prompt_cache_key":"s1","store":false,
+//               "max_output_tokens":100,"temperature":0.5,"tools":[...],"tool_choice":"auto",
+//               "reasoning":{...},"include":["reasoning.encrypted_content"]}
 //
-// The deployment name replaces the model id in the body, resolved by
-// [`crate::azure_openai_config::resolve_deployment_name`].
+// That the sampling fields appear where the plain adapter omits them is the part I had wrong when I
+// first wrote this file: I assumed Azure differed only in member order and wrote a reorder pass.
+// Driving both adapters with the same options showed plain emits neither field, so the difference is
+// behaviour, and it lives in `WireProfile` rather than in a reordering hack.
 
 use crate::azure_openai_config::{
     AzureConfig, AzureEndpointOptions, resolve_azure_config, resolve_deployment_name,
 };
-use crate::openai_responses::OpenAIResponsesRequest;
+use crate::openai_responses::{OpenAIResponsesRequest, WireProfile, build_request_with_wire};
+use pi_ai_core::Context;
+use pi_ai_core::Model;
 use pi_ai_core::OpenAIResponsesOptions;
 use pi_ai_core::stream::AssistantMessageEventStream;
-use pi_ai_core::{Context, Model};
 
 /// `OPENAI_RESPONSES_MIN_OUTPUT_TOKENS`: Responses rejects `max_output_tokens` below 16.
 pub const MIN_OUTPUT_TOKENS: f64 = 16.0;
@@ -71,14 +76,16 @@ pub fn config_for(
 }
 
 /// The deployment name the request body carries in place of the model id.
+#[must_use]
 pub fn deployment_for(model: &Model, options: &AzureOpenAIResponsesOptions<'_>) -> String {
     resolve_deployment_name(&model.id, &options.endpoint)
 }
 
 /// The request URL: the resolved base, `/responses`, and the api-version query.
 ///
-/// The base has no trailing slash after [`crate::azure_openai_config::normalize_azure_base_url`],
-/// so one separator is appended rather than the SDK's conditional one.
+/// The base has no trailing slash after `normalize_azure_base_url`, so one separator is appended
+/// rather than the SDK's conditional one.
+#[must_use]
 pub fn request_url(config: &AzureConfig) -> String {
     format!(
         "{}/responses?api-version={}",
@@ -86,9 +93,8 @@ pub fn request_url(config: &AzureConfig) -> String {
     )
 }
 
-/// The credential header Azure expects, which is the plain adapter's bearer header replaced.
-///
-/// Returns the header pair so a caller can assert it without building a whole request.
+/// The credential header Azure expects, which replaces the plain adapter's bearer header.
+#[must_use]
 pub fn credential_header(api_key: &str) -> (&'static str, String) {
     ("api-key", api_key.to_string())
 }
@@ -98,11 +104,29 @@ pub fn require_api_key<'a>(api_key: Option<&'a str>, provider: &str) -> Result<&
     api_key.ok_or_else(|| format!("No API key for provider: {provider}"))
 }
 
-/// `stream`: the shared Responses stream, in the Azure body member order.
+/// The `WireProfile` an Azure request uses: the deployment as the model member, Azure's parameter
+/// rules, the api-version URL, and the `api-key` credential.
+pub fn wire_profile(
+    model: &Model,
+    options: &AzureOpenAIResponsesOptions<'_>,
+) -> Result<WireProfile, String> {
+    let config = config_for(model, options)?;
+    Ok(WireProfile {
+        model_field: Some(deployment_for(model, options)),
+        azure_params: true,
+        url: Some(request_url(&config)),
+        api_key_header: true,
+        // Measured: Azure's `buildParams` reads `supportsStrictMode ?? true`, so a tool carries
+        // `"strict":false` where the plain adapter would omit the member.
+        strict_mode_default: Some(true),
+        // Measured: Azure's client sends no `session-id`/`x-client-request-id`, even with a session.
+        session_affinity_headers: false,
+    })
+}
+
+/// `stream`: the shared Responses stream under Azure's wire profile.
 ///
-/// The body-order difference is applied by [`azure_body`] on the caller's `on_payload` hook, so this
-/// entry point stays the shared one and the ordering lives in a function that can be tested on its
-/// own.
+/// The caller supplies the `OpenAIResponsesRequest` with `wire` set from `wire_profile`.
 pub fn stream(
     model: &Model,
     context: &Context,
@@ -112,49 +136,32 @@ pub fn stream(
     crate::openai_responses::stream(model, context, options, request)
 }
 
-/// Reorder a Responses body into Azure's declaration order.
-///
-/// The original's `buildParams` writes `model, input, stream, prompt_cache_key, store` and then the
-/// optional fields in its own sequence. Only fields that are present are emitted, so this reorders
-/// what exists rather than inserting anything.
-#[must_use]
-pub fn azure_body(body: &pi_ai_core::json::JsonObject) -> pi_ai_core::json::JsonObject {
-    use pi_ai_core::json::JsonObject;
-    // Azure's own declaration order first; anything else keeps its relative order after them.
-    const AZURE_ORDER: &[&str] = &[
-        "model",
-        "input",
-        "stream",
-        "prompt_cache_key",
-        "store",
-        "max_output_tokens",
-        "temperature",
-        "tools",
-        "tool_choice",
-        "reasoning",
-        "include",
-    ];
-    let mut ordered = JsonObject::new();
-    for name in AZURE_ORDER {
-        if let Some(value) = body.get(name) {
-            ordered.insert(*name, value.clone());
-        }
-    }
-    for (name, value) in body.iter() {
-        if !AZURE_ORDER.contains(&name) {
-            ordered.insert(name, value.clone());
-        }
-    }
-    ordered
+/// The request Azure sends, for an oracle or a caller that preflights one.
+pub fn build_request(
+    model: &Model,
+    context: &Context,
+    options: Option<&OpenAIResponsesOptions>,
+    azure: &AzureOpenAIResponsesOptions<'_>,
+    request: &OpenAIResponsesRequest,
+) -> Result<crate::http::HttpRequest, String> {
+    let wire = wire_profile(model, azure)?;
+    build_request_with_wire(
+        model,
+        context,
+        options,
+        request.clock.clone(),
+        request.runtime.as_ref(),
+        &request.hooks,
+        &wire,
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pi_ai_core::json::JsonValue;
 
     #[test]
-    fn the_url_appends_the_deployment_path_and_api_version() {
+    fn the_url_appends_the_responses_path_and_api_version() {
         let config = AzureConfig {
             base_url: "https://res.openai.azure.com/openai/v1".to_string(),
             api_version: "v1".to_string(),
@@ -180,59 +187,39 @@ mod tests {
         assert_eq!(require_api_key(Some("k"), "azure").expect("present"), "k");
     }
 
-    /// The full order, measured from the original with a reasoning model, a tool and every option
-    /// set: `{"model","input","stream","prompt_cache_key","store","max_output_tokens",
-    /// "temperature","tools","tool_choice","reasoning","include"}`.
+    /// The four differences, as measured: the deployment replaces the model id, the parameter rules
+    /// are Azure's, `api-key` replaces the bearer header, and the URL carries the api-version.
     #[test]
-    fn the_full_body_order_matches_the_original() {
-        let text = r#"{"include":["x"],"reasoning":{},"tool_choice":"auto","tools":[],
-            "temperature":0.5,"max_output_tokens":100,"store":false,"prompt_cache_key":"s1",
-            "stream":true,"input":[],"model":"gpt-5"}"#;
-        let parsed = JsonValue::parse(text).expect("parses");
-        let pi_ai_core::json::JsonValue::Object(body) = parsed else {
-            panic!("an object");
+    fn the_wire_profile_carries_every_difference() {
+        let model = test_model();
+        let endpoint = AzureEndpointOptions {
+            azure_base_url: Some("https://res.openai.azure.com/openai/v1"),
+            azure_deployment_name: Some("deployment"),
+            ..AzureEndpointOptions::default()
         };
-        let ordered = azure_body(&body);
-        let names: Vec<&str> = ordered.keys().collect();
+        let options = AzureOpenAIResponsesOptions {
+            responses: OpenAIResponsesOptions::default(),
+            endpoint,
+        };
+        let wire = wire_profile(&model, &options).expect("resolves");
+        assert_eq!(wire.model_field.as_deref(), Some("deployment"));
+        assert!(wire.azure_params, "azure sends the sampling fields ungated");
+        assert!(wire.api_key_header, "azure uses api-key");
         assert_eq!(
-            names,
-            vec![
-                "model",
-                "input",
-                "stream",
-                "prompt_cache_key",
-                "store",
-                "max_output_tokens",
-                "temperature",
-                "tools",
-                "tool_choice",
-                "reasoning",
-                "include",
-            ]
+            wire.url.as_deref(),
+            Some("https://res.openai.azure.com/openai/v1/responses?api-version=v1")
         );
     }
 
-    #[test]
-    fn the_body_is_reordered_into_the_azure_declaration_order() {
-        let text = r#"{"store":false,"stream":true,"input":[],"model":"gpt-5"}"#;
-        let parsed = JsonValue::parse(text).expect("parses");
-        let pi_ai_core::json::JsonValue::Object(body) = parsed else {
-            panic!("an object");
-        };
-        let ordered = azure_body(&body);
-        let names: Vec<&str> = ordered.keys().collect();
-        assert_eq!(names, vec!["model", "input", "stream", "store"]);
-    }
-
-    #[test]
-    fn a_field_azure_does_not_name_keeps_its_place_after_the_ordered_ones() {
-        let text = r#"{"custom":"x","model":"m"}"#;
-        let parsed = JsonValue::parse(text).expect("parses");
-        let pi_ai_core::json::JsonValue::Object(body) = parsed else {
-            panic!("an object");
-        };
-        let ordered = azure_body(&body);
-        let names: Vec<&str> = ordered.keys().collect();
-        assert_eq!(names, vec!["model", "custom"]);
+    fn test_model() -> Model {
+        // The shared builder reads `model.input` for image support, so it must be present or the
+        // request path panics before any Azure rule is reached. `cost` and the cache prices are
+        // required members of a model, so they are spelled out rather than defaulted.
+        let text = r#"{"id":"gpt-5","name":"gpt-5","provider":"azure",
+            "api":"azure-openai-responses",
+            "baseUrl":"https://res.openai.azure.com/openai/v1","contextWindow":400000,
+            "maxTokens":128000,"reasoning":false,"input":["text"],
+            "cost":{"input":1,"output":2,"cacheRead":0.1,"cacheWrite":0}}"#;
+        serde_json::from_str(text).expect("model parses")
     }
 }
