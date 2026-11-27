@@ -87,6 +87,7 @@ pub mod mistral;
 /// The model helpers a request path reads: cost, thinking levels, base options.
 pub mod models;
 pub mod models_registry;
+pub mod models_store;
 /// The OpenAI chat-completions adapter.
 pub mod openai_completions;
 pub mod openai_decisions;
