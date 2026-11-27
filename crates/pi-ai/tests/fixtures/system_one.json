@@ -1,0 +1,229 @@
+{
+ "no_images": {
+  "body": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}",
+  "headerNames": [
+   "User-Agent",
+   "authorization",
+   "content-type"
+  ],
+  "wireAnswers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "noul",
+    "noul": 0.25
+   }
+  },
+  "answers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "bool",
+    "probability": 0.25
+   }
+  }
+ },
+ "assets": {
+  "body": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":[\"<image-1>\",\"<image-2>\",{\"text\":\"hi\"}],\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"assets\":{\"<image-1>\":{\"type\":\"image\",\"format\":\"png\",\"data_base64\":\"QUJD\"},\"<image-2>\":{\"type\":\"image\",\"format\":\"jpeg\",\"data_base64\":\"R0hJ\"}}}}",
+  "headerNames": [
+   "User-Agent",
+   "authorization",
+   "content-type"
+  ],
+  "wireAnswers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "noul",
+    "noul": 0.25
+   }
+  },
+  "answers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "bool",
+    "probability": 0.25
+   }
+  }
+ },
+ "images_mode": {
+  "body": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"images\":[\"data:image/png;base64,QUJD\",\"data:image/webp;base64,REVG\"]}}",
+  "headerNames": [
+   "User-Agent",
+   "authorization",
+   "content-type"
+  ],
+  "wireAnswers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "noul",
+    "noul": 0.25
+   }
+  },
+  "answers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "bool",
+    "probability": 0.25
+   }
+  }
+ },
+ "state_image_urls": {
+  "body": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":[{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,QUJD\"}},{\"text\":\"hi\"}],\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}",
+  "headerNames": [
+   "User-Agent",
+   "authorization",
+   "content-type"
+  ],
+  "wireAnswers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "noul",
+    "noul": 0.25
+   }
+  },
+  "answers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "bool",
+    "probability": 0.25
+   }
+  }
+ },
+ "opt_in_header": {
+  "body": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":{},\"questions\":{\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"images\":[\"data:image/png;base64,QUJD\"]}}",
+  "headerNames": [
+   "TypeSafe-Danger-Zone-Images",
+   "User-Agent",
+   "authorization",
+   "content-type"
+  ],
+  "wireAnswers": {
+   "sentiment": {
+    "type": "choice",
+    "choice": "good",
+    "probabilities": {
+     "good": 0.9,
+     "bad": 0.1
+    },
+    "confidence": 0.9
+   },
+   "quality": {
+    "type": "score",
+    "score": 1,
+    "confidence": 0.5
+   },
+   "spam": {
+    "type": "noul",
+    "noul": 0.25
+   }
+  },
+  "answers": {
+   "spam": {
+    "type": "bool",
+    "probability": 0.25
+   }
+  }
+ }
+}

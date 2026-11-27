@@ -101,6 +101,7 @@ pub mod retry;
 pub mod sse;
 /// Awaiting events on the shared stream, for a consumer that reads while a producer works.
 pub mod stream;
+pub mod system_one;
 /// The message transformations every provider applies before building a request.
 pub mod transform_messages;
 
