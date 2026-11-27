@@ -892,7 +892,7 @@ mod tests {
         let mut text_only = model();
         text_only.input = vec![ModelInputModality::Text];
         let with_images: ClassifierContext = serde_json::from_str(
-            r#"{"state":{},"images":[{"type":"image","data":"x","mediaType":"image/png"}],
+            r#"{"state":{},"images":[{"type":"image","data":"x","mimeType":"image/png"}],
                 "questions":{}}"#,
         )
         .expect("parses");

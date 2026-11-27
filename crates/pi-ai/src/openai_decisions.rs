@@ -514,7 +514,7 @@ mod tests {
     #[test]
     fn images_become_one_user_message_with_data_urls() {
         let context: ClassifierContext = serde_json::from_str(
-            r#"{"state":{"a":1},"images":[{"type":"image","data":"QUJD","mediaType":"image/png"}],
+            r#"{"state":{"a":1},"images":[{"type":"image","data":"QUJD","mimeType":"image/png"}],
                 "questions":{}}"#,
         )
         .expect("parses");

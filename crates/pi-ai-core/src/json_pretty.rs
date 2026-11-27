@@ -14,15 +14,26 @@ use crate::json::JsonValue;
 /// `JSON.stringify(value, null, 2)`.
 #[must_use]
 pub fn to_json_pretty_text(value: &JsonValue) -> String {
+    to_json_pretty_text_indented(value, DEFAULT_INDENT)
+}
+
+/// `JSON.stringify(value, null, indent)` for an indent other than two.
+///
+/// The llama.cpp classifier renders its state with `JSON.stringify(state, null, 1)`, so the indent is
+/// a parameter rather than a second printer: the nesting, separators and empty-container rules are
+/// the same ones.
+#[must_use]
+pub fn to_json_pretty_text_indented(value: &JsonValue, indent: usize) -> String {
     let mut out = String::new();
-    write_value(value, 0, &mut out);
+    write_value_with(value, 0, &mut out, indent);
     out
 }
 
-/// Two spaces per level, as `JSON.stringify`'s third argument of `2` means.
-const INDENT: &str = "  ";
+/// Two spaces per level, as `JSON.stringify`'s third argument of `2` means. The default, used by
+/// [`to_json_pretty_text`].
+const DEFAULT_INDENT: usize = 2;
 
-fn write_value(value: &JsonValue, depth: usize, out: &mut String) {
+fn write_value_with(value: &JsonValue, depth: usize, out: &mut String, indent: usize) {
     match value {
         JsonValue::Array(items) => {
             if items.is_empty() {
@@ -34,10 +45,10 @@ fn write_value(value: &JsonValue, depth: usize, out: &mut String) {
                 if index > 0 {
                     out.push(',');
                 }
-                newline(depth + 1, out);
-                write_value(item, depth + 1, out);
+                newline_with(depth + 1, out, indent);
+                write_value_with(item, depth + 1, out, indent);
             }
-            newline(depth, out);
+            newline_with(depth, out, indent);
             out.push(']');
         }
         JsonValue::Object(object) => {
@@ -50,12 +61,12 @@ fn write_value(value: &JsonValue, depth: usize, out: &mut String) {
                 if index > 0 {
                     out.push(',');
                 }
-                newline(depth + 1, out);
+                newline_with(depth + 1, out, indent);
                 out.push_str(&JsonValue::String(key.to_string()).to_json_text());
                 out.push_str(": ");
-                write_value(item, depth + 1, out);
+                write_value_with(item, depth + 1, out, indent);
             }
-            newline(depth, out);
+            newline_with(depth, out, indent);
             out.push('}');
         }
         // Scalars are the compact writer's job: `JsonValue`'s serialisation already matches
@@ -64,10 +75,10 @@ fn write_value(value: &JsonValue, depth: usize, out: &mut String) {
     }
 }
 
-fn newline(depth: usize, out: &mut String) {
+fn newline_with(depth: usize, out: &mut String, indent: usize) {
     out.push('\n');
-    for _ in 0..depth {
-        out.push_str(INDENT);
+    for _ in 0..depth * indent {
+        out.push(' ');
     }
 }
 

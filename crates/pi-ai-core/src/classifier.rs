@@ -119,7 +119,9 @@ pub struct ClassifierImage {
     pub block_type: String,
     /// The base64 payload.
     pub data: String,
-    /// The media type.
+    /// The media type. The wire name is `mimeType`, so `camelCase` alone would write
+    /// `mediaType`, which an image block does not accept.
+    #[serde(rename = "mimeType")]
     pub media_type: String,
     /// Fields this crate does not name, retained for round-tripping.
     #[serde(flatten)]
