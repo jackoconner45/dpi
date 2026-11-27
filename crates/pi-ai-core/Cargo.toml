@@ -14,3 +14,8 @@ rust-version.workspace = true
 # JavaScript does.
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
+# `validateToolArguments` is a check of model-supplied arguments against a tool's JSON Schema, and
+# the schema validator is a separate, complete port (`crates/pi-schema`). The alternative is a
+# second validator inside this crate, which would disagree with the one `packages/agent` also
+# uses.
+pi-schema = { path = "../pi-schema" }

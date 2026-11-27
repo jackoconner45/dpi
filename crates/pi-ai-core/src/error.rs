@@ -16,6 +16,12 @@ pub enum Error {
     NoHook(&'static str),
     /// JSON text did not parse, or did not have the declared shape.
     Json(String),
+    /// Tool-call arguments did not validate against the tool's schema, or the tool was not found.
+    ///
+    /// The message is the exact text the original throws, because it is not for a human reading a
+    /// log: it goes back to the model as the tool result, and the model re-issues the call from it
+    /// (see [`crate::validation`]).
+    ToolArguments(String),
 }
 
 impl fmt::Display for Error {
@@ -23,6 +29,9 @@ impl fmt::Display for Error {
         match self {
             Self::NoHook(name) => write!(formatter, "no {name} hook was supplied"),
             Self::Json(message) => write!(formatter, "invalid JSON for this type: {message}"),
+            // Bare, with no prefix: the original's `error.message` is what the model reads, so a
+            // prefix here would change the text a model sees.
+            Self::ToolArguments(message) => write!(formatter, "{message}"),
         }
     }
 }

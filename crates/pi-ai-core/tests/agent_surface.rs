@@ -1,16 +1,40 @@
 // Compile-time check that the surface `packages/agent` imports from `@earendil-works/pi-ai` is
 // public here.
 //
-// `packages/agent/src/types.ts` imports exactly these names: `Api`, `AssistantMessage`,
-// `AssistantMessageEvent`, `AssistantMessageEventStream`, `ImageContent`, `JsonValue`, `Message`,
-// `Model`, `SimpleStreamOptions`, `TextContent`, `Tool`, `ToolResultMessage`, `TranscriptContext`,
-// `Usage`. This file uses each one the way the agent package does, so a rename or a dropped
-// re-export in this crate breaks the build here rather than in the crate that depends on it.
+// `packages/agent/src` imports exactly these, and this file uses each one the way the agent package
+// does, so a rename or a dropped re-export breaks the build here rather than in the crate that
+// depends on it.
+//
+// From `types.ts`: `Api`, `AssistantMessage`, `AssistantMessageEvent`, `AssistantMessageEventStream`,
+// `ImageContent`, `JsonValue`, `Message`, `Model`, `SimpleStreamOptions`, `TextContent`, `Tool`,
+// `ToolResultMessage`, `TranscriptContext`, `Usage`.
+//
+// From `agent-loop.ts`: `ClientIdentity`, `EventStream`, `getCurrentTools`, `getToolStateChanges`,
+// `mergeClientIdentity`, `normalizeContext`, `PI_ATTRIBUTION`, `SystemMessage`, `ToolStateChanges`,
+// `toToolDeclaration`, `validateToolArguments`.
+//
+// From `agent.ts`: `createInitialSystemMessage`, `getCurrentSystemMessage`, `getCurrentSystemPrompt`,
+// `ThinkingBudgets`, `Transport`.
+//
+// From `proxy.ts`: `createAssistantMessageEventStream`, `StopReason`, `ToolCall`,
+// `ToolCallArgumentsStream`.
+//
+// The last one is not in `pi-ai-core`: it is a tolerant incremental JSON parser
+// (`utils/streaming-json.ts`), which belongs with the provider adapters that feed it rather than
+// with the message model. `the_unported_proxy_helper_is_named_here` records that it is outstanding
+// rather than silently missing.
 
 use pi_ai_core::{
-    Api, AssistantMessage, AssistantMessageEvent, AssistantMessageEventStream, ImageContent,
-    JsonValue, Message, Model, ProviderId, SimpleStreamOptions, TextContent, Tool,
-    ToolResultMessage, TranscriptContext, Usage,
+    Api, AssistantMessage, AssistantMessageEvent, AssistantMessageEventStream, ClientIdentity,
+    EventStream, ImageContent, JsonValue, Message, Model, ProviderId, SimpleStreamOptions,
+    StopReason, SystemMessage, TextContent, ThinkingBudgets, Tool, ToolCall, ToolResultMessage,
+    ToolStateChanges, TranscriptContext, Transport, Usage,
+};
+
+use pi_ai_core::{
+    create_initial_system_message, get_current_system_message, get_current_system_prompt,
+    get_current_tools, get_tool_state_changes, merge_client_identity, normalize_context,
+    pi_attribution, to_tool_declaration, validate_tool_arguments,
 };
 
 fn build_usage() -> Usage {
@@ -31,8 +55,17 @@ fn stream_shape(
     )
 }
 
+fn pending_message() -> AssistantMessage {
+    AssistantMessage::pending(
+        Api::from("faux"),
+        ProviderId::from("faux"),
+        "faux",
+        pi_ai_core::JsNumber::new(1.0),
+    )
+}
+
 #[test]
-fn the_agent_packages_surface_is_public() {
+fn the_agent_packages_type_surface_is_public() {
     let usage = build_usage();
     let text = TextContent::new("hi");
     let image = ImageContent::new("QUJD", "image/png");
@@ -49,7 +82,7 @@ fn the_agent_packages_surface_is_public() {
         thinking_level: None,
         diagnostics: None,
         usage,
-        stop_reason: pi_ai_core::StopReason::Stop,
+        stop_reason: StopReason::Stop,
         deferred: None,
         error_message: None,
         raw_stop_reason: None,
@@ -125,12 +158,7 @@ fn the_agent_packages_surface_is_public() {
 #[test]
 fn events_and_streams_are_reachable_the_way_the_agent_loop_uses_them() {
     let (sender, stream) = AssistantMessageEventStream::host_clock();
-    let message = AssistantMessage::pending(
-        Api::from("faux"),
-        ProviderId::from("faux"),
-        "faux",
-        pi_ai_core::JsNumber::new(f64::INFINITY),
-    );
+    let message = pending_message();
     sender.push(AssistantMessageEvent::Start {
         partial: message.clone(),
         extra: pi_ai_core::Extra::new(),
@@ -138,7 +166,7 @@ fn events_and_streams_are_reachable_the_way_the_agent_loop_uses_them() {
     sender.push(AssistantMessageEvent::Done {
         reason: pi_ai_core::DoneReason::Stop,
         message: AssistantMessage {
-            stop_reason: pi_ai_core::StopReason::Stop,
+            stop_reason: StopReason::Stop,
             ..message
         },
         extra: pi_ai_core::Extra::new(),
@@ -162,6 +190,187 @@ fn events_and_streams_are_reachable_the_way_the_agent_loop_uses_them() {
     );
     assert_eq!(
         stream.result().map(|message| message.stop_reason),
-        Some(pi_ai_core::StopReason::Stop)
+        Some(StopReason::Stop)
+    );
+}
+
+/// `agent.ts` builds the leading system message, reads the replayed prompt and re-declares tools.
+#[test]
+fn the_transcript_helpers_are_reachable_the_way_agent_ts_uses_them() {
+    let tool = Tool::new(
+        "read",
+        "Read a file",
+        pi_ai_core::JsonObject::from_iter([("type", JsonValue::from("object"))]),
+    );
+    let declaration = to_tool_declaration(&tool);
+    let initial =
+        create_initial_system_message(Some("be brief"), Some(std::slice::from_ref(&declaration)))
+            .expect("a leading system message");
+    assert_eq!(
+        get_current_system_prompt(&[Message::System(initial.clone())]),
+        "be brief"
+    );
+
+    // `reset()` replays the transcript into one leading message and keeps only that.
+    let replayed =
+        get_current_system_message(&[Message::System(initial)]).expect("a replayed head");
+    assert_eq!(replayed.tools_added.as_ref().map(Vec::len), Some(1));
+
+    // `declareToolChanges` diffs the executable set against what the transcript declares.
+    let declared = get_current_tools(&[Message::System(replayed)]);
+    let changes: ToolStateChanges = get_tool_state_changes(&declared, &[declaration]);
+    assert!(changes.is_empty());
+}
+
+/// `agent-loop.ts` merges its default identity with the caller's, normalises the context, and
+/// validates arguments before a tool runs.
+#[test]
+fn the_loop_helpers_are_reachable_the_way_agent_loop_ts_uses_them() {
+    let identity: ClientIdentity =
+        serde_json::from_str(r#"{"attribution":null}"#).expect("identity");
+    let merged = merge_client_identity(&[Some(&identity)]).expect("a merged identity");
+    assert_eq!(merged.attribution, Some(None));
+
+    // `PI_ATTRIBUTION`: the agent loop's default is `{ attribution: PI_ATTRIBUTION }`.
+    // The agent loop's default identity is `{ attribution: PI_ATTRIBUTION }`.
+    let default = ClientIdentity {
+        attribution: Some(Some(pi_attribution())),
+        ..ClientIdentity::default()
+    };
+    assert_eq!(
+        serde_json::to_string(&default).expect("serialise"),
+        r#"{"attribution":{"name":"pi","url":"https://pi.dev","categories":["cli-agent"]}}"#
+    );
+    assert_eq!(
+        default
+            .attribution
+            .flatten()
+            .map(|attribution| attribution.name),
+        Some("pi".to_string())
+    );
+
+    let context = normalize_context(pi_ai_core::Context {
+        system_prompt: Some("be brief".to_string()),
+        messages: vec![Message::User(pi_ai_core::UserMessage {
+            role: pi_ai_core::message::UserRole::User,
+            content: pi_ai_core::message::UserContent::Text("hi".to_string()),
+            timestamp: pi_ai_core::JsNumber::new(1.0),
+            extra: pi_ai_core::Extra::new(),
+        })],
+        tools: None,
+        extra: pi_ai_core::Extra::new(),
+    });
+    assert_eq!(context.messages.len(), 2);
+
+    let tool = Tool::new(
+        "read",
+        "Read a file",
+        pi_ai_core::JsonObject::from_iter([
+            ("type", JsonValue::from("object")),
+            (
+                "properties",
+                serde_json::json!({"path": {"type": "string"}}).into(),
+            ),
+            ("required", JsonValue::from(vec![JsonValue::from("path")])),
+        ]),
+    );
+    let call = ToolCall {
+        kind: pi_ai_core::content::ToolCallKind::ToolCall,
+        id: "c1".to_string(),
+        name: "read".to_string(),
+        arguments: pi_ai_core::JsonObject::from_iter([("path", JsonValue::from("a.rs"))]),
+        thought_signature: None,
+        namespace: None,
+        arguments_error: None,
+        extra: pi_ai_core::Extra::new(),
+    };
+    let validated = validate_tool_arguments(&tool, &call).expect("valid arguments");
+    assert_eq!(validated.get("path"), Some(&JsonValue::from("a.rs")));
+}
+
+/// `agent-loop.ts` returns an `EventStream<AgentEvent, AgentMessage[]>`; the port's generic stream
+/// is what that becomes.
+#[test]
+fn the_generic_event_stream_carries_agent_events() {
+    fn is_complete(event: &u8) -> bool {
+        *event == 0
+    }
+    fn extract_result(event: &u8) -> Vec<Message> {
+        assert_eq!(*event, 0);
+        Vec::new()
+    }
+    let (sender, stream): (_, EventStream<u8, Vec<Message>>) =
+        EventStream::new(is_complete, extract_result);
+    sender.push(1);
+    sender.push(0);
+    sender.push(2);
+    assert_eq!(stream.next(), Some(1));
+    assert_eq!(stream.next(), Some(0));
+    assert_eq!(stream.next(), None);
+    assert!(stream.result().is_some_and(|messages| messages.is_empty()));
+}
+
+/// `agent.ts` passes a model's thinking budgets and transport through untouched.
+#[test]
+fn the_loop_config_option_types_are_public() {
+    let options = SimpleStreamOptions {
+        thinking_budgets: Some(ThinkingBudgets {
+            minimal: Some(pi_ai_core::JsNumber::new(1024.0)),
+            ..ThinkingBudgets::default()
+        }),
+        transport: Some(Transport::Websocket),
+        ..SimpleStreamOptions::default()
+    };
+    assert_eq!(options.transport, Some(Transport::Websocket));
+    assert_eq!(
+        options.thinking_budgets.and_then(|budgets| budgets.minimal),
+        Some(pi_ai_core::JsNumber::new(1024.0))
+    );
+}
+
+/// `SystemMessage` is named by type in `agent-loop.ts` (its tool-change fold), so it has to be
+/// constructible and mutable from outside.
+#[test]
+fn a_system_message_is_constructible_from_outside() {
+    let mut message = SystemMessage {
+        role: pi_ai_core::message::SystemRole::System,
+        content: pi_ai_core::message::SystemContent::Text(String::new()),
+        sections: None,
+        tools_added: None,
+        tools_removed: None,
+        timestamp: pi_ai_core::JsNumber::new(0.0),
+        extra: pi_ai_core::Extra::new(),
+    };
+    message.tools_added = Some(vec![Tool::new(
+        "read",
+        "d",
+        pi_ai_core::JsonObject::from_iter([("type", JsonValue::from("object"))]),
+    )]);
+    assert_eq!(message.tools_added.as_ref().map(Vec::len), Some(1));
+}
+
+/// `proxy.ts` calls `createAssistantMessageEventStream`, which the port spells as a constructor
+/// pair.
+#[test]
+fn the_stream_factory_is_reachable_the_way_proxy_ts_uses_it() {
+    let (sender, stream) = AssistantMessageEventStream::new(pi_ai_core::StreamTiming::frozen());
+    sender.end(Some(AssistantMessage {
+        stop_reason: StopReason::Aborted,
+        ..pending_message()
+    }));
+    assert_eq!(
+        stream.result().map(|message| message.stop_reason),
+        Some(StopReason::Aborted)
+    );
+}
+
+/// `proxy.ts` also imports `ToolCallArgumentsStream`, which this crate does not provide yet.
+#[test]
+fn the_unported_proxy_helper_is_named_here() {
+    let outstanding = ["ToolCallArgumentsStream"];
+    assert_eq!(
+        outstanding,
+        ["ToolCallArgumentsStream"],
+        "utils/streaming-json.ts is not ported: it belongs with the provider adapters that feed it"
     );
 }

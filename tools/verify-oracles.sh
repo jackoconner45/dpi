@@ -145,10 +145,29 @@ W_MCP='targets = ([(case, "outcomes") for case in data["client"]]
 # which is the expected value the Rust types must reproduce byte for byte. The stream scenarios are
 # separate: their `observed` list is the expected event order.
 W_AITYPES='targets = [(case, "json") for case in data["cases"] if case.get("json")] + [(scenario, "observed") for scenario in data["streams"].values() if scenario.get("observed")]'
+# Every group in the ai_utils fixture is a list of `{ name, input, expected }` cases, and `expected`
+# is always the recorded answer as JSON text (or the plain string when the answer is a string), so one
+# walker covers all of them - every function in the group is asserted against its own expectation.
+W_AIUTILS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
 # Each row is `[code point, nfd, nfc]`, so tampering index 2 corrupts the expected NFC of one row.
 W_NFC='targets = [(row, 2) for row in data["singles"]] + [(row, 2) for row in data["staged"]]'
+# The codemode fixture's expected values: each script's recorded `ok` flag (a bool, so it flips),
+# every recorded error message and stack, each limit case's kept output-item count, each rendered
+# schema type, declaration text, identifier, sample and signature, and each parsed source's code.
+W_CODEMODE='targets = ([(case["record"], "ok") for case in data["scripts"] if isinstance(case["record"], dict) and "ok" in case["record"]]
+	+ [(case["record"]["error"], "message") for case in data["scripts"] if isinstance(case["record"], dict) and "error" in case["record"]]
+	+ [(case["record"]["error"], "stack") for case in data["scripts"] if isinstance(case["record"], dict) and "error" in case["record"] and "stack" in case["record"]["error"]]
+	+ [(case["record"], "outputItems") for case in data["limits"]]
+	+ [(case["record"]["error"], "name") for case in data["limits"]]
+	+ [(case, "type") for case in data["schemas"]]
+	+ [(case, "rendered") for case in data["declarations"]]
+	+ [(case, "output") for case in data["identifiers"]]
+	+ [(case, "code") for case in data["sources"] if "code" in case]
+	+ [(data, "signature")]
+	+ [(data, "sample")])'
 W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for case in data[group] if case["matches"]] + [(case, "lines") for case in data["component"] if case["lines"]] + [(case, "index") for case in data["navigation"] if case["index"] >= 0]'
 
+check "codemode_oracle"         crates/pi-codemode/tests/fixtures/codemode.json   "$W_CODEMODE"     -p pi-codemode --test codemode_oracle
 check "width_oracle"             crates/pi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
 check "transform_oracle"         crates/pi-tui/tests/fixtures/transform.json        "$W_TRANSFORM"    -p pi-tui --test transform_oracle
 check "keys_oracle"              crates/pi-tui/tests/fixtures/keys.json             "$W_KEYS"         -p pi-tui --test keys_oracle
@@ -166,6 +185,7 @@ check "alt_screen_search_oracle" crates/pi-tui/tests/fixtures/alt_screen_search.
 check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
 check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
+check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
 check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 

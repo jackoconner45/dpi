@@ -1,9 +1,21 @@
-// The message model and streaming contract of `@earendil-works/pi-ai`.
+// The message model, the streaming contract, and the runtime helpers of `@earendil-works/pi-ai`.
 //
-// This crate ports `packages/ai/src/types.ts` and the per-provider option types declared on the
-// `src/api/*` modules. It carries data only: no HTTP client, no provider adapter, no model catalog.
-// The point is the wire shape, because a consumer serialises these values into provider requests and
-// into session files, and a wrong field name is a wire bug rather than a style problem.
+// This crate ports `packages/ai/src/types.ts`, the per-provider option types declared on the
+// `src/api/*` modules, and the `src/utils/*` modules that `packages/agent` imports. It carries data
+// and pure functions only: no HTTP client, no provider adapter, no model catalog. The point is the
+// wire shape and the derived state, because a consumer serialises these values into provider
+// requests and into session files, and a wrong field name or a replayed prompt that differs from
+// the original is a bug a model reads, not a style problem.
+//
+// The helper modules, and why each is here rather than with the providers:
+//
+//   * [`transcript`], [`tool_declaration`], [`transcript_tools`] - replaying a transcript into the
+//     prompt and tool set a request is made with. The rules are the message model's own: they read
+//     `toolsAdded`/`toolsRemoved`/`sections` and nothing else.
+//   * [`validation`] - checking a tool call's arguments and producing the text a model reads back.
+//   * [`identity_headers`] - merging identities and turning them into headers.
+//   * [`event_stream`] - the generic `EventStream<T, R>` the agent loop returns.
+//   * [`text`], [`version`], [`json_pretty`] - the renderings and the JSON text those need.
 //
 // ## Why `serde` and `serde_json`
 //
@@ -52,31 +64,57 @@
 //   * **`ToolResultMessage.details`** is a [`JsonValue`]. The original's
 //     `JsonRepresentation<TDetails>` is a type-level mapping; at runtime the value is whatever the
 //     tool returned, so nothing is approximated.
+//   * **The host supplies the runtime.** `formatUserAgent` reads `process.platform`, `process.arch`
+//     and `process.versions`; the port takes a [`Runtime`] instead, so the library reads no
+//     environment and a test can assert every branch.
+//   * **No validator cache.** `utils/validation.ts` memoises one compiled validator per schema
+//     object in a `WeakMap`. Rust has no schema identity to key that on, and a content-keyed cache
+//     would cost more than the compile it saves; [`compile_tool_validator`] exists for a caller that
+//     validates many calls of one tool.
+//   * **`mergeClientIdentity` returns declaration-ordered members.** The original spreads and
+//     assigns, so a member keeps the position it was first written at. Order is not observable to a
+//     consumer that reads by key, and `ai_utils_oracle` compares that group by members rather than
+//     by text; every other group compares text.
 
 pub mod content;
 pub mod context;
 pub mod diagnostics;
 pub mod error;
+pub mod event_stream;
 pub mod extra;
 pub mod identity;
+pub mod identity_headers;
 pub mod ids;
 pub mod image;
 pub mod js_number;
 pub mod json;
+pub mod json_pretty;
 pub mod message;
 pub mod model;
 pub mod options;
 pub mod provider_options;
 pub mod stream;
+pub mod text;
 pub mod tool;
+pub mod tool_declaration;
+pub mod transcript;
+pub mod transcript_tools;
 pub mod usage;
+pub mod validation;
+pub mod version;
 
 pub use content::{ImageContent, TextContent, TextSignature, ThinkingContent, ToolCall};
 pub use context::{Context, TranscriptContext};
 pub use diagnostics::{AssistantMessageDiagnostic, DiagnosticErrorInfo};
 pub use error::{Error, Result};
+pub use event_stream::{EventStream, EventStreamSender};
 pub use extra::Extra;
-pub use identity::{ClientAttribution, ClientIdentity, UserAgentMode};
+pub use identity::{ClientAttribution, ClientIdentity, UserAgentMode, UserAgentPreset};
+pub use identity_headers::{
+    ClientIdentityTarget, Runtime, format_user_agent, get_attribution_headers, get_client_version,
+    get_identity_headers, get_open_code_session_headers, hostname_of, merge_client_identity,
+    pi_attribution,
+};
 pub use ids::{
     Api, ClassifierApi, ImageApi, KnownApi, KnownClassifierApi, KnownImageApi, KnownProvider,
     ProviderId,
@@ -109,8 +147,27 @@ pub use stream::{
     AssistantMessageEvent, AssistantMessageEventStream, CancelToken, DoneReason, ErrorReason,
     StreamSender, StreamTiming,
 };
-pub use tool::{
-    ConstrainedSampling, ConstrainedSamplingConfig, GrammarFormat, GrammarVariants, Tool,
-    ToolReference,
+pub use text::{
+    ContentBlock, content_text, content_text_separated, owned_slice, render_system_message_update,
+    system_content_text, system_message_text,
 };
+pub use tool::{
+    ConstrainedSampling, ConstrainedSamplingConfig, GrammarFormat, GrammarVariants,
+    SchemaStrictness, Tool, ToolReference,
+};
+pub use tool_declaration::{
+    ToolStateChanges, declarations_equal, get_tool_state_changes, to_tool_declaration,
+};
+pub use transcript::{
+    collapse_system_messages, create_initial_system_message, get_current_system_message,
+    get_current_system_prompt, get_current_tools, get_declared_tools, get_initial_system_message,
+    has_non_additive_tool_changes, has_tool_redefinitions, normalize_context, resolve_transcript,
+    tool_change_message, without_initial_system_message,
+};
+pub use transcript_tools::{TranscriptToolSupport, TranscriptTools, resolve_transcript_tools};
 pub use usage::{Usage, UsageCost};
+pub use validation::{
+    compile_tool_validator, format_validation_path, validate_tool_arguments, validate_tool_call,
+    validate_with,
+};
+pub use version::PI_AI_VERSION;

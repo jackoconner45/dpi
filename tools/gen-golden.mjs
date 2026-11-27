@@ -27,6 +27,8 @@ const SUITES = {
 	mcp: () => import("./suites/mcp.mjs"),
 	telemetry: () => import("./suites/telemetry.mjs"),
 	ai_types: () => import("./suites/ai_types.mjs"),
+	ai_utils: () => import("./suites/ai_utils.mjs"),
+	codemode: () => import("./suites/codemode.mjs"),
 };
 
 const name = process.argv[2];

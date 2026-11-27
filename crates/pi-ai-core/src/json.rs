@@ -94,6 +94,36 @@ impl JsonValue {
         matches!(self, Self::Null)
     }
 
+    /// Whether two values have the same members in JavaScript property order.
+    ///
+    /// This is equality of the *text* `JSON.stringify` would write, which is not the same as
+    /// [`PartialEq`]: that compares insertion order, while `JSON.stringify` moves integer-like keys
+    /// to the front first. So `{"2":1,"b":2}` and `{"b":2,"2":1}` are equal by this test and unequal
+    /// by `==`, and both answers are the right ones for their purpose. `declarationsEqual` in
+    /// `utils/transcript.ts` compares serialised declarations, so it needs this one.
+    #[must_use]
+    pub fn equals_in_property_order(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Array(left), Self::Array(right)) => {
+                left.len() == right.len()
+                    && left
+                        .iter()
+                        .zip(right)
+                        .all(|(left, right)| left.equals_in_property_order(right))
+            }
+            (Self::Object(left), Self::Object(right)) => {
+                left.len() == right.len()
+                    && left
+                        .iter_in_property_order()
+                        .zip(right.iter_in_property_order())
+                        .all(|((left_key, left), (right_key, right))| {
+                            left_key == right_key && left.equals_in_property_order(right)
+                        })
+            }
+            _ => self == other,
+        }
+    }
+
     /// The value at `key` when this is an object.
     #[must_use]
     pub fn get(&self, key: &str) -> Option<&JsonValue> {
@@ -351,6 +381,18 @@ impl JsonObject {
         self.entries.iter().map(|(name, _)| name.as_str())
     }
 
+    /// The entries in the order `JSON.stringify` writes them.
+    ///
+    /// [`Self::iter`] is insertion order, which is what a Rust consumer wants when it walks the
+    /// members it holds. A writer reproducing JavaScript's output needs this order instead: integer-
+    /// like keys first, ascending, then the rest in insertion order.
+    pub fn iter_in_property_order(&self) -> impl Iterator<Item = (&str, &JsonValue)> {
+        self.serialization_order().into_iter().map(move |index| {
+            let (name, value) = &self.entries[index];
+            (name.as_str(), value)
+        })
+    }
+
     /// The number of entries.
     #[must_use]
     pub fn len(&self) -> usize {
@@ -488,11 +530,27 @@ impl<V> OrderedMap<V> {
         Some(self.entries.remove(index).1)
     }
 
+    /// The keys in insertion order.
+    pub fn keys(&self) -> impl Iterator<Item = &str> {
+        self.entries.iter().map(|(name, _)| name.as_str())
+    }
+
     /// The entries in insertion order.
     pub fn iter(&self) -> impl Iterator<Item = (&str, &V)> {
         self.entries
             .iter()
             .map(|(name, value)| (name.as_str(), value))
+    }
+
+    /// The entries in the order `JSON.stringify` writes them.
+    ///
+    /// `Object.keys`/`Object.values` in the original see this order, not insertion order, when a
+    /// record's keys are walked - `sections` rendering depends on it.
+    pub fn iter_in_property_order(&self) -> impl Iterator<Item = (&str, &V)> {
+        self.serialization_order().into_iter().map(move |index| {
+            let (name, value) = &self.entries[index];
+            (name.as_str(), value)
+        })
     }
 
     /// The number of entries.

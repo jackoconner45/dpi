@@ -1,0 +1,27 @@
+[package]
+name = "pi-codemode"
+description = "Sandboxed JavaScript execution over injected tools, ported from @earendil-works/pi-codemode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The JS engine. The original embeds QuickJS compiled to WebAssembly (`quickjs-wasi`); a Rust port
+# cannot instantiate a wasm VM as its script engine, so it embeds QuickJS natively instead: rquickjs
+# vendors and builds the same engine family (quickjs-ng) from C, which is the closest match to the
+# original's semantics. See the crate docs for the comparison against boa_engine and deno_core, and
+# for the build cost this adds (a C compiler per build).
+rquickjs = "0.14"
+
+# The host side of a run: tool handlers are async and run concurrently while the interpreter thread
+# waits for their results. tokio is the workspace runtime; the crate uses its rt, sync, time and
+# macros primitives and never starts a runtime of its own.
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["full"] }
+serde_json = { workspace = true }
