@@ -26,11 +26,34 @@ use pi_ai_core::{Context, MistralOptions, Model, RequestHooks, Runtime};
 use serde_json::Value;
 use tokio::sync::mpsc;
 
-fn fixture() -> Value {
+fn fixture_text() -> String {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/mistral.json");
-    let text =
-        std::fs::read_to_string(path).unwrap_or_else(|error| panic!("read fixture: {error}"));
-    serde_json::from_str(&text).unwrap_or_else(|error| panic!("parse fixture: {error}"))
+    std::fs::read_to_string(path).unwrap_or_else(|error| panic!("read fixture: {error}"))
+}
+
+fn fixture() -> Value {
+    serde_json::from_str(&fixture_text()).unwrap_or_else(|error| panic!("parse fixture: {error}"))
+}
+
+/// A fixture sub-document as the original wrote it, key order included.
+///
+/// `serde_json::Value`'s object is a `BTreeMap` here, so reading text into a `Value` and then
+/// deserialising a typed struct *through* it sorts every nested object. That is invisible for
+/// scalars and fatal for a JSON Schema, whose key order is the request body: the port would be
+/// compared against `{"properties":…,"required":…,"type":"object"}` when the original sent
+/// `{"type":"object","properties":…,"required":…}`. `pi_ai_core::JsonValue` keeps the order, so a
+/// typed value is read from its text instead.
+fn ordered_context(text: &str, pointer: &str) -> Context {
+    let ordered = pi_ai_core::json::JsonValue::parse(text)
+        .unwrap_or_else(|error| panic!("parse fixture: {error}"));
+    let mut value = &ordered;
+    for segment in pointer.split('.') {
+        value = value
+            .get(segment)
+            .unwrap_or_else(|| panic!("{pointer}: no {segment}"));
+    }
+    let document = value.to_json_text();
+    serde_json::from_str(&document).unwrap_or_else(|error| panic!("{pointer}: {error}"))
 }
 
 /// The base64 of a recorded response chunk, decoded.
@@ -102,18 +125,23 @@ impl HttpClient for ScriptedClient {
 
 struct Fixture {
     data: Value,
+    /// The fixture as written, for the reads that must keep key order.
+    text: String,
     context: Context,
     clock: Clock,
 }
 
 impl Fixture {
     fn load() -> Self {
+        let text = fixture_text();
         let data = fixture();
         let fixed = data["fixedNow"].as_f64().expect("fixedNow");
-        let context: Context = serde_json::from_value(data["context"].clone())
-            .unwrap_or_else(|error| panic!("context: {error}"));
+        // Read through the order-preserving document: the context's tools carry JSON Schemas whose
+        // key order is the request body.
+        let context = ordered_context(&text, "context");
         Self {
             data,
+            text,
             context,
             clock: FixedClock::new(fixed).clock(),
         }
@@ -182,8 +210,9 @@ impl Fixture {
         // A scenario that changes the transcript records its own context; without one the base
         // transcript is what the original sent, so that is the fallback.
         let context: Context = match case.get("context") {
-            Some(value) if !value.is_null() => serde_json::from_value(value.clone())
-                .unwrap_or_else(|error| panic!("scenario context: {error}")),
+            Some(value) if !value.is_null() => {
+                ordered_context(&self.text, &format!("scenarios.{name}.context"))
+            }
             _ => self.context.clone(),
         };
         let stream = mistral::stream(&model, &context, options.as_ref(), &request);
