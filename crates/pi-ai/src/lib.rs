@@ -53,6 +53,7 @@
 pub mod anthropic;
 /// Credentials, provider auth, and the resolution rules a request path applies.
 pub mod auth;
+pub mod bedrock_capabilities;
 /// The Azure endpoint rules: which base URL and API version a request resolves.
 pub mod azure_openai_config;
 /// The Azure OpenAI Responses adapter: the shared Responses wire with Azure's URL, key and order.
