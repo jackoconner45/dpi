@@ -51,6 +51,10 @@
 
 /// The Anthropic Messages adapter: `api/anthropic-messages.ts`.
 pub mod anthropic;
+/// Credentials, provider auth, and the resolution rules a request path applies.
+pub mod auth;
+/// The Azure endpoint rules: which base URL and API version a request resolves.
+pub mod azure_openai_config;
 /// The clocks a request path reads, injected so a body and a timestamp are reproducible.
 pub mod clock;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
