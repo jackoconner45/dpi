@@ -118,6 +118,12 @@ fn conformance() {
         }
     }
 
+    println!(
+        "conformance: {passed} of {total} cases pass, {} known-failure groups, {} files",
+        KNOWN_FAILURES.len(),
+        suite::suite_files().len()
+    );
+
     if !stale.is_empty() {
         panic!(
             "these known failures now pass; remove them from KNOWN_FAILURES:\n  {}",
