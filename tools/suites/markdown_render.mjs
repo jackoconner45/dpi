@@ -7,10 +7,12 @@
 // fixture.
 //
 // Capability caveat: image support and OSC 8 hyperlinks are per-process state in the original. The
-// suite pins both (`images: null`, `hyperlinks: false`) before building any component, so links
-// render through the URL-fallback path and images render their text fallback. That is the state the
-// Rust component sees, which has no capability detection yet.
-
+// suite pins them explicitly for every group of cases: the documents and the image cases run without
+// either (so links use the URL-fallback path and images their text fallback), then one group turns
+// hyperlinks on and another each image protocol, because those are different code paths.
+//
+// `imageId` is always passed where a protocol draws, since the component otherwise allocates a
+// random Kitty ID; `crates/pi-tui/src/components/image.rs` covers the allocation with a cargo test.
 
 import { homedir } from "node:os";
 
@@ -27,8 +29,6 @@ const HOME = homedir();
 
 /** `\x1b[<open>m<text>\x1b[<close>m`; the Rust test builds the same painter. */
 const paint = (open, close) => (text) => `\x1b[${open}m${text}\x1b[${close}m`;
-
-const identity = (text) => text;
 
 /** The theme both sides use. Each painter is one of the shapes named in the task. */
 const theme = {
@@ -110,6 +110,22 @@ export const DOCUMENTS = {
 	setext_and_paragraph: `A paragraph.\n\nHeading\n=======\n\nAfter.\n`,
 	mixed_document: `# Title\n\nIntro paragraph with **bold**, *italic* and \`code\`.\n\n## Section\n\n- first\n- second\n  - nested\n\n> A quote.\n\n\`\`\`js\nconst x = 1;\n\`\`\`\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n---\n\nFinal paragraph with a [link](https://example.com/path).\n`,
 	cjk_text: `これは日本語のテキストです。幅によって折り返します。\n`,
+	// LaTeX edge cases: the hand-written scanners behind the `latex`/`latexBlock` extensions, where
+	// a translation of the original's regexes could drift. Quoted strings rather than template
+	// literals, since a backslash command such as `\\alpha` is an escape sequence in a template.
+	latex_pending_dollar: "$$\n\\alpha + \\beta\n",
+	latex_pending_bracket: "\\[\na = b\n",
+	latex_currency: "costs $5 and $10 today\n",
+	latex_identifier: "$FOO bar$ and $x$1\n",
+	latex_double_dollar_inline: "before $$a^2$$ after\n",
+	latex_single_line_double: "$$\\frac{1}{2}$$\n",
+	latex_escaped_closer: "$a \\\\$ b$ tail\n",
+	latex_in_list: "- item $x^2$ math\n- plain\n",
+	latex_in_table: "| formula | note |\n| --- | --- |\n| $x^2$ | plain |\n",
+	latex_wide_display: "$$\n\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}\n$$\n",
+	latex_backslash_star: "\\*a* and \\\\[not math\\\\]\n",
+	latex_in_heading: "### heading with $x^2$\n",
+	latex_in_quote: "> quoted $x^2$ math\n",
 	wide_cjk_paragraph: `日本語のテキストと **強調** と \`コード\` を含む長い段落です。折り返しの確認用。\n`,
 };
 
@@ -154,6 +170,10 @@ export async function generate() {
 		const fresh = new Markdown(text, 0, 0, theme).render(40);
 		streaming.push({ text, actual, fresh });
 	}
+
+	// A valid 4x3 PNG, so the image component has a payload whose header it can read.
+	const PNG_4X3 =
+		"iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC";
 
 	// The image component's fallback line, at several widths.
 	const images = [];
@@ -218,6 +238,26 @@ export async function generate() {
 	const hyperlinkedRenders = WIDTHS.map((width) => hyperlinked.render(width));
 	setCapabilities({ images: null, trueColor: false, hyperlinks: false });
 
+	// The protocol paths: a terminal that speaks Kitty or iTerm2 draws its encoded sequence instead of
+	// the fallback. `imageId` is given so the sequence is deterministic (the component otherwise
+	// allocates a random one).
+	const protocolImages = [];
+	for (const protocol of ["kitty", "iterm2"]) {
+		setCapabilities({ images: protocol, trueColor: false, hyperlinks: false });
+		// Kitty embeds the image ID, so only an explicit one is deterministic; a component that
+		// allocates its own gets one from `allocateImageId`, which the Rust test checks by shape.
+		for (const options of [{ imageId: 7 }, { imageId: 7, maxWidthCells: 1 }, { imageId: 7, maxHeightCells: 1 }]) {
+			const image = new Image(PNG_4X3, "image/png", imageTheme, options);
+			protocolImages.push({
+				protocol,
+				options,
+				widths: WIDTHS,
+				renders: WIDTHS.map((width) => image.render(width)),
+			});
+		}
+	}
+	setCapabilities({ images: null, trueColor: false, hyperlinks: false });
+
 	return {
 		theme: Object.keys(theme),
 		widths: WIDTHS,
@@ -230,5 +270,6 @@ export async function generate() {
 		variants,
 		highlighted: { source: DOCUMENTS.code_fence_lang, widths: WIDTHS, renders: highlightedRenders },
 		hyperlinked: { source: DOCUMENTS.links + "\n" + DOCUMENTS.link_mailto, widths: WIDTHS, renders: hyperlinkedRenders },
+		protocolImages,
 	};
 }

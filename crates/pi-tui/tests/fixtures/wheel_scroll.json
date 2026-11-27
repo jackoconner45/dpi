@@ -1,0 +1,550 @@
+{
+	"timing": [
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "reference",
+			"gaps": [
+				100,
+				100,
+				100,
+				100
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "double",
+			"gaps": [
+				50,
+				50,
+				50,
+				50
+			],
+			"counts": [
+				1,
+				2,
+				2,
+				2,
+				2
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "fast",
+			"gaps": [
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20
+			],
+			"counts": [
+				1,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "burst-floor",
+			"gaps": [
+				4,
+				4,
+				4,
+				4,
+				4
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "burst-edge",
+			"gaps": [
+				5,
+				5,
+				5,
+				5
+			],
+			"counts": [
+				1,
+				6,
+				6,
+				6,
+				6
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "sub-millisecond",
+			"gaps": [
+				1,
+				1,
+				1,
+				1
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "gesture-edge",
+			"gaps": [
+				200,
+				200
+			],
+			"counts": [
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "past-gesture",
+			"gaps": [
+				201,
+				201
+			],
+			"counts": [
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "pause",
+			"gaps": [
+				20,
+				20,
+				1000,
+				20,
+				20
+			],
+			"counts": [
+				1,
+				5,
+				5,
+				1,
+				5,
+				5
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "settling",
+			"gaps": [
+				100,
+				80,
+				80,
+				80,
+				80,
+				80,
+				80,
+				80
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				2,
+				1
+			]
+		},
+		{
+			"lines": "auto",
+			"accelerate": true,
+			"name": "mixed",
+			"gaps": [
+				30,
+				120,
+				7,
+				250,
+				40
+			],
+			"counts": [
+				1,
+				3,
+				1,
+				3,
+				1,
+				2
+			]
+		}
+	],
+	"directions": [
+		{
+			"gaps": [
+				20
+			],
+			"directions": [
+				-1
+			],
+			"counts": [
+				1,
+				1
+			]
+		},
+		{
+			"gaps": [
+				20,
+				20
+			],
+			"directions": [
+				1,
+				-1
+			],
+			"counts": [
+				1,
+				5,
+				1
+			]
+		},
+		{
+			"gaps": [
+				20,
+				20
+			],
+			"directions": [
+				-1,
+				-1
+			],
+			"counts": [
+				1,
+				1,
+				5
+			]
+		},
+		{
+			"gaps": [
+				20,
+				20,
+				20,
+				20
+			],
+			"directions": [
+				-1,
+				1,
+				-1,
+				1
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		}
+	],
+	"fixed": [
+		{
+			"lines": 0,
+			"counts": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": 1,
+			"counts": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": 2,
+			"counts": [
+				2,
+				2,
+				2,
+				2
+			]
+		},
+		{
+			"lines": 3,
+			"counts": [
+				3,
+				3,
+				3,
+				3
+			]
+		},
+		{
+			"lines": 6,
+			"counts": [
+				6,
+				6,
+				6,
+				6
+			]
+		},
+		{
+			"lines": 0.5,
+			"counts": [
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"lines": 2.7,
+			"counts": [
+				2,
+				2,
+				2,
+				2
+			]
+		}
+	],
+	"unaccelerated": [
+		{
+			"name": "reference",
+			"gaps": [
+				100,
+				100,
+				100,
+				100
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "double",
+			"gaps": [
+				50,
+				50,
+				50,
+				50
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "fast",
+			"gaps": [
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20,
+				20
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "burst-floor",
+			"gaps": [
+				4,
+				4,
+				4,
+				4,
+				4
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "burst-edge",
+			"gaps": [
+				5,
+				5,
+				5,
+				5
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "sub-millisecond",
+			"gaps": [
+				1,
+				1,
+				1,
+				1
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "gesture-edge",
+			"gaps": [
+				200,
+				200
+			],
+			"counts": [
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "past-gesture",
+			"gaps": [
+				201,
+				201
+			],
+			"counts": [
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "pause",
+			"gaps": [
+				20,
+				20,
+				1000,
+				20,
+				20
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "settling",
+			"gaps": [
+				100,
+				80,
+				80,
+				80,
+				80,
+				80,
+				80,
+				80
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		{
+			"name": "mixed",
+			"gaps": [
+				30,
+				120,
+				7,
+				250,
+				40
+			],
+			"counts": [
+				1,
+				1,
+				1,
+				1,
+				1,
+				1
+			]
+		}
+	]
+}

@@ -284,7 +284,10 @@ fn markdown_option_variants_match_oracle() {
             "renderLatexOff" => markdown_options.render_latex = false,
             "transform" => {
                 markdown_options.transform = Some(Rc::new(|markdown: &str, available: usize| {
-                    format!("[{available}] {}", markdown.replace("replace", "transformed"))
+                    format!(
+                        "[{available}] {}",
+                        markdown.replace("replace", "transformed")
+                    )
                 }))
             }
             other => panic!("unknown variant {other}"),
@@ -340,7 +343,7 @@ fn markdown_highlighted_code_matches_oracle() {
 /// reports hyperlinks wraps the styled text in the sequence instead of printing the URL.
 #[test]
 fn markdown_hyperlinks_match_oracle() {
-    use pi_tui::terminal_image::{set_capabilities, ImageProtocol, TerminalCapabilities};
+    use pi_tui::terminal_image::{ImageProtocol, TerminalCapabilities, set_capabilities};
 
     let data = fixture();
     let case = &data["hyperlinked"];
@@ -388,8 +391,8 @@ fn image_fallback_matches_oracle() {
             image_id: None,
         };
         let dimensions = case["dimensions"].as_object().map(|_| ImageDimensions {
-            width_px: case["dimensions"]["widthPx"].as_u64().expect("widthPx") as usize,
-            height_px: case["dimensions"]["heightPx"].as_u64().expect("heightPx") as usize,
+            width_px: case["dimensions"]["widthPx"].as_u64().expect("widthPx"),
+            height_px: case["dimensions"]["heightPx"].as_u64().expect("heightPx"),
         });
         let image = Image::new(
             "AAAA",
@@ -410,6 +413,84 @@ fn image_fallback_matches_oracle() {
     assert!(
         mismatches.is_empty(),
         "image: {} of {} cases differ:\n{}",
+        mismatches.len(),
+        cases.len(),
+        mismatches.join("\n")
+    );
+}
+
+/// A valid 4x3 PNG, the payload the protocol cases draw.
+const PNG_4X3: &str =
+    "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC";
+
+/// The Kitty and iTerm2 paths: a terminal that speaks a protocol gets the encoded sequence and the
+/// blank rows the TUI counts, instead of the fallback line.
+#[test]
+fn image_protocol_matches_oracle() {
+    use pi_tui::terminal_image::{
+        CellSize, ImageProtocol, TerminalCapabilities, set_capabilities, set_cell_dimensions,
+    };
+
+    // The suite reads the default cell size the original starts with.
+    set_cell_dimensions(CellSize {
+        width_px: 9,
+        height_px: 18,
+    });
+
+    let data = fixture();
+    let cases = data["protocolImages"].as_array().expect("protocolImages");
+    let mut mismatches = Vec::new();
+
+    for (index, case) in cases.iter().enumerate() {
+        let protocol = match case["protocol"].as_str().expect("protocol") {
+            "kitty" => ImageProtocol::Kitty,
+            "iterm2" => ImageProtocol::Iterm2,
+            other => panic!("unknown protocol {other}"),
+        };
+        set_capabilities(TerminalCapabilities {
+            images: Some(protocol),
+            true_color: false,
+            hyperlinks: false,
+        });
+
+        let options_value = &case["options"];
+        let image_options = ImageOptions {
+            max_width_cells: options_value["maxWidthCells"]
+                .as_u64()
+                .map(|cells| cells as usize),
+            max_height_cells: options_value["maxHeightCells"]
+                .as_u64()
+                .map(|cells| cells as usize),
+            filename: None,
+            image_id: options_value["imageId"].as_u64(),
+        };
+        let image = Image::new(
+            PNG_4X3,
+            "image/png",
+            ImageTheme {
+                fallback_color: paint("90", "39"),
+            },
+            image_options,
+            // Left to the payload header, which is what the original reads.
+            None,
+        );
+        let actual: Vec<Vec<String>> = widths(case)
+            .into_iter()
+            .map(|width| image.render(width))
+            .collect();
+        compare(
+            "image",
+            &format!("{index}:{}", case["protocol"].as_str().expect("protocol")),
+            &renders(case),
+            &actual,
+            &mut mismatches,
+        );
+    }
+    set_capabilities(TerminalCapabilities::default());
+
+    assert!(
+        mismatches.is_empty(),
+        "image protocol: {} of {} cases differ:\n{}",
         mismatches.len(),
         cases.len(),
         mismatches.join("\n")

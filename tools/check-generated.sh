@@ -28,5 +28,7 @@ check "unicode/tables.rs" crates/pi-tui/src/unicode/tables.rs \
 	bash -c 'node tools/gen-unicode-tables.mjs && node tools/gen-script-tables.mjs' || status=1
 check "latex/tables.rs" crates/pi-tui/src/latex/tables.rs \
 	node tools/gen-latex-tables.mjs || status=1
+check "unicode/casefold.rs" crates/pi-tui/src/unicode/casefold.rs \
+	node tools/gen-casefold-tables.mjs || status=1
 
 exit "$status"

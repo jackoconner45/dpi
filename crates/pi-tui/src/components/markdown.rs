@@ -22,20 +22,14 @@ use crate::components::basic::Styler;
 use crate::components::markdown_latex::MARKDOWN_EXTENSIONS;
 use crate::js_string;
 use crate::latex::render_latex;
-use crate::terminal_image::is_image_line;
+use crate::terminal_image::{hyperlink, is_image_line};
 use crate::transform::{
     apply_background_to_line, is_whitespace_char, visible_width, wrap_text_with_ansi,
 };
-use pi_tui_marked::{
-    Blockquote, Code, Heading, Html, List, ListItem, Options, Overrides, Paragraph, Table, Token,
-    TokenTree,
-};
+use pi_tui_marked::{Blockquote, List, ListItem, Options, Overrides, Table, Token, TokenTree};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
-
-/// Longest URL `hyperlink` wraps in an OSC 8 sequence, as in terminal-image.ts.
-const MAX_HYPERLINK_URL_LENGTH: usize = 8192;
 
 /// The default styling applied to all markdown text unless a token overrides it.
 #[derive(Clone, Default)]
@@ -1149,32 +1143,33 @@ impl Component for Markdown {
         // A reference link resolves through a definition anywhere in the text, so blocks with the
         // same source can render differently; such texts render without reusing blocks.
         let reuse_blocks = tokens.links.is_empty();
-        let previous_blocks = self.blocks.borrow_mut().take();
+        let mut previous_blocks = self.blocks.borrow_mut().take();
         let mut blocks: HashMap<String, RenderedBlock> = HashMap::new();
         let mut content_lines: Vec<String> = Vec::new();
         for (index, token) in tokens.tokens.iter().enumerate() {
             let next_token_type = tokens.tokens.get(index + 1).map(Token::type_name);
             let raw = token.raw();
-            let reused = blocks.remove(raw).or_else(|| {
-                reuse_blocks
-                    .then(|| {
-                        previous_blocks
-                            .as_ref()
-                            .and_then(|blocks| blocks.get(raw).cloned())
-                    })
-                    .flatten()
-            });
-            let mut block = reused.unwrap_or_else(|| RenderedBlock {
-                width: None,
-                next_token_type: next_token_type.map(str::to_string),
-                lines: Vec::new(),
-                highlighted_code: HashMap::new(),
+            if !reuse_blocks {
+                let mut block = RenderedBlock {
+                    next_token_type: next_token_type.map(str::to_string),
+                    ..RenderedBlock::default()
+                };
+                self.render_block(&mut block, token, next_token_type, width, content_width);
+                content_lines.extend(block.lines);
+                continue;
+            }
+            // `blocks.get(raw) ?? previousBlocks.get(raw)`: a block this render already produced
+            // wins, so a repeated source renders once, and the previous render supplies the rest.
+            // The previous block is *moved* out of its map, which keeps only what this render used
+            // and drops a streamed block's earlier versions.
+            let block = blocks.entry(raw.to_string()).or_insert_with(|| {
+                previous_blocks
+                    .as_mut()
+                    .and_then(|blocks| blocks.remove(raw))
+                    .unwrap_or_default()
             });
             if block.width != Some(width) || block.next_token_type.as_deref() != next_token_type {
-                self.render_block(&mut block, token, next_token_type, width, content_width);
-            }
-            if reuse_blocks {
-                blocks.insert(raw.to_string(), block.clone());
+                self.render_block(block, token, next_token_type, width, content_width);
             }
             content_lines.extend(block.lines.iter().cloned());
         }
@@ -1220,15 +1215,6 @@ impl Component for Markdown {
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
     }
-}
-
-/// Wrap `text` in an OSC 8 hyperlink as `terminal-image.ts` does: ST-terminated, and skipped for
-/// URLs too long to repeat on every wrapped line.
-fn hyperlink(text: &str, url: &str) -> String {
-    if url.len() > MAX_HYPERLINK_URL_LENGTH {
-        return text.to_string();
-    }
-    format!("\x1b]8;;{url}\x1b\\{text}\x1b]8;;\x1b\\")
 }
 
 /// The `text` field of a token, for the token types the default arms print as plain text.
@@ -1395,5 +1381,178 @@ fn remove_html_comment_blocks(tokens: &mut Vec<Token>) {
             }
             _ => {}
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn identity_theme() -> MarkdownTheme {
+        let identity: Styler = Rc::new(|text: &str| text.to_string());
+        MarkdownTheme {
+            heading: Rc::clone(&identity),
+            link: Rc::clone(&identity),
+            link_url: Rc::clone(&identity),
+            code: Rc::clone(&identity),
+            code_block: Rc::clone(&identity),
+            code_block_border: Rc::clone(&identity),
+            quote: Rc::clone(&identity),
+            quote_border: Rc::clone(&identity),
+            hr: Rc::clone(&identity),
+            list_bullet: Rc::clone(&identity),
+            bold: Rc::clone(&identity),
+            italic: Rc::clone(&identity),
+            strikethrough: Rc::clone(&identity),
+            underline: Rc::clone(&identity),
+            highlight_code: None,
+            code_block_indent: None,
+        }
+    }
+
+    fn markdown(text: &str) -> Markdown {
+        Markdown::new(
+            text,
+            0,
+            0,
+            identity_theme(),
+            None,
+            MarkdownOptions::default(),
+        )
+    }
+
+    #[test]
+    fn a_repeated_render_returns_the_cached_lines() {
+        let markdown = markdown("# title\n\nbody\n");
+        let first = markdown.render(40);
+        assert_eq!(markdown.render(40), first);
+        // A different width re-renders, and the padded line follows the new width.
+        let narrow = markdown.render(10);
+        assert!(narrow[0].len() <= 10);
+        assert_ne!(narrow, first);
+    }
+
+    #[test]
+    fn empty_text_renders_no_lines() {
+        assert_eq!(markdown("").render(40), Vec::<String>::new());
+        assert_eq!(markdown("  \n\t\n ").render(40), Vec::<String>::new());
+    }
+
+    /// Padding is added above and below, so the height grows by `2 * paddingY` and every line keeps
+    /// the full width.
+    #[test]
+    fn padding_surrounds_the_content() {
+        let padded = Markdown::new(
+            "one\n",
+            1,
+            2,
+            identity_theme(),
+            None,
+            MarkdownOptions::default(),
+        );
+        let lines = padded.render(20);
+        assert_eq!(lines.len(), 5);
+        assert_eq!(lines[0], " ".repeat(20));
+        assert_eq!(lines[1], " ".repeat(20));
+        assert_eq!(lines[3], " ".repeat(20));
+        assert_eq!(lines[4], " ".repeat(20));
+        assert!(lines[2].starts_with(" one"));
+    }
+
+    /// The block reuse has to make a streamed render identical to a fresh one. This is the property
+    /// the oracle's streaming case asserts against the original; here it is checked on every prefix
+    /// of a document with a table, a list and a fence, which covers every block kind that caches.
+    #[test]
+    fn reusing_blocks_matches_a_fresh_component_for_every_prefix() {
+        let document = "# t\n\npara **bold**\n\n- a\n- b\n\n| x | y |\n| --- | --- |\n| 1 | 2 |\n\n```rs\ncode\n```\n\n> quote\n";
+        let mut streaming = markdown("");
+        for end in 0..=document.len() {
+            let text = &document[..end];
+            streaming.set_text(text);
+            assert_eq!(
+                streaming.render(40),
+                markdown(text).render(40),
+                "prefix {end} of {document:?}"
+            );
+            // A second render at the same width must hit the cache and still agree.
+            assert_eq!(streaming.render(40), markdown(text).render(40));
+        }
+    }
+
+    /// A block is re-rendered when the width or the following block's type changes, which is what
+    /// decides the trailing blank line.
+    #[test]
+    fn spacing_depends_on_the_following_block() {
+        // A paragraph followed by a list adds no blank line; followed by a heading it does.
+        let lines = markdown("text\n\n- item\n").render(40);
+        assert_eq!(
+            lines.iter().filter(|line| line.trim().is_empty()).count(),
+            1
+        );
+    }
+
+    #[test]
+    fn invalidate_drops_the_cache_and_keeps_the_text() {
+        let mut markdown = markdown("# a\n");
+        let before = markdown.render(40);
+        markdown.invalidate();
+        assert_eq!(markdown.text(), "# a\n");
+        assert_eq!(markdown.render(40), before);
+    }
+
+    /// `setText` keeps the parsed tokens when the text did not change but drops the rendered lines,
+    /// and a later `setText` with a *different* text re-lexes.
+    #[test]
+    fn set_text_replaces_the_render() {
+        let mut markdown = markdown("# one\n");
+        let first = markdown.render(40);
+        markdown.set_text("# two\n");
+        let second = markdown.render(40);
+        assert_ne!(first, second);
+        // A level-1 heading is the document title, so its marker is not drawn.
+        assert!(second[0].starts_with("two"));
+    }
+
+    /// The partial-fence trim: while a closing fence streams in, the code text must not include the
+    /// characters of the fence that have arrived.
+    #[test]
+    fn a_partial_closing_fence_is_not_rendered_as_code() {
+        let complete = markdown("```\nabc\n```\n").render(40);
+        let mut streaming = markdown("```\nabc\n");
+        for partial in ["`", "``"] {
+            streaming.set_text(format!("```\nabc\n{partial}"));
+            assert_eq!(
+                streaming.render(40),
+                complete,
+                "{partial:?} must render like the closed block"
+            );
+        }
+    }
+
+    /// An HTML block comment renders nothing, and the blank line around it collapses so the document
+    /// keeps one separator instead of three.
+    #[test]
+    fn html_comment_blocks_leave_no_gap() {
+        let lines = markdown("one\n\n<!-- hidden -->\n\ntwo\n").render(40);
+        let stripped: Vec<&str> = lines.iter().map(|line| line.trim_end()).collect();
+        assert_eq!(stripped, vec!["one", "", "two"]);
+    }
+
+    #[test]
+    fn the_transform_receives_the_content_width() {
+        let options = MarkdownOptions {
+            transform: Some(Rc::new(|source: &str, width: usize| {
+                format!("{width}:{source}")
+            })),
+            ..MarkdownOptions::default()
+        };
+        let markdown = Markdown::new("x\n", 2, 0, identity_theme(), None, options);
+        // 20 wide with two cells of padding on each side leaves 16 for the content; the transform
+        // runs before lexing, so the marker lands in the paragraph it rewrites.
+        assert!(
+            markdown.render(20)[0].contains("16:x"),
+            "got {:?}",
+            markdown.render(20)[0]
+        );
     }
 }

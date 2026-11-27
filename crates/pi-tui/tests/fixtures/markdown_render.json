@@ -9435,6 +9435,1247 @@
 			]
 		},
 		{
+			"name": "latex_pending_dollar",
+			"source": "$$\n\\alpha + \\beta\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"$",
+					"$",
+					"\\",
+					"a",
+					"l",
+					"p",
+					"h",
+					"a",
+					"+",
+					"\\",
+					"b",
+					"e",
+					"t",
+					"a"
+				],
+				[
+					"$$",
+					"\\a",
+					"lp",
+					"ha",
+					"+ ",
+					"\\b",
+					"et",
+					"a "
+				],
+				[
+					"$$ ",
+					"\\al",
+					"pha",
+					"+  ",
+					"\\be",
+					"ta "
+				],
+				[
+					"$$   ",
+					"\\alph",
+					"a +  ",
+					"\\beta"
+				],
+				[
+					"$$        ",
+					"\\alpha +  ",
+					"\\beta     "
+				],
+				[
+					"$$                  ",
+					"\\alpha + \\beta      "
+				],
+				[
+					"$$                                      ",
+					"\\alpha + \\beta                          "
+				],
+				[
+					"$$                                                          ",
+					"\\alpha + \\beta                                              "
+				],
+				[
+					"$$                                                                              ",
+					"\\alpha + \\beta                                                                  "
+				],
+				[
+					"$$                                                                                                                      ",
+					"\\alpha + \\beta                                                                                                          "
+				]
+			]
+		},
+		{
+			"name": "latex_pending_bracket",
+			"source": "\\[\na = b\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\\",
+					"[",
+					"a",
+					"=",
+					"b"
+				],
+				[
+					"\\[",
+					"a ",
+					"= ",
+					"b "
+				],
+				[
+					"\\[ ",
+					"a =",
+					"b  "
+				],
+				[
+					"\\[   ",
+					"a = b"
+				],
+				[
+					"\\[        ",
+					"a = b     "
+				],
+				[
+					"\\[                  ",
+					"a = b               "
+				],
+				[
+					"\\[                                      ",
+					"a = b                                   "
+				],
+				[
+					"\\[                                                          ",
+					"a = b                                                       "
+				],
+				[
+					"\\[                                                                              ",
+					"a = b                                                                           "
+				],
+				[
+					"\\[                                                                                                                      ",
+					"a = b                                                                                                                   "
+				]
+			]
+		},
+		{
+			"name": "latex_currency",
+			"source": "costs $5 and $10 today\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"c",
+					"o",
+					"s",
+					"t",
+					"s",
+					"$",
+					"5",
+					"a",
+					"n",
+					"d",
+					"$",
+					"1",
+					"0",
+					"t",
+					"o",
+					"d",
+					"a",
+					"y"
+				],
+				[
+					"co",
+					"st",
+					"s ",
+					"$5",
+					"an",
+					"d ",
+					"$1",
+					"0 ",
+					"to",
+					"da",
+					"y "
+				],
+				[
+					"cos",
+					"ts ",
+					"$5 ",
+					"and",
+					"$10",
+					"tod",
+					"ay "
+				],
+				[
+					"costs",
+					"$5   ",
+					"and  ",
+					"$10  ",
+					"today"
+				],
+				[
+					"costs $5  ",
+					"and $10   ",
+					"today     "
+				],
+				[
+					"costs $5 and $10    ",
+					"today               "
+				],
+				[
+					"costs $5 and $10 today                  "
+				],
+				[
+					"costs $5 and $10 today                                      "
+				],
+				[
+					"costs $5 and $10 today                                                          "
+				],
+				[
+					"costs $5 and $10 today                                                                                                  "
+				]
+			]
+		},
+		{
+			"name": "latex_identifier",
+			"source": "$FOO bar$ and $x$1\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"F",
+					"O",
+					"O",
+					"b",
+					"a",
+					"r",
+					"a",
+					"n",
+					"d",
+					"$",
+					"x",
+					"$",
+					"1"
+				],
+				[
+					"FO",
+					"O ",
+					"ba",
+					"r ",
+					"an",
+					"d ",
+					"$x",
+					"$1"
+				],
+				[
+					"FOO",
+					"bar",
+					"and",
+					"$x$",
+					"1  "
+				],
+				[
+					"FOO  ",
+					"bar  ",
+					"and  ",
+					"$x$1 "
+				],
+				[
+					"FOO bar   ",
+					"and $x$1  "
+				],
+				[
+					"FOO bar and $x$1    "
+				],
+				[
+					"FOO bar and $x$1                        "
+				],
+				[
+					"FOO bar and $x$1                                            "
+				],
+				[
+					"FOO bar and $x$1                                                                "
+				],
+				[
+					"FOO bar and $x$1                                                                                                        "
+				]
+			]
+		},
+		{
+			"name": "latex_double_dollar_inline",
+			"source": "before $$a^2$$ after\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"b",
+					"e",
+					"f",
+					"o",
+					"r",
+					"e",
+					"a",
+					"²",
+					"a",
+					"f",
+					"t",
+					"e",
+					"r"
+				],
+				[
+					"be",
+					"fo",
+					"re",
+					"a²",
+					"af",
+					"te",
+					"r "
+				],
+				[
+					"bef",
+					"ore",
+					"a² ",
+					"aft",
+					"er "
+				],
+				[
+					"befor",
+					"e a² ",
+					"after"
+				],
+				[
+					"before a² ",
+					"after     "
+				],
+				[
+					"before a² after     "
+				],
+				[
+					"before a² after                         "
+				],
+				[
+					"before a² after                                             "
+				],
+				[
+					"before a² after                                                                 "
+				],
+				[
+					"before a² after                                                                                                         "
+				]
+			]
+		},
+		{
+			"name": "latex_single_line_double",
+			"source": "$$\\frac{1}{2}$$\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"1",
+					"─",
+					"2"
+				],
+				[
+					"1 ",
+					"─ ",
+					"2 "
+				],
+				[
+					"1  ",
+					"─  ",
+					"2  "
+				],
+				[
+					"1    ",
+					"─    ",
+					"2    "
+				],
+				[
+					"1         ",
+					"─         ",
+					"2         "
+				],
+				[
+					"1                   ",
+					"─                   ",
+					"2                   "
+				],
+				[
+					"1                                       ",
+					"─                                       ",
+					"2                                       "
+				],
+				[
+					"1                                                           ",
+					"─                                                           ",
+					"2                                                           "
+				],
+				[
+					"1                                                                               ",
+					"─                                                                               ",
+					"2                                                                               "
+				],
+				[
+					"1                                                                                                                       ",
+					"─                                                                                                                       ",
+					"2                                                                                                                       "
+				]
+			]
+		},
+		{
+			"name": "latex_escaped_closer",
+			"source": "$a \\\\$ b$ tail\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"a",
+					"b",
+					"$",
+					"t",
+					"a",
+					"i",
+					"l"
+				],
+				[
+					"a ",
+					"b$",
+					"ta",
+					"il"
+				],
+				[
+					"a  ",
+					"b$ ",
+					"tai",
+					"l  "
+				],
+				[
+					"a b$ ",
+					"tail "
+				],
+				[
+					"a b$ tail "
+				],
+				[
+					"a b$ tail           "
+				],
+				[
+					"a b$ tail                               "
+				],
+				[
+					"a b$ tail                                                   "
+				],
+				[
+					"a b$ tail                                                                       "
+				],
+				[
+					"a b$ tail                                                                                                               "
+				]
+			]
+		},
+		{
+			"name": "latex_in_list",
+			"source": "- item $x^2$ math\n- plain\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b[36m-",
+					"\u001b[36m\u001b[39mi",
+					" ",
+					"t",
+					" ",
+					"e",
+					" ",
+					"m",
+					" ",
+					"x",
+					" ",
+					"²",
+					" ",
+					"m",
+					" ",
+					"a",
+					" ",
+					"t",
+					" ",
+					"h",
+					"\u001b[36m-",
+					"\u001b[36m\u001b[39mp",
+					" ",
+					"l",
+					" ",
+					"a",
+					" ",
+					"i",
+					" ",
+					"n"
+				],
+				[
+					"\u001b[36m- ",
+					"\u001b[36m\u001b[39mi ",
+					"  ",
+					"t ",
+					"  ",
+					"e ",
+					"  ",
+					"m ",
+					"  ",
+					"x ",
+					"  ",
+					"² ",
+					"  ",
+					"m ",
+					"  ",
+					"a ",
+					"  ",
+					"t ",
+					"  ",
+					"h ",
+					"\u001b[36m- ",
+					"\u001b[36m\u001b[39mp ",
+					"  ",
+					"l ",
+					"  ",
+					"a ",
+					"  ",
+					"i ",
+					"  ",
+					"n "
+				],
+				[
+					"\u001b[36m- \u001b[39mi",
+					"  t",
+					"  e",
+					"  m",
+					"  x",
+					"  ²",
+					"  m",
+					"  a",
+					"  t",
+					"  h",
+					"\u001b[36m- \u001b[39mp",
+					"  l",
+					"  a",
+					"  i",
+					"  n"
+				],
+				[
+					"\u001b[36m- \u001b[39mite",
+					"  m  ",
+					"  x² ",
+					"  mat",
+					"  h  ",
+					"\u001b[36m- \u001b[39mpla",
+					"  in "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² ",
+					"  math    ",
+					"\u001b[36m- \u001b[39mplain   "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² math      ",
+					"\u001b[36m- \u001b[39mplain             "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² math                          ",
+					"\u001b[36m- \u001b[39mplain                                 "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² math                                              ",
+					"\u001b[36m- \u001b[39mplain                                                     "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² math                                                                  ",
+					"\u001b[36m- \u001b[39mplain                                                                         "
+				],
+				[
+					"\u001b[36m- \u001b[39mitem x² math                                                                                                          ",
+					"\u001b[36m- \u001b[39mplain                                                                                                                 "
+				]
+			]
+		},
+		{
+			"name": "latex_in_table",
+			"source": "| formula | note |\n| --- | --- |\n| $x^2$ | plain |\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"|",
+					"f",
+					"o",
+					"r",
+					"m",
+					"u",
+					"l",
+					"a",
+					"|",
+					"n",
+					"o",
+					"t",
+					"e",
+					"|",
+					"|",
+					"-",
+					"-",
+					"-",
+					"|",
+					"-",
+					"-",
+					"-",
+					"|",
+					"|",
+					"$",
+					"x",
+					"^",
+					"2",
+					"$",
+					"|",
+					"p",
+					"l",
+					"a",
+					"i",
+					"n",
+					"|",
+					" "
+				],
+				[
+					"| ",
+					"fo",
+					"rm",
+					"ul",
+					"a ",
+					"| ",
+					"no",
+					"te",
+					"| ",
+					"| ",
+					"--",
+					"- ",
+					"| ",
+					"--",
+					"- ",
+					"| ",
+					"| ",
+					"$x",
+					"^2",
+					"$ ",
+					"| ",
+					"pl",
+					"ai",
+					"n ",
+					"| ",
+					"  "
+				],
+				[
+					"|  ",
+					"for",
+					"mul",
+					"a |",
+					"not",
+					"e |",
+					"|  ",
+					"---",
+					"|  ",
+					"---",
+					"|  ",
+					"|  ",
+					"$x^",
+					"2$ ",
+					"|  ",
+					"pla",
+					"in ",
+					"|  ",
+					"   "
+				],
+				[
+					"|    ",
+					"formu",
+					"la | ",
+					"note ",
+					"|    ",
+					"| ---",
+					"| ---",
+					"|    ",
+					"|    ",
+					"$x^2$",
+					"|    ",
+					"plain",
+					"|    ",
+					"     "
+				],
+				[
+					"┌────┬───┐",
+					"│ \u001b[1mfo\u001b[22;23;24;25;27;28;29;39m\u001b[22m │ \u001b[1mn\u001b[22;23;24;25;27;28;29;39m\u001b[22m │",
+					"│ \u001b[1mrm\u001b[22;23;24;25;27;28;29;39m\u001b[22m │ \u001b[1mo\u001b[22;23;24;25;27;28;29;39m\u001b[22m │",
+					"│ \u001b[1mul\u001b[22;23;24;25;27;28;29;39m\u001b[22m │ \u001b[1mt\u001b[22;23;24;25;27;28;29;39m\u001b[22m │",
+					"│ \u001b[1ma \u001b[22m │ \u001b[1me\u001b[22m │",
+					"├────┼───┤",
+					"│ x² │ p\u001b[22;23;24;25;27;28;29;39m │",
+					"│    │ l\u001b[22;23;24;25;27;28;29;39m │",
+					"│    │ a\u001b[22;23;24;25;27;28;29;39m │",
+					"│    │ i\u001b[22;23;24;25;27;28;29;39m │",
+					"│    │ n │",
+					"└────┴───┘"
+				],
+				[
+					"┌─────────┬───────┐ ",
+					"│ \u001b[1mformula\u001b[22m │ \u001b[1mnote \u001b[22m │ ",
+					"├─────────┼───────┤ ",
+					"│ x²      │ plain │ ",
+					"└─────────┴───────┘ "
+				],
+				[
+					"┌─────────┬───────┐                     ",
+					"│ \u001b[1mformula\u001b[22m │ \u001b[1mnote \u001b[22m │                     ",
+					"├─────────┼───────┤                     ",
+					"│ x²      │ plain │                     ",
+					"└─────────┴───────┘                     "
+				],
+				[
+					"┌─────────┬───────┐                                         ",
+					"│ \u001b[1mformula\u001b[22m │ \u001b[1mnote \u001b[22m │                                         ",
+					"├─────────┼───────┤                                         ",
+					"│ x²      │ plain │                                         ",
+					"└─────────┴───────┘                                         "
+				],
+				[
+					"┌─────────┬───────┐                                                             ",
+					"│ \u001b[1mformula\u001b[22m │ \u001b[1mnote \u001b[22m │                                                             ",
+					"├─────────┼───────┤                                                             ",
+					"│ x²      │ plain │                                                             ",
+					"└─────────┴───────┘                                                             "
+				],
+				[
+					"┌─────────┬───────┐                                                                                                     ",
+					"│ \u001b[1mformula\u001b[22m │ \u001b[1mnote \u001b[22m │                                                                                                     ",
+					"├─────────┼───────┤                                                                                                     ",
+					"│ x²      │ plain │                                                                                                     ",
+					"└─────────┴───────┘                                                                                                     "
+				]
+			]
+		},
+		{
+			"name": "latex_wide_display",
+			"source": "$$\n\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}\n$$\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"$",
+					"$",
+					"\\",
+					"s",
+					"u",
+					"m",
+					"_",
+					"{",
+					"n",
+					"=",
+					"1",
+					"}",
+					"^",
+					"{",
+					"\\",
+					"i",
+					"n",
+					"f",
+					"t",
+					"y",
+					"}",
+					"\\",
+					"f",
+					"r",
+					"a",
+					"c",
+					"{",
+					"1",
+					"}",
+					"{",
+					"n",
+					"^",
+					"2",
+					"}",
+					"=",
+					"\\",
+					"f",
+					"r",
+					"a",
+					"c",
+					"{",
+					"\\",
+					"p",
+					"i",
+					"^",
+					"2",
+					"}",
+					"{",
+					"6",
+					"}",
+					"$",
+					"$"
+				],
+				[
+					"$$",
+					"\\s",
+					"um",
+					"_{",
+					"n=",
+					"1}",
+					"^{",
+					"\\i",
+					"nf",
+					"ty",
+					"} ",
+					"\\f",
+					"ra",
+					"c{",
+					"1}",
+					"{n",
+					"^2",
+					"} ",
+					"= ",
+					"\\f",
+					"ra",
+					"c{",
+					"\\p",
+					"i^",
+					"2}",
+					"{6",
+					"} ",
+					"$$"
+				],
+				[
+					"$$ ",
+					"\\su",
+					"m_{",
+					"n=1",
+					"}^{",
+					"\\in",
+					"fty",
+					"}  ",
+					"\\fr",
+					"ac{",
+					"1}{",
+					"n^2",
+					"} =",
+					"\\fr",
+					"ac{",
+					"\\pi",
+					"^2}",
+					"{6}",
+					"$$ "
+				],
+				[
+					"$$   ",
+					"\\sum_",
+					"{n=1}",
+					"^{\\in",
+					"fty} ",
+					"\\frac",
+					"{1}{n",
+					"^2} =",
+					"\\frac",
+					"{\\pi^",
+					"2}{6}",
+					"$$   "
+				],
+				[
+					"$$        ",
+					"\\sum_{n=1}",
+					"^{\\infty} ",
+					"\\frac{1}{n",
+					"^2} =     ",
+					"\\frac{\\pi^",
+					"2}{6}     ",
+					"$$        "
+				],
+				[
+					" ∞   1    π²        ",
+					" ∑   ── = ──        ",
+					"n=1  n²   6         "
+				],
+				[
+					" ∞   1    π²                            ",
+					" ∑   ── = ──                            ",
+					"n=1  n²   6                             "
+				],
+				[
+					" ∞   1    π²                                                ",
+					" ∑   ── = ──                                                ",
+					"n=1  n²   6                                                 "
+				],
+				[
+					" ∞   1    π²                                                                    ",
+					" ∑   ── = ──                                                                    ",
+					"n=1  n²   6                                                                     "
+				],
+				[
+					" ∞   1    π²                                                                                                            ",
+					" ∑   ── = ──                                                                                                            ",
+					"n=1  n²   6                                                                                                             "
+				]
+			]
+		},
+		{
+			"name": "latex_backslash_star",
+			"source": "\\*a* and \\\\[not math\\\\]\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"*",
+					"a",
+					"*",
+					"a",
+					"n",
+					"d",
+					"\\",
+					"[",
+					"n",
+					"o",
+					"t",
+					"m",
+					"a",
+					"t",
+					"h",
+					"\\",
+					"]"
+				],
+				[
+					"*a",
+					"* ",
+					"an",
+					"d ",
+					"\\[",
+					"no",
+					"t ",
+					"ma",
+					"th",
+					"\\]"
+				],
+				[
+					"*a*",
+					"and",
+					"\\[n",
+					"ot ",
+					"mat",
+					"h\\]"
+				],
+				[
+					"*a*  ",
+					"and  ",
+					"\\[not",
+					"math\\",
+					"]    "
+				],
+				[
+					"*a* and   ",
+					"\\[not     ",
+					"math\\]    "
+				],
+				[
+					"*a* and \\[not math\\]"
+				],
+				[
+					"*a* and \\[not math\\]                    "
+				],
+				[
+					"*a* and \\[not math\\]                                        "
+				],
+				[
+					"*a* and \\[not math\\]                                                            "
+				],
+				[
+					"*a* and \\[not math\\]                                                                                                    "
+				]
+			]
+		},
+		{
+			"name": "latex_in_heading",
+			"source": "### heading with $x^2$\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b[1m\u001b[1m#",
+					"\u001b[1m#",
+					"\u001b[1m#",
+					"\u001b[1m ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mh",
+					"\u001b[1me",
+					"\u001b[1ma",
+					"\u001b[1md",
+					"\u001b[1mi",
+					"\u001b[1mn",
+					"\u001b[1mg",
+					"\u001b[1m ",
+					"\u001b[1mw",
+					"\u001b[1mi",
+					"\u001b[1mt",
+					"\u001b[1mh",
+					"\u001b[1m ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mx",
+					"\u001b[1m²\u001b[22m\u001b[22m"
+				],
+				[
+					"\u001b[1m\u001b[1m##",
+					"\u001b[1m# ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mhe",
+					"\u001b[1mad",
+					"\u001b[1min",
+					"\u001b[1mg ",
+					"\u001b[1mwi",
+					"\u001b[1mth",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m"
+				],
+				[
+					"\u001b[1m\u001b[1m###",
+					"\u001b[1m   ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mhea",
+					"\u001b[1mdin",
+					"\u001b[1mg  ",
+					"\u001b[1mwit",
+					"\u001b[1mh  ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m "
+				],
+				[
+					"\u001b[1m\u001b[1m###  ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mheadi",
+					"\u001b[1mng   ",
+					"\u001b[1mwith ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m   "
+				],
+				[
+					"\u001b[1m\u001b[1m###       ",
+					"\u001b[1m\u001b[22m\u001b[22m\u001b[1m\u001b[1mheading   ",
+					"\u001b[1mwith \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m   "
+				],
+				[
+					"\u001b[1m\u001b[1m### \u001b[22m\u001b[22m\u001b[1m\u001b[1mheading with \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m "
+				],
+				[
+					"\u001b[1m\u001b[1m### \u001b[22m\u001b[22m\u001b[1m\u001b[1mheading with \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m                     "
+				],
+				[
+					"\u001b[1m\u001b[1m### \u001b[22m\u001b[22m\u001b[1m\u001b[1mheading with \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m                                         "
+				],
+				[
+					"\u001b[1m\u001b[1m### \u001b[22m\u001b[22m\u001b[1m\u001b[1mheading with \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m                                                             "
+				],
+				[
+					"\u001b[1m\u001b[1m### \u001b[22m\u001b[22m\u001b[1m\u001b[1mheading with \u001b[22m\u001b[22m\u001b[1m\u001b[1mx²\u001b[22m\u001b[22m                                                                                                     "
+				]
+			]
+		},
+		{
+			"name": "latex_in_quote",
+			"source": "> quoted $x^2$ math\n",
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"q",
+					"u",
+					"o",
+					"t",
+					"e",
+					"d",
+					"x",
+					"²",
+					"m",
+					"a",
+					"t",
+					"h"
+				],
+				[
+					"qu",
+					"ot",
+					"ed",
+					"x²",
+					"ma",
+					"th"
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mq",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mu",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mo",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mt",
+					"\u001b[90m│ \u001b[39m\u001b[3;35me",
+					"\u001b[90m│ \u001b[39m\u001b[3;35md",
+					"\u001b[90m│ \u001b[39m\u001b[3;35m ",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mx",
+					"\u001b[90m│ \u001b[39m\u001b[3;35m²",
+					"\u001b[90m│ \u001b[39m\u001b[3;35m ",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mm",
+					"\u001b[90m│ \u001b[39m\u001b[3;35ma",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mt",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mh\u001b[23m\u001b[39m"
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquo",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mted",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mx² ",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mmat",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mh\u001b[23m\u001b[39m  "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted  ",
+					"\u001b[90m│ \u001b[39m\u001b[3;35mx² math\u001b[23m\u001b[39m "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted x² math\u001b[23m\u001b[39m    "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted x² math\u001b[23m\u001b[39m                        "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted x² math\u001b[23m\u001b[39m                                            "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted x² math\u001b[23m\u001b[39m                                                                "
+				],
+				[
+					"\u001b[90m│ \u001b[39m\u001b[35m\u001b[3mquoted x² math\u001b[23m\u001b[39m                                                                                                        "
+				]
+			]
+		},
+		{
 			"name": "wide_cjk_paragraph",
 			"source": "日本語のテキストと **強調** と `コード` を含む長い段落です。折り返しの確認用。\n",
 			"widths": [
@@ -13560,5 +14801,485 @@
 				"\u001b]8;;mailto:mail@example.com\u001b\\\u001b[36m\u001b[4mmail@example.com\u001b[24m\u001b[39m\u001b]8;;\u001b\\ and \u001b]8;;mailto:mail@example.com\u001b\\\u001b[36m\u001b[4mmail\u001b[24m\u001b[39m\u001b]8;;\u001b\\                                                                                               "
 			]
 		]
-	}
+	},
+	"protocolImages": [
+		{
+			"protocol": "kitty",
+			"options": {
+				"imageId": 7
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=8,r=3,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					""
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=18,r=7,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					"",
+					"",
+					"",
+					"",
+					""
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=38,r=14,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					""
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=58,r=22,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					""
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=60,r=23,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					""
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=60,r=23,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					""
+				]
+			]
+		},
+		{
+			"protocol": "kitty",
+			"options": {
+				"imageId": 7,
+				"maxWidthCells": 1
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				]
+			]
+		},
+		{
+			"protocol": "kitty",
+			"options": {
+				"imageId": 7,
+				"maxHeightCells": 1
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=1,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				],
+				[
+					"\u001b_Ga=T,f=100,q=2,C=1,c=3,r=1,i=7;iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u001b\\"
+				]
+			]
+		},
+		{
+			"protocol": "iterm2",
+			"options": {
+				"imageId": 7
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"\u001b[1A\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"\u001b[2A\u001b]1337;File=inline=1;size=69;width=8;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"\u001b[6A\u001b]1337;File=inline=1;size=69;width=18;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"\u001b[14A\u001b]1337;File=inline=1;size=69;width=38;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"\u001b[21A\u001b]1337;File=inline=1;size=69;width=58;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"\u001b[22A\u001b]1337;File=inline=1;size=69;width=60;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"",
+					"\u001b[22A\u001b]1337;File=inline=1;size=69;width=60;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				]
+			]
+		},
+		{
+			"protocol": "iterm2",
+			"options": {
+				"imageId": 7,
+				"maxWidthCells": 1
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				]
+			]
+		},
+		{
+			"protocol": "iterm2",
+			"options": {
+				"imageId": 7,
+				"maxHeightCells": 1
+			},
+			"widths": [
+				1,
+				2,
+				3,
+				5,
+				10,
+				20,
+				40,
+				60,
+				80,
+				120
+			],
+			"renders": [
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=1;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				],
+				[
+					"\u001b]1337;File=inline=1;size=69;width=3;height=auto:iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAADElEQVR4nGNgIAoAAAAnAAHKRxGqAAAAAElFTkSuQmCC\u0007"
+				]
+			]
+		}
+	]
 }

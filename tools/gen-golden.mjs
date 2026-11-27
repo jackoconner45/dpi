@@ -20,7 +20,10 @@ const SUITES = {
 	editor: () => import("./suites/editor.mjs"),
 	markdown: () => import("./suites/markdown.mjs"),
 	markdown_render: () => import("./suites/markdown_render.mjs"),
+	alt_screen_search: () => import("./suites/alt_screen_search.mjs"),
+	wheel_scroll: () => import("./suites/wheel_scroll.mjs"),
 	render: () => import("./suites/render.mjs"),
+	terminal_image: () => import("./suites/terminal_image.mjs"),
 };
 
 const name = process.argv[2];

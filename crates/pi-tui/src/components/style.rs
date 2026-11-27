@@ -12,5 +12,11 @@ pub type Painter = Rc<dyn Fn(&str) -> String>;
 /// Paints text whose styling depends on whether its row is selected.
 pub type SelectionPainter = Rc<dyn Fn(&str, bool) -> String>;
 
+/// Paints a navigation button, given the button's label and whether the pointer hovers it.
+///
+/// Separate from [`Painter`] because the second argument is what lets a theme turn the hovered
+/// button from the actionable one into the hint of where the other one goes.
+pub type NavigationButtonStyle = Rc<dyn Fn(&str, bool) -> String>;
+
 /// A callback that receives a piece of text.
 pub type TextCallback = Box<dyn FnMut(&str)>;

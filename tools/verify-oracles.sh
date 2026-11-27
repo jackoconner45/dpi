@@ -110,8 +110,11 @@ W_RENDER='targets = [(scenario["frames"], 0) for scenario in data["scenarios"] i
 W_AUTOCOMPLETE='targets = [(case, "pathPrefix") for case in data["tokens"] if case.get("pathPrefix") is not None] + [(case, "result") for case in data["paths"]]'
 W_MARKDOWN='targets = [(doc["base"]["tokens"][0], "raw") for doc in data["docs"] if doc["base"]["tokens"]]'
 W_IMAGE='targets = [(case, "sequence") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "sequence" in case]'
-W_MDRENDER='targets = [(case, "lines") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "lines" in case]'
-W_SEARCH='targets = [(case, "matches") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "matches" in case]'
+# The markdown render fixture has three expected-value shapes: top-level sections and list entries
+# that hold `renders` (one list of lines per width), and streaming steps that hold an `actual`.
+W_MDRENDER='targets = [(case, "renders") for case in data.values() if isinstance(case, dict) and "renders" in case] + [(case, "renders") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "renders" in case] + [(case, "actual") for case in data["streaming"]]'
+W_WHEEL='targets = [(case, "counts") for case in data["timing"]] + [(case, "counts") for case in data["directions"]] + [(case, "counts") for case in data["fixed"]] + [(case, "counts") for case in data["unaccelerated"]]'
+W_SEARCH='targets = [(case, "matches") for group in ("cases", "windows") for case in data[group] if case["matches"]] + [(case, "lines") for case in data["component"] if case["lines"]] + [(case, "index") for case in data["navigation"] if case["index"] >= 0]'
 
 check "width_oracle"             crates/pi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
 check "transform_oracle"         crates/pi-tui/tests/fixtures/transform.json        "$W_TRANSFORM"    -p pi-tui --test transform_oracle
@@ -127,6 +130,7 @@ check "markdown_oracle"          crates/pi-tui-marked/tests/fixtures/markdown.js
 check "terminal_image_oracle"    crates/pi-tui/tests/fixtures/terminal_image.json   "$W_IMAGE"        -p pi-tui --test terminal_image_oracle
 check "markdown_render_oracle"   crates/pi-tui/tests/fixtures/markdown_render.json  "$W_MDRENDER"     -p pi-tui --test markdown_render_oracle
 check "alt_screen_search_oracle" crates/pi-tui/tests/fixtures/alt_screen_search.json "$W_SEARCH"      -p pi-tui --test alt_screen_search_oracle
+check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

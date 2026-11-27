@@ -59,6 +59,9 @@ Never hand-write an expected string in a fixture. Generate it.
 | `render_oracle` | **both renderers, full byte streams** | 32 scenarios, all matching |
 | `latex_oracle` | LaTeX rendering, inline and display | 82 expressions x 2 |
 | `autocomplete_oracle` | token extraction, path ops, ordering, queries | ~1,000 cases |
+| `terminal_image_oracle` | capability detection, cell sizing, both encoders, header parsers, placements | 960 sizes, 120+105 sequences, 53 env sets |
+| `alt_screen_search` | transcript search: match mapping, index caching, box render, navigation and scroll-to-match | 1,197 + 25 + 84 + 19 cases |
+| `wheel_scroll` | wheel timing: burst floor, gesture boundary, acceleration, carry, fixed counts | 33 sequences |
 | `markdown_oracle` (marked crate) | full token tree vs marked 18 | 1,062 documents x 2 tokenizers |
 
 `render_oracle` is the top-level proof: it replays scripted scenarios through both renderers
@@ -105,6 +108,8 @@ crates/pi-tui/                the library (mirrors packages/tui/src)
     base64.rs, sha256.rs      encoders for the image and resume protocols
     js_number.rs, js_string.rs  JS numeric/string semantics the originals depend on
     autocomplete.rs           slash-command and path completion
+    alt_screen_search.rs      transcript search: corpus, matches, navigation, the search box
+    wheel_scroll.rs           wheel event to line count, with the injectable platform check
     latex/mod.rs              math rendering
     components/               Text, Box, Editor, SelectList, ...
 crates/pi-tui-marked/         marked 18 + marked-cjk-friendly port
@@ -133,6 +138,14 @@ Each is a real difference from the original, documented at the point it occurs:
   inside it yields `本` + `語`. Rust has no such dictionary; the port groups same-script runs, which
   matches ICU on word boundaries and can differ only mid-word. `fuzzy_oracle` asserts the exact set
   and fails if it grows.
+- **Transcript search matching.** The original matches with `new RegExp(escapedQuery, "giu")`. Rust
+  has no regex dependency here and its case mappings are not V8's: JavaScript matches the Kelvin
+  sign with `k` and long s with `s` but not dotless i with `i`, while `to_lowercase` disagrees on
+  exactly those. So `tools/gen-casefold-tables.mjs` scans all 1,114,112 code points, measures V8's
+  case-insensitive equality between the 3,037 that fold, checks that the relation is an equivalence,
+  and writes one fold key per class to `unicode/casefold.rs`; the matcher compares fold keys. Matching
+  is leftmost and non-overlapping, like `matchAll`'s `g` flag, and every query character is literal.
+  `alt_screen_search` asserts 1,197 query/row-set cases against the original.
 - **Colour channels.** Raw Oklab/OKLCH/OKHSL channels compare with a 1e-9 epsilon: same IEEE-754
   operations, different libms for `sin`/`cos`/`cbrt`. Everything that reaches the terminal (hex
   strings, SGR, palette indices, base64, MACs) is compared exactly.
