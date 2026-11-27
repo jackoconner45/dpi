@@ -54,26 +54,26 @@ Never hand-write an expected string in a fixture. Generate it.
 | `keys_oracle` | key parsing, matching, bindings | ~1.71M assertions |
 | `colors_oracle` | colour model, oklab, terminal colours, program status | 6,960 |
 | `fuzzy_oracle` | fuzzy scoring, word navigation | 1,020 + 325 |
-| `editor_oracle` | Editor keystroke scripts | 124 scripts, 8 mouse, 10 wrap |
-| `components_oracle` | Input, SelectList, SettingsList, ScrollView rendering | generated matrix |
-| `render_oracle` | **both renderers, full byte streams** | 32 scenarios, all matching |
 | `latex_oracle` | LaTeX rendering, inline and display | 82 expressions x 2 |
 | `autocomplete_oracle` | token extraction, path ops, ordering, queries | ~1,000 cases |
-| `terminal_image_oracle` | capability detection, cell sizing, both encoders, header parsers, placements | 960 sizes, 120+105 sequences, 53 env sets |
-| `alt_screen_search` | transcript search: match mapping, index caching, box render, navigation and scroll-to-match | 1,197 + 25 + 84 + 19 cases |
-| `wheel_scroll` | wheel timing: burst floor, gesture boundary, acceleration, carry, fixed counts | 33 sequences |
-| `markdown_oracle` (marked crate) | full token tree vs marked 18 | 1,062 documents x 2 tokenizers |
+| `editor_oracle` | Editor keystroke scripts | 124 scripts, 8 mouse, 10 wrap |
+| `components_oracle` | Input, SelectList, SettingsList, ScrollView rendering | generated matrix |
+| `markdown_render_oracle` | Markdown block and inline rendering | 61 documents x 4 widths |
+| `terminal_image_oracle` | capability detection, encoders, cell sizing, dimension parsers | generated matrix |
+| `alt_screen_search_oracle` | match finding, navigation, highlighting | generated matrix |
+| `wheel_scroll_oracle` | wheel burst, gesture and acceleration timing | generated matrix |
+| `render_oracle` | **both renderers, full byte streams** | 32 scenarios, 52 frames |
+| `markdown_oracle` (marked) | full token tree vs marked 18 | 1,062 documents x 2 tokenizers |
 
 `render_oracle` is the top-level proof: it replays scripted scenarios through both renderers
 (first paint at many sizes, styled content with SGR and OSC 8 links, differential repaint, resize,
-typed input) and compares the emitted byte stream. It was verified by mutating one character of the
-fixture and observing the test fail.
+typed input) and compares the emitted byte stream.
 
-Every suite was checked for being a real comparison rather than a vacuous pass: a value in each
-fixture was corrupted and the corresponding test was confirmed to fail.
+Every suite is proven to compare rather than pass vacuously by `tools/verify-oracles.sh`, which
+corrupts an expected value in each fixture and requires the matching test to fail.
 
-Coverage gaps the fixtures do not reach yet: alt-screen scrolling, text selection, and overlays
-inside the fullscreen renderer. The paint loop itself is byte-identical.
+Remaining coverage gaps: alt-screen scrolling and selection are exercised only through unit tests,
+not through the render oracle; in-viewport overlays inside the fullscreen renderer are not covered.
 
 ## Layout
 
