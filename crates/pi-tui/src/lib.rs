@@ -96,10 +96,12 @@ pub use components::alt_screen_flash::AltScreenFlash;
 pub use components::basic::{Box, Container, HStack, Spacer, Text, TruncatedText, VStack};
 pub use components::cancellable_loader::CancellableLoader;
 pub use components::editor::{Editor, EditorOptions, EditorTheme};
-// `ImageTranscoder` and `setImageTranscoder` are not ported: transcoding a non-PNG payload to PNG
-// needs an image decoder, which is an application concern. `Image::set_png_data` is the seam for a
-// host that has one; see `components/image.rs`.
-pub use components::image::{Image, ImageOptions, ImageTheme};
+// `set_image_transcoder` is the original's `setImageTranscoder`: a host with an image decoder
+// registers one converter for non-PNG payloads and every image converts through it, with the
+// original's 32-entry result cache. `Image::set_png_data` remains the per-instance seam.
+pub use components::image::{
+    Image, ImageOptions, ImageTheme, ImageTranscoder, set_image_transcoder,
+};
 pub use components::input::{Input, InputOptions};
 pub use components::loader::{Loader, LoaderIndicator};
 pub use components::markdown::{DefaultTextStyle, Markdown, MarkdownOptions, MarkdownTheme};

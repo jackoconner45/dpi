@@ -4,11 +4,12 @@
 // speaks one, and a one-line text fallback otherwise. `terminal_image` owns the protocol encoding,
 // capability detection and the fallback label; this module is the component around them.
 //
-// `setImageTranscoder` is not ported: transcoding a non-PNG payload to PNG needs an image decoder,
-// which is an application concern (the original takes a callback the host installs). Without a
-// transcoder `png_data` stays `None` and a non-PNG image on a Kitty terminal renders its fallback,
-// which is exactly what the original does when no transcoder is registered. The pre-encoded PNG of
-// `set_png_data` is the seam a host with a decoder uses instead.
+// `set_image_transcoder` is the original's `setImageTranscoder`: a host that has an image decoder
+// registers one converter for non-PNG payloads, and every image converts through it. The original
+// keeps one module-level registration plus a least-recently-used cache of 32 results keyed by the
+// source bytes, and clears the cache when a new transcoder is set; both are reproduced here. A
+// payload that failed to convert is cached as a failure, so a burst of the same bad image does not
+// retry it 32 times.
 
 use crate::component::Component;
 use crate::components::basic::Styler;
@@ -17,6 +18,7 @@ use crate::terminal_image::{
     get_image_dimensions, image_fallback, render_image,
 };
 use crate::transform::truncate_to_width;
+use std::cell::RefCell;
 
 // Re-exported because the component's public surface takes and returns it: a caller building an
 // `Image` needs the dimensions type to describe the image it is placing. It is re-exported here
@@ -37,6 +39,61 @@ pub struct ImageOptions {
     pub filename: Option<String>,
     /// An image ID to reuse, for animations and in-place updates.
     pub image_id: Option<u64>,
+}
+
+/// `ImageTranscoder`: converts a non-PNG payload to PNG for Kitty terminals.
+pub type ImageTranscoder = Box<dyn Fn(&str, &str) -> Option<String>>;
+
+thread_local! {
+    /// The registered transcoder, mirroring the original's module-level binding.
+    static IMAGE_TRANSCODER: RefCell<Option<ImageTranscoder>> = const { RefCell::new(None) };
+    /// Results keyed by the source bytes, least recently used first, capped at 32.
+    static PNG_CACHE: RefCell<Vec<(String, Option<String>)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Register the converter used for non-PNG images on Kitty terminals, which only accept PNG.
+///
+/// Without one, such an image renders its text fallback. Setting `None`, or setting a different
+/// transcoder, clears the cache: a cached conversion belongs to the transcoder that produced it.
+pub fn set_image_transcoder(transcoder: Option<ImageTranscoder>) {
+    IMAGE_TRANSCODER.with(|slot| *slot.borrow_mut() = transcoder);
+    PNG_CACHE.with(|cache| cache.borrow_mut().clear());
+}
+
+/// The PNG for `base64_data`, through the registered transcoder and its cache.
+///
+/// `None` when no transcoder is registered or the conversion failed. A failure is cached, so a bad
+/// payload is converted once rather than on every frame.
+fn to_png(base64_data: &str, mime_type: &str) -> Option<String> {
+    PNG_CACHE.with(|cache| {
+        let cached = {
+            let mut entries = cache.borrow_mut();
+            match entries.iter().position(|(key, _)| key == base64_data) {
+                Some(position) => {
+                    // Refresh the entry so it moves to the most-recently-used end.
+                    let entry = entries.remove(position);
+                    let value = entry.1.clone();
+                    entries.push(entry);
+                    Some(value)
+                }
+                None => None,
+            }
+        };
+        if let Some(value) = cached {
+            return value;
+        }
+        let converted = IMAGE_TRANSCODER.with(|slot| {
+            slot.borrow()
+                .as_ref()
+                .and_then(|transcoder| transcoder(base64_data, mime_type))
+        });
+        let mut entries = cache.borrow_mut();
+        entries.push((base64_data.to_string(), converted.clone()));
+        if entries.len() > 32 {
+            entries.remove(0);
+        }
+        converted
+    })
 }
 
 /// An inline image.
@@ -131,8 +188,13 @@ impl Component for Image {
         let mut dimensions = self.dimensions;
         if caps.images == Some(ImageProtocol::Kitty) && self.mime_type != "image/png" {
             // The original sets `data` to `null` when there is no transcoded PNG; an empty string
-            // means the same "nothing to draw" here, and both fall through to the fallback.
-            data = self.png_data.clone().unwrap_or_default();
+            // means the same "nothing to draw" here, and both fall through to the fallback. A
+            // caller-supplied `set_png_data` wins over the registered transcoder, which is the
+            // original's order too: it assigns `pngData` and only converts when it is still null.
+            data = match &self.png_data {
+                Some(png) => png.clone(),
+                None => to_png(&self.base64_data, &self.mime_type).unwrap_or_default(),
+            };
             // Conversion may apply EXIF rotation, so prefer the PNG's own dimensions.
             if !data.is_empty() {
                 if let Some(png_dimensions) = crate::terminal_image::get_png_dimensions(&data) {
@@ -368,6 +430,95 @@ mod tests {
         assert!(image.render(20)[0].starts_with("[Image:"));
         image.invalidate();
         assert!(image.render(20)[0].contains("\x1b_G"));
+        reset();
+    }
+
+    #[test]
+    fn a_registered_transcoder_converts_a_non_png_for_kitty() {
+        set_capabilities(TerminalCapabilities {
+            images: Some(ImageProtocol::Kitty),
+            ..TerminalCapabilities::default()
+        });
+        set_image_transcoder(Some(Box::new(|_data, mime| {
+            (mime == "image/jpeg").then(|| PNG_4X3.to_string())
+        })));
+        let image = Image::new(
+            "jpeg-bytes",
+            "image/jpeg",
+            theme(),
+            ImageOptions::default(),
+            None,
+        );
+        let rendered = image.render(20).join("\n");
+        // The converted PNG is what travels on the wire, not the JPEG payload.
+        assert!(
+            rendered.contains("\x1b_G"),
+            "kitty payload expected: {rendered:?}"
+        );
+        set_image_transcoder(None);
+        reset();
+    }
+
+    #[test]
+    fn the_transcoder_runs_once_per_payload_and_its_cache_clears_on_change() {
+        set_capabilities(TerminalCapabilities {
+            images: Some(ImageProtocol::Kitty),
+            ..TerminalCapabilities::default()
+        });
+        let conversions = Rc::new(std::cell::Cell::new(0));
+        let counted = Rc::clone(&conversions);
+        set_image_transcoder(Some(Box::new(move |_data, _mime| {
+            counted.set(counted.get() + 1);
+            Some(PNG_4X3.to_string())
+        })));
+
+        for _ in 0..3 {
+            let image = Image::new(
+                "same-bytes",
+                "image/jpeg",
+                theme(),
+                ImageOptions::default(),
+                None,
+            );
+            image.render(20);
+        }
+        // Three images, one payload: the cache answered the second and third.
+        assert_eq!(conversions.get(), 1);
+
+        // A new registration clears it, so the next render converts again.
+        set_image_transcoder(Some(Box::new(|_data, _mime| Some(PNG_4X3.to_string()))));
+        let image = Image::new(
+            "same-bytes",
+            "image/jpeg",
+            theme(),
+            ImageOptions::default(),
+            None,
+        );
+        image.render(20);
+
+        set_image_transcoder(None);
+        reset();
+    }
+
+    #[test]
+    fn without_a_transcoder_a_non_png_renders_the_fallback() {
+        set_capabilities(TerminalCapabilities {
+            images: Some(ImageProtocol::Kitty),
+            ..TerminalCapabilities::default()
+        });
+        set_image_transcoder(None);
+        let image = Image::new(
+            "jpeg-bytes",
+            "image/jpeg",
+            theme(),
+            ImageOptions::default(),
+            None,
+        );
+        let rendered = image.render(20).join("\n");
+        assert!(
+            !rendered.contains("\x1b_G"),
+            "no kitty payload without a transcoder"
+        );
         reset();
     }
 }
