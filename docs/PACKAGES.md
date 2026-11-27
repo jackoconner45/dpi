@@ -30,7 +30,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | — | 1 of ~14, in progress |
+| `ai (providers)` | 29,633 | 81,986 | 66k | 2 of ~14 (`mistral`, `pi-messages`) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
@@ -39,8 +39,8 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
-**Where the port stands, measured.** 42,029 of the 261,403 TypeScript source lines are ported -
-16% of the packages, by the measure above. That number understates the work done, because the port
+**Where the port stands, measured.** 53,349 of the 261,403 TypeScript source lines are ported -
+20% of the packages, by the measure above. That number understates the work done, because the port
 started with the hardest to verify (the TUI's renderers, the schema validator against the official
 conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
 the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
