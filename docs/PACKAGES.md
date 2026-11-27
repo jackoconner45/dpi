@@ -30,7 +30,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 66k | 4 of ~14 (`mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`) |
+| `ai (providers)` | 29,633 | 81,986 | 134k | 7 of ~14: `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex` |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
@@ -39,8 +39,8 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
-**Where the port stands, measured.** 58,740 of the 261,403 TypeScript source lines are ported -
-22% of the packages, by the measure above. That number understates the work done, because the port
+**Where the port stands, measured.** 62,676 of the 261,403 TypeScript source lines are ported -
+24% of the packages, by the measure above. That number understates the work done, because the port
 started with the hardest to verify (the TUI's renderers, the schema validator against the official
 conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
 the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
