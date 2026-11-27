@@ -87,7 +87,7 @@ is documented at the point it occurs; collected here so a later pass can find th
 | `pi-ai-core` | `parse_json_with_repair`'s error wording | same reason; success/failure and the `Received arguments:` block match |
 | `pi-codemode` | engine version 0.16 vs 0.17, host timezone, wall-clock interrupts | wasm QuickJS cannot be reused; its interrupt budget needs no timer, and a Rust host always has one |
 | `pi-mcp` | ordered `Json` wire type | `serde_json`'s map sorts, so field order needs a type that preserves it |
-| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and the harness deep-copies on a later microtask, so its recorded `partial` carries text and a stop reason the event did not have when pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. 8 of 19 Mistral scenarios differ, on `partial` only |
+| `pi-ai` | `AssistantMessageEvent.partial` is the state at push time | the original pushes a *reference* into every event and its async queue copies only on dequeue, so a recorded `partial` carries the accumulated text, usage and stop reason the turn wrote after the event was pushed. Matching it means `Rc<RefCell<AssistantMessage>>` in the shared streaming type for every provider. Named per scenario in `PARTIAL_ALIASING_CASES` (7 of 19 Mistral), asserted exactly so the gap cannot grow |
 
 ## Adding a package
 
