@@ -55,6 +55,8 @@ pub mod anthropic;
 pub mod auth;
 /// The Azure endpoint rules: which base URL and API version a request resolves.
 pub mod azure_openai_config;
+/// The Azure OpenAI Responses adapter: the shared Responses wire with Azure's URL, key and order.
+pub mod azure_openai_responses;
 /// The clocks a request path reads, injected so a body and a timestamp are reproducible.
 pub mod clock;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
