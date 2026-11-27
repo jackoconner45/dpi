@@ -230,7 +230,9 @@ pub fn transform_messages(
                             if !is_same_model && call.thought_signature.is_some() {
                                 normalized.thought_signature = None;
                             }
-                            if !is_same_model && let Some(rewrite) = normalize_tool_call_id.as_deref_mut() {
+                            if !is_same_model
+                                && let Some(rewrite) = normalize_tool_call_id.as_deref_mut()
+                            {
                                 let renamed = rewrite(&call.id, model, assistant);
                                 if renamed != call.id {
                                     tool_call_id_map.push((call.id.clone(), renamed.clone()));

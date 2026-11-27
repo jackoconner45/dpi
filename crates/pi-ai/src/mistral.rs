@@ -55,7 +55,10 @@
 
 use std::collections::HashMap;
 
-use pi_ai_core::content::{AssistantContent, TextKind, ThinkingKind, ToolCall, ToolCallKind, UserContentBlock};
+use pi_ai_core::Api;
+use pi_ai_core::content::{
+    AssistantContent, TextKind, ThinkingKind, ToolCall, ToolCallKind, UserContentBlock,
+};
 use pi_ai_core::json::{JsonObject, JsonValue, OrderedMap};
 use pi_ai_core::message::{Message, UserContent};
 use pi_ai_core::model::{Model, ModelInputModality};
@@ -65,7 +68,6 @@ use pi_ai_core::{
     MistralReasoningEffort, ProviderId, ProviderResponse, RequestHooks, Runtime, StopReason,
     StreamSender, TextContent, ThinkingContent, TranscriptContext,
 };
-use pi_ai_core::Api;
 
 use crate::clock::Clock;
 use crate::constrained_sampling::{
@@ -73,8 +75,8 @@ use crate::constrained_sampling::{
 };
 use crate::http::{BodyStream, HttpClient, HttpRequest, HttpResponse};
 use crate::identity::{get_identity_headers, target_of};
-use crate::models::calculate_cost;
 use crate::js;
+use crate::models::calculate_cost;
 use crate::sse::SseDecoder;
 use crate::transform_messages::{current_tools, system_message_text, transform_messages};
 
@@ -162,7 +164,8 @@ pub fn simple_options(
     api_key: Option<String>,
     estimated_input_tokens: f64,
 ) -> MistralOptions {
-    let base = crate::models::build_base_options(model, estimated_input_tokens, Some(options), api_key);
+    let base =
+        crate::models::build_base_options(model, estimated_input_tokens, Some(options), api_key);
     let clamped = options.reasoning.map(|level| {
         crate::models::clamp_thinking_level(model, crate::models::as_model_thinking_level(level))
     });
@@ -255,11 +258,14 @@ pub fn build_request(
         }),
     );
     let mut normalizer = ToolCallIdNormalizer::new();
-    let mut normalize = |id: &str, _model: &Model, _source: &pi_ai_core::AssistantMessage| {
-        normalizer.normalize(id)
-    };
-    let transformed =
-        transform_messages(&normalized.messages, model, Some(&mut normalize), clock.clone());
+    let mut normalize =
+        |id: &str, _model: &Model, _source: &pi_ai_core::AssistantMessage| normalizer.normalize(id);
+    let transformed = transform_messages(
+        &normalized.messages,
+        model,
+        Some(&mut normalize),
+        clock.clone(),
+    );
     let payload = build_payload(model, &normalized, &transformed, clock, options);
 
     // Built as a `Headers`, not a plain record: Mistral's adapter passes a `Headers` to `fetch`, and
@@ -342,7 +348,8 @@ pub fn should_use_prompt_caching(options: Option<&MistralOptions>) -> bool {
     let Some(options) = options else {
         return false;
     };
-    options.cache_retention != Some(pi_ai_core::CacheRetention::None) && options.session_id.is_some()
+    options.cache_retention != Some(pi_ai_core::CacheRetention::None)
+        && options.session_id.is_some()
 }
 
 /// Whether the model or the request headers name `target`, which suppresses the affinity default.
@@ -417,7 +424,10 @@ fn build_payload(
         );
     }
     if let Some(effort) = options.reasoning_effort {
-        payload.insert("reasoningEffort", JsonValue::from(reasoning_effort_name(effort)));
+        payload.insert(
+            "reasoningEffort",
+            JsonValue::from(reasoning_effort_name(effort)),
+        );
     }
     if should_use_prompt_caching(Some(options)) {
         payload.insert(
@@ -514,9 +524,7 @@ fn to_chat_messages(messages: &[Message], supports_images: bool) -> Vec<JsonValu
                     .any(|block| matches!(block, UserContentBlock::Image(_)));
                 let content: Vec<JsonValue> = blocks
                     .iter()
-                    .filter(|block| {
-                        matches!(block, UserContentBlock::Text(_)) || supports_images
-                    })
+                    .filter(|block| matches!(block, UserContentBlock::Text(_)) || supports_images)
                     .map(|block| match block {
                         UserContentBlock::Text(text) => object([
                             ("type", JsonValue::from("text")),
@@ -591,10 +599,10 @@ fn to_chat_messages(messages: &[Message], supports_images: bool) -> Vec<JsonValu
                                         ("name", JsonValue::from(call.name.clone())),
                                         (
                                             "arguments",
-                                            JsonValue::from(JsonValue::Object(
-                                                call.arguments.clone(),
-                                            )
-                                            .to_json_text()),
+                                            JsonValue::from(
+                                                JsonValue::Object(call.arguments.clone())
+                                                    .to_json_text(),
+                                            ),
                                         ),
                                     ]),
                                 ),
@@ -659,7 +667,10 @@ fn to_chat_messages(messages: &[Message], supports_images: bool) -> Vec<JsonValu
                 }
                 result.push(object([
                     ("role", JsonValue::from("tool")),
-                    ("toolCallId", JsonValue::from(tool_result.tool_call_id.clone())),
+                    (
+                        "toolCallId",
+                        JsonValue::from(tool_result.tool_call_id.clone()),
+                    ),
                     ("name", JsonValue::from(tool_result.tool_name.clone())),
                     ("content", JsonValue::Array(tool_content)),
                 ]));
@@ -690,7 +701,9 @@ fn build_tool_result_text(
         return match (supports_images, is_error) {
             (true, true) => "[tool error] (see attached image)".to_string(),
             (true, false) => "(see attached image)".to_string(),
-            (false, true) => "[tool error] (image omitted: model does not support images)".to_string(),
+            (false, true) => {
+                "[tool error] (image omitted: model does not support images)".to_string()
+            }
             (false, false) => "(image omitted: model does not support images)".to_string(),
         };
     }
@@ -740,9 +753,7 @@ fn wire_payload(payload: &JsonObject) -> JsonObject {
                 messages
                     .iter()
                     .map(|message| match message {
-                        JsonValue::Object(members) => {
-                            JsonValue::Object(remap_message(members))
-                        }
+                        JsonValue::Object(members) => JsonValue::Object(remap_message(members)),
                         other => other.clone(),
                     })
                     .collect(),
@@ -836,7 +847,11 @@ pub fn derive_tool_call_id(id: &str, attempt: u32) -> String {
     if attempt == 0 && normalized.len() == TOOL_CALL_ID_LENGTH {
         return normalized;
     }
-    let seed_base = if normalized.is_empty() { id } else { &normalized };
+    let seed_base = if normalized.is_empty() {
+        id
+    } else {
+        &normalized
+    };
     let seed = if attempt == 0 {
         seed_base.to_string()
     } else {
@@ -901,7 +916,11 @@ fn pending_message(model: &Model, timestamp: JsNumber) -> AssistantMessage {
     )
 }
 
-fn failure_event(model: &Model, failure: &StreamFailure, request: &MistralRequest) -> AssistantMessageEvent {
+fn failure_event(
+    model: &Model,
+    failure: &StreamFailure,
+    request: &MistralRequest,
+) -> AssistantMessageEvent {
     let aborted = request
         .hooks
         .cancel
@@ -932,8 +951,14 @@ async fn execute(
     request: &MistralRequest,
     sender: &StreamSender,
 ) -> Result<(), StreamFailure> {
-    let http_request = build_request(model, context, options, request.clock.clone(), request.runtime.as_ref())
-        .map_err(StreamFailure::Message)?;
+    let http_request = build_request(
+        model,
+        context,
+        options,
+        request.clock.clone(),
+        request.runtime.as_ref(),
+    )
+    .map_err(StreamFailure::Message)?;
     let response = request
         .http
         .send(http_request)
@@ -982,7 +1007,10 @@ async fn execute(
             "Mistral stream ended without a finish reason".to_string(),
         ));
     }
-    if matches!(state.output.stop_reason, StopReason::Aborted | StopReason::Error) {
+    if matches!(
+        state.output.stop_reason,
+        StopReason::Aborted | StopReason::Error
+    ) {
         return Err(StreamFailure::Message(
             state
                 .output
@@ -1131,9 +1159,7 @@ impl StreamState {
                             .map(|parts| {
                                 parts
                                     .iter()
-                                    .filter_map(|part| {
-                                        part.get("text").and_then(JsonValue::as_str)
-                                    })
+                                    .filter_map(|part| part.get("text").and_then(JsonValue::as_str))
                                     .filter(|text| !text.is_empty())
                                     .collect::<String>()
                             })
@@ -1403,7 +1429,9 @@ impl StreamState {
 }
 
 fn number_of(value: Option<&JsonValue>) -> f64 {
-    value.and_then(JsonValue::as_number).map_or(0.0, JsNumber::get)
+    value
+        .and_then(JsonValue::as_number)
+        .map_or(0.0, JsNumber::get)
 }
 
 /// `getMistralCachedPromptTokens`: the cached count, from any of the field spellings Mistral uses.
@@ -1531,7 +1559,10 @@ mod tests {
                 "x-affinity"
             ]
         );
-        assert_eq!(request.headers.get("x-affinity").map(String::as_str), Some("sess-1"));
+        assert_eq!(
+            request.headers.get("x-affinity").map(String::as_str),
+            Some("sess-1")
+        );
     }
 
     #[test]
@@ -1551,7 +1582,10 @@ mod tests {
         .expect("request");
         // The wire record's names are lowercase (the `Headers` that built it lowercased them), and
         // the override replaced the default rather than sitting beside it.
-        assert_eq!(request.headers.get("x-affinity").map(String::as_str), Some("mine"));
+        assert_eq!(
+            request.headers.get("x-affinity").map(String::as_str),
+            Some("mine")
+        );
     }
 
     #[test]
@@ -1575,7 +1609,11 @@ mod tests {
         assert_eq!(derive_tool_call_id("call_1234", 0), "11qwftcil");
         let derived = derive_tool_call_id("toolu_01ABCdefGHIjklMNO", 0);
         assert_eq!(derived.len(), TOOL_CALL_ID_LENGTH);
-        assert!(derived.chars().all(|character| character.is_ascii_alphanumeric()));
+        assert!(
+            derived
+                .chars()
+                .all(|character| character.is_ascii_alphanumeric())
+        );
         // A second attempt differs, which is what breaks a collision.
         assert_ne!(derived, derive_tool_call_id("toolu_01ABCdefGHIjklMNO", 1));
     }
@@ -1608,8 +1646,14 @@ mod tests {
     fn stop_reasons_map_and_an_unknown_one_reports_itself() {
         assert_eq!(map_chat_stop_reason("stop"), (StopReason::Stop, None));
         assert_eq!(map_chat_stop_reason("length"), (StopReason::Length, None));
-        assert_eq!(map_chat_stop_reason("model_length"), (StopReason::Length, None));
-        assert_eq!(map_chat_stop_reason("tool_calls"), (StopReason::ToolUse, None));
+        assert_eq!(
+            map_chat_stop_reason("model_length"),
+            (StopReason::Length, None)
+        );
+        assert_eq!(
+            map_chat_stop_reason("tool_calls"),
+            (StopReason::ToolUse, None)
+        );
         assert_eq!(
             map_chat_stop_reason("weird"),
             (
@@ -1621,9 +1665,10 @@ mod tests {
 
     #[test]
     fn cached_tokens_are_clamped_to_the_prompt_and_never_negative() {
-        let usage: JsonObject =
-            serde_json::from_str(r#"{"prompt_tokens":10,"prompt_tokens_details":{"cached_tokens":99}}"#)
-                .expect("usage");
+        let usage: JsonObject = serde_json::from_str(
+            r#"{"prompt_tokens":10,"prompt_tokens_details":{"cached_tokens":99}}"#,
+        )
+        .expect("usage");
         assert_eq!(cached_prompt_tokens(&usage, 10.0), 10.0);
         let negative: JsonObject =
             serde_json::from_str(r#"{"num_cached_tokens":-5}"#).expect("usage");
@@ -1665,4 +1710,3 @@ mod tests {
         assert_eq!(call.name, "read");
     }
 }
-

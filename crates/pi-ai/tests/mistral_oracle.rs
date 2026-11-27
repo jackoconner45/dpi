@@ -22,13 +22,14 @@ use pi_ai::clock::{Clock, FixedClock};
 use pi_ai::headers::Headers;
 use pi_ai::http::{BodyStream, HttpClient, HttpError, HttpRequest, HttpResponse};
 use pi_ai::mistral::{self, MistralRequest};
-use pi_ai_core::{Context, Model, MistralOptions, RequestHooks, Runtime};
+use pi_ai_core::{Context, MistralOptions, Model, RequestHooks, Runtime};
 use serde_json::Value;
 use tokio::sync::mpsc;
 
 fn fixture() -> Value {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/mistral.json");
-    let text = std::fs::read_to_string(path).unwrap_or_else(|error| panic!("read fixture: {error}"));
+    let text =
+        std::fs::read_to_string(path).unwrap_or_else(|error| panic!("read fixture: {error}"));
     serde_json::from_str(&text).unwrap_or_else(|error| panic!("parse fixture: {error}"))
 }
 
@@ -139,7 +140,10 @@ impl Fixture {
         if options.is_null() {
             return None;
         }
-        Some(serde_json::from_value(options.clone()).unwrap_or_else(|error| panic!("options: {error}")))
+        Some(
+            serde_json::from_value(options.clone())
+                .unwrap_or_else(|error| panic!("options: {error}")),
+        )
     }
 
     fn chunks(&self, case: &Value) -> Vec<Vec<u8>> {
@@ -166,7 +170,12 @@ impl Fixture {
         let options = if case["simple"].as_bool().unwrap_or(false) {
             let simple: pi_ai_core::SimpleStreamOptions =
                 serde_json::from_value(case["options"].clone()).expect("simple options");
-            Some(mistral::simple_options(&model, &simple, Some("test-key".to_string()), 0.0))
+            Some(mistral::simple_options(
+                &model,
+                &simple,
+                Some("test-key".to_string()),
+                0.0,
+            ))
         } else {
             self.options(case)
         };
@@ -207,12 +216,19 @@ struct Run {
 
 fn assert_request(case_name: &str, sent: &[HttpRequest], recorded: &Value) {
     if recorded.is_null() {
-        assert!(sent.is_empty(), "case {case_name}: a request was sent where none was expected");
+        assert!(
+            sent.is_empty(),
+            "case {case_name}: a request was sent where none was expected"
+        );
         return;
     }
     assert_eq!(sent.len(), 1, "case {case_name}: request count");
     let request = &sent[0];
-    assert_eq!(request.url, recorded["url"].as_str().expect("url"), "case {case_name}: url");
+    assert_eq!(
+        request.url,
+        recorded["url"].as_str().expect("url"),
+        "case {case_name}: url"
+    );
     assert_eq!(
         request.method,
         recorded["method"].as_str().expect("method"),
@@ -254,7 +270,10 @@ fn assert_events(case_name: &str, run: &Run, recorded: &Value) {
             expected["type"]
         );
     }
-    assert_eq!(run.result, recorded["result"], "case {case_name}: terminal message");
+    assert_eq!(
+        run.result, recorded["result"],
+        "case {case_name}: terminal message"
+    );
 }
 
 async fn check(fixture: &Fixture, name: &str, status: u16, status_text: &str) -> Run {
@@ -321,18 +340,32 @@ async fn done_sentinel() {
 #[tokio::test(flavor = "current_thread")]
 async fn chunked_body() {
     let run = check(&Fixture::load(), "chunked_body", 200, "OK").await;
-    let text = run.result["content"][0]["text"].as_str().expect("a text block");
+    let text = run.result["content"][0]["text"]
+        .as_str()
+        .expect("a text block");
     assert_eq!(text, "héllo");
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn error_plain_body() {
-    check(&Fixture::load(), "error_plain_body", 500, "Internal Server Error").await;
+    check(
+        &Fixture::load(),
+        "error_plain_body",
+        500,
+        "Internal Server Error",
+    )
+    .await;
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn error_json_body() {
-    check(&Fixture::load(), "error_json_body", 429, "Too Many Requests").await;
+    check(
+        &Fixture::load(),
+        "error_json_body",
+        429,
+        "Too Many Requests",
+    )
+    .await;
 }
 
 #[tokio::test(flavor = "current_thread")]
