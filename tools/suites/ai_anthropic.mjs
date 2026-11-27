@@ -147,7 +147,6 @@ export async function generate() {
 			const { fetch, calls, responseChunks } = respond(chunks, scripted);
 			const optionsForRecord = JSON.parse(JSON.stringify(options ?? {}));
 			const record = {
-				request: null,
 				requestCount: 0,
 				requests: [],
 				responseChunks,
@@ -171,7 +170,7 @@ export async function generate() {
 			const observed = [];
 			for await (const event of eventStream) observed.push(JSON.parse(JSON.stringify(event)));
 			const result = await eventStream.result();
-			record.request = calls[0] ?? null;
+			// `requests` is the only request field; see the note on the other record path above.
 			record.requestCount = calls.length;
 			record.requests = calls;
 			record.events = stripStacks(observed);
@@ -184,7 +183,6 @@ export async function generate() {
 		// `specs[min(n, specs.length - 1)]`, and each pass has its own scripted fetch and stream.
 		const runPasses = async ({ passes, contexts, options = {}, model_ = model, simple = false }) => {
 			const record = {
-				request: null,
 				requestCount: 0,
 				requests: [],
 				responseChunks: null,
@@ -272,7 +270,9 @@ export async function generate() {
 				record.eventTypes = observed.map((event) => event.type);
 				record.result = stripStacks(JSON.parse(JSON.stringify(result)));
 			}
-			record.request = record.requests[0] ?? null;
+			// `requests` is the only request field. A duplicate `request` (an alias for requests[0])
+			// was removed: every scenario carried both, and tampering the one the oracle does not read
+			// looked like a weak oracle. One shape, one thing to tamper.
 			record.requestCount = record.requests.length;
 			return record;
 		};

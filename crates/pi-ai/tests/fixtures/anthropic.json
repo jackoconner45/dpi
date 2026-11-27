@@ -377,43 +377,6 @@
 	},
 	"scenarios": {
 		"text_and_tool_call": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":100,\"stream\":true,\"temperature\":0.5}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -933,45 +896,6 @@
 			"thrown": null
 		},
 		"thinking_then_text": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "interleaved-thinking-2025-05-14",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":1024,\"display\":\"summarized\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -1452,43 +1376,6 @@
 			"thrown": null
 		},
 		"redacted_thinking": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -1850,43 +1737,6 @@
 			"thrown": null
 		},
 		"ping_and_unknown_event": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -2166,43 +2016,6 @@
 			"thrown": null
 		},
 		"usage_cache": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -2482,47 +2295,6 @@
 			"thrown": null
 		},
 		"full_options": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "message-threads-2026-08-12",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-custom": "1",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-custom",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\",\"ttl\":\"1h\"}}]}],\"max_tokens\":2048,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"You are pi.\",\"cache_control\":{\"type\":\"ephemeral\",\"ttl\":\"1h\"}}],\"tools\":[{\"name\":\"read\",\"description\":\"Read a file\",\"eager_input_streaming\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]},\"cache_control\":{\"type\":\"ephemeral\",\"ttl\":\"1h\"}}],\"thinking\":{\"type\":\"adaptive\",\"display\":\"omitted\"},\"output_config\":{\"effort\":\"medium\"},\"metadata\":{\"user_id\":\"user-1\"},\"tool_choice\":{\"type\":\"tool\",\"name\":\"read\"},\"thread\":{\"type\":\"create\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -2739,47 +2511,6 @@
 			"thrown": null
 		},
 		"oauth": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "claude-code-20250219,oauth-2025-04-20",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"authorization": "Bearer sk-ant-oat-123",
-					"content-type": "application/json",
-					"user-agent": "claude-cli/2.1.322",
-					"x-app": "cli",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"authorization",
-					"content-type",
-					"user-agent",
-					"x-app",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":100,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"You are Claude Code, Anthropic's official CLI for Claude.\",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":\"You are pi.\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"tools\":[{\"name\":\"Bash\",\"description\":\"Run a command\",\"eager_input_streaming\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"cache_control\":{\"type\":\"ephemeral\"}}]}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -3105,47 +2836,6 @@
 			"thrown": null
 		},
 		"copilot": {
-			"request": {
-				"url": "https://api.githubcopilot.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"authorization": "Bearer copilot-token",
-					"content-type": "application/json",
-					"openai-intent": "conversation-edits",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-initiator": "user",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"authorization",
-					"content-type",
-					"openai-intent",
-					"user-agent",
-					"x-initiator",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -3323,43 +3013,6 @@
 			"thrown": null
 		},
 		"tool_declarations": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"s\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"tools\":[{\"name\":\"read\",\"description\":\"Read\",\"eager_input_streaming\":true,\"strict\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{\"p\":{\"type\":\"string\"}},\"required\":[\"p\"],\"additionalProperties\":false}},{\"name\":\"count\",\"description\":\"Count\",\"eager_input_streaming\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"number\",\"minimum\":1}},\"required\":[\"n\"]},\"cache_control\":{\"type\":\"ephemeral\"}}]}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -3579,7 +3232,6 @@
 			"thrown": null
 		},
 		"strict_impossible": {
-			"request": null,
 			"requestCount": 0,
 			"requests": [],
 			"responseChunks": [],
@@ -3704,43 +3356,6 @@
 			"thrown": null
 		},
 		"rich_transcript": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"look\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"AAAA\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"hmm\",\"signature\":\"sig-1\"},{\"type\":\"text\",\"text\":\"Let me read.\"},{\"type\":\"tool_use\",\"id\":\"toolu_1\",\"name\":\"read\",\"input\":{\"path\":\"a.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_1\",\"content\":\"No result provided\",\"is_error\":true}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"toolu_2\",\"name\":\"read\",\"input\":{\"path\":\"b.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_1\",\"content\":\"failed\\n(image attached after the tool results)\",\"is_error\":true},{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_2\",\"content\":\"No result provided\",\"is_error\":true},{\"type\":\"text\",\"text\":\"Images from the error result of tool call toolu_1 (read):\"},{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"BBBB\"},\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"sys\",\"cache_control\":{\"type\":\"ephemeral\"}}]}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -4002,45 +3617,6 @@
 			"thrown": null
 		},
 		"mid_convo_tools": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "inline-tools-2026-09-15",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":\"go\"},{\"role\":\"user\",\"content\":\"next\"},{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"note\"},{\"type\":\"tool_removal\",\"tool\":{\"type\":\"tool_reference\",\"name\":\"read\"}},{\"type\":\"tool_addition\",\"tool\":{\"type\":\"tool_definition\",\"definition\":{\"name\":\"grep\",\"description\":\"Search\",\"eager_input_streaming\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{},\"required\":[]}}},\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"base\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"tools\":[{\"name\":\"read\",\"description\":\"Read\",\"eager_input_streaming\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{},\"required\":[]},\"cache_control\":{\"type\":\"ephemeral\"}},{\"name\":\"__pi_deferred_placeholder__\",\"description\":\"Reserved placeholder. Never available. Never call this.\",\"input_schema\":{\"type\":\"object\",\"properties\":{},\"required\":[]},\"defer_loading\":true}]}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -4260,45 +3836,6 @@
 			"thrown": null
 		},
 		"effort_markers": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "mid-conversation-output-config-2026-07-01,thinking-binding-controls-2026-08-01",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":\"go\"},{\"role\":\"system\",\"content\":[],\"output_config\":{\"effort\":\"high\"}},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"next\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"system\",\"content\":[],\"output_config\":{\"effort\":\"low\"}}],\"max_tokens\":64000,\"stream\":true,\"thinking\":{\"type\":\"adaptive\",\"display\":\"summarized\",\"block_binding\":{\"prefix_mismatch_behavior\":\"drop_block\"}},\"output_config\":{\"effort\":\"low\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -4515,45 +4052,6 @@
 			"thrown": null
 		},
 		"fallbacks": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "server-side-fallback-2026-07-01",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"fallbacks\":[{\"model\":\"claude-haiku-4-5\"}]}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -4872,45 +4370,6 @@
 			"thrown": null
 		},
 		"simple_thinking": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "interleaved-thinking-2025-05-14",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":12192,\"stream\":true,\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":8192,\"display\":\"summarized\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -5088,43 +4547,6 @@
 			"thrown": null
 		},
 		"simple_no_thinking": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"thinking\":{\"type\":\"disabled\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -5298,43 +4720,6 @@
 			"thrown": null
 		},
 		"simple_adaptive": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"thinking\":{\"type\":\"adaptive\",\"display\":\"summarized\"},\"output_config\":{\"effort\":\"high\"}}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -5516,7 +4901,6 @@
 			"thrown": null
 		},
 		"simple_missing_api_key": {
-			"request": null,
 			"requestCount": 0,
 			"requests": [],
 			"responseChunks": [],
@@ -5541,43 +4925,6 @@
 			}
 		},
 		"trailing_slash": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -5751,43 +5098,6 @@
 			"thrown": null
 		},
 		"chunked_body": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -6127,43 +5437,6 @@
 			"thrown": null
 		},
 		"error_plain_body": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -6283,43 +5556,6 @@
 			"thrown": null
 		},
 		"error_json_body": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -6439,43 +5675,6 @@
 			"thrown": null
 		},
 		"error_empty_body": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -6593,43 +5792,6 @@
 			"thrown": null
 		},
 		"error_event": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -6783,43 +5945,6 @@
 			"thrown": null
 		},
 		"missing_message_stop": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -7098,43 +6223,6 @@
 			"thrown": null
 		},
 		"missing_stop_reason": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -7288,43 +6376,6 @@
 			"thrown": null
 		},
 		"malformed_event": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -7471,43 +6522,6 @@
 			"thrown": null
 		},
 		"unknown_stop_reason": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -7664,43 +6678,6 @@
 			"thrown": null
 		},
 		"refusal": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -7980,7 +6957,6 @@
 			"thrown": null
 		},
 		"missing_api_key": {
-			"request": null,
 			"requestCount": 0,
 			"requests": [],
 			"responseChunks": [],
@@ -8058,45 +7034,6 @@
 			"thrown": null
 		},
 		"openrouter": {
-			"request": {
-				"url": "https://openrouter.ai/api/v1/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-session-id": "sess-or",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-session-id",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true}"
-			},
 			"requestCount": 1,
 			"requests": [
 				{
@@ -8399,45 +7336,6 @@
 			"thrown": null
 		},
 		"thread_continue": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-beta": "message-threads-2026-08-12",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-beta",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"be brief\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"thread\":{\"type\":\"create\"}}"
-			},
 			"requestCount": 2,
 			"requests": [
 				{
@@ -8840,43 +7738,6 @@
 			"thrown": null
 		},
 		"strict_fallback": {
-			"request": {
-				"url": "https://api.anthropic.com/v1/messages?beta=true",
-				"method": "POST",
-				"headers": {
-					"accept": "application/json",
-					"anthropic-dangerous-direct-browser-access": "true",
-					"anthropic-version": "2023-06-01",
-					"content-type": "application/json",
-					"user-agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
-					"x-api-key": "test-key",
-					"x-stainless-arch": "x64",
-					"x-stainless-lang": "js",
-					"x-stainless-os": "Linux",
-					"x-stainless-package-version": "0.129.0",
-					"x-stainless-retry-count": "0",
-					"x-stainless-runtime": "node",
-					"x-stainless-runtime-version": "v26.7.0",
-					"x-stainless-timeout": "600"
-				},
-				"headerNames": [
-					"accept",
-					"anthropic-dangerous-direct-browser-access",
-					"anthropic-version",
-					"content-type",
-					"user-agent",
-					"x-api-key",
-					"x-stainless-arch",
-					"x-stainless-lang",
-					"x-stainless-os",
-					"x-stainless-package-version",
-					"x-stainless-retry-count",
-					"x-stainless-runtime",
-					"x-stainless-runtime-version",
-					"x-stainless-timeout"
-				],
-				"bodyText": "{\"model\":\"claude-sonnet-4-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"list\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"max_tokens\":64000,\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":\"tools\",\"cache_control\":{\"type\":\"ephemeral\"}}],\"tools\":[{\"name\":\"read\",\"description\":\"Read a file\",\"eager_input_streaming\":true,\"strict\":true,\"input_schema\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"],\"additionalProperties\":false},\"cache_control\":{\"type\":\"ephemeral\"}}]}"
-			},
 			"requestCount": 2,
 			"requests": [
 				{
