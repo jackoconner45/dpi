@@ -19,28 +19,34 @@ The one reachable with no table involved:
     marked: paragraph.text = "windows\nindented code\n"
     port:   paragraph.text = "windows\n    indented code"
 
-**Mechanism, from marked's own source** (`node_modules/marked/lib/marked.esm.js.map` carries the
-original `src/Lexer.ts`, which is readable where the bundle is not). In `blockTokens`, the code rule
-runs *before* the paragraph rule and its token is merged into the preceding paragraph:
+**Mechanism, established from the live regex** (`node_modules/marked/lib/marked.esm.js.map` carries
+the original `rules.ts`, and the built tokenizer's own regex can be printed). The gfm paragraph rule
+substitutes the *table* rule in, and gfmTable's second alternative is a bare code-indent line:
 
-```js
-// Lexer.ts:151-159
-if (token = this.tokenizer.code(src)) {
-  const lastToken = tokens.at(-1);
-  // An indented code block cannot interrupt a paragraph.
-  if (lastToken?.type === 'paragraph' || lastToken?.type === 'text') {
-    lastToken.raw += (lastToken.raw.endsWith('\n') ? '' : '\n') + token.raw;
-    lastToken.text += '\n' + token.text;
-```
+    (?: {4}| {0,3}\t)[^\n]
 
-So the text is the paragraph's own text, then `\n`, then the **code token's** text — which
-`remove_code_indent` has already stripped of its four-space indent. That is why the last line is
-dedented and why a trailing `\n` appears: it is the code token's text, not a dedent of the paragraph.
+So an indented line **interrupts a paragraph in gfm**, with no delimiter row needed. Measured:
 
-The port (`crates/pi-tui-marked/src/lexer.rs:202-214`) has this merge, with the same rule. It never
-runs, because the port's paragraph scanner consumes the indented line as ordinary continuation text,
-so `code` is never tried on the following input. The fix is in the paragraph rule's interrupt set:
-marked's `paragraph` regex excludes a code-indent line (`blockCode`) from continuation.
+    rules.block.paragraph.exec("a\n    b\n---")  ->  cap[1] === "a"
+
+The paragraph is cut at `"a"`; the code token for `    b\n` is then merged in by `blockTokens`
+(Lexer.ts:151-159), contributing `\n` + its already-dedented text `b\n`. That is the whole result.
+
+The port's `interrupts_paragraph` checks `table(rest)`, which requires a delimiter row, so it answers
+`false` for `    b` and the paragraph swallows the line. `table_is_interrupt` should answer `true`
+for any line starting `    ` or `\t`.
+
+## Why it is still not fixed
+
+A first attempt adding exactly that (`table_interrupts_paragraph`) made **315 of 6,790** comparisons
+differ instead of 10: it fired in cases where marked's regex does *not* cut, because the cut depends
+on what follows the indented line, not on the line alone. marked expresses cut-then-merge in one
+regex; the port has a separate scanner and a merge, so the interrupt needs the same lookahead the
+regex has. Expressing it as a per-line predicate is wrong, and the attempt was reverted.
+
+The next attempt should restructure `paragraph()` to find the cut position the way the regex does -
+scanning forward for the first line that ends the paragraph, including a code-indent line - rather
+than asking "does this next line interrupt?" one line at a time.
 
 Measured, to pin the rule rather than describe it:
 
@@ -50,10 +56,8 @@ Measured, to pin the rule rather than describe it:
 | `"a\n    b\n---"` | text `"a\nb\n"` | text `"a\n    b"` |
 | `"a\n    b\n    c\n---"` | text `"a\n    b\n  c\n"` | differs |
 
-Note the second row of that table: with no `---` both agree. The merge only fires when the paragraph
-has already been **cut** at the code line, which happens when a later block start forces the cut. That
-is the part of marked's control flow still to reproduce, and it is why matching the 10 documents by
-pattern would not have been a fix.
+Note the first row: with nothing after it, both agree — the code rule never gets a chance. This is
+why matching the 10 failing documents by pattern would not have been a fix.
 
 ## 2. A table document emits more top-level tokens than marked
 
