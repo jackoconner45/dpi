@@ -34,13 +34,13 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
-| `chord` | 70,548 | 189,259 | 10,900 | foundation + delta piece list; see `crates/chord/docs/STATUS.md` |
-| `coding-agent` | 79,258 | 162,728 | — | last of the packages |
+| `chord` | 70,548 | 189,259 | 12,058 | foundation + delta (ops, pieces, tracker, watch); see `crates/chord/docs/STATUS.md` |
+| `coding-agent` | 79,258 | 162,728 | 1,547 | started: 11 of 90 planned modules; the 176 that reach `pi-tui`/`pi-codemode`/the missing `pi-ai` facade are excluded, see `crates/pi-coding-agent/src/lib.rs` |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
-**Where the port stands, measured.** 53,349 of the 261,403 TypeScript source lines are ported -
-20% of the packages, by the measure above. That number understates the work done, because the port
+**Where the port stands, measured.** 58,740 of the 261,403 TypeScript source lines are ported -
+22% of the packages, by the measure above. That number understates the work done, because the port
 started with the hardest to verify (the TUI's renderers, the schema validator against the official
 conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
 the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
@@ -82,6 +82,16 @@ the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
   each documented in the crate.
 - **`chord` / `durable`** — the largest and most intricate packages, and the only ones with a design
   document (`packages/chord/docs/`) that the port must follow rather than merely mirror.
+- **`coding-agent`** — started, and deliberately partial. Two dependency subtrees are out of scope and
+  so is everything that reaches them: `pi-tui` (93 modules, 39,622 lines, the interactive mode and
+  its 22k lines of components) and `pi-codemode` (the codemode extension). A third exclusion is the
+  19 modules that call `pi-ai`'s `Models` dispatch facade, its auth types or `cache-warming`, none of
+  which are ported; those are `pi-ai` work, not `coding-agent` work, and stubbing them would let a
+  caller compile against behaviour that does not exist. That leaves 90 modules / 10,535 lines to
+  port, and `crates/pi-coding-agent/src/lib.rs` lists all three sets by name: `PENDING`, `EXCLUDED`
+  with its `Reason`, and ported. `tests/excluded.rs` computes the closures from the TypeScript tree
+  and fails if a module is in none of them, or if a listed reason has gone stale — so "not ported"
+  cannot become a silent gap.
 
 ## Known deviations, per crate
 
