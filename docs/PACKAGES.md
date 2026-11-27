@@ -13,28 +13,37 @@ pi-codemode ──┘                             │
 chord ──> durable ──> env ──────────────────┘
 ```
 
-Measured from the TypeScript sources (`packages/*/src`). The Rust column is the port's own size,
-which is larger than the source because Rust makes every struct, error variant and doc comment
-explicit.
+Measured from the TypeScript sources. Three columns, because they were being conflated:
 
-| Package | LOC | Files | Ported to | Rust LOC | State |
-| --- | --- | --- | --- | --- | --- |
-| `tui` | 20,410 | 40 | `crates/pi-tui` | 45,706 | **complete** |
-| `marked` (+cjk-friendly) | 3,000 | 2 | `crates/pi-tui-marked` | 7,558 | **complete** |
-| `telemetry` | 1,630 | 8 | `crates/pi-telemetry` | 4,539 | **complete** |
-| `schema` | 4,852 | 43 | `crates/pi-schema` | 32,677 | **complete** |
-| `mcp` | 4,935 | 30 | `crates/pi-mcp` | 11,336 | **complete** |
-| `ai` (types + utils) | 1,602 | 7 | `crates/pi-ai-core` | 9,008 | **complete** |
-| `codemode` | 3,051 | 17 | `crates/pi-codemode` | 3,942 | **complete** |
-| `agent` | 2,549 | 6 | `crates/pi-agent` | 6,645 | **complete** |
-| `ai` (providers) | 28,691 | 214 | `crates/pi-ai` | — | 1 of ~14 providers; see below |
-| `env` | 2,573 | 9 | — | — | needs `chord` + `durable` |
-| `evals` | 1,447 | — | — | — | later |
-| `durable` | 35,915 | — | — | — | later |
-| `chord` | 70,548 | — | — | — | later |
-| `coding-agent` | 79,258 | — | — | — | last of the packages |
-| `apps/p2` | 171,471 | — | — | — | not started |
-| `apps/p3` | 44,353 | — | — | — | not started |
+- **src** is `packages/<pkg>/src` only - the code that has to be ported.
+- **with tests** adds `test/`, which the port does not carry: its tests are the recorded oracles.
+- **Rust** is the port's own `crates/<pkg>/src`, which is larger than the source because every
+  struct, error variant and doc comment is explicit.
+
+| Package | src | with tests | Rust | State |
+| --- | --- | --- | --- | --- |
+| `tui` | 20,410 | 42,453 | 45,706 | **complete** |
+| `marked + cjk-friendly` | 3,000 | — | 7,558 | **complete** |
+| `telemetry` | 1,630 | 2,703 | 4,539 | **complete** |
+| `schema` | 4,852 | 8,847 | 32,677 | **complete** |
+| `mcp` | 4,935 | 8,497 | 11,336 | **complete** |
+| `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
+| `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
+| `agent` | 2,549 | 6,878 | 6,645 | **complete** |
+| `ai (providers)` | 29,633 | 81,986 | — | 1 of ~14, in progress |
+| `env` | 2,573 | 4,549 | — | needs chord + durable |
+| `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
+| `durable` | 35,915 | 99,107 | — | not started |
+| `chord` | 70,548 | 189,259 | — | in progress |
+| `coding-agent` | 79,258 | 162,728 | — | last of the packages |
+| `apps/p2` | 28,929 | 88,001 | — | not started |
+| `apps/p3` | 3,248 | 7,592 | — | not started |
+
+**Where the port stands, measured.** 42,029 of the 261,403 TypeScript source lines are ported -
+16% of the packages, by the measure above. That number understates the work done, because the port
+started with the hardest to verify (the TUI's renderers, the schema validator against the official
+conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
+the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
 
 ## Why this order
 
