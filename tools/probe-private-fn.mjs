@@ -4,16 +4,18 @@
 // Usage:
 //   node --conditions=source tools/probe-private-fn.mjs <file.ts> <fn> [<fn> ...]
 //
-// It prints each function's source, so you can see what was actually measured, then writes an
-// importable `.ts` shim next to the scratch directory so a driver script can call them.
+// Prints each function's source, so what was measured is visible, then writes an importable `.ts`
+// shim to `$PROBE_SHIM_DIR` (default `~/.hermes/cache/scratch`) - never next to the source, because
+// that would add an untracked file to the tree being ported.
 //
 // Limits, so the output is never mistaken for more than it is:
-//   * A function that closes over module state it does not take as a parameter will throw at call
-//     time, which is how you find out the extraction is not self-contained.
+//   * A function that closes over module state not passed as a parameter throws at call time, which
+//     is how you find out the extraction is not self-contained. Add the constant to the shim, taken
+//     from the source rather than retyped.
 //   * The brace matcher understands string and comment delimiters but not regular-expression
 //     literals containing braces or quotes; a function using one may extract wrong.
-//   * Type annotations are kept, which is why the shim is a `.ts` file for Node's type stripping
-//     rather than a `new Function` body.
+//   * Type annotations are kept, which is why the shim is `.ts` for Node's type stripping rather
+//     than a `new Function` body.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,22 +28,12 @@ if (!file || names.length === 0) {
 
 const lines = readFileSync(file, "utf8").split(/(?<=\n)/);
 
-/** The function text, from its `function NAME(` line to the matching body brace. */
-function extract(name) {
-	const startLine = lines.findIndex((line) =>
-		new RegExp(`^(export )?(async )?function ${name}\\(`).test(line),
-	);
-	if (startLine < 0) throw new Error(`no function ${name} in ${file}`);
-	// The body brace is the LAST `{` on the signature line: a return type such as
-	// `: { stopReason: string }` contains braces earlier on the same line.
-	const bodyColumn = lines[startLine].lastIndexOf("{");
-	if (bodyColumn < 0) throw new Error(`no body brace for ${name}`);
-
+/** Walks forward from a position, skipping strings, counting brace depth; returns where depth hits 0. */
+function findBodyEnd(startLine, startColumn) {
 	let depth = 0;
-	const out = [lines[startLine]];
 	for (let index = startLine; index < lines.length; index++) {
 		const text = lines[index];
-		let column = index === startLine ? bodyColumn : 0;
+		let column = index === startLine ? startColumn : 0;
 		let inString = null;
 		while (column < text.length) {
 			const character = text[column];
@@ -53,20 +45,78 @@ function extract(name) {
 				if (character === inString) inString = null;
 			} else if (character === '"' || character === "'" || character === "`") {
 				inString = character;
+			} else if (character === "/" && text[column + 1] === "/") {
+				break;
 			} else if (character === "{") {
 				depth++;
 			} else if (character === "}") {
 				depth--;
-				if (depth === 0) {
-					if (index !== startLine) out.push(text.slice(0, column + 1));
-					return out.join("");
+				if (depth === 0) return { line: index, column };
+			}
+			column++;
+		}
+	}
+	throw new Error(`unbalanced braces from line ${startLine + 1}`);
+}
+
+/**
+ * The body brace: the first `{` after the parameter list closes.
+ *
+ * Neither "last `{` on the signature line" nor "first `{` after the name" works in both directions:
+ * a multi-line signature puts the body brace on a later line, and a return type such as
+ * `: { stopReason: string }` puts braces before it on the same line.
+ */
+function findBodyStart(startLine) {
+	let depth = 0;
+	let started = false;
+	for (let index = startLine; index < lines.length; index++) {
+		const text = lines[index];
+		let column = 0;
+		while (column < text.length) {
+			const character = text[column];
+			if (character === '"' || character === "'" || character === "`") {
+				const quote = character;
+				column++;
+				while (column < text.length && text[column] !== quote) {
+					if (text[column] === "\\") column++;
+					column++;
+				}
+			} else if (character === "(") {
+				depth++;
+				started = true;
+			} else if (character === ")") {
+				depth--;
+				if (started && depth === 0) {
+					// The body opens at the next `{` after the parameter list.
+					let scanLine = index;
+					let scanColumn = column + 1;
+					while (scanLine < lines.length) {
+						const found = lines[scanLine].indexOf("{", scanColumn);
+						if (found >= 0) return { line: scanLine, column: found };
+						scanLine++;
+						scanColumn = 0;
+					}
+					throw new Error(`no body brace for line ${startLine + 1}`);
 				}
 			}
 			column++;
 		}
-		if (index !== startLine) out.push(text);
 	}
-	throw new Error(`unbalanced braces for ${name}`);
+	throw new Error(`no parameter list closed from line ${startLine + 1}`);
+}
+
+function extract(name) {
+	const startLine = lines.findIndex((line) =>
+		new RegExp(`^(export )?(async )?function ${name}\\(`).test(line),
+	);
+	if (startLine < 0) throw new Error(`no function ${name} in ${file}`);
+	const body = findBodyStart(startLine);
+	const end = findBodyEnd(body.line, body.column);
+
+	const out = [lines[startLine]];
+	for (let index = startLine + 1; index < end.line; index++) out.push(lines[index]);
+	if (end.line !== startLine) out.push(`${lines[end.line].slice(0, end.column + 1)}\n`);
+	return out.join("");
 }
 
 const bodies = names.map(extract);
@@ -75,13 +125,9 @@ for (const [index, body] of bodies.entries()) {
 	console.log(body);
 }
 
-// The shim: the bodies plus an export list, written to the scratch directory - NEVER next to the
-// source, because that would add an untracked file to the tree being ported. A driver script imports
-// it by path. `const` declarations a body needs (such as an SDK enum) must be added by the driver,
-// because they live outside the function.
 const shimDir = process.env.PROBE_SHIM_DIR ?? join(process.env.HOME ?? ".", ".hermes/cache/scratch");
-const shim = join(shimDir, `${names[0].replace(/[^a-z0-9]/gi, "_")}_extracted.ts`);
 mkdirSync(shimDir, { recursive: true });
+const shim = join(shimDir, `${names[0].replace(/[^a-z0-9]/gi, "_")}_extracted.ts`);
 writeFileSync(
 	shim,
 	`// Extracted verbatim from ${file} by tools/probe-private-fn.mjs.\n` +
