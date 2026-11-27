@@ -39,6 +39,7 @@ pub mod sha256;
 pub mod stack;
 pub mod stdin_buffer;
 pub mod terminal;
+pub mod terminal_color_query;
 pub mod terminal_colors;
 pub mod terminal_image;
 pub mod transform;
@@ -184,6 +185,13 @@ pub use terminal::{
 };
 
 // Terminal colors
+//
+// The colour query's Promise becomes a host-driven state machine, like the stdin buffer: `start`
+// returns the bytes to write, `consume` takes the replies, and `is_due`/`finish` take the clock.
+pub use terminal_color_query::{
+    ColorReplyOutcome, TERMINAL_COLOR_REPLY_COUNT, TERMINAL_PALETTE_SIZE, TerminalColorQuery,
+    TerminalColorReplies, terminal_color_query,
+};
 pub use terminal_colors::{
     OscColorResponse, OscColorTarget, RgbColor, TerminalColorScheme, TerminalColors,
     parse_osc_color_response, parse_terminal_color_scheme_report,

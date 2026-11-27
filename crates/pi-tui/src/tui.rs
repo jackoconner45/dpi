@@ -16,8 +16,9 @@
 //     original's.
 //   * Overlay handles point at the overlay's component rather than at the stack entry, because a
 //     closure that mutated the stack would need a second strong reference to the base.
-//   * The terminal color query (`queryTerminalColors`) is not ported: it resolves a promise on a
-//     timer, and this crate has no timer of its own. Color scheme reports are handled.
+//   * The terminal color query (`queryTerminalColors`) returns its bytes instead of a Promise, and
+//     the result arrives through a callback the caller registers; the caller polls
+//     `poll_terminal_color_queries` with its own clock. See `terminal_color_query` for why.
 
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
@@ -32,7 +33,12 @@ use crate::overlay::{OverlayGeometry, OverlayLayout};
 use crate::program_status::ProgramStatus;
 use crate::render_handle::RenderHandle;
 use crate::terminal::Terminal;
-use crate::terminal_colors::{TerminalColorScheme, parse_terminal_color_scheme_report};
+use crate::terminal_color_query::{
+    ColorReplyOutcome, TERMINAL_COLOR_REPLY_COUNT, TerminalColorQuery,
+};
+use crate::terminal_colors::{
+    TerminalColorScheme, TerminalColors, parse_terminal_color_scheme_report,
+};
 use crate::terminal_image::{
     get_image_line_extent, get_max_kitty_image_rows, is_image_line, strip_image_sequences,
 };
@@ -281,6 +287,20 @@ struct ChildEntry {
 }
 
 /// Shared renderer state: the component tree, focus, overlays, and frame scheduling.
+/// One colour query in flight and the callback to hand its result to.
+struct PendingColorQuery {
+    query: TerminalColorQuery,
+    /// Taken when the query completes, so a late duplicate reply cannot deliver twice.
+    on_result: Option<Box<dyn FnOnce(TerminalColors)>>,
+}
+
+impl PendingColorQuery {
+    /// Whether every reply is in, so the result can be delivered before the deadline.
+    fn is_settled(&self) -> bool {
+        self.query.replied_count() == TERMINAL_COLOR_REPLY_COUNT
+    }
+}
+
 pub struct TuiBase<S: Screen> {
     children: RefCell<Vec<ChildEntry>>,
     terminal: RefCell<Box<dyn Terminal>>,
@@ -305,6 +325,9 @@ pub struct TuiBase<S: Screen> {
     focus_order_counter: Cell<u64>,
     color_scheme_listeners: RefCell<Vec<(u64, ColorSchemeListener)>>,
     color_scheme_notifications: Cell<bool>,
+    /// Colour queries awaiting replies. A queue because a caller may ask again while one is open;
+    /// replies are attributed to the oldest, matching the original's `pendingTerminalColorQueries`.
+    pending_color_queries: RefCell<Vec<PendingColorQuery>>,
     on_debug: RefCell<Option<Box<dyn Fn()>>>,
 }
 
@@ -334,6 +357,7 @@ impl<S: Screen + 'static> TuiBase<S> {
             focus_order_counter: Cell::new(0),
             color_scheme_listeners: RefCell::new(Vec::new()),
             color_scheme_notifications: Cell::new(false),
+            pending_color_queries: RefCell::new(Vec::new()),
             on_debug: RefCell::new(None),
         }))
     }
@@ -1288,6 +1312,9 @@ impl<S: Screen + 'static> TuiBase<S> {
         if self.consume_terminal_color_scheme_report(data) {
             return;
         }
+        if self.consume_terminal_color_response(data) {
+            return;
+        }
 
         let mut current = data.to_string();
         if !self.input_listeners.borrow().is_empty() {
@@ -1419,6 +1446,71 @@ impl<S: Screen + 'static> TuiBase<S> {
         self.invalidate();
         self.request_render(false);
         true
+    }
+
+    /// Ask the terminal for its default colours and palette, returning the bytes to write.
+    ///
+    /// The original returns a Promise; here the host drives the clock, so the caller polls
+    /// [`Self::poll_terminal_color_queries`] and receives the colours on completion or timeout.
+    pub fn query_terminal_colors(
+        &self,
+        now: Instant,
+        timeout_ms: u64,
+        on_result: Box<dyn FnOnce(TerminalColors)>,
+    ) -> String {
+        let (query, bytes) = TerminalColorQuery::start(now, timeout_ms);
+        self.pending_color_queries
+            .borrow_mut()
+            .push(PendingColorQuery {
+                query,
+                on_result: Some(on_result),
+            });
+        bytes
+    }
+
+    /// Finish any colour query whose replies are all in or whose deadline passed.
+    ///
+    /// Returns whether one completed. The result goes to the callback registered with the query.
+    pub fn poll_terminal_color_queries(&self, now: Instant) -> bool {
+        let completed = {
+            let mut pending = self.pending_color_queries.borrow_mut();
+            let Some(first) = pending.first() else {
+                return false;
+            };
+            if !first.is_settled() && !first.query.is_due(now) {
+                return false;
+            }
+            pending.remove(0)
+        };
+        if let Some(callback) = completed.on_result {
+            callback(completed.query.finish());
+        }
+        true
+    }
+
+    /// Feed one input sequence to the oldest colour query.
+    ///
+    /// Returns whether the sequence belonged to it, so the caller does not also treat it as a
+    /// keystroke.
+    fn consume_terminal_color_response(&self, data: &str) -> bool {
+        let outcome = {
+            let mut pending = self.pending_color_queries.borrow_mut();
+            let Some(first) = pending.first_mut() else {
+                return false;
+            };
+            first.query.consume(data)
+        };
+        match outcome {
+            ColorReplyOutcome::NotMine => false,
+            ColorReplyOutcome::Consumed => true,
+            ColorReplyOutcome::Completed => {
+                let completed = self.pending_color_queries.borrow_mut().remove(0);
+                if let Some(callback) = completed.on_result {
+                    callback(completed.query.finish());
+                }
+                true
+            }
+        }
     }
 
     fn consume_terminal_color_scheme_report(&self, data: &str) -> bool {
@@ -2111,5 +2203,88 @@ mod tests {
         let position = base.borrow().extract_cursor_position(&mut lines, 10);
         assert_eq!(position, Some(CursorPos { row: 1, col: 2 }));
         assert!(!lines[1].contains(CURSOR_MARKER));
+    }
+    #[test]
+    fn a_color_query_delivers_on_the_da1_reply() {
+        let base = TuiBase::new(
+            Box::new(VirtualTerminal::new(40, 10)),
+            TuiMode::Regular,
+            NoPaint,
+        );
+        let seen = Rc::new(RefCell::new(None));
+        let sink = Rc::clone(&seen);
+        let bytes = base.borrow().query_terminal_colors(
+            Instant::now(),
+            500,
+            Box::new(move |colors| *sink.borrow_mut() = Some(colors)),
+        );
+        assert!(
+            bytes.ends_with("\x1b[c"),
+            "the query ends with the DA1 request"
+        );
+
+        // Replies are consumed as input, not typed into a component.
+        base.borrow().handle_input("\x1b]10;rgb:ffff/ffff/ffff\x07");
+        assert!(seen.borrow().is_none(), "one reply is not completion");
+        base.borrow().handle_input("\x1b[?1;2c");
+        let colors = seen.borrow().clone().expect("completion delivers");
+        assert_eq!(colors.foreground.map(|c| c.r), Some(255.0));
+    }
+
+    #[test]
+    fn a_color_query_times_out_with_whatever_arrived() {
+        let base = TuiBase::new(
+            Box::new(VirtualTerminal::new(40, 10)),
+            TuiMode::Regular,
+            NoPaint,
+        );
+        let seen = Rc::new(RefCell::new(None));
+        let sink = Rc::clone(&seen);
+        let start = Instant::now();
+        base.borrow().query_terminal_colors(
+            start,
+            50,
+            Box::new(move |colors| *sink.borrow_mut() = Some(colors)),
+        );
+        base.borrow().handle_input("\x1b]11;rgb:0000/0000/0000\x07");
+
+        // Not due yet.
+        assert!(!base.borrow().poll_terminal_color_queries(start));
+        assert!(seen.borrow().is_none());
+
+        assert!(
+            base.borrow()
+                .poll_terminal_color_queries(start + Duration::from_millis(50))
+        );
+        let colors = seen.borrow().clone().expect("timeout delivers");
+        assert_eq!(colors.background.map(|c| c.r), Some(0.0));
+        assert_eq!(colors.foreground, None);
+        // A partial palette is reported as absent rather than sparse.
+        assert_eq!(colors.palette, None);
+    }
+
+    #[test]
+    fn a_completed_color_query_can_settle_before_its_deadline() {
+        let base = TuiBase::new(
+            Box::new(VirtualTerminal::new(40, 10)),
+            TuiMode::Regular,
+            NoPaint,
+        );
+        let seen = Rc::new(RefCell::new(None));
+        let sink = Rc::clone(&seen);
+        let start = Instant::now();
+        base.borrow().query_terminal_colors(
+            start,
+            5000,
+            Box::new(move |colors| *sink.borrow_mut() = Some(colors)),
+        );
+        base.borrow().handle_input("\x1b[?1;2c");
+        assert!(seen.borrow().is_some(), "DA1 settles it immediately");
+        // Polling again must not deliver twice.
+        assert!(
+            !base
+                .borrow()
+                .poll_terminal_color_queries(start + Duration::from_secs(10))
+        );
     }
 }
