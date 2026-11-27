@@ -103,6 +103,7 @@ pub mod openai_sdk;
 pub mod openrouter_cost;
 pub mod pi_decision;
 pub mod pi_messages;
+pub mod provider_registry;
 /// The OpenAI/Anthropic SDK retry policy, interruptible.
 pub mod retry;
 /// The server-sent-event decoder.
