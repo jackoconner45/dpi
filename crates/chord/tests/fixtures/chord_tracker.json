@@ -1,0 +1,2103 @@
+{
+ "scripts": [
+  {
+   "name": "nestedObjectSet",
+   "initial": "{\"id\":1,\"meta\":{\"seen\":1,\"tags\":{\"hot\":false}},\"title\":\"one\"}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "title"
+       ],
+       "value": "\"two\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "meta",
+        "seen"
+       ],
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "meta",
+        "tags",
+        "hot"
+       ],
+       "value": "true"
+      },
+      {
+       "op": "set",
+       "path": [
+        "meta",
+        "extra"
+       ],
+       "value": "{\"deep\":[1,2]}"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "meta",
+        "extra",
+        "deep",
+        1
+       ],
+       "value": "3"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"title\"],\"two\"]]",
+     "value": "{\"id\":1,\"meta\":{\"seen\":1,\"tags\":{\"hot\":false}},\"title\":\"two\"}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"meta\",\"seen\"],2]]",
+     "value": "{\"id\":1,\"meta\":{\"seen\":2,\"tags\":{\"hot\":false}},\"title\":\"two\"}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"meta\",\"extra\"],{\"deep\":[1,2]}],[\"s\",[\"meta\",\"tags\",\"hot\"],true]]",
+     "value": "{\"id\":1,\"meta\":{\"seen\":2,\"tags\":{\"hot\":true},\"extra\":{\"deep\":[1,2]}},\"title\":\"two\"}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"meta\",\"extra\",\"deep\",1],3]]",
+     "value": "{\"id\":1,\"meta\":{\"seen\":2,\"tags\":{\"hot\":true},\"extra\":{\"deep\":[1,3]}},\"title\":\"two\"}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"id\":1,\"meta\":{\"seen\":2,\"tags\":{\"hot\":true},\"extra\":{\"deep\":[1,3]}},\"title\":\"two\"}",
+     "revision": 4,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "samePathTwice",
+   "initial": "{\"a\":1,\"list\":[1,2,3]}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "5"
+      },
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "7"
+      },
+      {
+       "op": "set",
+       "path": [
+        "list",
+        0
+       ],
+       "value": "9"
+      },
+      {
+       "op": "set",
+       "path": [
+        "list",
+        0
+       ],
+       "value": "10"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "delete",
+       "path": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "delete",
+       "path": [
+        "absent"
+       ]
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"a\"],7],[\"s\",[\"list\",0],10]]",
+     "value": "{\"a\":7,\"list\":[10,2,3]}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[]",
+     "value": "{\"a\":7,\"list\":[10,2,3]}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"d\",[\"a\"]]]",
+     "value": "{\"list\":[10,2,3]}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[]",
+     "value": "{\"list\":[10,2,3]}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"list\":[10,2,3]}",
+     "revision": 4,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "arrayInsertRemoveSplice",
+   "initial": "{\"list\":[\"a\",\"b\",\"c\",\"d\"],\"box\":{\"list\":[1,2]}}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "list"
+       ],
+       "items": [
+        "\"e\"",
+        "\"f\""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "list"
+       ],
+       "start": 1,
+       "delete": 2,
+       "items": [
+        "\"x\""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "list"
+       ],
+       "start": 0,
+       "delete": 0,
+       "items": [
+        "\"start\""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "list"
+       ],
+       "value": "[\"a\",\"b\"]"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "box",
+        "list"
+       ],
+       "items": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "box",
+        "list"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": [
+        "9"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "list",
+        0
+       ],
+       "value": "\"z\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "list"
+       ],
+       "start": 1,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"list\"],4,0,[\"e\",\"f\"]]]",
+     "value": "{\"list\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"],\"box\":{\"list\":[1,2]}}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"list\"],1,2,[]],[\"p\",[\"list\"],1,0,[\"x\"]]]",
+     "value": "{\"list\":[\"a\",\"x\",\"d\",\"e\",\"f\"],\"box\":{\"list\":[1,2]}}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"list\"],0,0,[\"start\"]]]",
+     "value": "{\"list\":[\"start\",\"a\",\"x\",\"d\",\"e\",\"f\"],\"box\":{\"list\":[1,2]}}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"list\"],[\"a\",\"b\"]]]",
+     "value": "{\"list\":[\"a\",\"b\"],\"box\":{\"list\":[1,2]}}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"box\",\"list\"],2,0,[3]]]",
+     "value": "{\"list\":[\"a\",\"b\"],\"box\":{\"list\":[1,2,3]}}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"box\",\"list\"],0,1,[]],[\"p\",[\"box\",\"list\"],0,0,[9]]]",
+     "value": "{\"list\":[\"a\",\"b\"],\"box\":{\"list\":[9,2,3]}}",
+     "revision": 6,
+     "error": null,
+     "baseRevision": 5
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"list\",0],\"z\"]]",
+     "value": "{\"list\":[\"z\",\"b\"],\"box\":{\"list\":[9,2,3]}}",
+     "revision": 7,
+     "error": null,
+     "baseRevision": 6
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"list\"],1,1,[]]]",
+     "value": "{\"list\":[\"z\"],\"box\":{\"list\":[9,2,3]}}",
+     "revision": 8,
+     "error": null,
+     "baseRevision": 7
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"list\":[\"z\"],\"box\":{\"list\":[9,2,3]}}",
+     "revision": 8,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "textAppendAndTrim",
+   "initial": "{\"text\":\"hello\",\"emoji\":\"x😀\",\"log\":\"\"}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "text"
+       ],
+       "text": " world"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "text"
+       ],
+       "text": "!"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "emoji"
+       ],
+       "text": "y"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "log"
+       ],
+       "text": "a😀"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "log"
+       ],
+       "text": "😀b"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "text"
+       ],
+       "value": "\"lo world!\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "text"
+       ],
+       "value": "\"lo world!?\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "emoji"
+       ],
+       "value": "\"x😀y\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "emoji"
+       ],
+       "text": "😀"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"text\"],\" world\"]]",
+     "value": "{\"text\":\"hello world\",\"emoji\":\"x😀\",\"log\":\"\"}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"text\"],\"!\"]]",
+     "value": "{\"text\":\"hello world!\",\"emoji\":\"x😀\",\"log\":\"\"}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"emoji\"],\"y\"]]",
+     "value": "{\"text\":\"hello world!\",\"emoji\":\"x😀y\",\"log\":\"\"}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"log\"],\"a😀\"]]",
+     "value": "{\"text\":\"hello world!\",\"emoji\":\"x😀y\",\"log\":\"a😀\"}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"log\"],\"😀b\"]]",
+     "value": "{\"text\":\"hello world!\",\"emoji\":\"x😀y\",\"log\":\"a😀😀b\"}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"t\",[\"text\"],3]]",
+     "value": "{\"text\":\"lo world!\",\"emoji\":\"x😀y\",\"log\":\"a😀😀b\"}",
+     "revision": 6,
+     "error": null,
+     "baseRevision": 5
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"text\"],\"?\"]]",
+     "value": "{\"text\":\"lo world!?\",\"emoji\":\"x😀y\",\"log\":\"a😀😀b\"}",
+     "revision": 7,
+     "error": null,
+     "baseRevision": 6
+    },
+    {
+     "step": "commit",
+     "ops": "[]",
+     "value": "{\"text\":\"lo world!?\",\"emoji\":\"x😀y\",\"log\":\"a😀😀b\"}",
+     "revision": 8,
+     "error": null,
+     "baseRevision": 7
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"emoji\"],\"😀\"]]",
+     "value": "{\"text\":\"lo world!?\",\"emoji\":\"x😀y😀\",\"log\":\"a😀😀b\"}",
+     "revision": 9,
+     "error": null,
+     "baseRevision": 8
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"text\":\"lo world!?\",\"emoji\":\"x😀y😀\",\"log\":\"a😀😀b\"}",
+     "revision": 9,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "astralTrim",
+   "initial": "{\"s\":\"a😀b\",\"p\":\"😀a\",\"q\":\"x😀\"}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "s"
+       ],
+       "value": "\"😀bc\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "s"
+       ],
+       "value": "\"b\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "q"
+       ],
+       "value": "\"😀😀\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "p"
+       ],
+       "text": "b"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "p"
+       ],
+       "value": "\"😀abc\""
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"t\",[\"s\"],1],[\"a\",[\"s\"],\"c\"]]",
+     "value": "{\"s\":\"😀bc\",\"p\":\"😀a\",\"q\":\"x😀\"}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"s\"],\"b\"]]",
+     "value": "{\"s\":\"b\",\"p\":\"😀a\",\"q\":\"x😀\"}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"t\",[\"q\"],1],[\"a\",[\"q\"],\"😀\"]]",
+     "value": "{\"s\":\"b\",\"p\":\"😀a\",\"q\":\"😀😀\"}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"p\"],\"b\"]]",
+     "value": "{\"s\":\"b\",\"p\":\"😀ab\",\"q\":\"😀😀\"}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"p\"],\"c\"]]",
+     "value": "{\"s\":\"b\",\"p\":\"😀abc\",\"q\":\"😀😀\"}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"s\":\"b\",\"p\":\"😀abc\",\"q\":\"😀😀\"}",
+     "revision": 5,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "draftPrepareAdopt",
+   "initial": "{\"a\":1,\"nested\":{\"b\":2}}",
+   "steps": [
+    {
+     "kind": "hold",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "kind": "value"
+    },
+    {
+     "kind": "adoptHeld"
+    },
+    {
+     "kind": "value"
+    },
+    {
+     "kind": "hold",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "nested",
+        "c"
+       ],
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "kind": "abortHeld"
+    },
+    {
+     "kind": "adoptHeld"
+    },
+    {
+     "kind": "value"
+    }
+   ],
+   "records": [
+    {
+     "step": "hold",
+     "ops": "[[\"s\",[\"a\"],2]]",
+     "value": "{\"a\":2,\"nested\":{\"b\":2}}",
+     "revision": 0,
+     "error": null
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":1,\"nested\":{\"b\":2}}",
+     "revision": 0,
+     "error": null
+    },
+    {
+     "step": "adoptHeld",
+     "ops": null,
+     "value": null,
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":2,\"nested\":{\"b\":2}}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "hold",
+     "ops": "[[\"s\",[\"nested\",\"c\"],3]]",
+     "value": "{\"a\":2,\"nested\":{\"b\":2,\"c\":3}}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "abortHeld",
+     "ops": null,
+     "value": null,
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "adoptHeld",
+     "ops": null,
+     "value": null,
+     "revision": 1,
+     "error": "aborted"
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":2,\"nested\":{\"b\":2}}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":2,\"nested\":{\"b\":2}}",
+     "revision": 1,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "staleAndCompeting",
+   "initial": "{\"a\":1}",
+   "steps": [
+    {
+     "kind": "hold",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "b"
+       ],
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "kind": "adoptHeld"
+    },
+    {
+     "kind": "value"
+    },
+    {
+     "kind": "abort"
+    },
+    {
+     "kind": "value"
+    }
+   ],
+   "records": [
+    {
+     "step": "hold",
+     "ops": "[[\"s\",[\"a\"],2]]",
+     "value": "{\"a\":2}",
+     "revision": 0,
+     "error": null
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"b\"],1]]",
+     "value": "{\"a\":1,\"b\":1}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "adoptHeld",
+     "ops": null,
+     "value": null,
+     "revision": 1,
+     "error": "stale"
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":1,\"b\":1}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "abort",
+     "ops": null,
+     "value": null,
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":1,\"b\":1}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":1,\"b\":1}",
+     "revision": 1,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "textInterleavedWithSets",
+   "initial": "{\"t\":\"x\",\"u\":\"y\",\"n\":1}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "t"
+       ],
+       "text": "a"
+      },
+      {
+       "op": "appendText",
+       "path": [
+        "t"
+       ],
+       "text": "b"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "u"
+       ],
+       "value": "\"y\""
+      },
+      {
+       "op": "appendText",
+       "path": [
+        "u"
+       ],
+       "text": "z"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "t"
+       ],
+       "text": "!"
+      },
+      {
+       "op": "set",
+       "path": [
+        "t"
+       ],
+       "value": "\"w\""
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "u"
+       ],
+       "text": "?"
+      },
+      {
+       "op": "delete",
+       "path": [
+        "u"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "appendText",
+       "path": [
+        "n"
+       ],
+       "text": "x"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"t\"],\"ab\"]]",
+     "value": "{\"t\":\"xab\",\"u\":\"y\",\"n\":1}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"a\",[\"u\"],\"z\"]]",
+     "value": "{\"t\":\"xab\",\"u\":\"yz\",\"n\":1}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"t\"],\"w\"]]",
+     "value": "{\"t\":\"w\",\"u\":\"yz\",\"n\":1}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"d\",[\"u\"]]]",
+     "value": "{\"t\":\"w\",\"n\":1}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": null,
+     "value": null,
+     "revision": 4,
+     "error": "notText"
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"t\":\"w\",\"n\":1}",
+     "revision": 4,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "rootArrayAndTwoContainers",
+   "initial": "[1,2,3]",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [],
+       "items": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        0
+       ],
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "kind": "replace",
+     "value": "{\"a\":[1],\"b\":[2]}"
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "a"
+       ],
+       "items": [
+        "9"
+       ]
+      },
+      {
+       "op": "push",
+       "path": [
+        "b"
+       ],
+       "items": [
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "a"
+       ],
+       "items": [
+        "7"
+       ]
+      },
+      {
+       "op": "set",
+       "path": [
+        "c"
+       ],
+       "value": "1"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[],3,0,[4]]]",
+     "value": "[1,2,3,4]",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[],0,1,[]]]",
+     "value": "[2,3,4]",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[0],9]]",
+     "value": "[9,3,4]",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "replace",
+     "ops": "[[\"r\",{\"a\":[1],\"b\":[2]}]]",
+     "value": "{\"a\":[1],\"b\":[2]}",
+     "revision": 4,
+     "error": null
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"a\"],1,0,[9]],[\"p\",[\"b\"],1,0,[8]]]",
+     "value": "{\"a\":[1,9],\"b\":[2,8]}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"c\"],1],[\"p\",[\"a\"],2,0,[7]]]",
+     "value": "{\"a\":[1,9,7],\"b\":[2,8],\"c\":1}",
+     "revision": 6,
+     "error": null,
+     "baseRevision": 5
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":[1,9,7],\"b\":[2,8],\"c\":1}",
+     "revision": 6,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "nestedContainerOrder",
+   "initial": "{\"a\":{\"b\":[1]},\"rows\":[{\"n\":1,\"m\":2}]}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "a",
+        "b"
+       ],
+       "items": [
+        "2"
+       ]
+      },
+      {
+       "op": "set",
+       "path": [
+        "a",
+        "c"
+       ],
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a",
+        "y"
+       ],
+       "value": "1"
+      },
+      {
+       "op": "set",
+       "path": [
+        "a",
+        "x"
+       ],
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "10"
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "m"
+       ],
+       "value": "20"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"a\",\"c\"],5],[\"p\",[\"a\",\"b\"],1,0,[2]]]",
+     "value": "{\"a\":{\"b\":[1,2],\"c\":5},\"rows\":[{\"n\":1,\"m\":2}]}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"a\",\"y\"],1],[\"s\",[\"a\",\"x\"],2]]",
+     "value": "{\"a\":{\"b\":[1,2],\"c\":5,\"y\":1,\"x\":2},\"rows\":[{\"n\":1,\"m\":2}]}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"rows\",0,\"n\"],10],[\"s\",[\"rows\",0,\"m\"],20]]",
+     "value": "{\"a\":{\"b\":[1,2],\"c\":5,\"y\":1,\"x\":2},\"rows\":[{\"n\":10,\"m\":20}]}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":{\"b\":[1,2],\"c\":5,\"y\":1,\"x\":2},\"rows\":[{\"n\":10,\"m\":20}]}",
+     "revision": 3,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "replace",
+   "initial": "{\"a\":1}",
+   "steps": [
+    {
+     "kind": "replace",
+     "value": "{\"a\":1}"
+    },
+    {
+     "kind": "replace",
+     "value": "{\"a\":2,\"list\":[1,2]}"
+    },
+    {
+     "kind": "value"
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "list"
+       ],
+       "items": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "replace",
+     "value": "[1,2,3]",
+     "adopt": false
+    }
+   ],
+   "records": [
+    {
+     "step": "replace",
+     "ops": "[]",
+     "value": "{\"a\":1}",
+     "revision": 1,
+     "error": null
+    },
+    {
+     "step": "replace",
+     "ops": "[[\"r\",{\"a\":2,\"list\":[1,2]}]]",
+     "value": "{\"a\":2,\"list\":[1,2]}",
+     "revision": 2,
+     "error": null
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":2,\"list\":[1,2]}",
+     "revision": 2,
+     "error": null
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"list\"],2,0,[3]]]",
+     "value": "{\"a\":2,\"list\":[1,2,3]}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "replace",
+     "ops": "[[\"r\",[1,2,3]]]",
+     "value": "[1,2,3]",
+     "revision": 3,
+     "error": null
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":2,\"list\":[1,2,3]}",
+     "revision": 3,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "writeAfterSettle",
+   "initial": "{\"a\":1}",
+   "steps": [
+    {
+     "kind": "writeAfterSettle",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "2"
+      }
+     ],
+     "then": {
+      "op": "set",
+      "path": [
+       "a"
+      ],
+      "value": "3"
+     }
+    },
+    {
+     "kind": "value"
+    }
+   ],
+   "records": [
+    {
+     "step": "writeAfterSettle",
+     "ops": null,
+     "value": null,
+     "revision": 0,
+     "error": "settled"
+    },
+    {
+     "step": "value",
+     "ops": null,
+     "value": "{\"a\":1}",
+     "revision": 0,
+     "error": null
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":1}",
+     "revision": 0,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "elementWritesAcrossSplices",
+   "initial": "{\"rows\":[{\"n\":1},{\"n\":2},{\"n\":3}]}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        1,
+        "n"
+       ],
+       "value": "9"
+      },
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "10"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "11"
+      },
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 0,
+       "items": [
+        "{\"n\":0}"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "13"
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0
+       ],
+       "value": "{\"n\":7}"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "rows"
+       ],
+       "items": [
+        "{\"n\":1}",
+        "{\"n\":2}"
+       ]
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        1,
+        "n"
+       ],
+       "value": "21"
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        2,
+        "n"
+       ],
+       "value": "22"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      },
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "z"
+       ],
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "12"
+      },
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]],[\"s\",[\"rows\",0,\"n\"],9]]",
+     "value": "{\"rows\":[{\"n\":9},{\"n\":3}]}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]],[\"s\",[\"rows\",0,\"n\"],10]]",
+     "value": "{\"rows\":[{\"n\":10}]}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,0,[{\"n\":0}]],[\"s\",[\"rows\",1,\"n\"],11]]",
+     "value": "{\"rows\":[{\"n\":0},{\"n\":11}]}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"rows\",0],{\"n\":7}]]",
+     "value": "{\"rows\":[{\"n\":7},{\"n\":11}]}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],2,0,[{\"n\":22},{\"n\":2}]],[\"s\",[\"rows\",1,\"n\"],21]]",
+     "value": "{\"rows\":[{\"n\":7},{\"n\":21},{\"n\":22},{\"n\":2}]}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]],[\"s\",[\"rows\",0,\"z\"],1]]",
+     "value": "{\"rows\":[{\"n\":21,\"z\":1},{\"n\":22},{\"n\":2}]}",
+     "revision": 6,
+     "error": null,
+     "baseRevision": 5
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]]]",
+     "value": "{\"rows\":[{\"n\":22},{\"n\":2}]}",
+     "revision": 7,
+     "error": null,
+     "baseRevision": 6
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"rows\":[{\"n\":22},{\"n\":2}]}",
+     "revision": 7,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "netNoopAndReadded",
+   "initial": "{\"a\":1,\"b\":2,\"gone\":3,\"box\":{}}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "2"
+      },
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "new"
+       ],
+       "value": "1"
+      },
+      {
+       "op": "delete",
+       "path": [
+        "new"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "delete",
+       "path": [
+        "gone"
+       ]
+      },
+      {
+       "op": "set",
+       "path": [
+        "gone"
+       ],
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "b"
+       ],
+       "value": "20"
+      },
+      {
+       "op": "set",
+       "path": [
+        "a"
+       ],
+       "value": "10"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "box",
+        "x"
+       ],
+       "value": "1"
+      },
+      {
+       "op": "set",
+       "path": [
+        "b"
+       ],
+       "value": "21"
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[]",
+     "value": "{\"a\":1,\"b\":2,\"gone\":3,\"box\":{}}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[]",
+     "value": "{\"a\":1,\"b\":2,\"gone\":3,\"box\":{}}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"d\",[\"gone\"]],[\"s\",[\"gone\"],7]]",
+     "value": "{\"a\":1,\"b\":2,\"box\":{},\"gone\":7}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"b\"],20],[\"s\",[\"a\"],10]]",
+     "value": "{\"a\":10,\"b\":20,\"box\":{},\"gone\":7}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"b\"],21],[\"s\",[\"box\",\"x\"],1]]",
+     "value": "{\"a\":10,\"b\":21,\"box\":{\"x\":1},\"gone\":7}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"a\":10,\"b\":21,\"box\":{\"x\":1},\"gone\":7}",
+     "revision": 5,
+     "error": null
+    }
+   ]
+  },
+  {
+   "name": "arrayOfObjects",
+   "initial": "{\"rows\":[{\"id\":1,\"n\":1},{\"id\":2,\"n\":2}],\"empty\":[]}",
+   "steps": [
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "10"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "rows"
+       ],
+       "items": [
+        "{\"id\":3,\"n\":3}"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        2,
+        "n"
+       ],
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "push",
+       "path": [
+        "empty"
+       ],
+       "items": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "empty"
+       ],
+       "start": 2,
+       "delete": 0,
+       "items": [
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "20"
+      },
+      {
+       "op": "push",
+       "path": [
+        "rows"
+       ],
+       "items": [
+        "{\"id\":4,\"n\":4}"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        1,
+        "n"
+       ],
+       "value": "9"
+      },
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    },
+    {
+     "kind": "commit",
+     "writes": [
+      {
+       "op": "set",
+       "path": [
+        "rows",
+        0,
+        "n"
+       ],
+       "value": "99"
+      },
+      {
+       "op": "splice",
+       "path": [
+        "rows"
+       ],
+       "start": 0,
+       "delete": 1,
+       "items": []
+      }
+     ]
+    }
+   ],
+   "records": [
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"rows\",0,\"n\"],10]]",
+     "value": "{\"rows\":[{\"id\":1,\"n\":10},{\"id\":2,\"n\":2}],\"empty\":[]}",
+     "revision": 1,
+     "error": null,
+     "baseRevision": 0
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],2,0,[{\"id\":3,\"n\":3}]]]",
+     "value": "{\"rows\":[{\"id\":1,\"n\":10},{\"id\":2,\"n\":2},{\"id\":3,\"n\":3}],\"empty\":[]}",
+     "revision": 2,
+     "error": null,
+     "baseRevision": 1
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"s\",[\"rows\",2,\"n\"],30]]",
+     "value": "{\"rows\":[{\"id\":1,\"n\":10},{\"id\":2,\"n\":2},{\"id\":3,\"n\":30}],\"empty\":[]}",
+     "revision": 3,
+     "error": null,
+     "baseRevision": 2
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"empty\"],0,0,[1]]]",
+     "value": "{\"rows\":[{\"id\":1,\"n\":10},{\"id\":2,\"n\":2},{\"id\":3,\"n\":30}],\"empty\":[1]}",
+     "revision": 4,
+     "error": null,
+     "baseRevision": 3
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"empty\"],1,0,[7]]]",
+     "value": "{\"rows\":[{\"id\":1,\"n\":10},{\"id\":2,\"n\":2},{\"id\":3,\"n\":30}],\"empty\":[1,7]}",
+     "revision": 5,
+     "error": null,
+     "baseRevision": 4
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]]]",
+     "value": "{\"rows\":[{\"id\":2,\"n\":2},{\"id\":3,\"n\":30}],\"empty\":[1,7]}",
+     "revision": 6,
+     "error": null,
+     "baseRevision": 5
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],2,0,[{\"id\":4,\"n\":4}]],[\"s\",[\"rows\",0,\"n\"],20]]",
+     "value": "{\"rows\":[{\"id\":2,\"n\":20},{\"id\":3,\"n\":30},{\"id\":4,\"n\":4}],\"empty\":[1,7]}",
+     "revision": 7,
+     "error": null,
+     "baseRevision": 6
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]],[\"s\",[\"rows\",0,\"n\"],9]]",
+     "value": "{\"rows\":[{\"id\":3,\"n\":9},{\"id\":4,\"n\":4}],\"empty\":[1,7]}",
+     "revision": 8,
+     "error": null,
+     "baseRevision": 7
+    },
+    {
+     "step": "commit",
+     "ops": "[[\"p\",[\"rows\"],0,1,[]]]",
+     "value": "{\"rows\":[{\"id\":4,\"n\":4}],\"empty\":[1,7]}",
+     "revision": 9,
+     "error": null,
+     "baseRevision": 8
+    },
+    {
+     "step": "final",
+     "ops": null,
+     "value": "{\"rows\":[{\"id\":4,\"n\":4}],\"empty\":[1,7]}",
+     "revision": 9,
+     "error": null
+    }
+   ]
+  }
+ ]
+}

@@ -17,9 +17,12 @@
 // accepts only pieces that keep their base order, and two piece lists that differ in gratuitous
 // merging derive different plans.
 //
-// Not yet used: the array overlay that consumes this is the next piece of `tracker.rs`, which is not
-// ported. The module is declared and tested so its 7 tests run rather than rot unread - the same trap
-// that left `delta` and `watch` uncompiled with 25 silent tests.
+// `tracker.rs`'s array drafts are made of this: a draft's piece list, the element reads each piece maps
+// to, and the splice plan a commit emits.
+//
+// `PieceLocation`, `normalize` and `Piece::singleton` are the original's vocabulary that the tracker's
+// first cut does not need yet (location caching and the treap's split/join). They stay, tested, rather
+// than be re-derived by the next slice; the allow keeps them from reading as dead weight in a build log.
 
 #![allow(dead_code)]
 

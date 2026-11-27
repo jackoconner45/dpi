@@ -380,14 +380,14 @@ fn apply_to_parent(parent: &JsonValue, last: &Seg, op: &Op) -> Result<JsonValue,
     }
 }
 
-/// `text` without its first `count` characters.
+/// `text` without its first `count` code units.
 ///
-/// `String.prototype.slice(count)` counts UTF-16 code units; a path's trim count is always a length the
-/// tracker measured in code units. A string with a character above the BMP is the one case where the two
-/// counts differ, and a Chord document's trim counts come from `append_text`, which truncates whole
-/// characters, so counting characters here keeps the result a valid string rather than half a surrogate pair.
+/// `String.prototype.slice(count)` counts UTF-16 code units, and a path's trim count is always a length the
+/// tracker measured in code units. A cut that would split a surrogate pair takes the whole character, so
+/// the result is a valid string where JavaScript's would hold a lone surrogate: the rule
+/// `data::js::slice_units` states for all text.
 fn trim(text: &str, count: u64) -> String {
-    text.chars().skip(count as usize).collect()
+    crate::data::js::slice_units(text, count as usize, crate::data::js::code_units(text))
 }
 
 /// The value at `path`, copied.
@@ -526,6 +526,15 @@ mod tests {
         assert_eq!(appended.items().len(), 2);
         let beyond = apply(&root, &[Op::Set(vec![index(2)], JsonValue::number(3.0))]);
         assert_eq!(beyond, Err(OpError::Unsafe(index(2))));
+    }
+
+    #[test]
+    fn a_trim_counts_code_units_and_never_splits_a_character() {
+        // `"a\u{1F600}b".slice(3)` is `"b"`: the count is code units, and the pair starts at unit 1.
+        assert_eq!(trim("a\u{1F600}b", 3), "b");
+        assert_eq!(trim("a\u{1F600}b", 1), "\u{1F600}b");
+        assert_eq!(trim("a\u{1F600}b", 0), "a\u{1F600}b");
+        assert_eq!(trim("hello", 5), "");
     }
 
     #[test]

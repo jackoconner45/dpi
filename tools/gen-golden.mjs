@@ -34,8 +34,10 @@ const SUITES = {
 	ai_pi_messages: () => import("./suites/ai_pi_messages.mjs"),
 	ai_mistral: () => import("./suites/ai_mistral.mjs"),
 	ai_openai_completions: () => import("./suites/ai_openai_completions.mjs"),
+	ai_openai_responses: () => import("./suites/ai_openai_responses.mjs"),
 	ai_anthropic: () => import("./suites/ai_anthropic.mjs"),
 	chord_foundation: () => import("./suites/chord_foundation.mjs"),
+	chord_tracker: () => import("./suites/chord_tracker.mjs"),
 };
 
 /**
@@ -45,7 +47,7 @@ const SUITES = {
  * resolves to a missing `index.js`. Run these as `node --conditions=source tools/gen-golden.mjs <suite>`;
  * the registry cannot set conditions for its own process, so it re-executes itself with them.
  */
-const SOURCE_CONDITIONS = new Set(["chord_foundation"]);
+const SOURCE_CONDITIONS = new Set(["chord_foundation", "chord_tracker"]);
 
 const name = process.argv[2];
 if (!name || !SUITES[name]) {

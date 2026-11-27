@@ -193,6 +193,9 @@ W_CHORD='targets = (
   + [(case, "key") for case in data["principals"]]
   + [(case, "key") for case in data["joinKeys"]]
   + [(data["canonicalRefusal"], "refused")])'
+# The tracker fixture: every scripted step records its emitted ops as JSON text, its materialized value
+# as text, and the revision after the step, so the ops text is the field corruption must reach.
+W_TRACKER='targets = [(record, "ops") for script in data["scripts"] for record in script["records"] if record.get("ops") is not None] + [(record, "value") for script in data["scripts"] for record in script["records"] if record.get("value") is not None]'
 W_MISTRAL='targets = [(case, "events") for case in data["scenarios"].values()] + [(case, "result") for case in data["scenarios"].values()] + [(case, "responseChunks") for case in data["scenarios"].values()]'
 # The OpenAI chat-completions fixture: the recorded body text is the request contract, so it is the
 # first target; then the event list, the terminal message and the response chunks.
@@ -246,6 +249,7 @@ check "streaming_json_oracle"   crates/pi-ai-core/tests/fixtures/streaming_json.
 check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
 check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 check "chord_oracle"           crates/chord/tests/fixtures/chord_foundation.json   "$W_CHORD"    -p chord --test chord_foundation
+check "chord_tracker"        crates/chord/tests/fixtures/chord_tracker.json      "$W_TRACKER"     -p chord --test chord_tracker
 check "agent_oracle"             crates/pi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"

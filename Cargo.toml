@@ -11,6 +11,7 @@ members = [
     "crates/pi-codemode",
     "crates/pi-agent",
     "crates/chord",
+    "crates/pi-coding-agent",
 ]
 
 [workspace.package]

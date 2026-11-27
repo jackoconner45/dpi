@@ -696,6 +696,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "pi-coding-agent"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "pi-agent",
+ "pi-ai-core",
+ "pi-mcp",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "pi-mcp"
 version = "0.1.0"
 dependencies = [
