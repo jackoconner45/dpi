@@ -5,34 +5,36 @@ everything to its left is done.
 
 ```
 pi-telemetry ─┐
-pi-schema ────┼─> pi-ai ──> agent-core ──┐
-              │                          ├─> coding-agent ──> apps/p3
-pi-mcp ───────┤                          │
-pi-codemode ──┘                          │
-                                         │
-chord ──> durable ──> env ───────────────┘
+pi-schema ────┼─> pi-ai-core ──> pi-agent ──┐
+              │                             ├─> coding-agent ──> apps/p3
+pi-mcp ───────┤                             │
+pi-codemode ──┘                             │
+                                            │
+chord ──> durable ──> env ──────────────────┘
 ```
 
-Measured from the TypeScript sources (`packages/*/src`):
+Measured from the TypeScript sources (`packages/*/src`). The Rust column is the port's own size,
+which is larger than the source because Rust makes every struct, error variant and doc comment
+explicit.
 
-| Package | LOC | Files | Ported to | State |
-| --- | --- | --- | --- | --- |
-| `tui` | 20,410 | 40 | `crates/pi-tui` | **complete** |
-| `marked` (+cjk-friendly) | 3,000 | 2 | `crates/pi-tui-marked` | **complete** |
-| `telemetry` | 1,630 | 8 | `crates/pi-telemetry` | **complete** |
-| `schema` | 4,852 | 43 | `crates/pi-schema` | **complete** |
-| `mcp` | 4,935 | 30 | `crates/pi-mcp` | **complete** |
-| `ai` (types + utils) | 1,602 | 7 | `crates/pi-ai-core` | **complete** |
-| `agent` | 2,549 | 6 | — | next (needs `pi-ai-core` + `pi-schema`) |
-| `codemode` | 3,051 | 17 | `crates/pi-codemode` | **complete** |
-| `ai` (providers) | 28,691 | 214 | — | later |
-| `env` | 2,573 | 9 | — | needs `chord` + `durable` |
-| `evals` | 1,447 | — | — | later |
-| `durable` | 35,915 | — | — | later |
-| `chord` | 70,548 | — | — | later |
-| `coding-agent` | 79,258 | — | — | last of the packages |
-| `apps/p2` | 171,471 | — | — | not started |
-| `apps/p3` | 44,353 | — | — | not started |
+| Package | LOC | Files | Ported to | Rust LOC | State |
+| --- | --- | --- | --- | --- | --- |
+| `tui` | 20,410 | 40 | `crates/pi-tui` | 45,706 | **complete** |
+| `marked` (+cjk-friendly) | 3,000 | 2 | `crates/pi-tui-marked` | 7,558 | **complete** |
+| `telemetry` | 1,630 | 8 | `crates/pi-telemetry` | 4,539 | **complete** |
+| `schema` | 4,852 | 43 | `crates/pi-schema` | 32,677 | **complete** |
+| `mcp` | 4,935 | 30 | `crates/pi-mcp` | 11,336 | **complete** |
+| `ai` (types + utils) | 1,602 | 7 | `crates/pi-ai-core` | 9,008 | **complete** |
+| `codemode` | 3,051 | 17 | `crates/pi-codemode` | 3,942 | **complete** |
+| `agent` | 2,549 | 6 | `crates/pi-agent` | — | in progress |
+| `ai` (providers) | 28,691 | 214 | `crates/pi-ai` | — | in progress |
+| `env` | 2,573 | 9 | — | — | needs `chord` + `durable` |
+| `evals` | 1,447 | — | — | — | later |
+| `durable` | 35,915 | — | — | — | later |
+| `chord` | 70,548 | — | — | — | later |
+| `coding-agent` | 79,258 | — | — | — | last of the packages |
+| `apps/p2` | 171,471 | — | — | — | not started |
+| `apps/p3` | 44,353 | — | — | — | not started |
 
 ## Why this order
 
