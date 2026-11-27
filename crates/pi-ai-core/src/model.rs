@@ -508,6 +508,29 @@ impl AnyModel {
             Self::Classifier(_) => ModelType::Classifier,
         }
     }
+
+    /// The model's id, whatever its type.
+    #[must_use]
+    pub fn id(&self) -> &str {
+        match self {
+            Self::Chat(model) => &model.id,
+            Self::Image(model) => &model.id,
+            Self::Classifier(model) => &model.id,
+        }
+    }
+
+    /// The provider asked, whatever the model's type.
+    ///
+    /// This is the identity half of `modelsAreEqual`: two entries are the same model only when the
+    /// type, id and provider all agree, which is why the accessors live on the union.
+    #[must_use]
+    pub fn provider(&self) -> &ProviderId {
+        match self {
+            Self::Chat(model) => &model.provider,
+            Self::Image(model) => &model.provider,
+            Self::Classifier(model) => &model.provider,
+        }
+    }
 }
 
 impl From<Model> for AnyModel {

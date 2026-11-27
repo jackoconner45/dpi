@@ -1,0 +1,46 @@
+{
+ "allIds": [
+  "a",
+  "b"
+ ],
+ "allOfTypeIds": [
+  "a",
+  "b"
+ ],
+ "bad": [],
+ "unknown": [],
+ "good": [
+  "a"
+ ],
+ "getModelFound": "a",
+ "getModelMissing": null,
+ "getModelUnknownProvider": null,
+ "getModelFailingProvider": null,
+ "providerIds": [
+  "good",
+  "bad",
+  "also"
+ ],
+ "providerIdsAfterReplace": [
+  "good",
+  "bad",
+  "also"
+ ],
+ "goodAfterReplace": [
+  "fresh"
+ ],
+ "providerIdsAfterDelete": [
+  "bad",
+  "also"
+ ],
+ "goodAfterDelete": [],
+ "providerIdsAfterClear": [],
+ "equals": {
+  "same": true,
+  "idDiffers": false,
+  "providerDiffers": false,
+  "nullVsModel": false,
+  "modelVsUndefined": false,
+  "bothAbsent": false
+ }
+}
