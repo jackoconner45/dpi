@@ -52,6 +52,7 @@
 /// The Anthropic Messages adapter: `api/anthropic-messages.ts`.
 pub mod anthropic;
 /// Credentials, provider auth, and the resolution rules a request path applies.
+pub mod apply_auth;
 pub mod auth;
 pub mod bedrock_capabilities;
 /// The Azure endpoint rules: which base URL and API version a request resolves.

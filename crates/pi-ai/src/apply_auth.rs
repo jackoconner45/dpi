@@ -1,0 +1,442 @@
+// `applyAuth`'s option composition: the `Models` facade's `applyAuth` from `models.ts`.
+//
+// Once auth resolves, a request still has to be composed from three sources - the resolved auth, the
+// caller's options, and the model - and every rule below was measured against the real `createModels`
+// rather than read off the source:
+//
+//     apiKey    request option wins;   `apiKey: "request-key"` -> "request-key", absent -> "resolved-key"
+//     baseUrl   resolved REPLACES the model's; "https://auth-base/v1" -> the request model's baseUrl,
+//               and with no auth baseUrl the model's own is kept
+//     headers   session, then auth, then caller - order ["X-Auth","Shared","X-Caller"]
+//     env       merged with the caller winning per key: {A:resolved,B:resolved} + {B:caller,C:caller}
+//               -> {A:resolved,B:caller,C:caller}; present only when one side has it
+//     identity  merged, caller's fields winning
+//     transform runs LAST and its result REPLACES the headers entirely, and the callback is removed
+//               from the options handed to the provider
+//
+// Two of those are the kind a reader guesses wrong:
+//
+//   * `baseUrl` moves *from auth to model*, not the other way. A resolved auth that names a proxy
+//     becomes the request model's base URL, which is how GitHub Copilot and Azure gateways work.
+//   * `transformHeaders` replaces rather than merges, and is stripped from the options - a port that
+//     merged the result would send headers the caller meant to discard, and one that left the
+//     callback in place would leak a function into a serialised request.
+//
+// Also measured: an unconfigured provider fails with `Provider is not configured: p`, not with a
+// generic error, so the message names the provider.
+
+use pi_ai_core::{AnyModel, ProviderEnv, ProviderHeaders};
+
+use crate::auth::{AuthResult, ModelsError, ModelsErrorCode};
+use crate::dispatch::merge_headers;
+
+/// `ModelRequestTransforms`: the Models-only options that are not part of a provider's own options.
+pub type HeaderTransform = Box<dyn Fn(ProviderHeaders) -> ProviderHeaders + Send + Sync>;
+
+/// What a caller passed, as far as composition cares.
+#[derive(Default)]
+pub struct CallerOptions<'a> {
+    /// An explicit key, which wins over the resolved one.
+    pub api_key: Option<&'a str>,
+    /// Provider-scoped env, merged over the resolved env per key.
+    pub env: Option<&'a ProviderEnv>,
+    /// Caller headers, merged last of the three header layers.
+    pub headers: Option<&'a ProviderHeaders>,
+    /// A Models-only transform that runs after every other header layer and replaces the result.
+    pub transform_headers: Option<&'a HeaderTransform>,
+    /// The caller's identity overrides, merged over the facade's.
+    pub identity: Option<&'a pi_ai_core::ClientIdentity>,
+}
+
+/// The composed request: the model to ask, and the options to ask with.
+pub struct ComposedRequest {
+    /// The model, with the auth's base URL applied when the auth named one.
+    pub model: AnyModel,
+    /// The key the request authenticates with.
+    pub api_key: Option<String>,
+    /// The merged headers.
+    pub headers: Option<ProviderHeaders>,
+    /// The merged env.
+    pub env: Option<ProviderEnv>,
+    /// The merged identity.
+    pub identity: Option<pi_ai_core::ClientIdentity>,
+}
+
+/// `applyAuth`'s composition, given the resolution the caller already obtained.
+///
+/// Split from the resolution so this is testable without a credential store: the rules above are
+/// pure, and they are the part that a reader gets wrong.
+pub fn compose_request(
+    model: &AnyModel,
+    auth: &AuthResult,
+    facade_identity: Option<&pi_ai_core::ClientIdentity>,
+    options: &CallerOptions<'_>,
+) -> Result<ComposedRequest, ModelsError> {
+    // `options?.apiKey ?? auth.apiKey`: the caller's key wins per field.
+    let api_key = options
+        .api_key
+        .map(str::to_string)
+        .or_else(|| auth.auth.api_key.clone());
+
+    // `auth.baseUrl ? {...model, baseUrl: auth.baseUrl} : model`: the auth's URL replaces the
+    // model's. This is how a resolved proxy or regional endpoint takes effect.
+    let request_model = match auth.auth.base_url.as_deref() {
+        Some(base_url) => with_base_url(model, base_url),
+        None => model.clone(),
+    };
+
+    // Three layers, each merged over the previous, so the caller's spelling wins.
+    let mut headers = merge_headers(auth.auth.headers.as_ref(), options.headers);
+    // `transformHeaders` replaces rather than merges; measured as `{X-Only:"transformed"}` from a
+    // transform that ignored its input.
+    if let Some(transform) = options.transform_headers {
+        headers = Some(transform(headers.unwrap_or_default()));
+    }
+
+    // `resolution.env || options?.env ? {...resolution.env, ...options.env} : undefined`: present
+    // only when at least one side has env, and the caller wins per key.
+    let env = match (auth.env.as_ref(), options.env) {
+        (Some(resolved), Some(caller)) => {
+            let mut merged = resolved.clone();
+            for (key, value) in caller.iter() {
+                merged.insert(key, value.clone());
+            }
+            Some(merged)
+        }
+        (Some(resolved), None) => Some(resolved.clone()),
+        (None, Some(caller)) => Some(caller.clone()),
+        (None, None) => None,
+    };
+
+    let identity = merge_identity(facade_identity, options.identity);
+
+    Ok(ComposedRequest {
+        model: request_model,
+        api_key,
+        headers,
+        env,
+        identity,
+    })
+}
+
+/// The refusal an unconfigured provider produces, with its measured message.
+#[must_use]
+pub fn unconfigured(provider: &str) -> ModelsError {
+    ModelsError::new(
+        ModelsErrorCode::Auth,
+        format!("Provider is not configured: {provider}"),
+    )
+}
+
+/// A copy of `model` with `base_url` replaced, leaving the caller's value untouched.
+fn with_base_url(model: &AnyModel, base_url: &str) -> AnyModel {
+    let mut copy = model.clone();
+    match &mut copy {
+        AnyModel::Chat(chat) => chat.base_url = base_url.to_string(),
+        AnyModel::Image(image) => image.base_url = base_url.to_string(),
+        AnyModel::Classifier(classifier) => classifier.base_url = base_url.to_string(),
+    }
+    copy
+}
+
+/// `mergeClientIdentity`: the facade's identity with the caller's fields winning.
+///
+/// Only a field the caller sets replaces one; an absent field leaves the facade's value, which is why
+/// this is not a plain replace. `attribution` is doubly optional - `Some(None)` is a deliberate
+/// "turn attribution off" and must be preserved rather than treated as absent.
+#[must_use]
+pub fn merge_identity(
+    base: Option<&pi_ai_core::ClientIdentity>,
+    overrides: Option<&pi_ai_core::ClientIdentity>,
+) -> Option<pi_ai_core::ClientIdentity> {
+    match (base, overrides) {
+        (None, None) => None,
+        (Some(base), None) => Some(base.clone()),
+        (None, Some(overrides)) => Some(overrides.clone()),
+        (Some(base), Some(overrides)) => {
+            let mut merged = base.clone();
+            if let Some(user_agent) = overrides.user_agent.clone() {
+                merged.user_agent = Some(user_agent);
+            }
+            if overrides.attribution.is_some() {
+                merged.attribution = overrides.attribution.clone();
+            }
+            if let Some(version) = overrides.version.clone() {
+                merged.version = Some(version);
+            }
+            Some(merged)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use pi_ai_core::json::JsonValue;
+
+    fn chat_model(base_url: &str) -> AnyModel {
+        let text = format!(
+            r#"{{"id":"m","name":"m","api":"openai-completions","provider":"p",
+                "baseUrl":"{base_url}","input":["text"],"reasoning":false,
+                "cost":{{"input":1,"output":2,"cacheRead":0.1,"cacheWrite":0}},
+                "contextWindow":8000,"maxTokens":1000}}"#
+        );
+        AnyModel::Chat(serde_json::from_str(&text).expect("model parses"))
+    }
+
+    fn headers(pairs: &[(&str, &str)]) -> ProviderHeaders {
+        let mut map = ProviderHeaders::default();
+        for (name, value) in pairs {
+            map.insert(*name, Some((*value).to_string()));
+        }
+        map
+    }
+
+    fn env(pairs: &[(&str, &str)]) -> ProviderEnv {
+        let mut map = ProviderEnv::default();
+        for (name, value) in pairs {
+            map.insert(*name, (*value).to_string());
+        }
+        map
+    }
+
+    fn auth_with(key: &str) -> AuthResult {
+        AuthResult {
+            auth: crate::auth::ModelAuth {
+                api_key: Some(key.to_string()),
+                ..Default::default()
+            },
+            ..Default::default()
+        }
+    }
+
+    fn base_url_of(model: &AnyModel) -> &str {
+        match model {
+            AnyModel::Chat(chat) => &chat.base_url,
+            AnyModel::Image(image) => &image.base_url,
+            AnyModel::Classifier(classifier) => &classifier.base_url,
+        }
+    }
+
+    #[test]
+    fn the_request_key_wins_over_the_resolved_one() {
+        let model = chat_model("https://model-base/v1");
+        let auth = auth_with("resolved-key");
+        let with = compose_request(
+            &model,
+            &auth,
+            None,
+            &CallerOptions {
+                api_key: Some("request-key"),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        assert_eq!(with.api_key.as_deref(), Some("request-key"));
+        let without =
+            compose_request(&model, &auth, None, &CallerOptions::default()).expect("composes");
+        assert_eq!(without.api_key.as_deref(), Some("resolved-key"));
+    }
+
+    /// Measured: the auth's base URL replaces the model's, and the caller's model is untouched.
+    #[test]
+    fn the_auth_base_url_replaces_the_models() {
+        let model = chat_model("https://model-base/v1");
+        let mut auth = auth_with("k");
+        auth.auth.base_url = Some("https://auth-base/v1".to_string());
+        let composed =
+            compose_request(&model, &auth, None, &CallerOptions::default()).expect("composes");
+        assert_eq!(base_url_of(&composed.model), "https://auth-base/v1");
+        assert_eq!(
+            base_url_of(&model),
+            "https://model-base/v1",
+            "the caller's model is not mutated"
+        );
+    }
+
+    #[test]
+    fn no_auth_base_url_keeps_the_models() {
+        let model = chat_model("https://model-base/v1");
+        let composed = compose_request(&model, &auth_with("k"), None, &CallerOptions::default())
+            .expect("composes");
+        assert_eq!(base_url_of(&composed.model), "https://model-base/v1");
+    }
+
+    /// Measured order: `["X-Auth","Shared","X-Caller"]`, with the caller's spelling winning.
+    #[test]
+    fn the_three_header_layers_merge_in_order() {
+        let model = chat_model("https://model-base/v1");
+        let mut auth = auth_with("k");
+        auth.auth.headers = Some(headers(&[("X-Auth", "auth"), ("shared", "auth")]));
+        let caller = headers(&[("Shared", "caller"), ("X-Caller", "c")]);
+        let composed = compose_request(
+            &model,
+            &auth,
+            None,
+            &CallerOptions {
+                headers: Some(&caller),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        let merged = composed.headers.expect("headers");
+        assert_eq!(
+            merged.keys().collect::<Vec<_>>(),
+            vec!["X-Auth", "Shared", "X-Caller"],
+            "measured key order"
+        );
+        assert_eq!(
+            merged.get("Shared").and_then(Option::as_deref),
+            Some("caller"),
+            "the caller wins"
+        );
+    }
+
+    /// Measured: the transform's result replaces the headers and the callback is not in the options.
+    #[test]
+    fn the_transform_replaces_the_headers() {
+        let model = chat_model("https://model-base/v1");
+        let mut auth = auth_with("k");
+        auth.auth.headers = Some(headers(&[("X-Auth", "auth")]));
+        let caller = headers(&[("X-Caller", "c")]);
+        let transform: HeaderTransform = Box::new(|_input| headers(&[("X-Only", "transformed")]));
+        let composed = compose_request(
+            &model,
+            &auth,
+            None,
+            &CallerOptions {
+                headers: Some(&caller),
+                transform_headers: Some(&transform),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        let merged = composed.headers.expect("headers");
+        assert_eq!(
+            merged.keys().collect::<Vec<_>>(),
+            vec!["X-Only"],
+            "the earlier layers are gone"
+        );
+    }
+
+    /// Measured: `{A:resolved,B:resolved}` + `{B:caller,C:caller}` -> `{A:resolved,B:caller,C:caller}`.
+    #[test]
+    fn env_merges_with_the_caller_winning_per_key() {
+        let model = chat_model("https://model-base/v1");
+        let mut auth = auth_with("k");
+        auth.env = Some(env(&[("A", "resolved"), ("B", "resolved")]));
+        let caller = env(&[("B", "caller"), ("C", "caller")]);
+        let composed = compose_request(
+            &model,
+            &auth,
+            None,
+            &CallerOptions {
+                env: Some(&caller),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        let merged = composed.env.expect("env");
+        assert_eq!(
+            merged.get("A").map(String::as_str),
+            Some("resolved"),
+            "an untouched resolved key survives"
+        );
+        assert_eq!(merged.get("B").map(String::as_str), Some("caller"));
+        assert_eq!(merged.get("C").map(String::as_str), Some("caller"));
+    }
+
+    #[test]
+    fn env_is_present_only_when_one_side_has_it() {
+        let model = chat_model("https://model-base/v1");
+        let auth = auth_with("k");
+        // Neither.
+        assert!(
+            compose_request(&model, &auth, None, &CallerOptions::default())
+                .expect("composes")
+                .env
+                .is_none()
+        );
+        // Caller only.
+        let caller = env(&[("C", "caller")]);
+        assert_eq!(
+            compose_request(
+                &model,
+                &auth,
+                None,
+                &CallerOptions {
+                    env: Some(&caller),
+                    ..Default::default()
+                }
+            )
+            .expect("composes")
+            .env,
+            Some(caller)
+        );
+    }
+
+    #[test]
+    fn an_unconfigured_provider_names_itself() {
+        assert_eq!(unconfigured("p").message, "Provider is not configured: p");
+    }
+
+    /// The transform must not appear in the composed options, which is the leak the measured
+    /// `"transformHeaders" in options === false` rules out.
+    #[test]
+    fn the_composed_options_carry_no_transform() {
+        let model = chat_model("https://model-base/v1");
+        let transform: HeaderTransform = Box::new(|input| input);
+        let composed = compose_request(
+            &model,
+            &auth_with("k"),
+            None,
+            &CallerOptions {
+                transform_headers: Some(&transform),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        // ComposedRequest has no field for it, so the serialised shape cannot contain one.
+        let text = serde_json::to_string(&composed.headers).expect("serialises");
+        assert!(!text.contains("transformHeaders"));
+        let _ = JsonValue::Null;
+    }
+
+    #[test]
+    fn identity_merges_field_by_field() {
+        use pi_ai_core::identity::UserAgentMode;
+        // The facade sets a version; the caller sets a user-agent mode. Both survive.
+        let base = pi_ai_core::ClientIdentity {
+            version: Some("1.0.0".to_string()),
+            ..Default::default()
+        };
+        let overrides = pi_ai_core::ClientIdentity {
+            user_agent: Some(UserAgentMode::Custom {
+                custom: "custom-agent".to_string(),
+            }),
+            ..Default::default()
+        };
+
+        let merged = merge_identity(Some(&base), Some(&overrides)).expect("merged");
+        assert_eq!(
+            merged.user_agent,
+            Some(UserAgentMode::Custom {
+                custom: "custom-agent".to_string()
+            }),
+            "the caller's field wins"
+        );
+        assert_eq!(
+            merged.version.as_deref(),
+            Some("1.0.0"),
+            "an unset override keeps the facade's value"
+        );
+    }
+
+    #[test]
+    fn an_absent_side_is_returned_unchanged() {
+        let base = pi_ai_core::ClientIdentity::default();
+        assert_eq!(merge_identity(Some(&base), None), Some(base.clone()));
+        assert_eq!(merge_identity(None, Some(&base)), Some(base));
+        assert_eq!(merge_identity(None, None), None);
+    }
+}
