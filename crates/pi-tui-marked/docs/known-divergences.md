@@ -10,30 +10,50 @@ causes below are the whole of it. Until both are fixed the fixture is deliberate
 green while covering less, rather than red. `tools/check-fixtures.py` reports the drift so it cannot
 be forgotten.
 
-## 1. A paragraph followed by `---` is dedented by four and keeps its newline
+## 1. An indented line after a paragraph is merged as a code token, not swallowed
 
 The one reachable with no table involved:
 
     "windows\n    indented code\n---"
 
-    marked: paragraph.text = "windows\nindented code\n"    (indented by 0, trailing \n)
-    port:   paragraph.text = "windows\n    indented code"  (indented by 4, no trailing \n)
+    marked: paragraph.text = "windows\nindented code\n"
+    port:   paragraph.text = "windows\n    indented code"
 
-Measured scope — only `---` does this:
+**Mechanism, from marked's own source** (`node_modules/marked/lib/marked.esm.js.map` carries the
+original `src/Lexer.ts`, which is readable where the bundle is not). In `blockTokens`, the code rule
+runs *before* the paragraph rule and its token is merged into the preceding paragraph:
 
-| trailing line | marked's paragraph text |
-| --- | --- |
-| (none) | `"windows\n    indented code"` |
-| `---` | `"windows\nindented code\n"` |
-| `***` | `"windows\n    indented code"` |
-| `> q` | `"windows\n    indented code"` |
-| `* item` | `"windows\n    indented code"` |
-| `# h` | `"windows\n    indented code"` |
+```js
+// Lexer.ts:151-159
+if (token = this.tokenizer.code(src)) {
+  const lastToken = tokens.at(-1);
+  // An indented code block cannot interrupt a paragraph.
+  if (lastToken?.type === 'paragraph' || lastToken?.type === 'text') {
+    lastToken.raw += (lastToken.raw.endsWith('\n') ? '' : '\n') + token.raw;
+    lastToken.text += '\n' + token.text;
+```
 
-So it is not general dedenting: it is the setext-underline path reprocessing the text. `===` does not
-trigger it (`"windows\n    code\n==="` stays a paragraph). The alternating branch also holds:
+So the text is the paragraph's own text, then `\n`, then the **code token's** text — which
+`remove_code_indent` has already stripped of its four-space indent. That is why the last line is
+dedented and why a trailing `\n` appears: it is the code token's text, not a dedent of the paragraph.
 
-    "a\n    b\n---\nc"  ->  paragraph,hr,paragraph;  first paragraph.text = "a\nb\n"
+The port (`crates/pi-tui-marked/src/lexer.rs:202-214`) has this merge, with the same rule. It never
+runs, because the port's paragraph scanner consumes the indented line as ordinary continuation text,
+so `code` is never tried on the following input. The fix is in the paragraph rule's interrupt set:
+marked's `paragraph` regex excludes a code-indent line (`blockCode`) from continuation.
+
+Measured, to pin the rule rather than describe it:
+
+| input | marked | port |
+| --- | --- | --- |
+| `"a\n    b\n"` | text `"a\n    b"` | text `"a\n    b"` (agree) |
+| `"a\n    b\n---"` | text `"a\nb\n"` | text `"a\n    b"` |
+| `"a\n    b\n    c\n---"` | text `"a\n    b\n  c\n"` | differs |
+
+Note the second row of that table: with no `---` both agree. The merge only fires when the paragraph
+has already been **cut** at the code line, which happens when a later block start forces the cut. That
+is the part of marked's control flow still to reproduce, and it is why matching the 10 documents by
+pattern would not have been a fix.
 
 ## 2. A table document emits more top-level tokens than marked
 
