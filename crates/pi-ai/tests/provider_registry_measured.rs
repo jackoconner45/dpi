@@ -90,6 +90,7 @@ fn empty_composed(model: &Model) -> ComposedRequest {
         headers: None,
         env: None,
         identity: None,
+        provider_options: None,
     }
 }
 

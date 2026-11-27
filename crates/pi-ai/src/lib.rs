@@ -94,6 +94,7 @@ pub mod models_registry;
 pub mod models_store;
 /// The OpenAI chat-completions adapter.
 pub mod openai_completions;
+pub mod openai_completions_provider;
 pub mod openai_decisions;
 /// The OpenAI Responses adapter.
 pub mod openai_responses;

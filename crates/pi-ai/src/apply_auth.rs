@@ -51,6 +51,15 @@ pub struct CallerOptions {
     pub transform_headers: Option<Arc<HeaderTransform>>,
     /// The caller's identity overrides, merged over the facade's.
     pub identity: Option<pi_ai_core::ClientIdentity>,
+    /// The session id, which the OpenCode-only header layer reads.
+    pub session_id: Option<String>,
+    /// The provider's own options, spread through under the components above.
+    ///
+    /// The original spreads the caller's whole option object and then overrides `apiKey`, `headers`,
+    /// `env` and `identity`, so every other member reaches the provider untouched. This is that
+    /// object; the four overridden members are set from the composition above rather than read from
+    /// here, matching the spread's precedence.
+    pub provider_options: Option<pi_ai_core::OpenAICompletionsOptions>,
 }
 
 impl std::fmt::Debug for CallerOptions {
@@ -78,6 +87,9 @@ pub struct ComposedRequest {
     pub env: Option<ProviderEnv>,
     /// The merged identity.
     pub identity: Option<pi_ai_core::ClientIdentity>,
+    /// The provider's own options with the composed members overlaid, which is what an adapter
+    /// takes. `None` when the caller supplied none and nothing was composed.
+    pub provider_options: Option<pi_ai_core::OpenAICompletionsOptions>,
 }
 
 /// `applyAuth`'s composition, given the resolution the caller already obtained.
@@ -103,8 +115,16 @@ pub fn compose_request(
         None => model.clone(),
     };
 
-    // Three layers, each merged over the previous, so the caller's spelling wins.
-    let mut headers = merge_headers(auth.auth.headers.as_ref(), options.headers.as_ref());
+    // Four layers, each merged over the previous, so the caller's spelling wins:
+    // `getOpenCodeSessionHeaders(requestModel, sessionId)`, then auth, then the caller's headers.
+    //
+    // The session layer only produces anything for an OpenCode target: measured
+    // `sessionId && isOpenCode(target) ? { "x-opencode-session": sessionId } : undefined`. `isOpenCode`
+    // is not ported, so this layer is currently always absent - recorded rather than silently
+    // dropped, because for an OpenCode target the header would be missing.
+    let session_headers = opencode_session_headers(model, options.session_id.as_deref());
+    let mut headers = merge_headers(session_headers.as_ref(), auth.auth.headers.as_ref());
+    headers = merge_headers(headers.as_ref(), options.headers.as_ref());
     // `transformHeaders` replaces rather than merges; measured as `{X-Only:"transformed"}` from a
     // transform that ignored its input.
     if let Some(transform) = options.transform_headers.as_ref() {
@@ -128,13 +148,39 @@ pub fn compose_request(
 
     let identity = merge_identity(facade_identity, options.identity.as_ref());
 
+    // `{...providerOptions, apiKey, headers, env, identity}`: the caller's options first, then the
+    // four composed members over them. All 19 fields are `Option`, so a `Default` base merged field by
+    // field is the same as the spread followed by the overrides.
+    let mut provider_options = options.provider_options.clone().unwrap_or_default();
+    provider_options.api_key = api_key.clone();
+    provider_options.headers = headers.clone();
+    provider_options.env = env.clone();
+    provider_options.identity = identity.clone();
+    // The original also drops `transformHeaders` from the options it passes on, which this type
+    // cannot carry in the first place.
+
     Ok(ComposedRequest {
         model: request_model,
         api_key,
         headers,
         env,
         identity,
+        provider_options: Some(provider_options),
     })
+}
+
+/// `getOpenCodeSessionHeaders`: the OpenCode-only session header.
+///
+/// Returns `None` for every non-OpenCode target, which is every target until `isOpenCode` is ported.
+#[must_use]
+pub fn opencode_session_headers(
+    _model: &AnyModel,
+    session_id: Option<&str>,
+) -> Option<ProviderHeaders> {
+    // `sessionId && isOpenCode(target)`: both halves are required, and `isOpenCode` is unported, so
+    // this is `None` even when a session id is present.
+    let _ = session_id;
+    None
 }
 
 /// The refusal an unconfigured provider produces, with its measured message.
