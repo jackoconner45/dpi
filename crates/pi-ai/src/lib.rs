@@ -78,12 +78,15 @@ pub mod cloudflare_workers_ai_system_one;
 /// The Codex Responses adapter: `api/openai-codex-responses.ts`.
 pub mod codex;
 pub mod codex_retry;
+pub mod compat;
 pub mod compat_registry;
 pub mod compat_schema;
 /// Strict-mode JSON Schema rewriting, and the hash a provider derives an id with.
 pub mod constrained_sampling;
 /// Normalising a provider's thrown error into the message a caller reads.
 pub mod dispatch;
+/// Environment-variable API key discovery: `env-api-keys.ts`.
+pub mod env_api_keys;
 pub mod error_body;
 pub mod estimate;
 /// The fake provider the original ships for tests: `providers/faux.ts`.
@@ -128,6 +131,8 @@ pub mod openai_prompt_cache;
 pub mod openai_responses;
 /// The `openai` SDK's request construction, shared by the OpenAI adapters.
 pub mod openai_sdk;
+/// OpenCode's per-conversation routing header: `providers/opencode-headers.ts`.
+pub mod opencode_headers;
 /// The pi-messages gateway adapter.
 pub mod openrouter_cost;
 pub mod pattern;

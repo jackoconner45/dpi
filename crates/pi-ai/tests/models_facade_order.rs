@@ -149,6 +149,7 @@ fn deps(provider: FacadeProvider, store: Arc<dyn CredentialStore>) -> FacadeDeps
         }),
         credentials: store,
         auth_context: Arc::new(EmptyAuthContext),
+        identity: None,
     }
 }
 
@@ -269,6 +270,7 @@ async fn an_unknown_provider_ends_the_stream_with_its_message() {
         provider: Arc::new(|_: &str| None),
         credentials: store,
         auth_context: Arc::new(EmptyAuthContext),
+        identity: None,
     };
     let stream = stream(&model, &user_message("hi"), CallerOptions::default(), &deps);
     let result = drain(&stream).await.expect("a result");

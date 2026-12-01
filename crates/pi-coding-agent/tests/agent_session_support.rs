@@ -568,6 +568,7 @@ impl SessionStore for MemoryStore {
             id,
             timestamp_ms: 0.0,
             summary: summary.to_owned(),
+            tokens_before: _tokens_before as i64,
             usage: None,
         })
     }
@@ -618,6 +619,7 @@ impl SessionStore for MemoryStore {
         self.push(SessionEntry::BranchSummary {
             id,
             summary: summary.to_owned(),
+            timestamp_ms: 0.0,
             usage: None,
         })
     }
@@ -1479,6 +1481,7 @@ impl ExtensionRuntime for ScriptedExtensions {
                 &pi_coding_agent::core::source_info::SyntheticSourceInfoOptions::new("test"),
             ),
             handler: Arc::new(|_args, _host| Box::pin(async { Ok(()) })),
+            argument_completions: None,
         })
     }
 

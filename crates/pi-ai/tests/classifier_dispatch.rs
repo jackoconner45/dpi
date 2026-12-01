@@ -208,6 +208,7 @@ fn deps(provider: FacadeProvider) -> FacadeDeps {
         }),
         credentials: Arc::new(InMemoryCredentialStore::new()),
         auth_context: Arc::new(EmptyAuthContext),
+        identity: None,
     }
 }
 
@@ -234,6 +235,7 @@ fn caller_options() -> CallerOptions {
         identity: None,
         session_id: None,
         provider_options: None,
+        telemetry: None,
     }
 }
 

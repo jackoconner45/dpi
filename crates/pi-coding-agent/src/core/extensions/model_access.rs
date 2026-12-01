@@ -393,6 +393,9 @@ fn caller_options_from(options: Option<&Json>) -> CallerOptions {
         transform_headers: None,
         identity: typed("identity").and_then(|value| serde_json::from_value(value).ok()),
         session_id: text("sessionId"),
+        // A scripted extension's options object carries no telemetry sink; the observer's no-op
+        // context is what the original uses for a caller that passes none.
+        telemetry: None,
         provider_options,
     }
 }

@@ -379,7 +379,7 @@ fn every_provider_is_constructible_and_serves_its_chat_models() {
                 continue;
             };
             assert!(
-                provider.api.for_model(chat).is_some(),
+                provider.api.for_model(&chat).is_some(),
                 "{id}/{}: a stream implementation",
                 chat.id
             );

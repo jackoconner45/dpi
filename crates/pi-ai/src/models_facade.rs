@@ -16,11 +16,10 @@
 //   4. **An unconfigured provider refuses with `Provider is not configured: p`** instead of
 //      dispatching with no credentials.
 //
-// Deliberately not ported: `observeModelRequest`, the telemetry observer (metrics instruments,
-// spans, per-adapter instrument caches). It is a separate subsystem and this path does not depend on
-// it - `lazy_stream` takes the observer as an optional argument, so it can be supplied without
-// changing this order. Recorded rather than silently omitted: a port that ships without telemetry
-// and does not say so looks complete and is not.
+// `observeModelRequest` is wired here too: the observer is built from the caller's telemetry sink
+// (or is absent for the original's no-op context) and passed to `lazy_stream`, so the request's
+// span, first-chunk event, completed-block events and result attributes see the same event sequence
+// the caller does.
 //
 // [`generate_images`] is the same assembly for `ModelsImpl.generateImages`, which is a whole
 // operation rather than a stream, so it is one `async fn` instead of a returned stream. It keeps the
@@ -41,14 +40,19 @@ use pi_ai_core::{
 
 use crate::apply_auth::{CallerOptions, ComposedRequest, compose_request, unconfigured};
 use crate::auth::{
-    AuthContext, AuthResolutionOverrides, AuthResult, AuthTarget, CredentialStore, ModelsError,
-    ProviderAuth, get_auth,
+    AuthContext, AuthInteraction, AuthResolutionOverrides, AuthResult, AuthTarget, AuthType,
+    Credential, CredentialStore, LoginOptions, ModelsError, ModelsErrorCode, ProviderAuth,
+    SetCredential, get_auth,
+};
+use crate::catalog_refresh::{
+    ModelsRefreshOptions, ModelsRefreshResult, RefreshDeps, RefreshableProvider,
 };
 use crate::dispatch::{DispatchError, require_chat_model};
 use crate::images::ImagesRequest;
 use crate::images::options::ImagesOptions;
 use crate::lazy::ThrownValue;
-use crate::lazy_stream::{LazySource, LazyStreamObserver, lazy_stream};
+use crate::lazy_stream::{LazySource, lazy_stream};
+use crate::provider_catalog::Catalog;
 
 /// A provider's stream function: one request, from a normalised transcript.
 pub type StreamFn = Arc<
@@ -174,6 +178,8 @@ pub struct FacadeDeps {
     pub credentials: Arc<dyn CredentialStore>,
     /// The ambient environment the resolution falls back to.
     pub auth_context: Arc<dyn AuthContext>,
+    /// The default identity a request carries, set by [`with_client_identity`].
+    pub identity: Option<pi_ai_core::ClientIdentity>,
 }
 
 impl std::fmt::Debug for FacadeDeps {
@@ -220,7 +226,7 @@ pub fn stream(
     options: CallerOptions,
     deps: &FacadeDeps,
 ) -> AssistantMessageEventStream {
-    stream_with(model, context, options, deps, StreamKind::Full, None)
+    stream_with(model, context, options, deps, StreamKind::Full)
 }
 
 /// `ModelsImpl.streamSimple`.
@@ -230,7 +236,297 @@ pub fn stream_simple(
     options: CallerOptions,
     deps: &FacadeDeps,
 ) -> AssistantMessageEventStream {
-    stream_with(model, context, options, deps, StreamKind::Simple, None)
+    stream_with(model, context, options, deps, StreamKind::Simple)
+}
+
+/// `ModelsImpl.complete`: `stream(...).result()`.
+///
+/// The original awaits the stream's result promise; here the producer runs on its own task, so this
+/// drains the events and reads the recorded result. The result is always present once the stream is
+/// finished; the fallback is a pending message carrying the model's identity, which is the shape a
+/// stream that ended without a terminal event leaves.
+pub async fn complete(
+    model: &Model,
+    context: &Context,
+    options: CallerOptions,
+    deps: &FacadeDeps,
+) -> pi_ai_core::message::AssistantMessage {
+    let stream = stream(model, context, options, deps);
+    finished_result(&stream, model).await
+}
+
+/// `ModelsImpl.completeSimple`.
+pub async fn complete_simple(
+    model: &Model,
+    context: &Context,
+    options: CallerOptions,
+    deps: &FacadeDeps,
+) -> pi_ai_core::message::AssistantMessage {
+    let stream = stream_simple(model, context, options, deps);
+    finished_result(&stream, model).await
+}
+
+/// Drains a stream and reads its result.
+async fn finished_result(
+    stream: &AssistantMessageEventStream,
+    model: &Model,
+) -> pi_ai_core::message::AssistantMessage {
+    crate::stream::collect_events(stream).await;
+    stream.result().unwrap_or_else(|| {
+        pi_ai_core::message::AssistantMessage::pending(
+            model.api.clone(),
+            model.provider.clone(),
+            model.id.clone(),
+            JsNumber::new(now_millis()),
+        )
+    })
+}
+
+/// `ModelsImpl.getAuth`: resolve a provider's or a model's auth, or `None` when the provider is not
+/// registered or is not configured.
+///
+/// A model target merges the model's own `headers` onto the resolution, which is the original's
+/// post-step for the overload that takes a model.
+pub async fn get_auth_for(
+    target: AuthTarget<'_>,
+    deps: &FacadeDeps,
+    overrides: Option<&AuthResolutionOverrides>,
+) -> Result<Option<AuthResult>, ModelsError> {
+    let Some(provider) = (deps.provider)(target.provider_id()) else {
+        return Ok(None);
+    };
+    get_auth(
+        target,
+        Some(&provider.auth),
+        deps.credentials.as_ref(),
+        deps.auth_context.as_ref(),
+        overrides,
+    )
+    .await
+}
+
+/// `ModelsImpl.login`: run the provider's flow, then store the credential under the store lock.
+pub async fn login(
+    provider_id: &str,
+    auth_type: AuthType,
+    interaction: &dyn AuthInteraction,
+    options: Option<&LoginOptions>,
+    deps: &FacadeDeps,
+) -> Result<Credential, ModelsError> {
+    let provider = (deps.provider)(provider_id).ok_or_else(|| {
+        ModelsError::new(
+            ModelsErrorCode::Provider,
+            format!("Unknown provider: {provider_id}"),
+        )
+    })?;
+    let credential = match auth_type {
+        AuthType::ApiKey => {
+            let Some(api_key) = provider.auth.api_key.as_ref() else {
+                return Err(unsupported_login(provider_id, auth_type));
+            };
+            match api_key.login(interaction).await? {
+                Some(credential) => Credential::from(credential),
+                None => return Err(unsupported_login(provider_id, auth_type)),
+            }
+        }
+        AuthType::OAuth => {
+            let Some(oauth) = provider.auth.oauth.as_ref() else {
+                return Err(unsupported_login(provider_id, auth_type));
+            };
+            Credential::from(oauth.login(interaction, options).await?)
+        }
+    };
+    deps.credentials
+        .modify(
+            provider_id,
+            &SetCredential {
+                credential: credential.clone(),
+            },
+        )
+        .await
+        .map_err(|error| {
+            ModelsError::new(
+                ModelsErrorCode::Auth,
+                format!(
+                    "Credential store modify failed for {provider_id}: {}",
+                    error.message
+                ),
+            )
+        })?;
+    Ok(credential)
+}
+
+fn unsupported_login(provider_id: &str, auth_type: AuthType) -> ModelsError {
+    ModelsError::new(
+        ModelsErrorCode::Auth,
+        format!(
+            "{provider_id} does not support {} login",
+            auth_type.as_str()
+        ),
+    )
+}
+
+/// `ModelsImpl.logout`: delete the provider's stored credential.
+pub async fn logout(provider_id: &str, deps: &FacadeDeps) -> Result<(), ModelsError> {
+    deps.credentials.delete(provider_id).await.map_err(|error| {
+        ModelsError::new(
+            ModelsErrorCode::Auth,
+            format!(
+                "Credential store delete failed for {provider_id}: {}",
+                error.message
+            ),
+        )
+    })
+}
+
+/// `ModelsImpl.refresh`: the dynamic-catalog refresh over the providers the caller holds.
+pub async fn refresh(
+    providers: &[Arc<dyn RefreshableProvider>],
+    deps: &RefreshDeps,
+    options: &ModelsRefreshOptions,
+) -> ModelsRefreshResult {
+    crate::catalog_refresh::refresh(providers, deps, options).await
+}
+
+/// `ModelsImpl.getAvailable`: the configured providers' chat models, after each filter.
+pub async fn get_available(
+    catalog: &Catalog,
+    deps: &FacadeDeps,
+    provider_id: Option<&str>,
+) -> Vec<Model> {
+    let states = credential_states(catalog, deps, provider_id).await;
+    catalog
+        .available(provider_id, &|id, _auth| states.get(id).cloned().flatten())
+        .into_iter()
+        .filter_map(|model| match model {
+            pi_ai_core::AnyModel::Chat(chat) => Some(chat),
+            _ => None,
+        })
+        .collect()
+}
+
+/// `ModelsImpl.getAllAvailable`: every configured provider's models of every type.
+pub async fn get_all_available(
+    catalog: &Catalog,
+    deps: &FacadeDeps,
+    provider_id: Option<&str>,
+) -> Vec<pi_ai_core::AnyModel> {
+    let states = credential_states(catalog, deps, provider_id).await;
+    catalog.all_available(provider_id, &|id, _auth| states.get(id).cloned().flatten())
+}
+
+/// `ModelsImpl.getAvailableOfType`: the all-types list narrowed to one model type.
+pub async fn get_available_of_type(
+    model_type: pi_ai_core::ModelType,
+    catalog: &Catalog,
+    deps: &FacadeDeps,
+    provider_id: Option<&str>,
+) -> Vec<pi_ai_core::AnyModel> {
+    get_all_available(catalog, deps, provider_id)
+        .await
+        .into_iter()
+        .filter(|model| model.model_type() == model_type)
+        .collect()
+}
+
+/// Whether each provider is configured and which credential it holds, as the filters need both.
+async fn credential_states(
+    catalog: &Catalog,
+    deps: &FacadeDeps,
+    provider_id: Option<&str>,
+) -> std::collections::HashMap<String, Option<Option<Credential>>> {
+    let mut states = std::collections::HashMap::new();
+    for provider in catalog.providers() {
+        if provider_id.is_some_and(|id| id != provider.id) {
+            continue;
+        }
+        let configured = get_auth(
+            AuthTarget::Provider(&provider.id),
+            Some(&provider.auth),
+            deps.credentials.as_ref(),
+            deps.auth_context.as_ref(),
+            None,
+        )
+        .await
+        .ok()
+        .flatten()
+        .is_some();
+        let state = if configured {
+            Some(deps.credentials.read(&provider.id).await.ok().flatten())
+        } else {
+            None
+        };
+        states.insert(provider.id.clone(), state);
+    }
+    states
+}
+
+/// `withClientIdentity`: the same deps with a default identity, which a request's own identity
+/// overrides field by field.
+#[must_use]
+pub fn with_client_identity(deps: &FacadeDeps, identity: pi_ai_core::ClientIdentity) -> FacadeDeps {
+    let mut decorated = deps.clone();
+    decorated.identity = Some(identity);
+    decorated
+}
+
+/// `hasApi`: a chat model whose api is exactly `api`. A non-chat model never matches.
+#[must_use]
+pub fn has_api(model: &pi_ai_core::AnyModel, api: &str) -> bool {
+    matches!(model, pi_ai_core::AnyModel::Chat(chat) if chat.api.as_str() == api)
+}
+
+/// `ModelsImpl.streamDeferred`: no built-in api serves a deferred response, so this is the same
+/// terminal error the original's member-absent refusal produces.
+pub fn stream_deferred(
+    model: &Model,
+    _handle: &pi_ai_core::message::DeferredHandle,
+    options: CallerOptions,
+    _deps: &FacadeDeps,
+) -> AssistantMessageEventStream {
+    let message = deferred_unsupported(model.provider.as_str());
+    // `observeModelRequest(model, options, true)`: a deferred fetch is the `pi.ai.poll` span.
+    let observer = crate::telemetry::observe_model_request(
+        model,
+        requested_reasoning(&options).as_deref(),
+        true,
+        options.telemetry.clone(),
+    );
+    lazy_stream(
+        model,
+        move || async move { Err(ThrownValue::Message(message)) },
+        observer,
+        None,
+        now_millis,
+    )
+}
+
+/// `ModelsImpl.fetchDeferred`.
+pub async fn fetch_deferred(
+    model: &Model,
+    handle: &pi_ai_core::message::DeferredHandle,
+    options: CallerOptions,
+    deps: &FacadeDeps,
+) -> pi_ai_core::message::AssistantMessage {
+    let stream = stream_deferred(model, handle, options, deps);
+    finished_result(&stream, model).await
+}
+
+/// `ModelsImpl.cancelDeferred`: the same refusal, as an error rather than a stream.
+pub async fn cancel_deferred(
+    model: &Model,
+    _handle: &pi_ai_core::message::DeferredHandle,
+    _options: CallerOptions,
+    _deps: &FacadeDeps,
+) -> Result<(), ModelsError> {
+    Err(ModelsError::new(
+        ModelsErrorCode::Provider,
+        deferred_unsupported(model.provider.as_str()),
+    ))
+}
+
+fn deferred_unsupported(provider_id: &str) -> String {
+    format!("Provider {provider_id} does not support deferred responses")
 }
 
 /// The shared body: normalise now, do the rest behind the returned stream.
@@ -240,10 +536,16 @@ fn stream_with(
     options: CallerOptions,
     deps: &FacadeDeps,
     kind: StreamKind,
-    observer: Option<Arc<LazyStreamObserver>>,
 ) -> AssistantMessageEventStream {
     // Step 1, before the stream exists.
     let transcript = normalize_context(context.clone());
+    // `observeModelRequest(model, options, false)`: absent when the caller supplied no sink.
+    let observer = crate::telemetry::observe_model_request(
+        model,
+        requested_reasoning(&options).as_deref(),
+        false,
+        options.telemetry.clone(),
+    );
 
     let stream_model = model.clone();
     let deps = deps.clone();
@@ -279,7 +581,7 @@ fn stream_with(
             let composed = compose_request(
                 &pi_ai_core::AnyModel::Chat(model.clone()),
                 &resolution,
-                None,
+                deps.identity.as_ref(),
                 &options,
             )
             .map_err(|error| ThrownValue::Message(error.message))?;
@@ -304,6 +606,16 @@ fn stream_with(
         None,
         now_millis,
     )
+}
+
+/// The scalar reasoning level a caller asked for, as `options.reasoning` on the original's request.
+fn requested_reasoning(options: &CallerOptions) -> Option<String> {
+    options
+        .provider_options
+        .as_ref()
+        .and_then(|options| options.get("reasoning"))
+        .and_then(pi_ai_core::json::JsonValue::as_str)
+        .map(str::to_string)
 }
 
 /// The resolution overrides the caller's options imply.

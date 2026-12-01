@@ -16,10 +16,10 @@
 //   * `setProvider` replaces by id and keeps insertion order for a new id, so `getProviders()` is
 //     stable across re-registration.
 //
-// Not ported here: `refresh` (needs the auth and HTTP surface), the credential store, and
-// `stream`/`images`/`classify` dispatch, which need the provider's stream functions typed per API.
-// The registry is landed first because everything else in the facade depends on it and because its
-// behaviour is verifiable without a transport.
+// The rest of the `Models` surface lives in sibling modules: the credential store and auth resolution
+// in [`crate::auth`], the dynamic-catalog refresh in [`crate::catalog_refresh`], the availability
+// filters in [`crate::provider_catalog`], and `stream`/`images`/`classify` dispatch in
+// [`crate::models_facade`]. This module is the read side: providers by id and their model lists.
 //
 // `modelsAreEqual` lives here too: it compares type, id and provider, and answers `false` when either
 // side is absent - which is why it takes `Option`s rather than requiring both models.

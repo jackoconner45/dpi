@@ -261,6 +261,144 @@ pub fn radius_provider(
         classifiers: classifiers_for(spec, transport),
     })
     .ok()
+    .map(|provider| provider.with_refresh(radius_refresh(id, gateway, Arc::clone(&transport.http))))
+}
+
+/// `radiusProvider`'s `refreshModels`: the persisted gateway catalog, then the gateway's own config.
+///
+/// Four steps, in the original's order:
+///
+///   1. a stored entry restores its chat and classifier models, replacing the baseline;
+///   2. with no stored entry, a legacy OAuth credential's `gatewayConfig` is imported;
+///   3. the network phase fetches `GET <gateway>/v1/config` with the credential's key;
+///   4. the fetched models replace the baseline (Radius org owners can disable models, so this is a
+///      replace, not an overlay).
+///
+/// The in-memory update writes the shared dynamic cell, which is why the fetch uses the same
+/// `publish` the original's `update` callback does.
+struct RadiusRefresh {
+    id: String,
+    gateway: String,
+    http: Arc<dyn HttpClient>,
+}
+
+fn radius_refresh(
+    id: &str,
+    gateway: &str,
+    http: Arc<dyn HttpClient>,
+) -> Arc<dyn crate::provider_registry::ProviderRefreshModels> {
+    Arc::new(RadiusRefresh {
+        id: id.to_string(),
+        gateway: gateway.to_string(),
+        http,
+    })
+}
+
+#[async_trait::async_trait]
+impl crate::provider_registry::ProviderRefreshModels for RadiusRefresh {
+    async fn refresh_models(
+        &self,
+        dynamic: &crate::provider_registry::DynamicModels,
+        context: crate::catalog_refresh::RefreshModelsContext<'_>,
+    ) -> Result<(), String> {
+        if let Some(stored) = context.stored.clone() {
+            let restored: Vec<AnyModel> = stored
+                .models
+                .into_iter()
+                .filter(|model| {
+                    model.provider().as_str() == self.id
+                        && matches!(
+                            model.model_type(),
+                            pi_ai_core::ModelType::Chat | pi_ai_core::ModelType::Classifier
+                        )
+                })
+                .collect();
+            let cell = Arc::clone(dynamic);
+            let published = context
+                .publish
+                .publish(crate::catalog_refresh::ModelsPublication {
+                    persist: None,
+                    update: Some(Box::new(move || {
+                        *cell.lock().expect("catalog lock") = Some(restored);
+                    })),
+                })
+                .await;
+            if !published {
+                return Ok(());
+            }
+        }
+
+        // `getRadiusModels(id, credential)`: catalogs cached by the pre-ModelsStore implementation.
+        if context.stored.is_none()
+            && let Some(credential) = context.credential.as_ref()
+            && let crate::auth::Credential::OAuth {
+                refresh,
+                access,
+                expires,
+                extra,
+            } = credential
+        {
+            let oauth = crate::auth::OAuthCredential {
+                refresh: refresh.clone(),
+                access: access.clone(),
+                expires: *expires,
+                extra: extra.clone(),
+            };
+            let legacy: Vec<AnyModel> =
+                crate::radius_config::get_radius_models(&self.id, Some(&oauth))
+                    .into_iter()
+                    .map(AnyModel::Chat)
+                    .collect();
+            if !legacy.is_empty() {
+                let cell = Arc::clone(dynamic);
+                let published = context
+                    .publish
+                    .publish(crate::catalog_refresh::ModelsPublication {
+                        persist: Some(Some(crate::models_store::ModelsStoreEntry::new(
+                            legacy.clone(),
+                        ))),
+                        update: Some(Box::new(move || {
+                            *cell.lock().expect("catalog lock") = Some(legacy);
+                        })),
+                    })
+                    .await;
+                if !published {
+                    return Ok(());
+                }
+            }
+        }
+
+        if !context.allow_network || (context.cancelled)() {
+            return Ok(());
+        }
+        let api_key = match context.credential.as_ref() {
+            Some(crate::auth::Credential::OAuth { access, .. }) => Some(access.as_str()),
+            Some(crate::auth::Credential::ApiKey { key, .. }) => key.as_deref(),
+            None => None,
+        };
+        let config = crate::radius_config::load_radius_gateway_config(
+            &self.gateway,
+            api_key,
+            self.http.as_ref(),
+        )
+        .await?;
+        if (context.cancelled)() {
+            return Ok(());
+        }
+        let refreshed = crate::radius_config::get_radius_all_models_from_config(&self.id, &config);
+        let cell = Arc::clone(dynamic);
+        let published = refreshed.clone();
+        context
+            .publish
+            .publish(crate::catalog_refresh::ModelsPublication {
+                persist: Some(Some(crate::models_store::ModelsStoreEntry::new(refreshed))),
+                update: Some(Box::new(move || {
+                    *cell.lock().expect("catalog lock") = Some(published);
+                })),
+            })
+            .await;
+        Ok(())
+    }
 }
 
 /// `getBuiltinModelDataGeneratedAt`: when the catalog data was generated.
@@ -413,16 +551,120 @@ pub fn builtin_provider(provider_id: &str, transport: &BuiltinTransport) -> Opti
 }
 
 /// `builtinModels()`' provider half: the built-ins registered in a catalog, in catalog order.
+///
+/// Each entry carries the provider's own availability policy, which is what makes the catalog's
+/// `getAvailable`/`getAllAvailable` hide the same models the original hides.
 #[must_use]
 pub fn builtin_catalog(transport: &BuiltinTransport) -> crate::provider_catalog::Catalog {
     let mut catalog = crate::provider_catalog::Catalog::new();
-    for provider in builtin_providers(transport) {
+    for spec in provider_specs() {
         catalog.set_provider(crate::provider_catalog::CatalogEntry {
-            provider,
-            filters: crate::provider_catalog::CatalogFilters::default(),
+            provider: Arc::new(provider_for(spec, transport)),
+            filters: filters_for(spec),
         });
     }
     catalog
+}
+
+/// `filterModels`/`filterAllModels`: the credential-specific availability each provider declares.
+///
+/// Only two built-ins declare either, and the original's rules are:
+///
+///   * `openai`'s `filterAllModels` drops classifier models for an OAuth credential, because the
+///     Decisions API rejects a ChatGPT subscription token; an api key keeps them.
+///   * `github-copilot`'s `filterModels` keeps only the chat ids the account's `/models` catalog
+///     recorded, and only for an OAuth credential with such a list; `filterAllModels` uses the
+///     classifiers list for classifier models and the chat list for everything else.
+///
+/// `openrouter` and `radius` declare no static filter: their catalog is the dynamically refreshed
+/// one (`personalizeOpenRouterCatalog`, the Radius gateway config), not a credential allow-list.
+fn filters_for(spec: &'static ProviderSpec) -> crate::provider_catalog::CatalogFilters {
+    use crate::provider_catalog::{CatalogFilter, CatalogFilters};
+    match spec.id {
+        "openai" => CatalogFilters {
+            filter: None,
+            filter_all: Some(Arc::new(openai_filter_all) as CatalogFilter),
+        },
+        "github-copilot" => CatalogFilters {
+            filter: Some(Arc::new(copilot_filter_models) as CatalogFilter),
+            filter_all: Some(Arc::new(copilot_filter_all_models) as CatalogFilter),
+        },
+        _ => CatalogFilters::default(),
+    }
+}
+
+/// `openaiProvider`'s `filterAllModels`: OAuth tokens only reach the Responses API.
+fn openai_filter_all(
+    models: &[AnyModel],
+    _all_types: bool,
+    credential: Option<&crate::auth::Credential>,
+) -> Vec<AnyModel> {
+    if matches!(credential, Some(crate::auth::Credential::OAuth { .. })) {
+        return models
+            .iter()
+            .filter(|model| model.model_type() != pi_ai_core::ModelType::Classifier)
+            .cloned()
+            .collect();
+    }
+    models.to_vec()
+}
+
+/// `accountModelIds`: an OAuth credential's recorded id list, or `None` when it has none.
+fn account_model_ids(
+    credential: Option<&crate::auth::Credential>,
+    key: &str,
+) -> Option<std::collections::HashSet<String>> {
+    let crate::auth::Credential::OAuth { extra, .. } = credential? else {
+        return None;
+    };
+    let ids = extra.get(key)?.as_array()?;
+    if !ids.iter().all(|id| id.as_str().is_some()) {
+        return None;
+    }
+    Some(
+        ids.iter()
+            .filter_map(pi_ai_core::json::JsonValue::as_str)
+            .map(str::to_string)
+            .collect(),
+    )
+}
+
+/// `githubCopilotProvider`'s `filterModels`: the account's chat allow-list.
+fn copilot_filter_models(
+    models: &[AnyModel],
+    _all_types: bool,
+    credential: Option<&crate::auth::Credential>,
+) -> Vec<AnyModel> {
+    let Some(available) = account_model_ids(credential, "availableModelIds") else {
+        return models.to_vec();
+    };
+    models
+        .iter()
+        .filter(|model| available.contains(model.id()))
+        .cloned()
+        .collect()
+}
+
+/// `githubCopilotProvider`'s `filterAllModels`: chat and classifier lists, separately.
+fn copilot_filter_all_models(
+    models: &[AnyModel],
+    _all_types: bool,
+    credential: Option<&crate::auth::Credential>,
+) -> Vec<AnyModel> {
+    let chat = account_model_ids(credential, "availableModelIds");
+    let classifiers = account_model_ids(credential, "availableClassifierModelIds");
+    models
+        .iter()
+        .filter(|model| {
+            let available = if model.model_type() == pi_ai_core::ModelType::Classifier {
+                classifiers.as_ref()
+            } else {
+                chat.as_ref()
+            };
+            available.is_none_or(|available| available.contains(model.id()))
+        })
+        .cloned()
+        .collect()
 }
 
 /// One provider, as `createProvider` builds it.
@@ -455,7 +697,7 @@ fn provider_for(spec: &'static ProviderSpec, transport: &BuiltinTransport) -> Pr
         }
         ApiImplementations::ByApi(map)
     };
-    Provider::create(CreateProviderOptions {
+    let provider = Provider::create(CreateProviderOptions {
         id: spec.id.to_string(),
         name: Some(spec.name.to_string()),
         models: get_all_builtin_models(spec.id),
@@ -463,38 +705,153 @@ fn provider_for(spec: &'static ProviderSpec, transport: &BuiltinTransport) -> Pr
         api,
         classifiers: classifiers_for(spec, transport),
     })
-    .expect("a built-in provider declares at least one implementation")
+    .expect("a built-in provider declares at least one implementation");
+    // `radiusProvider`'s catalogue is the gateway's, so the built-in `radius` gets its refresh
+    // policy here; every other built-in is static and has none.
+    if spec.id == "radius" {
+        return provider.with_refresh(radius_refresh(
+            spec.id,
+            DEFAULT_RADIUS_GATEWAY,
+            Arc::clone(&transport.http),
+        ));
+    }
+    provider
 }
 
 /// `classifiers`: the classifier implementations a provider composes.
 ///
-/// The original's `radiusProvider` is the only built-in that composes `classifiers: {"pi-decision":
-/// piDecisionApi()}`, and its `stream`/`streamSimple` are the `pi-messages` api the spec already
-/// names. So the map is driven by the spec's apis exactly as `api` is: a provider declaring
-/// `pi-decision` classifies, and every other provider has no classifier implementation, which the
-/// facade reports as `Provider <id> does not support classification`.
+/// The original composes these per provider, and only the providers below have a `classifiers`
+/// member at all:
+///
+///   * `openai` -> `openai-decisions`;
+///   * `github-copilot` -> `openai-decisions` and `typesafe-system-one`, both under `copilotV1`;
+///   * `opencode`, `openrouter` and `typesafe` -> `typesafe-system-one`;
+///   * `cloudflare-workers-ai` -> `cloudflare-workers-ai-system-one`, under `cloudflareClassifier`;
+///   * `radius` -> `pi-decision`.
+///
+/// The spec's api set is the models' apis, which for several providers includes a classifier api
+/// the provider serves through `classifiers` rather than `api`; the map is therefore a table, not a
+/// scan of `spec.apis`. A provider not listed has no classifier implementation, which the facade
+/// reports as `Provider <id> does not support classification`.
 fn classifiers_for(
     spec: &'static ProviderSpec,
     transport: &BuiltinTransport,
 ) -> ClassifierImplementations {
     let mut map: OrderedMap<ClassifyMember> = OrderedMap::new();
-    for api in spec.apis {
-        if *api == "pi-decision" {
+    match spec.id {
+        "openai" => {
             map.insert(
-                (*api).to_string(),
-                crate::pi_decision::classify_member(crate::pi_decision::ClassifierRequest {
-                    http: Arc::clone(&transport.http),
-                    hooks: transport.hooks.clone(),
-                    runtime: transport.runtime.clone(),
-                    timestamp: 0.0,
-                }),
+                "openai-decisions".to_string(),
+                crate::openai_decisions::classify_member(classifier_request(transport)),
             );
         }
+        "github-copilot" => {
+            map.insert(
+                "openai-decisions".to_string(),
+                copilot_v1(crate::openai_decisions::classify_member(
+                    classifier_request(transport),
+                )),
+            );
+            map.insert(
+                "typesafe-system-one".to_string(),
+                copilot_v1(crate::typesafe_system_one::classify_member(
+                    classifier_call(transport),
+                )),
+            );
+        }
+        "opencode" | "openrouter" | "typesafe" => {
+            map.insert(
+                "typesafe-system-one".to_string(),
+                crate::typesafe_system_one::classify_member(classifier_call(transport)),
+            );
+        }
+        "cloudflare-workers-ai" => {
+            map.insert(
+                "cloudflare-workers-ai-system-one".to_string(),
+                cloudflare_classifier(crate::cloudflare_workers_ai_system_one::classify_member(
+                    classifier_call(transport),
+                )),
+            );
+        }
+        "radius" => {
+            map.insert(
+                "pi-decision".to_string(),
+                crate::pi_decision::classify_member(classifier_request(transport)),
+            );
+        }
+        _ => {}
     }
     if map.is_empty() {
         return ClassifierImplementations::empty();
     }
     ClassifierImplementations::by_api(map)
+}
+
+/// The shared options the `openai-decisions` and `pi-decision` adapters take.
+fn classifier_request(transport: &BuiltinTransport) -> crate::pi_decision::ClassifierRequest {
+    crate::pi_decision::ClassifierRequest {
+        http: Arc::clone(&transport.http),
+        hooks: transport.hooks.clone(),
+        runtime: transport.runtime.clone(),
+        timestamp: 0.0,
+    }
+}
+
+/// The shared options the System One adapters take.
+fn classifier_call(transport: &BuiltinTransport) -> crate::classifier_shared::ClassifierCall {
+    crate::classifier_shared::ClassifierCall {
+        http: Arc::clone(&transport.http),
+        hooks: transport.hooks.clone(),
+        runtime: transport.runtime.clone(),
+        timestamp: 0.0,
+    }
+}
+
+/// `copilotV1`: Copilot serves its classifier APIs under `/v1`, while its chat APIs have no version
+/// prefix, so the prefix is added per request rather than to the catalog base URL.
+fn copilot_v1(classifier: ClassifyMember) -> ClassifyMember {
+    Arc::new(move |model, context, options| {
+        let mut model = model.clone();
+        model.base_url = format!("{}/v1", model.base_url.trim_end_matches('/'));
+        classifier(&model, context, options)
+    })
+}
+
+/// `cloudflareClassifier`: substitute the account and gateway placeholders before dispatch, the
+/// classifier counterpart of [`cloudflare_streams`].
+fn cloudflare_classifier(classifier: ClassifyMember) -> ClassifyMember {
+    Arc::new(move |model, context, options| {
+        let env = options
+            .as_ref()
+            .and_then(|options| options.request.env.as_ref());
+        let resolved = resolve_cloudflare_classifier_model(model, env);
+        classifier(&resolved, context, options)
+    })
+}
+
+/// `resolveCloudflareModel` for a classifier model: the same two placeholders, same fallback.
+fn resolve_cloudflare_classifier_model(
+    model: &ClassifierModel,
+    env: Option<&ProviderEnv>,
+) -> ClassifierModel {
+    let Some(env) = env else {
+        return model.clone();
+    };
+    let mut base_url = model.base_url.clone();
+    for (name, placeholder) in [
+        ("CLOUDFLARE_ACCOUNT_ID", "{CLOUDFLARE_ACCOUNT_ID}"),
+        ("CLOUDFLARE_GATEWAY_ID", "{CLOUDFLARE_GATEWAY_ID}"),
+    ] {
+        if let Some(value) = env.get(name) {
+            base_url = base_url.replace(placeholder, value);
+        }
+    }
+    if base_url == model.base_url {
+        return model.clone();
+    }
+    let mut resolved = model.clone();
+    resolved.base_url = base_url;
+    resolved
 }
 
 /// `auth`: the api-key flow the provider names plus its OAuth flow, when it has one.
@@ -588,8 +945,14 @@ fn streams_for(
         "pi-messages" => pi_messages_streams(transport),
         _ => return None,
     };
-    Some(if spec.serves_cloudflare_endpoints() {
+    let streams = if spec.serves_cloudflare_endpoints() {
         cloudflare_streams(streams)
+    } else {
+        streams
+    };
+    // `withOpenCodeSessionHeader(api)`: every one of OpenCode's four apis carries the routing header.
+    Some(if spec.id == "opencode" {
+        crate::opencode_headers::with_opencode_session_header(streams)
     } else {
         streams
     })
@@ -825,4 +1188,195 @@ fn now_millis() -> f64 {
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_millis() as f64)
         .unwrap_or(0.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::Mutex;
+
+    fn transport() -> BuiltinTransport {
+        BuiltinTransport::new(Arc::new(crate::http::NoHttpClient))
+    }
+
+    fn classifier_model(provider: &str, api: &str) -> ClassifierModel {
+        let text = format!(
+            r#"{{"type":"classifier","id":"m","name":"m","api":"{api}",
+                "provider":"{provider}",
+                "baseUrl":"https://x/{{CLOUDFLARE_ACCOUNT_ID}}/{{CLOUDFLARE_GATEWAY_ID}}",
+                "input":["text"],
+                "cost":{{"input":1,"output":1,"cacheRead":0,"cacheWrite":0}},
+                "contextWindow":8000}}"#
+        );
+        serde_json::from_str(&text).expect("classifier model parses")
+    }
+
+    /// The per-provider classifier maps: the api each provider serves, and no others.
+    #[test]
+    fn each_provider_composes_the_classifier_apis_the_original_does() {
+        let transport = transport();
+        let cases = [
+            ("openai", vec!["openai-decisions"]),
+            (
+                "github-copilot",
+                vec!["openai-decisions", "typesafe-system-one"],
+            ),
+            ("opencode", vec!["typesafe-system-one"]),
+            ("openrouter", vec!["typesafe-system-one"]),
+            ("typesafe", vec!["typesafe-system-one"]),
+            (
+                "cloudflare-workers-ai",
+                vec!["cloudflare-workers-ai-system-one"],
+            ),
+            ("radius", vec!["pi-decision"]),
+        ];
+        for (provider_id, apis) in cases {
+            let provider = builtin_provider(provider_id, &transport)
+                .unwrap_or_else(|| panic!("{provider_id} builds"));
+            for api in &apis {
+                let model = classifier_model(provider_id, api);
+                assert!(
+                    provider.classifiers.for_model(&model).is_some(),
+                    "{provider_id} reaches {api}"
+                );
+            }
+            assert_eq!(
+                provider.classifiers.len(),
+                apis.len(),
+                "{provider_id} composes exactly its own classifier apis"
+            );
+        }
+        // A provider with no classifiers member at all.
+        let anthropic = builtin_provider("anthropic", &transport).expect("anthropic builds");
+        assert!(anthropic.classifiers.is_empty());
+    }
+
+    /// `copilotV1`: the classifier's base URL gains exactly one `/v1`, trailing slashes removed.
+    #[test]
+    fn copilot_v1_appends_the_version_prefix() {
+        let seen = Arc::new(Mutex::new(None::<String>));
+        let recorder = Arc::clone(&seen);
+        let inner: ClassifyMember = Arc::new(move |model, _, _| {
+            *recorder.lock().expect("not poisoned") = Some(model.base_url.clone());
+            Box::pin(async {
+                panic!("the wrapper is the whole test; the inner call is not expected to run")
+            })
+        });
+        let wrapped = copilot_v1(inner);
+        let model = classifier_model("github-copilot", "openai-decisions");
+        let context = pi_ai_core::ClassifierContext {
+            state: pi_ai_core::json::JsonObject::new(),
+            images: None,
+            questions: pi_ai_core::json::OrderedMap::new(),
+            extra: Default::default(),
+        };
+        let _ = wrapped(&model, &context, None);
+        assert_eq!(
+            seen.lock().expect("not poisoned").clone(),
+            Some(format!("{}/v1", model.base_url.trim_end_matches('/')))
+        );
+    }
+
+    fn chat_model(provider: &str, id: &str) -> AnyModel {
+        let text = format!(
+            r#"{{"id":"{id}","name":"{id}","api":"openai-completions","provider":"{provider}",
+                "baseUrl":"https://x/v1","input":["text"],"reasoning":false,
+                "cost":{{"input":1,"output":2,"cacheRead":0.1,"cacheWrite":0}},
+                "contextWindow":8000,"maxTokens":1000}}"#
+        );
+        AnyModel::Chat(serde_json::from_str(&text).expect("chat model parses"))
+    }
+
+    fn classifier_any(provider: &str, id: &str) -> AnyModel {
+        let mut model = classifier_model(provider, "openai-decisions");
+        model.id = id.to_string();
+        AnyModel::Classifier(model)
+    }
+
+    /// An OAuth credential carrying the login's recorded id lists.
+    fn oauth_credential(lists: &[(&str, &[&str])]) -> crate::auth::Credential {
+        let mut extra = pi_ai_core::Extra::new();
+        for (key, ids) in lists {
+            let values: Vec<pi_ai_core::json::JsonValue> = ids
+                .iter()
+                .map(|id| pi_ai_core::json::JsonValue::from(*id))
+                .collect();
+            extra.insert(
+                (*key).to_string(),
+                pi_ai_core::json::JsonValue::Array(values),
+            );
+        }
+        crate::auth::Credential::OAuth {
+            refresh: "refresh".to_string(),
+            access: "access".to_string(),
+            expires: pi_ai_core::JsNumber::new(0.0),
+            extra,
+        }
+    }
+
+    fn ids(models: &[AnyModel]) -> Vec<String> {
+        models.iter().map(|model| model.id().to_string()).collect()
+    }
+
+    /// openai: a ChatGPT token must not see the Decisions classifier models; an api key may.
+    #[test]
+    fn the_openai_oauth_filter_hides_classifier_models() {
+        let models = vec![chat_model("openai", "gpt"), classifier_any("openai", "dec")];
+        let filter_all = filters_for(provider_spec("openai").expect("spec"))
+            .filter_all
+            .expect("filter_all");
+        assert_eq!(ids(&filter_all(&models, true, None)), vec!["gpt", "dec"]);
+        let oauth = oauth_credential(&[]);
+        assert_eq!(
+            ids(&filter_all(&models, true, Some(&oauth))),
+            vec!["gpt"],
+            "the OAuth token sees only chat models"
+        );
+    }
+
+    /// github-copilot: the account's recorded chat ids narrow the list, the classifier ids are
+    /// separate, and a credential without a list keeps everything.
+    #[test]
+    fn the_copilot_filter_uses_the_accounts_allow_list() {
+        let models = vec![
+            chat_model("github-copilot", "a"),
+            chat_model("github-copilot", "b"),
+            classifier_any("github-copilot", "c"),
+            classifier_any("github-copilot", "d"),
+        ];
+        let filters = filters_for(provider_spec("github-copilot").expect("spec"));
+        let filter = filters.filter.expect("filter");
+        let filter_all = filters.filter_all.expect("filter_all");
+        let oauth = oauth_credential(&[
+            ("availableModelIds", &["a"]),
+            ("availableClassifierModelIds", &["c"]),
+        ]);
+        assert_eq!(ids(&filter(&models, true, Some(&oauth))), vec!["a"]);
+        assert_eq!(
+            ids(&filter_all(&models, true, Some(&oauth))),
+            vec!["a", "c"],
+            "chat and classifier allow-lists are applied separately"
+        );
+        // No recorded list: unchanged, which is what an api-key credential sees.
+        assert_eq!(ids(&filter(&models, true, None)), vec!["a", "b", "c", "d"]);
+        assert_eq!(
+            ids(&filter_all(&models, true, None)),
+            vec!["a", "b", "c", "d"]
+        );
+    }
+
+    /// `cloudflareClassifier`: the placeholder substitution is the stream wrapper's, same env.
+    #[test]
+    fn the_cloudflare_classifier_substitutes_the_account_placeholder() {
+        let model = classifier_model("cloudflare-workers-ai", "cloudflare-workers-ai-system-one");
+        let mut env = ProviderEnv::default();
+        env.insert("CLOUDFLARE_ACCOUNT_ID", "acct".to_string());
+        let resolved = resolve_cloudflare_classifier_model(&model, Some(&env));
+        assert!(resolved.base_url.contains("acct"));
+        assert_ne!(resolved.base_url, model.base_url);
+        assert_eq!(
+            resolve_cloudflare_classifier_model(&model, None).base_url,
+            model.base_url
+        );
+    }
 }

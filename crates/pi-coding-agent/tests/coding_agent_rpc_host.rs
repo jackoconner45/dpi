@@ -257,6 +257,7 @@ impl SessionStore for RpcStore {
             id,
             timestamp_ms: 0.0,
             summary: summary.to_owned(),
+            tokens_before: _tokens_before as i64,
             usage: None,
         })
     }
@@ -307,6 +308,7 @@ impl SessionStore for RpcStore {
         self.push(SessionEntry::BranchSummary {
             id,
             summary: summary.to_owned(),
+            timestamp_ms: 0.0,
             usage: None,
         })
     }

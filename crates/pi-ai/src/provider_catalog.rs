@@ -18,18 +18,25 @@
 // and skips the ones that are not configured; here that is the caller's store passed in, so the rule
 // stays a plain function over the providers and a lookup.
 //
-// Not ported: `refreshModels` and the credential store write paths. Both exist separately; this type
-// is the read side.
+// The dynamic-catalog and credential-write sides live in [`crate::catalog_refresh`] and
+// [`crate::auth`]; this type is the read side, including each provider's `filterModels` and
+// `filterAllModels` (which see the provider's stored credential, as the original's do).
 
 use std::sync::Arc;
 
 use pi_ai_core::AnyModel;
 
-use crate::auth::ProviderAuth;
+use crate::auth::{Credential, ProviderAuth};
 use crate::provider_registry::Provider;
 
-/// A provider's model filter: models, and whether to include every type, to the kept models.
-pub type CatalogFilter = Arc<dyn Fn(&[AnyModel], bool) -> Vec<AnyModel> + Send + Sync>;
+/// A provider's model filter: the models, whether every type is wanted, and the provider's stored
+/// credential, to the kept models.
+///
+/// The credential is what the original's `filterModels(models, credential)` reads: GitHub Copilot's
+/// account allow-list and OpenAI's OAuth-vs-api-key rule are both decisions about the credential,
+/// so a filter that could not see it would have to be a constant.
+pub type CatalogFilter =
+    Arc<dyn Fn(&[AnyModel], bool, Option<&Credential>) -> Vec<AnyModel> + Send + Sync>;
 
 /// A provider's credential-specific availability policy.
 ///
@@ -138,14 +145,14 @@ impl Catalog {
     pub fn available(
         &self,
         provider_id: Option<&str>,
-        configured: &dyn Fn(&str, &ProviderAuth) -> bool,
+        configured: &dyn Fn(&str, &ProviderAuth) -> Option<Option<Credential>>,
     ) -> Vec<AnyModel> {
         self.authenticated(provider_id, configured)
             .into_iter()
-            .flat_map(|entry| {
+            .flat_map(|(entry, credential)| {
                 let models = entry.provider.models().to_vec();
                 match entry.filters.filter.as_ref() {
-                    Some(filter) => filter(&models, true),
+                    Some(filter) => filter(&models, true, credential.as_ref()),
                     None => models,
                 }
             })
@@ -161,20 +168,20 @@ impl Catalog {
     pub fn all_available(
         &self,
         provider_id: Option<&str>,
-        configured: &dyn Fn(&str, &ProviderAuth) -> bool,
+        configured: &dyn Fn(&str, &ProviderAuth) -> Option<Option<Credential>>,
     ) -> Vec<AnyModel> {
         self.authenticated(provider_id, configured)
             .into_iter()
-            .flat_map(|entry| {
+            .flat_map(|(entry, credential)| {
                 let models = entry.provider.all_models().to_vec();
                 if let Some(filter_all) = entry.filters.filter_all.as_ref() {
-                    return filter_all(&models, true);
+                    return filter_all(&models, true, credential.as_ref());
                 }
                 let Some(filter) = entry.filters.filter.as_ref() else {
                     return models;
                 };
                 let chat_models = entry.provider.models().to_vec();
-                let available_chat: Vec<String> = filter(&chat_models, true)
+                let available_chat: Vec<String> = filter(&chat_models, true, credential.as_ref())
                     .into_iter()
                     .map(|model| model.id().to_string())
                     .collect();
@@ -190,18 +197,25 @@ impl Catalog {
     }
 
     /// The entries whose auth is configured, honouring the optional id filter.
+    ///
+    /// The lookup returns `None` for an unconfigured provider, `Some(None)` for a configured one
+    /// with no stored credential, and `Some(Some(credential))` when there is one: the filter sees
+    /// exactly the credential `getAvailable` passes in the original.
     fn authenticated<'a>(
         &'a self,
         provider_id: Option<&str>,
-        configured: &dyn Fn(&str, &ProviderAuth) -> bool,
-    ) -> Vec<&'a CatalogEntry> {
+        configured: &dyn Fn(&str, &ProviderAuth) -> Option<Option<Credential>>,
+    ) -> Vec<(&'a CatalogEntry, Option<Credential>)> {
         self.entries
             .iter()
             .filter(|entry| match provider_id {
                 Some(id) => entry.provider.id == id,
                 None => true,
             })
-            .filter(|entry| configured(&entry.provider.id, &entry.provider.auth))
+            .filter_map(|entry| {
+                configured(&entry.provider.id, &entry.provider.auth)
+                    .map(|credential| (entry, credential))
+            })
             .collect()
     }
 }
@@ -264,12 +278,12 @@ mod tests {
         )
     }
 
-    fn configured(_id: &str, _auth: &ProviderAuth) -> bool {
-        true
+    fn configured(_id: &str, _auth: &ProviderAuth) -> Option<Option<Credential>> {
+        Some(None)
     }
 
-    fn never(_id: &str, _auth: &ProviderAuth) -> bool {
-        false
+    fn never(_id: &str, _auth: &ProviderAuth) -> Option<Option<Credential>> {
+        None
     }
 
     fn ids(models: &[AnyModel]) -> Vec<String> {
@@ -320,7 +334,7 @@ mod tests {
     #[test]
     fn a_chat_filter_keeps_every_non_chat_model() {
         let mut catalog = Catalog::new();
-        let filter: CatalogFilter = Arc::new(|models, _| {
+        let filter: CatalogFilter = Arc::new(|models, _, _| {
             models
                 .iter()
                 .filter(|model| model.id() != "c")
@@ -355,7 +369,7 @@ mod tests {
     #[test]
     fn filter_all_replaces_the_whole_rule() {
         let mut catalog = Catalog::new();
-        let filter_all: CatalogFilter = Arc::new(|models, _| {
+        let filter_all: CatalogFilter = Arc::new(|models, _, _| {
             models
                 .iter()
                 .filter(|model| model.id() == "i")

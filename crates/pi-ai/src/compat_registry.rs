@@ -16,10 +16,8 @@
 //   * `resetApiProviders` clears everything and re-registers the builtins.
 //
 // The builtin set mirrors the original's `BUILTIN_APIS`: the ten chat apis, built from the same
-// bridges `providers_all` uses. Bedrock, Codex and pi-messages have no `RequestParts` bridge in
-// this crate yet, so their builtin entries are absent and noted below; registering a builtin set
-// that silently dropped three apis would be worse than refusing, so `builtin_api_ids` states the
-// full ten and `register_builtin_api_providers` returns which ids it installed.
+// bridges `providers_all` uses. Every one of the ten has an implementation here, so
+// `register_builtin_api_providers` installs all of them and `missing_builtin_api_ids` is empty.
 
 use std::sync::{Arc, Mutex, OnceLock};
 

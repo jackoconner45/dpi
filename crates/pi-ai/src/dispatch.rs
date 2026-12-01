@@ -15,9 +15,10 @@
 //      caller that overrides `Content-Type` replaces an existing `content-type` and the result
 //      carries `Content-Type`. A port that keyed a case-sensitive map would send both.
 //
-// Not ported here: `applyAuth` (needs the credential store and OAuth) and the request itself. What is
-// ported is the decision "which provider serves this model, and is it allowed to", which is what a
-// dispatch layer has to get right before any auth is involved.
+// The rest of the path is elsewhere: auth resolution and option composition are
+// [`crate::apply_auth`], and the stream assembly that calls both is [`crate::models_facade`]. What
+// lives here is the decision "which provider serves this model, and is it allowed to", which is
+// what a dispatch layer has to get right before any auth is involved.
 
 use pi_ai_core::ids::ProviderId;
 use pi_ai_core::{AnyModel, ModelType};

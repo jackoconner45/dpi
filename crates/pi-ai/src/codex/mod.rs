@@ -20,9 +20,9 @@
 //   * **The socket is a trait.** `globalThis.WebSocket` is [`websocket::WebSocketTransport`], which is
 //     how the original's own tests replace the transport; the reference implementation is
 //     [`websocket::TungsteniteTransport`].
-//   * **The session-resource cleanup is a call, not a registration.** `packages/ai/src/
-//     session-resources.ts` is not ported, so nothing closes the sockets when a session ends on its
-//     own: a host calls [`close_openai_codex_websocket_sessions`].
+//   * **The session-resource cleanup is registered lazily.** `session_resources.rs` is ported, and
+//     the release that caches a socket registers [`close_openai_codex_websocket_sessions`] once,
+//     the way the original registers it at module load; a host may also call it directly.
 //   * **A failing `onProviderStreamEvent` cannot be observed.** The original wraps a thrown callback
 //     in `ProviderStreamEventCallbackError` so it is not retried on another transport. A Rust callback
 //     returns `()`, so that class exists only in the error enum's vocabulary.

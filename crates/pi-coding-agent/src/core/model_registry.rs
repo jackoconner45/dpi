@@ -318,6 +318,7 @@ impl ModelRegistry {
             }),
             credentials: Arc::new(RuntimeCredentialStore(Arc::clone(&self.runtime))),
             auth_context: Arc::new(pi_ai::auth::ProcessAuthContext),
+            identity: None,
         }
     }
 

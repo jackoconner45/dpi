@@ -338,6 +338,7 @@ impl SessionStore for TestTargets {
     ) -> String {
         let id = self.alloc("compaction");
         self.push(SessionEntry::Compaction {
+            tokens_before: 0,
             id,
             timestamp_ms: 0.0,
             summary: summary.to_owned(),

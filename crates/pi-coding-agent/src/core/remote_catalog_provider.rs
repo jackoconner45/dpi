@@ -429,7 +429,7 @@ pub fn with_remote_catalog(
     if restored.is_empty() {
         return Arc::clone(provider);
     }
-    Arc::new(provider.with_models(merge_models(provider.all_models(), &restored)))
+    Arc::new(provider.with_models(merge_models(&provider.all_models(), &restored)))
 }
 
 /// `withPersonalizedCatalog`, as a decoration: a saved personalized list replaces the catalog.
@@ -649,13 +649,13 @@ impl CatalogOverlay {
             .into_iter()
             .filter(|model| model.model_type() == ModelType::Chat)
             .collect();
-        merge_models(self.provider.models(), &dynamic)
+        merge_models(&self.provider.models(), &dynamic)
     }
 
     /// `getAllModels`: every type from both lists.
     #[must_use]
     pub fn all_models(&self) -> Vec<AnyModel> {
-        merge_models(self.provider.all_models(), &self.dynamic_models())
+        merge_models(&self.provider.all_models(), &self.dynamic_models())
     }
 
     /// `refreshModels`: restore the persisted overlay, then revalidate it when stale.

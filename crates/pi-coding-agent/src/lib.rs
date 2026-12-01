@@ -236,6 +236,21 @@ transport are handed over as a capability, because an extension's handler runs o
 and cannot borrow the session. Same information, explicit boundary.",
     ),
     (
+        "extensions/js/completions",
+        "`core/extensions/types.ts`: a command's `getArgumentCompletions`. The original hands the \n\
+function straight to the palette row it builds, because the command and the editor live in one realm; \n\
+here the function is a VM value, so the row's synchronous callback posts to the extension's thread and \n\
+this table is the bridge. Keyed by (owner, name) because the same command name can be registered twice.",
+    ),
+    (
+        "extensions/js/tool_bridge",
+        "`core/tools/*.ts`: `createReadTool`/`createWriteTool`/`createEditTool`/`createBashTool`. The \n\
+original builds each tool from a closure over its operations; this crate already has the bodies, so an \n\
+extension that asks for one gets the host's tool through `__host.toolDefinition`/`__host.toolCall` \n\
+instead of a second JavaScript implementation. The options that cannot cross (a remote `operations`) \n\
+are named in the module header.",
+    ),
+    (
         "modes/interactive/components/extension_footer",
         "`interactive-mode.ts`: the custom footer (`ctx.ui.setFooter`). The original keeps it as a field \
 of the mode and swaps the child inside `footerContainer`; here the built-in `SessionFooter` stays \

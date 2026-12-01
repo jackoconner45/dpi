@@ -20,12 +20,12 @@
 // The stream-member refusal is inside `lazy_stream`, which is why a missing implementation is an
 // event rather than a throw: `Models.stream` has already handed the caller a stream by then.
 //
-// Not ported here: `refreshModels`' network phase, `filterModels`, `filterAllModels`, and the
-// deferred fetch/cancel members. Those need the model-catalog store and the deferred handle, both of
-// which exist, but they are separate mechanisms from dispatch; the registry below carries the fields
-// so a caller can see what is unsupported rather than inferring it from an absent member.
+// `refreshModels` is carried as [`ProviderRefreshModels`], which [`crate::catalog_refresh`] drives;
+// `filterModels`/`filterAllModels` are the [`crate::provider_catalog`] entries' filters; and the
+// deferred members are the facade's explicit refusals ([`crate::models_facade::stream_deferred`]),
+// because no built-in api serves one.
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use pi_ai_core::stream::AssistantMessageEventStream;
 use pi_ai_core::{
@@ -35,6 +35,7 @@ use pi_ai_core::{
 
 use crate::apply_auth::ComposedRequest;
 use crate::auth::ProviderAuth;
+use crate::catalog_refresh::{RefreshModelsContext, RefreshableProvider};
 use crate::lazy_stream::lazy_stream;
 use crate::models_facade::ProviderDispatch as _;
 
@@ -201,6 +202,28 @@ impl ClassifierImplementations {
     }
 }
 
+/// A dynamic provider's catalog cell: `fetchModels`' `dynamicModels`.
+///
+/// `None` before any refresh, `Some(models)` once one has published. The original's `createProvider`
+/// keeps this in a closure variable and its two getters read it; here the cell is shared with the
+/// refresh policy that writes it, because [`Provider`] is otherwise immutable.
+pub type DynamicModels = Arc<Mutex<Option<Vec<AnyModel>>>>;
+
+/// A provider's `refreshModels` policy, given the cell its in-memory update writes.
+///
+/// The original's dynamic providers keep their own `refreshModels` (Radius's gateway catalog is the
+/// built-in one), while `createProvider`'s `fetchModels` is the generic form. Both need to change the
+/// provider's catalog, which is the cell this receives.
+#[async_trait::async_trait]
+pub trait ProviderRefreshModels: Send + Sync {
+    /// Restore `context.stored` and optionally fetch a newer catalog, publishing through `context`.
+    async fn refresh_models(
+        &self,
+        dynamic: &DynamicModels,
+        context: RefreshModelsContext<'_>,
+    ) -> Result<(), String>;
+}
+
 /// `CreateProviderOptions`, as the registry needs it.
 pub struct CreateProviderOptions {
     /// The provider id models are keyed by.
@@ -255,10 +278,12 @@ pub struct Provider {
     pub name: String,
     /// Its auth semantics.
     pub auth: ProviderAuth,
-    /// Every model, in declaration order.
-    pub all_models: Vec<AnyModel>,
-    /// The chat models only.
-    chat_models: Vec<AnyModel>,
+    /// Every baseline model, in declaration order.
+    baseline_models: Vec<AnyModel>,
+    /// The dynamic catalog a refresh published, replacing the baseline once known.
+    dynamic_models: DynamicModels,
+    /// `refreshModels`, for a provider whose catalog is not static.
+    refresh: Option<Arc<dyn ProviderRefreshModels>>,
     /// The api implementations.
     pub api: ApiImplementations,
     /// The classifier implementations, keyed by classifier api id.
@@ -271,8 +296,12 @@ impl std::fmt::Debug for Provider {
             .debug_struct("Provider")
             .field("id", &self.id)
             .field("name", &self.name)
-            .field("all_models", &self.all_models.len())
-            .field("chat_models", &self.chat_models.len())
+            .field("all_models", &self.baseline_models.len())
+            .field(
+                "dynamic",
+                &self.dynamic_models.lock().expect("catalog lock").is_some(),
+            )
+            .field("refresh", &self.refresh.is_some())
             .field("api", &self.api)
             .field("classifiers", &self.classifiers)
             .finish()
@@ -289,21 +318,29 @@ impl Provider {
         if options.api.all().is_empty() && options.classifiers.is_empty() {
             return Err(no_implementations_message(&options.id));
         }
-        let chat_models = options
-            .models
-            .iter()
-            .filter(|model| model.model_type() == ModelType::Chat)
-            .cloned()
-            .collect();
         Ok(Self {
             name: options.name.unwrap_or_else(|| options.id.clone()),
             id: options.id,
             auth: options.auth,
-            all_models: options.models,
-            chat_models,
+            baseline_models: options.models,
+            dynamic_models: Arc::new(Mutex::new(None)),
+            refresh: None,
             api: options.api,
             classifiers: options.classifiers,
         })
+    }
+
+    /// `fetchModels`/`refreshModels`: attach the policy that fills the dynamic catalog.
+    #[must_use]
+    pub fn with_refresh(mut self, refresh: Arc<dyn ProviderRefreshModels>) -> Self {
+        self.refresh = Some(refresh);
+        self
+    }
+
+    /// The cell a refresh writes, for a caller that wants to inspect the current dynamic catalog.
+    #[must_use]
+    pub fn dynamic_models(&self) -> &DynamicModels {
+        &self.dynamic_models
     }
 
     /// `{...provider, id, name}`: the same provider under another id and display name.
@@ -325,8 +362,11 @@ impl Provider {
 
     /// `getModels`: the chat catalog.
     #[must_use]
-    pub fn models(&self) -> &[AnyModel] {
-        &self.chat_models
+    pub fn models(&self) -> Vec<AnyModel> {
+        self.all_models()
+            .into_iter()
+            .filter(|model| model.model_type() == ModelType::Chat)
+            .collect()
     }
 
     /// `{...provider, models}`: the same provider with a different catalog.
@@ -337,26 +377,27 @@ impl Provider {
     /// from `models` by the same `createProvider` rule, and the api implementations are shared.
     #[must_use]
     pub fn with_models(&self, models: Vec<AnyModel>) -> Self {
-        let chat_models = models
-            .iter()
-            .filter(|model| model.model_type() == ModelType::Chat)
-            .cloned()
-            .collect();
         Self {
             id: self.id.clone(),
             name: self.name.clone(),
             auth: self.auth.clone(),
-            all_models: models,
-            chat_models,
+            baseline_models: models,
+            // A new baseline starts without a dynamic overlay: the original's decoration answers
+            // the list it was built with until a refresh publishes one.
+            dynamic_models: Arc::new(Mutex::new(None)),
+            refresh: self.refresh.as_ref().map(Arc::clone),
             api: self.api.clone(),
             classifiers: self.classifiers.clone(),
         }
     }
 
-    /// `getAllModels`: every model type.
+    /// `getAllModels`: every model type, the dynamic catalog replacing the baseline once it exists.
     #[must_use]
-    pub fn all_models(&self) -> &[AnyModel] {
-        &self.all_models
+    pub fn all_models(&self) -> Vec<AnyModel> {
+        if let Some(dynamic) = self.dynamic_models.lock().expect("catalog lock").as_ref() {
+            return dynamic.clone();
+        }
+        self.baseline_models.clone()
     }
 
     /// `stream`'s dispatch: route by api, or report a terminal error event.
@@ -402,6 +443,26 @@ impl Provider {
             );
         };
         member(model, context, options).await
+    }
+}
+
+#[async_trait::async_trait]
+impl RefreshableProvider for Provider {
+    fn id(&self) -> &str {
+        &self.id
+    }
+
+    fn auth(&self) -> &ProviderAuth {
+        &self.auth
+    }
+
+    /// `refreshModels`: a static provider has none and is skipped by the refresh loop; a dynamic one
+    /// delegates to its policy, which writes the shared catalog cell.
+    async fn refresh_models(&self, context: RefreshModelsContext<'_>) -> Result<(), String> {
+        match self.refresh.as_ref() {
+            Some(refresh) => refresh.refresh_models(&self.dynamic_models, context).await,
+            None => Ok(()),
+        }
     }
 }
 

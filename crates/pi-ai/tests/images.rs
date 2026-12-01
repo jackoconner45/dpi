@@ -397,6 +397,7 @@ mod facade {
             }),
             credentials: Arc::new(InMemoryCredentialStore::new()),
             auth_context: Arc::new(EmptyAuthContext),
+            identity: None,
         }
     }
 

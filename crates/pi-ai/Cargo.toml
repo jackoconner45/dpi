@@ -10,6 +10,8 @@ rust-version.workspace = true
 # The message model, the option structs and the event stream the providers fill. Providers build
 # request bodies from these types, so nothing about them is repeated here.
 pi-ai-core = { path = "../pi-ai-core" }
+# The `pi.ai.*` schema and metric vocabulary the request observer declares.
+pi-telemetry = { path = "../pi-telemetry" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 # `fetch` is async in the original and a streaming response body has to be read while the consumer

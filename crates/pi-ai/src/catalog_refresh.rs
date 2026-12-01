@@ -494,11 +494,11 @@ fn now_millis() -> f64 {
 #[must_use]
 pub fn apply_filter_models(
     models: &[AnyModel],
-    _credential: Option<&Credential>,
+    credential: Option<&Credential>,
     filter: Option<&crate::provider_catalog::CatalogFilter>,
 ) -> Vec<AnyModel> {
     match filter {
-        Some(filter) => filter(models, true),
+        Some(filter) => filter(models, true, credential),
         None => models.to_vec(),
     }
 }
@@ -510,17 +510,17 @@ pub fn apply_filter_models(
 pub fn apply_filter_all_models(
     models: &[AnyModel],
     chat_models: &[AnyModel],
-    _credential: Option<&Credential>,
+    credential: Option<&Credential>,
     filter: Option<&crate::provider_catalog::CatalogFilter>,
     filter_all: Option<&crate::provider_catalog::CatalogFilter>,
 ) -> Vec<AnyModel> {
     if let Some(filter_all) = filter_all {
-        return filter_all(models, true);
+        return filter_all(models, true, credential);
     }
     let Some(filter) = filter else {
         return models.to_vec();
     };
-    let available_chat: Vec<String> = filter(chat_models, true)
+    let available_chat: Vec<String> = filter(chat_models, true, credential)
         .into_iter()
         .map(|model| model.id().to_string())
         .collect();

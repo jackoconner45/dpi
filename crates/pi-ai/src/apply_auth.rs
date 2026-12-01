@@ -54,6 +54,11 @@ pub struct CallerOptions {
     pub identity: Option<pi_ai_core::ClientIdentity>,
     /// The session id, which the OpenCode-only header layer reads.
     pub session_id: Option<String>,
+    /// The app's telemetry adapter, which the request observer reports to.
+    ///
+    /// The original's `options.telemetry` is a span the observer starts children from; this is the
+    /// `Send + Sync` sink the stream task can use. `None` means the original's no-op context.
+    pub telemetry: Option<Arc<dyn crate::telemetry::ModelRequestSink>>,
     /// The provider's own options, spread through under the components above.
     ///
     /// The original spreads the caller's whole option object and then overrides `apiKey`, `headers`,
@@ -72,6 +77,7 @@ impl std::fmt::Debug for CallerOptions {
             .field("headers", &self.headers)
             .field("transform_headers", &self.transform_headers.is_some())
             .field("identity", &self.identity)
+            .field("telemetry", &self.telemetry.is_some())
             .finish()
     }
 }
@@ -123,9 +129,7 @@ pub fn compose_request(
     // `getOpenCodeSessionHeaders(requestModel, sessionId)`, then auth, then the caller's headers.
     //
     // The session layer only produces anything for an OpenCode target: measured
-    // `sessionId && isOpenCode(target) ? { "x-opencode-session": sessionId } : undefined`. `isOpenCode`
-    // is not ported, so this layer is currently always absent - recorded rather than silently
-    // dropped, because for an OpenCode target the header would be missing.
+    // `sessionId && isOpenCode(target) ? { "x-opencode-session": sessionId } : undefined`.
     let session_headers = opencode_session_headers(model, options.session_id.as_deref());
     let mut headers = merge_headers(session_headers.as_ref(), auth.auth.headers.as_ref());
     headers = merge_headers(headers.as_ref(), options.headers.as_ref());
@@ -242,16 +246,33 @@ fn json_identity(identity: Option<&pi_ai_core::ClientIdentity>) -> JsonValue {
 
 /// `getOpenCodeSessionHeaders`: the OpenCode-only session header.
 ///
-/// Returns `None` for every non-OpenCode target, which is every target until `isOpenCode` is ported.
+/// `isOpenCode` is the target rule from `utils/identity.ts`: the `opencode` or `opencode-go`
+/// provider, or any base URL whose host is `opencode.ai`. Both halves are required, and an empty
+/// session id is falsy in the original, so it produces no header.
 #[must_use]
 pub fn opencode_session_headers(
-    _model: &AnyModel,
+    model: &AnyModel,
     session_id: Option<&str>,
 ) -> Option<ProviderHeaders> {
-    // `sessionId && isOpenCode(target)`: both halves are required, and `isOpenCode` is unported, so
-    // this is `None` even when a session id is present.
-    let _ = session_id;
-    None
+    let target = pi_ai_core::identity_headers::ClientIdentityTarget::new(
+        model.provider().as_str(),
+        base_url_of(model),
+    );
+    let headers = pi_ai_core::identity_headers::get_open_code_session_headers(&target, session_id)?;
+    let mut converted = ProviderHeaders::default();
+    for (name, value) in headers.iter() {
+        converted.insert(name.to_string(), Some(value.clone()));
+    }
+    Some(converted)
+}
+
+/// The base URL a model's requests go to, which is what `isOpenCode` matches the host of.
+fn base_url_of(model: &AnyModel) -> &str {
+    match model {
+        AnyModel::Chat(chat) => &chat.base_url,
+        AnyModel::Image(image) => &image.base_url,
+        AnyModel::Classifier(classifier) => &classifier.base_url,
+    }
 }
 
 /// The refusal an unconfigured provider produces, with its measured message.
@@ -535,6 +556,56 @@ mod tests {
         let text = serde_json::to_string(&composed.headers).expect("serialises");
         assert!(!text.contains("transformHeaders"));
         let _ = JsonValue::Null;
+    }
+
+    /// Measured: `sessionId && isOpenCode(target)` - both halves are required, and the header
+    /// reaches the composed request the provider sees.
+    #[test]
+    fn an_opencode_session_reaches_the_composed_headers() {
+        let model = chat_model("https://opencode.ai/zen/v1");
+        let composed = compose_request(
+            &model,
+            &auth_with("k"),
+            None,
+            &CallerOptions {
+                session_id: Some("s1".to_string()),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        assert_eq!(
+            composed
+                .headers
+                .as_ref()
+                .and_then(|headers| headers.get("x-opencode-session"))
+                .and_then(Option::as_deref),
+            Some("s1")
+        );
+    }
+
+    #[test]
+    fn the_session_header_needs_an_opencode_target_and_a_session() {
+        // A non-OpenCode provider with a session: no header.
+        let other = compose_request(
+            &chat_model("https://api.example.com/v1"),
+            &auth_with("k"),
+            None,
+            &CallerOptions {
+                session_id: Some("s1".to_string()),
+                ..Default::default()
+            },
+        )
+        .expect("composes");
+        assert!(other.headers.is_none());
+        // An OpenCode target without a session: no header.
+        let none = compose_request(
+            &chat_model("https://opencode.ai/zen/v1"),
+            &auth_with("k"),
+            None,
+            &CallerOptions::default(),
+        )
+        .expect("composes");
+        assert!(none.headers.is_none());
     }
 
     #[test]

@@ -326,6 +326,7 @@ pub(crate) async fn acquire_websocket(
             reused: false,
         });
     };
+    ensure_session_cleanup_registered();
 
     let cached = session_cache()
         .get(session_id)
@@ -385,12 +386,21 @@ pub(crate) async fn acquire_websocket(
     })
 }
 
-/// `closeOpenAICodexWebSocketSessions`: close the cached sockets of one session, or of all.
+/// `registerSessionResourceCleanup(closeOpenAICodexWebSocketSessions)`: close the cached sockets at
+/// session teardown.
 ///
-/// The original also registers this as a session-resource cleanup, so a host tears the sockets down
-/// when a session ends. This crate has no session-resource registry (it is a `packages/ai` module
-/// that nothing here ports), so the owner of the sessions must call it - reported as a gap rather
-/// than silently kept alive.
+/// The original registers this once at module load. Registration is lazy here, on the first cached
+/// socket, so importing the module has no global side effect; a second call is a no-op.
+fn ensure_session_cleanup_registered() {
+    static REGISTERED: OnceLock<()> = OnceLock::new();
+    REGISTERED.get_or_init(|| {
+        let _ = crate::session_resources::register_session_resource_cleanup(
+            close_openai_codex_websocket_sessions,
+        );
+    });
+}
+
+/// `closeOpenAICodexWebSocketSessions`: close the cached sockets of one session, or of all.
 pub fn close_openai_codex_websocket_sessions(session_id: Option<&str>) {
     let entries: Vec<Arc<Mutex<CachedConnection>>> = match session_id {
         Some(session_id) => {
@@ -814,5 +824,86 @@ mod tests {
         assert!(uses_cached_context(pi_ai_core::Transport::WebsocketCached));
         assert!(!uses_cached_context(pi_ai_core::Transport::Websocket));
         assert!(!uses_cached_context(pi_ai_core::Transport::Sse));
+    }
+
+    /// The session cleanup closes a cached socket: the registration `acquire_websocket` makes is the
+    /// same `registerSessionResourceCleanup(closeOpenAICodexWebSocketSessions)` the original makes.
+    #[tokio::test]
+    async fn the_session_cleanup_closes_a_cached_socket() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+
+        struct FakeSocket {
+            closed: Arc<AtomicUsize>,
+        }
+
+        #[async_trait::async_trait]
+        impl WebSocketConnection for FakeSocket {
+            async fn send_text(&self, _text: &str) -> Result<(), CodexError> {
+                Ok(())
+            }
+            async fn next_text(&self) -> Option<Result<String, CodexError>> {
+                None
+            }
+            async fn close(&self, _code: u16, _reason: &str) {
+                self.closed.fetch_add(1, Ordering::SeqCst);
+            }
+            fn ready_state(&self) -> Option<i64> {
+                Some(1)
+            }
+        }
+
+        struct FakeTransport {
+            closed: Arc<AtomicUsize>,
+        }
+
+        #[async_trait::async_trait]
+        impl WebSocketTransport for FakeTransport {
+            async fn connect(
+                &self,
+                _request: WebSocketConnectRequest,
+            ) -> Result<Arc<dyn WebSocketConnection>, CodexError> {
+                Ok(Arc::new(FakeSocket {
+                    closed: Arc::clone(&self.closed),
+                }))
+            }
+        }
+
+        let closed = Arc::new(AtomicUsize::new(0));
+        let transport = FakeTransport {
+            closed: Arc::clone(&closed),
+        };
+        let session = "codex-cleanup-wiring-test";
+        let acquired = acquire_websocket(
+            &transport,
+            WebSocketConnectRequest {
+                url: "wss://example.invalid".to_string(),
+                headers: pi_ai_core::json::OrderedMap::new(),
+                connect_timeout_ms: None,
+                cancel: None,
+            },
+            Some(session),
+            "account",
+            0.0,
+        )
+        .await
+        .expect("acquires");
+        acquired.release(true, Some(session), "account").await;
+        // `registerSessionResourceCleanup(closeOpenAICodexWebSocketSessions)`: the same registration
+        // `acquire_websocket` makes. Registering here keeps the test independent of other tests that
+        // clear the process-wide registry.
+        let _ = crate::session_resources::register_session_resource_cleanup(
+            close_openai_codex_websocket_sessions,
+        );
+        crate::session_resources::cleanup_session_resources(Some(session)).expect("clean");
+        for _ in 0..100 {
+            if closed.load(Ordering::SeqCst) > 0 {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(1)).await;
+        }
+        assert!(
+            closed.load(Ordering::SeqCst) > 0,
+            "the cached socket is closed"
+        );
     }
 }

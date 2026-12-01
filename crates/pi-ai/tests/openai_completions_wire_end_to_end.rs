@@ -336,6 +336,7 @@ async fn one_call_runs_from_the_facade_to_the_wire() {
         }),
         credentials: Arc::new(InMemoryCredentialStore::new()),
         auth_context: Arc::new(EmptyAuthContext),
+        identity: None,
     };
 
     let context: pi_ai_core::context::Context =

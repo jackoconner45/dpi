@@ -249,9 +249,11 @@ fn the_catalogs_split_by_type() {
     })
     .expect("creates");
 
-    let models: Vec<&str> = provider.models().iter().map(AnyModel::id).collect();
+    let chat = provider.models();
+    let models: Vec<&str> = chat.iter().map(AnyModel::id).collect();
     assert_eq!(models, vec!["c"], "chat models only");
-    let all: Vec<&str> = provider.all_models().iter().map(AnyModel::id).collect();
+    let every = provider.all_models();
+    let all: Vec<&str> = every.iter().map(AnyModel::id).collect();
     assert_eq!(all, vec!["c", "i"], "every type, in declaration order");
 }
 

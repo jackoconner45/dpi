@@ -2687,6 +2687,7 @@ fn provider_stream(
         }),
         credentials,
         auth_context: Arc::new(ProcessAuthContext),
+        identity: None,
     };
     pi_agent::stream_fn(move |model, transcript, options| {
         // `stream_fn` takes an `Fn`, so every captured value is cloned into the returned future;

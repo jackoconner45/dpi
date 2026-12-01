@@ -1402,6 +1402,7 @@ dependencies = [
  "futures-util",
  "hmac",
  "pi-ai-core",
+ "pi-telemetry",
  "rand 0.10.4",
  "reqwest",
  "serde",

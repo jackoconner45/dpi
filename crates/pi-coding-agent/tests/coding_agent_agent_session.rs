@@ -1502,6 +1502,7 @@ fn seam_entry(entry: pi_coding_agent::session_manager::SessionEntry) -> Option<S
             id,
             timestamp_ms: 0.0,
             summary,
+            tokens_before: 0,
             usage: usage.and_then(|value| serde_json::from_str(&value.to_json_text()).ok()),
         }),
         File::BranchSummary {
@@ -1509,6 +1510,7 @@ fn seam_entry(entry: pi_coding_agent::session_manager::SessionEntry) -> Option<S
         } => Some(SessionEntry::BranchSummary {
             id,
             summary,
+            timestamp_ms: 0.0,
             usage: usage.and_then(|value| serde_json::from_str(&value.to_json_text()).ok()),
         }),
         File::Usage {
