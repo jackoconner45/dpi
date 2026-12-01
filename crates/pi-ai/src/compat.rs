@@ -302,8 +302,18 @@ mod tests {
         assert!(options.api_key.is_none());
     }
 
+    /// The compat registry is process-global, so a test that clears or registers in it must not
+    /// overlap another one: `clear_for_test` in one test emptied the faux provider another had just
+    /// registered, and the suite failed only when the two ran on different threads.
+    fn registry_lock() -> std::sync::MutexGuard<'static, ()> {
+        static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        LOCK.lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
     #[tokio::test]
     async fn an_unregistered_api_reports_its_name() {
+        let _guard = registry_lock();
         compat_registry::clear_for_test();
         let stream = stream(&model("p", "nope"), &context(), CallerOptions::default());
         let events = crate::stream::collect_events(&stream).await;
@@ -320,6 +330,7 @@ mod tests {
 
     #[tokio::test]
     async fn the_faux_provider_serves_its_queued_response_and_unregisters() {
+        let _guard = registry_lock();
         compat_registry::clear_for_test();
         let registration = register_faux_provider(RegisterFauxProviderOptions::default());
         let faux_model = registration.models[0].clone();

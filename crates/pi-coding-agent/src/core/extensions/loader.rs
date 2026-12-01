@@ -1294,44 +1294,7 @@ fn extension_source_info(path: &str, resolved_path: &str, cwd: &str) -> SourceIn
     ) {
         return installed;
     }
-    // `source` distinguishes a settings entry ("local") from a file the default directories were
-    // scanned for ("auto"). This loader is handed paths, not metadata, so the rule is the original's
-    // directory rule: a path under `<agentDir>/extensions` or `<cwd>/.pi/extensions` is auto-discovered.
-    let normalized = crate::utils::paths::normalize_path(
-        resolved_path,
-        &crate::utils::paths::PathInputOptions::default(),
-    );
-    let auto = [
-        format!(
-            "{}/extensions",
-            crate::config::get_agent_dir(&crate::config::PackageInfo::defaults())
-        ),
-        format!(
-            "{}/{}/extensions",
-            cwd,
-            crate::config::DEFAULT_CONFIG_DIR_NAME
-        ),
-    ]
-    .iter()
-    .any(|root| {
-        let root = crate::utils::paths::normalize_path(
-            root,
-            &crate::utils::paths::PathInputOptions::default(),
-        );
-        normalized == root
-            || crate::utils::paths::is_path_within(
-                &root,
-                &normalized,
-                crate::utils::paths::host_path_platform(),
-            )
-    });
-    let source = get_synthetic_path_source(path).unwrap_or_else(|| {
-        if auto {
-            "auto".to_owned()
-        } else {
-            "local".to_owned()
-        }
-    });
+    let source = get_synthetic_path_source(path).unwrap_or_else(|| "local".to_owned());
     let base_dir = if is_synthetic_path(path) {
         None
     } else {
