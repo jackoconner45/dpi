@@ -29,8 +29,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use pi_ai_core::{CancelToken, JsonObject, JsonValue};
 use pi_agent::ToolExecution;
+use pi_ai_core::{CancelToken, JsonObject, JsonValue};
 use rquickjs::{Ctx, Function, Object, Result as JsResult};
 use serde_json::{Value as Json, json};
 
@@ -133,26 +133,22 @@ fn build(
     options: &Json,
 ) -> Result<ExecutableTool, String> {
     let tool = match kind {
-        "read" => crate::core::tools::read::create_read_tool_definition(
-            cwd,
-            ReadToolOptions::default(),
-        ),
+        "read" => {
+            crate::core::tools::read::create_read_tool_definition(cwd, ReadToolOptions::default())
+        }
         "write" => crate::core::tools::write::create_write_tool_definition(
             cwd,
             WriteToolOptions::default(),
         ),
-        "edit" => crate::core::tools::edit::create_edit_tool_definition(
-            cwd,
-            EditToolOptions::default(),
-        ),
-        "find" => crate::core::tools::find::create_find_tool_definition(
-            cwd,
-            FindToolOptions::default(),
-        ),
-        "grep" => crate::core::tools::grep::create_grep_tool_definition(
-            cwd,
-            GrepToolOptions::default(),
-        ),
+        "edit" => {
+            crate::core::tools::edit::create_edit_tool_definition(cwd, EditToolOptions::default())
+        }
+        "find" => {
+            crate::core::tools::find::create_find_tool_definition(cwd, FindToolOptions::default())
+        }
+        "grep" => {
+            crate::core::tools::grep::create_grep_tool_definition(cwd, GrepToolOptions::default())
+        }
         "ls" => crate::core::tools::ls::create_ls_tool_definition(cwd, LsToolOptions::default()),
         "bash" => {
             let command_prefix = options
@@ -160,7 +156,9 @@ fn build(
                 .and_then(Json::as_str)
                 .filter(|prefix| !prefix.is_empty())
                 .map(str::to_owned);
-            let expose_session_environment = options.get("exposeSessionEnvironment").and_then(Json::as_bool);
+            let expose_session_environment = options
+                .get("exposeSessionEnvironment")
+                .and_then(Json::as_bool);
             crate::core::tools::bash::create_bash_tool_definition(
                 cwd,
                 BashToolOptions {
