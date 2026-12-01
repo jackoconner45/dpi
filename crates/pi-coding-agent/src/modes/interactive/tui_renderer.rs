@@ -6517,9 +6517,22 @@ async fn dispatch_session_start(session: &AgentSession) {
         } else {
             crate::extensions::DiscoverReason::Startup
         };
-        let _ = extensions
+        let offered = extensions
             .emit_resources_discover(&dependencies.cwd, reason.as_str(), &host)
             .await;
+        // The original applies the offered paths to its loader, so a skill an extension discovers is
+        // in the very next prompt. The session keeps them as an overlay on its resource provider.
+        let skills: Vec<String> = offered
+            .skill_paths
+            .iter()
+            .map(|path| path.path.clone())
+            .collect();
+        let prompts: Vec<String> = offered
+            .prompt_paths
+            .iter()
+            .map(|path| path.path.clone())
+            .collect();
+        session.core().apply_discovered_resources(&skills, &prompts);
     }
 }
 

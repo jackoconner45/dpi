@@ -301,8 +301,6 @@ async fn dispatch_session_start(session: &AgentSession) {
     }
     extensions.report_unhandled_mcp_servers();
     if extensions.has_handlers("resources_discover") {
-        // The session-layer `ResourceProvider` has no `extend_resources`, so the offered paths are
-        // dispatched but not applied; `SessionCore::reload` has the same limitation.
         let reason = if matches!(
             dependencies.session_start_reason,
             SessionStartReason::Reload
@@ -311,9 +309,22 @@ async fn dispatch_session_start(session: &AgentSession) {
         } else {
             DiscoverReason::Startup
         };
-        let _ = extensions
+        let offered = extensions
             .emit_resources_discover(&dependencies.cwd, reason.as_str(), &host)
             .await;
+        // The original applies the offered paths to its loader; the session keeps them as an overlay
+        // on its resource provider so the next prompt's snapshot carries them.
+        let skills: Vec<String> = offered
+            .skill_paths
+            .iter()
+            .map(|path| path.path.clone())
+            .collect();
+        let prompts: Vec<String> = offered
+            .prompt_paths
+            .iter()
+            .map(|path| path.path.clone())
+            .collect();
+        session.core().apply_discovered_resources(&skills, &prompts);
     }
 }
 

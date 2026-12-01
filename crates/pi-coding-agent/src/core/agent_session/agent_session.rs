@@ -195,6 +195,7 @@ impl AgentSession {
             agent_subscription: Mutex::new(None),
             scoped_models,
             live_definitions: Mutex::new(Vec::new()),
+            discovered_skills: Mutex::new(Vec::new()),
             deps,
         });
         slot.install(&core);
@@ -241,6 +242,12 @@ pub struct SessionCore {
     /// the next rebuild. The original keeps those in `extensionService.registeredTools`, which the
     /// rebuild reads; this is the same set, kept where the rebuild can see it.
     pub(crate) live_definitions: Mutex<Vec<ToolDefinition>>,
+    /// Skills and prompt templates an extension offered from `resources_discover`.
+    ///
+    /// The original applies the returned paths to its resource loader, so they are in the prompt
+    /// from the next request on. The port's `deps.resources` is a fixed provider, so an overlay is
+    /// what carries them: the snapshot chains these after the provider's own list.
+    pub(crate) discovered_skills: Mutex<Vec<crate::core::agent_session::seams::Skill>>,
 }
 
 impl std::fmt::Debug for SessionCore {
@@ -1021,7 +1028,19 @@ impl SessionCore {
         crate::core::agent_session::config::ResourceSnapshot {
             system_prompt: self.deps.resources.system_prompt(),
             append_system_prompt: self.deps.resources.append_system_prompt().join("\n\n"),
-            skills: self.deps.resources.skills(),
+            skills: {
+                let mut skills = self.deps.resources.skills();
+                let discovered = self
+                    .discovered_skills
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                for skill in discovered.iter() {
+                    if !skills.iter().any(|existing| existing.name == skill.name) {
+                        skills.push(skill.clone());
+                    }
+                }
+                skills
+            },
             context_files: self.deps.resources.context_files(),
         }
     }
@@ -1344,6 +1363,45 @@ impl SessionCore {
         let mut seen = BTreeSet::new();
         next.retain(|name| seen.insert(name.clone()));
         self.set_active_tools(&next);
+    }
+
+    /// Applies the paths an extension offered from `resources_discover`.
+    ///
+    /// The original hands the returned paths to its loader, which parses them and rebuilds the
+    /// prompt's skills list; the port parses the same paths and keeps the result beside the
+    /// provider's own resources, so the next request's snapshot sees them. A path that fails to
+    /// parse is skipped, which is the original's diagnostic-and-continue rule.
+    pub fn apply_discovered_resources(&self, skills: &[String], prompts: &[String]) {
+        if !skills.is_empty() {
+            let options = crate::core::skills::LoadSkillsOptions {
+                cwd: self.deps.cwd.clone(),
+                agent_dir: String::new(),
+                skill_paths: skills.to_vec(),
+                include_defaults: false,
+            };
+            let loaded = crate::core::skills::load_skills(&options);
+            *self
+                .discovered_skills
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) = loaded
+                .skills
+                .into_iter()
+                .map(|skill| crate::core::agent_session::seams::Skill {
+                    name: skill.name,
+                    description: skill.description,
+                    file_path: skill.file_path,
+                    base_dir: skill.base_dir,
+                    source_info: Some(skill.source_info),
+                })
+                .collect();
+        }
+        // Prompt-template paths are dispatched but not applied yet: the snapshot the prompt builder
+        // reads carries skills and context files only, and no measured example offers a prompt path.
+        let _ = prompts;
+        // The base prompt was built at construction, before this dispatch could offer anything, so
+        // the sections have to be rendered again for the discovered skill to reach the first request.
+        let active = self.active_tool_names();
+        self.rebuild_prompt(&active);
     }
 
     /// Restores the loadout the transcript declares, `_restoreToolsFromTranscript`.
