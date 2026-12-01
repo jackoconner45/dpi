@@ -119,7 +119,7 @@ use crate::modes::interactive::components::oauth_selector::{
 };
 use crate::modes::interactive::components::scoped_models_menu;
 use crate::modes::interactive::components::scoped_models_selector::{
-    EnabledIds, ScopedModelsSelectorComponent,
+    EnabledIds, RefreshStatusKind, ScopedModelsSelectorComponent,
 };
 use crate::modes::interactive::components::session_menu;
 use crate::modes::interactive::components::settings_menu::{
@@ -679,6 +679,11 @@ struct State {
     selector: Option<SharedComponent>,
     /// The model menu, kept separately so a catalog refresh can reach it.
     model_selector: Option<Rc<RefCell<ModelSelectorComponent>>>,
+    /// The `/scoped-models` menu, kept separately for the same refresh.
+    scoped_selector: Option<Rc<RefCell<ScopedModelsSelectorComponent>>>,
+    /// The generation the scoped menu's refresh was started with, so a late answer cannot repaint a
+    /// menu the user already closed and reopened.
+    scoped_generation: u64,
     /// Blocks the commands added to the transcript: `/session`, `/changelog`, `/hotkeys`, `/help`.
     sections: Vec<SharedComponent>,
     /// The startup header's rows: a spacer, the logo and key hints, a spacer.
@@ -1715,7 +1720,16 @@ impl State {
                     if let Some(selector) = &self.model_selector
                         && generation == self.selector_generation
                     {
-                        selector.borrow_mut().apply_refresh_result(result, false);
+                        selector
+                            .borrow_mut()
+                            .apply_refresh_result(result.clone(), false);
+                        changed = true;
+                    }
+                    if let Some(selector) = &self.scoped_selector
+                        && generation == self.scoped_generation
+                    {
+                        let (message, kind) = scoped_refresh_status(&result);
+                        selector.borrow_mut().set_refresh_status(&message, kind);
                         changed = true;
                     }
                 }
@@ -2817,6 +2831,34 @@ fn startup_changelog(
 /// The command says *which* selector; the host wires the answer, because each one needs a callback into
 /// the state it belongs to. The model, thinking and tree menus are mounted by the loop itself, from the
 /// flags their keybindings share, and are routed back to those flags before this is called.
+/// The banner text a completed catalog refresh leaves on the `/scoped-models` menu.
+///
+/// The three shapes are the original's (`interactive-mode.ts:5732-5742`): a timeout, per-provider
+/// failures, and success. `RefreshResult` cannot tell a timeout apart from another abort, which the
+/// original reports as a timeout because its own timer is what aborts, so an aborted refresh says
+/// "timed out" here too.
+fn scoped_refresh_status(
+    result: &crate::core::model_runtime::RefreshResult,
+) -> (String, RefreshStatusKind) {
+    if result.aborted {
+        return (
+            "Model refresh timed out; showing cached models.".to_owned(),
+            RefreshStatusKind::Warning,
+        );
+    }
+    if !result.errors.is_empty() {
+        let names = result.errors.keys().cloned().collect::<Vec<_>>().join(", ");
+        return (
+            format!("Could not refresh {names}; showing cached models."),
+            RefreshStatusKind::Warning,
+        );
+    }
+    (
+        "Model catalogs refreshed.".to_owned(),
+        RefreshStatusKind::Success,
+    )
+}
+
 fn open_selector(
     state: &Rc<RefCell<State>>,
     selector: Selector,
@@ -2997,10 +3039,22 @@ fn open_selector(
                 }),
                 close: Rc::new(move || close_mounted(&weak)),
             };
-            Some(Rc::new(RefCell::new(ScopedModelsSelectorComponent::new(
+            let component = Rc::new(RefCell::new(ScopedModelsSelectorComponent::new(
                 config,
                 scoped_models_menu::callbacks(models, host),
-            ))) as SharedComponent)
+            )));
+            // `refreshModelCatalogs` on mount: the original starts it here and updates the banner
+            // when it settles, which is why an offline run shows "refreshed" and not "refreshing".
+            if let Some(runtime) = model_runtime {
+                let generation = {
+                    let mut state = state.borrow_mut();
+                    state.scoped_selector = Some(Rc::clone(&component));
+                    state.scoped_generation += 1;
+                    state.scoped_generation
+                };
+                let _ = commands.send(Command::RefreshModels(Arc::clone(runtime), generation));
+            }
+            Some(component as SharedComponent)
         }
         Selector::Logout => {
             let _ = commands.send(Command::ListCredentials);
@@ -5575,6 +5629,8 @@ fn run_with(
         status: None,
         selector: None,
         model_selector: None,
+        scoped_selector: None,
+        scoped_generation: 0,
         sections: Vec::new(),
         header: header_components,
         resources: resource_components,
@@ -6616,6 +6672,8 @@ impl TestDriver {
             keybindings: bindings,
             commands: commands.clone(),
             selector_generation: 0,
+            scoped_selector: None,
+            scoped_generation: 0,
             needs_redraw: false,
             exit_requested: false,
             pending_login: None,
