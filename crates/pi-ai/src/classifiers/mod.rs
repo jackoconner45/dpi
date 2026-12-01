@@ -146,11 +146,7 @@ mod tests {
     #[tokio::test]
     async fn the_dispatch_form_reports_a_missing_implementation_by_provider() {
         let result = RegistryClassifiers
-            .classify(
-                &model("custom-classifiers"),
-                &context(),
-                None,
-            )
+            .classify(&model("custom-classifiers"), &context(), None)
             .await;
         assert_eq!(
             result.error_message.as_deref(),

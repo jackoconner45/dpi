@@ -120,5 +120,8 @@ fn the_schema_version_and_variants_are_the_originals() {
     assert_eq!(report["schemaVersion"], 3);
     assert_eq!(report["control"], "without_docs");
     assert_eq!(report["treatment"], "with_docs");
-    assert_eq!(report["protocolDigest"], "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+    assert_eq!(
+        report["protocolDigest"],
+        "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    );
 }

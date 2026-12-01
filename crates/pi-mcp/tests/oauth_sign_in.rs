@@ -19,10 +19,9 @@ use pi_mcp::oauth::auth_provider::{
     refresh_stored_tokens,
 };
 use pi_mcp::oauth::client_settings::{
-    ClientRegistration, McpClientMetadataDocuments, McpOAuthClientOptions, McpOAuthServerStore,
-    McpOAuthSettings, RefreshWork, DEFAULT_REDIRECT_URL,
-    callback_id, loopback_settings, offers_client_metadata_document, server_specific_path,
-    timed_fetch,
+    ClientRegistration, DEFAULT_REDIRECT_URL, McpClientMetadataDocuments, McpOAuthClientOptions,
+    McpOAuthServerStore, McpOAuthSettings, RefreshWork, callback_id, loopback_settings,
+    offers_client_metadata_document, server_specific_path, timed_fetch,
 };
 use pi_mcp::oauth::flow::{OAuthFlowResult, OAuthState};
 use pi_mcp::oauth::loopback::{
@@ -68,9 +67,7 @@ struct MockServer {
 }
 
 impl MockServer {
-    fn start(
-        handler: impl Fn(&Recorded) -> Answer + Send + Sync + 'static,
-    ) -> Self {
+    fn start(handler: impl Fn(&Recorded) -> Answer + Send + Sync + 'static) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
         let addr = listener.local_addr().expect("addr");
         let requests: Arc<Mutex<Vec<Recorded>>> = Arc::new(Mutex::new(Vec::new()));
@@ -327,7 +324,8 @@ impl AuthServer {
                     .to_string(),
                 },
                 ("POST", "/register") => {
-                    if let Some((status, body)) = registration_error.lock().expect("registration").clone()
+                    if let Some((status, body)) =
+                        registration_error.lock().expect("registration").clone()
                     {
                         return Answer { status, body };
                     }
@@ -546,8 +544,7 @@ async fn an_authorization_code_sign_in_runs_the_whole_flow() {
         authorization.state,
         query.get("state").cloned().expect("state")
     );
-    *server.expected_challenge.lock().expect("challenge") =
-        query.get("code_challenge").cloned();
+    *server.expected_challenge.lock().expect("challenge") = query.get("code_challenge").cloned();
 
     // The browser follows the authorization server's redirect to the loopback callback. The wait
     // is registered first, as the application shows the URL before the user opens it.
@@ -712,10 +709,7 @@ async fn a_stored_refresh_token_signs_in_without_a_browser() {
         form.get("grant_type").map(String::as_str),
         Some("refresh_token")
     );
-    assert_eq!(
-        form.get("client_id").map(String::as_str),
-        Some("client-1")
-    );
+    assert_eq!(form.get("client_id").map(String::as_str), Some("client-1"));
 }
 
 /// A busy refresh lock sends the sign-in to the browser instead of failing it.
@@ -873,11 +867,7 @@ async fn the_callback_page_reports_the_authorization_error() {
     assert_eq!(result.expect_err("error").to_string(), "The user refused");
 
     // A state nobody is waiting for is refused with the page the original renders.
-    let (status, body) = hit(&format!(
-        "{}?code=c&state=unknown",
-        loopback.redirect_url
-    ))
-    .await;
+    let (status, body) = hit(&format!("{}?code=c&state=unknown", loopback.redirect_url)).await;
     assert_eq!(status, 400);
     assert_eq!(body, "Invalid or expired OAuth state");
     // A path the server does not serve is a 404.
@@ -910,10 +900,7 @@ async fn an_aborted_sign_in_is_cancelled() {
     };
     controller.abort("user");
     let error = start_mcp_sign_in(&options).await.expect_err("cancelled");
-    assert!(matches!(
-        error,
-        McpError::OAuth(OAuthError::Cancelled)
-    ));
+    assert!(matches!(error, McpError::OAuth(OAuthError::Cancelled)));
     assert_eq!(error.to_string(), "Sign-in cancelled");
 }
 

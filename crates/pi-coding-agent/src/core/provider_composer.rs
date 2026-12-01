@@ -90,12 +90,10 @@ use crate::resolve_config_value::{
 pub const STREAM_SIMPLE_UNAVAILABLE: &str = "its streamSimple belongs to an extension that is no longer running, so the function cannot be called";
 
 /// The message a provider with no base reports, `getApiProvider`'s absence.
-pub const API_REGISTRY_UNAVAILABLE: &str =
-    "no api implementation is registered for that api id";
+pub const API_REGISTRY_UNAVAILABLE: &str = "no api implementation is registered for that api id";
 
 /// The message a `refreshModels` registration reports.
-pub const REFRESH_UNAVAILABLE: &str =
-    "its refreshModels belongs to an extension that is no longer running, so the function cannot be called";
+pub const REFRESH_UNAVAILABLE: &str = "its refreshModels belongs to an extension that is no longer running, so the function cannot be called";
 
 /// The message an `oauth` registration reports.
 pub const EXTENSION_OAUTH_UNAVAILABLE: &str = "its oauth flow belongs to an extension that is no longer running, so the login cannot be driven";

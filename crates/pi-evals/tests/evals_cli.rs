@@ -13,7 +13,7 @@
 mod support;
 
 use pi_evals::cli::{
-    CliEnvironment, build_protocol, parse_eval_cli, container_path, normalize_discovered_file,
+    CliEnvironment, build_protocol, container_path, normalize_discovered_file, parse_eval_cli,
 };
 use pi_evals::docker::{BuiltImage, BuiltImages};
 use pi_evals::plan::parse_discovered_cases;
@@ -65,7 +65,10 @@ fn parse_eval_cli_accepts_and_refuses_the_same_arguments() {
                 );
             }
             (Ok(options), Some(message)) => {
-                panic!("{name}: parsed {:?}, and the CLI refused with {message:?}", options)
+                panic!(
+                    "{name}: parsed {:?}, and the CLI refused with {message:?}",
+                    options
+                )
             }
             (Err(error), None) => panic!("{name}: refused {error}, expected an accepted parse"),
             (Ok(_), None) => panic!("{name}: the recorded run printed no error"),
@@ -111,12 +114,24 @@ fn the_end_to_end_run_shows_the_parsed_selection_and_the_protocol_digest() {
     .expect("cases");
     let images = BuiltImages {
         without_docs: BuiltImage {
-            name: protocol["images"]["without_docs"]["name"].as_str().unwrap().to_string(),
-            id: protocol["images"]["without_docs"]["id"].as_str().unwrap().to_string(),
+            name: protocol["images"]["without_docs"]["name"]
+                .as_str()
+                .unwrap()
+                .to_string(),
+            id: protocol["images"]["without_docs"]["id"]
+                .as_str()
+                .unwrap()
+                .to_string(),
         },
         with_docs: BuiltImage {
-            name: protocol["images"]["with_docs"]["name"].as_str().unwrap().to_string(),
-            id: protocol["images"]["with_docs"]["id"].as_str().unwrap().to_string(),
+            name: protocol["images"]["with_docs"]["name"]
+                .as_str()
+                .unwrap()
+                .to_string(),
+            id: protocol["images"]["with_docs"]["id"]
+                .as_str()
+                .unwrap()
+                .to_string(),
         },
     };
     let files: Vec<String> = protocol["files"]
@@ -168,7 +183,8 @@ fn the_end_to_end_run_shows_the_parsed_selection_and_the_protocol_digest() {
             run_number: task.run_number,
         })
         .collect();
-    let report = summarize_eval_observations(&planned.protocol_digest, &expected_runs, &observations);
+    let report =
+        summarize_eval_observations(&planned.protocol_digest, &expected_runs, &observations);
     assert_eq!(
         serde_json::to_value(&report).unwrap(),
         end_to_end["report"],
@@ -196,9 +212,11 @@ fn the_end_to_end_run_shows_the_parsed_selection_and_the_protocol_digest() {
     for variant in ["without_docs", "with_docs"] {
         let name = protocol["images"][variant]["name"].as_str().unwrap();
         assert!(name.starts_with("pi-evals-"), "{name}");
-        assert!(name.ends_with(&format!("-{}-{variant}:local", variant.replace('_', "-")))
-            || name.ends_with(&format!("-{}:local", variant.replace('_', "-"))),
-            "{name}");
+        assert!(
+            name.ends_with(&format!("-{}-{variant}:local", variant.replace('_', "-")))
+                || name.ends_with(&format!("-{}:local", variant.replace('_', "-"))),
+            "{name}"
+        );
     }
     assert_eq!(end_to_end["exitCode"], 1, "blocked pairs set the exit code");
 }
@@ -211,13 +229,15 @@ fn discovered_paths_are_recorded_relative_to_the_container_package() {
     let protocol = &fixture["end_to_end"]["protocol"];
     for case in protocol["cases"].as_array().unwrap() {
         assert_eq!(
-            case["file"],
-            "evals/models.docs.eval.ts",
+            case["file"], "evals/models.docs.eval.ts",
             "{}",
             case["caseId"]
         );
     }
-    assert_eq!(protocol["files"], serde_json::json!(["evals/models.docs.eval.ts"]));
+    assert_eq!(
+        protocol["files"],
+        serde_json::json!(["evals/models.docs.eval.ts"])
+    );
     // The port's helpers agree with that spelling and refuse a path outside the package.
     assert_eq!(
         normalize_discovered_file("/repo/packages/evals/evals/models.docs.eval.ts").unwrap(),

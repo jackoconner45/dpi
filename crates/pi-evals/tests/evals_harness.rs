@@ -12,10 +12,10 @@ fn json_value(value: &Value) -> JsonValue {
     serde_json::from_value(value.clone()).expect("the fixture holds JSON")
 }
 
+use pi_ai_core::{JsonObject, JsonValue};
 use pi_evals::harness::{
     SimpleHarnessResult, normalize_harness_run, normalize_metadata, normalize_record, to_json_value,
 };
-use pi_ai_core::{JsonObject, JsonValue};
 use serde_json::Value;
 use support::fixture;
 
@@ -31,7 +31,8 @@ fn normalize_record_and_to_json_value_pass_objects_through() {
             "{name}"
         );
         assert_eq!(to_json_value(&value), value, "{name}");
-        let metadata = normalize_metadata(&value).map(|object| serde_json::to_value(object).unwrap());
+        let metadata =
+            normalize_metadata(&value).map(|object| serde_json::to_value(object).unwrap());
         assert_eq!(metadata.unwrap_or(Value::Null), case["metadata"], "{name}");
     }
 }
@@ -46,7 +47,10 @@ fn normalize_harness_run_matches_the_original() {
         let result: SimpleHarnessResult = serde_json::from_value(case["result"].clone())
             .unwrap_or_else(|error| panic!("{name}: {error}"));
         let expected = &case["run"];
-        match (normalize_harness_run(&result), expected["ok"].as_bool().unwrap()) {
+        match (
+            normalize_harness_run(&result),
+            expected["ok"].as_bool().unwrap(),
+        ) {
             (Ok(run), true) => {
                 assert_eq!(
                     serde_json::to_value(&run).expect("run serializes"),
@@ -55,7 +59,11 @@ fn normalize_harness_run_matches_the_original() {
                 );
             }
             (Err(error), false) => {
-                assert_eq!(error.0, expected["error"]["message"].as_str().unwrap(), "{name}");
+                assert_eq!(
+                    error.0,
+                    expected["error"]["message"].as_str().unwrap(),
+                    "{name}"
+                );
             }
             (Ok(_), false) => panic!("{name}: normalized, expected a refusal"),
             (Err(error), true) => panic!("{name}: refused {error}, expected a run"),

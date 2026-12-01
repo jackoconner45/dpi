@@ -1051,11 +1051,7 @@ impl ExtensionRuntimeBinding {
     ///
     /// `None` when no extension installed one, or when the runner is busy - the caller then keeps the
     /// built-in editor, which is the original's state before `setEditorComponent` is called.
-    pub fn input_extension(
-        &self,
-        kind: &str,
-        input: &str,
-    ) -> Option<pi_ai_core::JsonValue> {
+    pub fn input_extension(&self, kind: &str, input: &str) -> Option<pi_ai_core::JsonValue> {
         let mut runner = self.runner.try_lock().ok()?;
         runner.input_ui(kind, input)
     }
@@ -1501,7 +1497,12 @@ pub fn install_queued_provider_registrations(
         if let Err(message) = install_virtual_model(runtime, &definition) {
             let id = pi_ai_core::JsonValue::parse(&definition)
                 .ok()
-                .and_then(|value| value.get("id").and_then(|id| id.as_str()).map(str::to_owned))
+                .and_then(|value| {
+                    value
+                        .get("id")
+                        .and_then(|id| id.as_str())
+                        .map(str::to_owned)
+                })
                 .unwrap_or_else(|| "?".to_owned());
             failures.push((id, message));
         }
@@ -1558,9 +1559,11 @@ fn virtual_model_definition(
         .get("name")
         .and_then(|value| value.as_str())
         .ok_or_else(|| format!("virtual model {provider}/{id}: \"name\" is required"))?;
-    let mut parsed =
-        crate::core::virtual_models::VirtualModelDefinition::new(provider, id, name);
-    if let Some(levels) = definition.get("thinkingLevels").and_then(|value| value.as_array()) {
+    let mut parsed = crate::core::virtual_models::VirtualModelDefinition::new(provider, id, name);
+    if let Some(levels) = definition
+        .get("thinkingLevels")
+        .and_then(|value| value.as_array())
+    {
         parsed.thinking_levels = Some(
             levels
                 .iter()
@@ -1649,9 +1652,9 @@ fn virtual_route_call(
         .get("thinkingLevel")
         .and_then(|value| value.as_str())
         .and_then(|level| {
-            serde_json::from_value::<pi_ai_core::ModelThinkingLevel>(
-                serde_json::Value::String(level.to_owned()),
-            )
+            serde_json::from_value::<pi_ai_core::ModelThinkingLevel>(serde_json::Value::String(
+                level.to_owned(),
+            ))
             .ok()
         })
         .unwrap_or(request.thinking_level);

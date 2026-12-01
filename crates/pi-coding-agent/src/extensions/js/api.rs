@@ -2562,9 +2562,7 @@ impl HostBridge {
                 let model: Json = match serde_json::from_str(&model) {
                     Ok(value) => value,
                     Err(error) => {
-                        return failure_envelope(&format!(
-                            "setModel: model was not JSON: {error}"
-                        ));
+                        return failure_envelope(&format!("setModel: model was not JSON: {error}"));
                     }
                 };
                 let Some(access) = bridge.session_access() else {
@@ -3225,12 +3223,7 @@ fn theme_json(theme: &crate::modes::interactive::theme::theme::Theme) -> Json {
     let colors: Map<String, Json> = theme
         .colors(&crate::modes::interactive::theme::theme::terminal_colors())
         .into_iter()
-        .map(|(token, color)| {
-            (
-                token,
-                Json::String(pi_tui::colors::color_to_hex(color)),
-            )
-        })
+        .map(|(token, color)| (token, Json::String(pi_tui::colors::color_to_hex(color))))
         .collect();
     json!({
         "name": theme.name(),

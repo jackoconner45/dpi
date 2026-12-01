@@ -1268,12 +1268,7 @@ fn virtual_routes() -> &'static VirtualRoutes {
 }
 
 /// Registers one virtual model's router handle.
-pub fn register_virtual_route(
-    extension: &str,
-    provider: &str,
-    id: &str,
-    handle: ProviderMember,
-) {
+pub fn register_virtual_route(extension: &str, provider: &str, id: &str, handle: ProviderMember) {
     virtual_routes()
         .lock()
         .expect("the virtual model bridge registry is never poisoned")

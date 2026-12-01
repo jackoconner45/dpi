@@ -136,7 +136,10 @@ pub fn is_worker_to_host_message(value: &serde_json::Value) -> bool {
         .get("type")
         .and_then(serde_json::Value::as_str)
         .is_some_and(|kind| {
-            matches!(kind, "call" | "output" | "done" | "crash" | "started" | "idle")
+            matches!(
+                kind,
+                "call" | "output" | "done" | "crash" | "started" | "idle"
+            )
         })
 }
 
@@ -161,7 +164,9 @@ mod tests {
         let text = serde_json::to_string(&message).expect("serializes");
         let back: WorkerToHostMessage = serde_json::from_str(&text).expect("decodes");
         assert_eq!(back, message);
-        assert!(is_worker_to_host_message(&serde_json::from_str(&text).expect("json")));
+        assert!(is_worker_to_host_message(
+            &serde_json::from_str(&text).expect("json")
+        ));
     }
 
     #[test]

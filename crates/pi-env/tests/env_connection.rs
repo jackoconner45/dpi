@@ -15,10 +15,10 @@ use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use pi_env::cancellation::CancellationController;
+use pi_env::connection::frame;
 use pi_env::connection::{
     CommandSource, Connection, ConnectionOptions, RemoteError, RemoteInfo, Reply, RequestOptions,
 };
-use pi_env::connection::frame;
 use serde_json::{Value, json};
 use support::*;
 
@@ -118,7 +118,13 @@ async fn handshake_request_envelope_and_session_ids_match_the_original() {
     assert_eq!(Value::from(session), expected["session"]);
     assert_eq!(reply_value(&reply), expected["reply"]);
     assert_eq!(
-        Value::Array(logs.lock().unwrap().iter().map(|line| json!(line)).collect()),
+        Value::Array(
+            logs.lock()
+                .unwrap()
+                .iter()
+                .map(|line| json!(line))
+                .collect()
+        ),
         expected["logs"]
     );
     let frames = wait_for_frames(&harness.record, 2).await;
@@ -151,7 +157,13 @@ async fn startup_noise_before_the_sync_line_is_logged_not_parsed() {
 
     assert_eq!(reply_value(&reply), expected["reply"]);
     assert_eq!(
-        Value::Array(logs.lock().unwrap().iter().map(|line| json!(line)).collect()),
+        Value::Array(
+            logs.lock()
+                .unwrap()
+                .iter()
+                .map(|line| json!(line))
+                .collect()
+        ),
         expected["logs"]
     );
     let frames = wait_for_frames(&harness.record, 2).await;
@@ -342,7 +354,13 @@ async fn a_daemon_that_exits_before_hello_reports_its_code_and_stderr() {
     let error = connection.info(None).await.expect_err("start fails");
     assert_error(&error, expected);
     assert_eq!(
-        Value::Array(logs.lock().unwrap().iter().map(|line| json!(line)).collect()),
+        Value::Array(
+            logs.lock()
+                .unwrap()
+                .iter()
+                .map(|line| json!(line))
+                .collect()
+        ),
         expected["logs"]
     );
     let frames = wait_for_frames(&harness.record, 1).await;
@@ -664,7 +682,11 @@ async fn keepalive_pings_only_after_a_full_interval() {
     // The fixture keeps the arrival time for this scenario; the wire bytes are what is compared.
     let mut expected_ping = expected["clientFrames"][1].clone();
     expected_ping.as_object_mut().unwrap().remove("t");
-    assert_eq!(Value::Object(pings[0].wire().as_object().unwrap().clone()), expected_ping, "the ping's wire bytes");
+    assert_eq!(
+        Value::Object(pings[0].wire().as_object().unwrap().clone()),
+        expected_ping,
+        "the ping's wire bytes"
+    );
     assert_eq!(pings[0].json, json!({}));
     assert_eq!(pings[0].id, 0);
     assert!(pings[0].payload.is_empty());
@@ -773,5 +795,8 @@ async fn frames_are_never_written_after_close() {
     assert_eq!(harness.record.lock().unwrap().len(), 1);
     // The frame builder the tests rely on is the crate's own; keep its layout under test here too.
     let bytes = frame(1, 1, &json!({}), &[]);
-    assert_eq!(u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]), 11);
+    assert_eq!(
+        u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]),
+        11
+    );
 }

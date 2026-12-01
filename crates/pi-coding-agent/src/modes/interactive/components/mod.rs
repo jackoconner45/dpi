@@ -23,11 +23,11 @@ pub mod easter_egg_3d;
 #[path = "easter_egg_3d.lazy.rs"]
 pub mod easter_egg_3d_lazy;
 pub mod extension_editor;
-pub mod extension_input;
-pub mod extension_selector;
 pub mod extension_editor_slot;
 pub mod extension_footer;
 pub mod extension_header;
+pub mod extension_input;
+pub mod extension_selector;
 pub mod extension_widget;
 pub mod first_time_setup;
 pub mod footer;

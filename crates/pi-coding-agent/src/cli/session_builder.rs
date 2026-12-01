@@ -242,11 +242,10 @@ pub async fn build_metadata_runtime(args: &Args) -> Result<MetadataRuntime, Stri
         extension_mode(args),
         &extension_paths,
     ));
-    let failures =
-        crate::core::extensions::runtime_binding::install_queued_provider_registrations(
-            &extensions,
-            &model_runtime,
-        );
+    let failures = crate::core::extensions::runtime_binding::install_queued_provider_registrations(
+        &extensions,
+        &model_runtime,
+    );
     for (name, message) in failures {
         diagnostics.push(
             crate::core::agent_session_services::DiagnosticLevel::Warning

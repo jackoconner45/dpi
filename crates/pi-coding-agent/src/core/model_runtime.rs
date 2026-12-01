@@ -84,7 +84,8 @@ pub const COMPOSITION_UNAVAILABLE: &str =
 ///
 /// `configureRadiusProviders` builds it with `builtinProviderCatalog.radiusProvider`, which is `pi-ai`'s
 /// generated catalog and is not ported. A constant so the refusal is one string and a test can compare it.
-pub const RADIUS_PROVIDER_UNAVAILABLE: &str = "a models.json radius provider needs the built-in `radius` provider";
+pub const RADIUS_PROVIDER_UNAVAILABLE: &str =
+    "a models.json radius provider needs the built-in `radius` provider";
 
 /// `AuthStatus.source`: where a provider's credential comes from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1190,9 +1191,8 @@ impl ModelRuntime {
             // factory's, because the factory composes `piMessagesApi()` streams and
             // `piDecisionApi()` classifiers - the same implementation objects the built-in already
             // holds, since neither is parameterized by the gateway.
-            let gateway = pi_ai::radius_config::normalize_radius_gateway_url(
-                &strip_trailing_v1(base_url),
-            );
+            let gateway =
+                pi_ai::radius_config::normalize_radius_gateway_url(&strip_trailing_v1(base_url));
             let Some(factory) = self.builtins_id("radius") else {
                 self.set_composition_error(
                     provider_id,

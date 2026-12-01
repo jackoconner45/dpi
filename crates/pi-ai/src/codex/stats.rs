@@ -196,7 +196,9 @@ mod tests {
     static STATS_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
     fn locked() -> std::sync::MutexGuard<'static, ()> {
-        STATS_TEST_LOCK.lock().unwrap_or_else(|error| error.into_inner())
+        STATS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
     }
 
     #[test]

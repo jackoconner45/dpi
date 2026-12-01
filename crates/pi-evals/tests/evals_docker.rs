@@ -26,12 +26,24 @@ const MASKED_PATH: &str = "PATH";
 fn images(fixture: &Value) -> BuiltImages {
     BuiltImages {
         without_docs: BuiltImage {
-            name: fixture["images"]["without_docs"]["name"].as_str().unwrap().to_string(),
-            id: fixture["images"]["without_docs"]["id"].as_str().unwrap().to_string(),
+            name: fixture["images"]["without_docs"]["name"]
+                .as_str()
+                .unwrap()
+                .to_string(),
+            id: fixture["images"]["without_docs"]["id"]
+                .as_str()
+                .unwrap()
+                .to_string(),
         },
         with_docs: BuiltImage {
-            name: fixture["images"]["with_docs"]["name"].as_str().unwrap().to_string(),
-            id: fixture["images"]["with_docs"]["id"].as_str().unwrap().to_string(),
+            name: fixture["images"]["with_docs"]["name"]
+                .as_str()
+                .unwrap()
+                .to_string(),
+            id: fixture["images"]["with_docs"]["id"]
+                .as_str()
+                .unwrap()
+                .to_string(),
         },
     }
 }
@@ -39,7 +51,9 @@ fn images(fixture: &Value) -> BuiltImages {
 fn context(fixture: &Value) -> DockerContext {
     DockerContext {
         images: images(fixture),
-        artifact_directory: PathBuf::from(fixture["context"]["artifactDirectory"].as_str().unwrap()),
+        artifact_directory: PathBuf::from(
+            fixture["context"]["artifactDirectory"].as_str().unwrap(),
+        ),
         auth_path: PathBuf::from(fixture["context"]["authPath"].as_str().unwrap()),
         provider: fixture["context"]["provider"].as_str().unwrap().to_string(),
         model: fixture["context"]["model"].as_str().unwrap().to_string(),
@@ -70,7 +84,9 @@ fn mask(args: &[String], fixture: &Value) -> Vec<Value> {
                 })
                 .collect::<Vec<String>>()
                 .join(",");
-            if masked.starts_with("PI_EVAL_ARTIFACT_UID=") || masked.starts_with("PI_EVAL_ARTIFACT_GID=") {
+            if masked.starts_with("PI_EVAL_ARTIFACT_UID=")
+                || masked.starts_with("PI_EVAL_ARTIFACT_GID=")
+            {
                 format!("{}={MASKED}", masked.split('=').next().unwrap())
             } else {
                 masked
@@ -159,11 +175,25 @@ fn discovery_and_task_outputs_are_named_as_recorded() {
             "{variant}"
         );
         assert_eq!(
-            output.parent().unwrap().file_name().unwrap().to_str().unwrap(),
+            output
+                .parent()
+                .unwrap()
+                .file_name()
+                .unwrap()
+                .to_str()
+                .unwrap(),
             variant
         );
         assert_eq!(
-            output.parent().unwrap().parent().unwrap().file_name().unwrap().to_str().unwrap(),
+            output
+                .parent()
+                .unwrap()
+                .parent()
+                .unwrap()
+                .file_name()
+                .unwrap()
+                .to_str()
+                .unwrap(),
             "discovery"
         );
     }
@@ -247,8 +277,14 @@ fn escaping_a_test_name_matches_the_originals_replacements() {
             });
         assert!(invocation.is_some(), "no recorded pattern for {name:?}");
     }
-    assert!(saw_metacharacter, "the fixture holds a name with a metacharacter");
-    assert_eq!(escape_regexp("a.b*c+d?e^f$g{h}i(j)k|l[m]n\\o"), "a\\.b\\*c\\+d\\?e\\^f\\$g\\{h\\}i\\(j\\)k\\|l\\[m\\]n\\\\o");
+    assert!(
+        saw_metacharacter,
+        "the fixture holds a name with a metacharacter"
+    );
+    assert_eq!(
+        escape_regexp("a.b*c+d?e^f$g{h}i(j)k|l[m]n\\o"),
+        "a\\.b\\*c\\+d\\?e\\^f\\$g\\{h\\}i\\(j\\)k\\|l\\[m\\]n\\\\o"
+    );
 }
 
 #[test]
@@ -264,7 +300,11 @@ fn require_eval_auth_file_refuses_what_the_original_refuses() {
         .map(|case| {
             let name = case["name"].as_str().unwrap();
             // The suite's directories are `missing-agent`, `dir-agent`, `invalid-agent`, ...
-            let directory = if name == "directory" { "dir".to_string() } else { name.to_string() };
+            let directory = if name == "directory" {
+                "dir".to_string()
+            } else {
+                name.to_string()
+            };
             let path = root.join(format!("{directory}-agent"));
             std::fs::create_dir_all(&path).unwrap();
             (name, path)
@@ -273,10 +313,14 @@ fn require_eval_auth_file_refuses_what_the_original_refuses() {
     for (name, path) in &dirs {
         match *name {
             "invalid" => std::fs::write(path.join("auth.json"), "{not json").unwrap(),
-            "other_provider" => std::fs::write(path.join("auth.json"), r#"{"anthropic":{}}"#).unwrap(),
-            "valid" => {
-                std::fs::write(path.join("auth.json"), r#"{"openai-codex":{"type":"api_key"}}"#).unwrap()
+            "other_provider" => {
+                std::fs::write(path.join("auth.json"), r#"{"anthropic":{}}"#).unwrap()
             }
+            "valid" => std::fs::write(
+                path.join("auth.json"),
+                r#"{"openai-codex":{"type":"api_key"}}"#,
+            )
+            .unwrap(),
             "directory" => std::fs::create_dir_all(path.join("auth.json")).unwrap(),
             _ => {}
         }
@@ -291,7 +335,10 @@ fn require_eval_auth_file_refuses_what_the_original_refuses() {
         .into_iter()
         .collect();
         let expected = &case["result"];
-        match (require_eval_auth_file("openai-codex", &environment), expected["ok"].as_bool().unwrap()) {
+        match (
+            require_eval_auth_file("openai-codex", &environment),
+            expected["ok"].as_bool().unwrap(),
+        ) {
             (Ok(found), true) => {
                 assert_eq!(expected["value"], "found", "{name}");
                 assert_eq!(found, path.join("auth.json"), "{name}");

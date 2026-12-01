@@ -552,8 +552,8 @@ pub static PROVIDERS: &[ProviderSpec] = &[
             login_label: None,
             gateway: Some("https://radius.pi.dev"),
         }),
-        apis: &["pi-messages", "pi-decision"],
-        single_api: false,
+        apis: &["pi-messages"],
+        single_api: true,
         models_json: include_str!("providers_data/radius.json"),
     },
     ProviderSpec {

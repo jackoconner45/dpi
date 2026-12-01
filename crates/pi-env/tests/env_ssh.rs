@@ -169,7 +169,10 @@ fn packaged_daemon_names_the_binary_after_the_platform_and_arch() {
 
 /// A fake `ssh`: it answers by the remote command (its last argument) from `answers`, and records
 /// every argv it received.
-fn fake_ssh(directory: &Path, answers: Value) -> (PathBuf, std::sync::Arc<Mutex<Vec<Vec<String>>>>) {
+fn fake_ssh(
+    directory: &Path,
+    answers: Value,
+) -> (PathBuf, std::sync::Arc<Mutex<Vec<Vec<String>>>>) {
     let record = std::sync::Arc::new(Mutex::new(Vec::new()));
     let record_path = directory.join("ssh-record.jsonl");
     let script = format!(
@@ -231,7 +234,10 @@ fn platform_value(platform: &pi_env::ssh::RemotePlatform) -> Value {
 async fn detect_platform_reads_the_probe_like_the_original() {
     let fixture = fixture();
     let cases: Vec<(&str, Value)> = vec![
-        ("detect_linux", json!({ "*": { "stdout": POSIX_PROBE_LINUX } })),
+        (
+            "detect_linux",
+            json!({ "*": { "stdout": POSIX_PROBE_LINUX } }),
+        ),
         (
             "detect_darwin_with_banner",
             json!({ "*": { "stdout": POSIX_PROBE_DARWIN } }),
@@ -293,7 +299,9 @@ async fn detect_platform_reads_the_probe_like_the_original() {
                     SshFailure::HostKeyChanged(error) => error.0.clone(),
                 };
                 let expected_message = expected["error"].as_str().unwrap_or_else(|| {
-                    panic!("{name}: the original detected a platform, the port failed with {message:?}")
+                    panic!(
+                        "{name}: the original detected a platform, the port failed with {message:?}"
+                    )
                 });
                 assert_eq!(message, expected_message, "{name}");
             }
@@ -313,10 +321,7 @@ async fn scan_host_key_reports_the_lines_and_fingerprints() {
     let mut target = base_target();
     target.ssh = Some(ssh.to_string_lossy().to_string());
     let scanned: ScannedHostKey = scan_host_key(&target).await.expect("scan");
-    assert_eq!(
-        json!(scanned.lines),
-        fixture["scan_host_key"]["lines"]
-    );
+    assert_eq!(json!(scanned.lines), fixture["scan_host_key"]["lines"]);
     // The real `ssh-keygen` fingerprints the key the fake `ssh` wrote.
     assert_eq!(
         json!(scanned.fingerprints),

@@ -187,9 +187,8 @@ pub use limits::{
 };
 pub use output::{CallRecord, CallStatus, ContentItem, OutputItem, StoreWrites};
 pub use protocol::{
-    CallTarget as ProtocolCallTarget, DatzDuring, Done as ProtocolDone,
-    HostToWorkerMessage, WorkerToHostMessage, is_host_to_worker_message,
-    is_worker_to_host_message,
+    CallTarget as ProtocolCallTarget, DatzDuring, Done as ProtocolDone, HostToWorkerMessage,
+    WorkerToHostMessage, is_host_to_worker_message, is_worker_to_host_message,
 };
 pub use result::ExecutionResult;
 pub use sandbox::{ExecuteOptions, Sandbox};

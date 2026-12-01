@@ -90,11 +90,7 @@ async fn process_started_output_writes_and_exit_code() {
         ProcessOptions {
             cwd: "/work".to_string(),
             argv: vec!["cat".to_string()],
-            env: Some(
-                [("A".to_string(), "b".to_string())]
-                    .into_iter()
-                    .collect(),
-            ),
+            env: Some([("A".to_string(), "b".to_string())].into_iter().collect()),
             inherit_env: Some(false),
             on_stdout: Arc::new(move |bytes: Vec<u8>| out.lock().unwrap().push(json!(b64(&bytes)))),
             on_stderr: Some(Arc::new(move |bytes: Vec<u8>| {
@@ -113,8 +109,14 @@ async fn process_started_output_writes_and_exit_code() {
     process.close_stdin();
     let exit_code = process.exited().await.expect("exited");
     assert_eq!(Value::from(exit_code), expected["exitCode"]);
-    assert_eq!(Value::Array(stdout.lock().unwrap().clone()), expected["stdout"]);
-    assert_eq!(Value::Array(stderr.lock().unwrap().clone()), expected["stderr"]);
+    assert_eq!(
+        Value::Array(stdout.lock().unwrap().clone()),
+        expected["stdout"]
+    );
+    assert_eq!(
+        Value::Array(stderr.lock().unwrap().clone()),
+        expected["stderr"]
+    );
 
     settle(&harness, expected["clientFrames"].as_array().unwrap().len()).await;
     assert_eq!(
@@ -209,7 +211,11 @@ async fn closing_a_process_aborts_it() {
     let harness = scripted_daemon(Timing::default(), |received| match received.type_ {
         REQUEST if received.json["op"] == "hello" => vec![result(received.id, info())],
         REQUEST if received.json["op"] == "process" => {
-            vec![event(received.id, json!({ "kind": "started", "pid": 42 }), b"")]
+            vec![event(
+                received.id,
+                json!({ "kind": "started", "pid": 42 }),
+                b"",
+            )]
         }
         _ => Vec::new(),
     });
@@ -342,7 +348,10 @@ async fn a_terminal_without_argv_leaves_the_shell_to_the_daemon() {
     .await
     .expect("open");
     assert_eq!(Value::from(terminal.pid), expected["pid"]);
-    assert_eq!(Value::from(terminal.exited().await.expect("exited")), expected["exitCode"]);
+    assert_eq!(
+        Value::from(terminal.exited().await.expect("exited")),
+        expected["exitCode"]
+    );
     settle(&harness, expected["clientFrames"].as_array().unwrap().len()).await;
     assert_eq!(
         frames_value(&harness.record.lock().unwrap().clone()),
@@ -357,7 +366,11 @@ async fn closing_a_terminal_aborts_it() {
     let harness = scripted_daemon(Timing::default(), |received| match received.type_ {
         REQUEST if received.json["op"] == "hello" => vec![result(received.id, info())],
         REQUEST if received.json["op"] == "pty" => {
-            vec![event(received.id, json!({ "kind": "started", "pid": 8001 }), b"")]
+            vec![event(
+                received.id,
+                json!({ "kind": "started", "pid": 8001 }),
+                b"",
+            )]
         }
         _ => Vec::new(),
     });

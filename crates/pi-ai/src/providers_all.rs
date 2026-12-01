@@ -245,10 +245,7 @@ pub fn radius_provider(
 ) -> Option<Provider> {
     let spec = provider_spec("radius")?;
     let mut map: OrderedMap<Arc<ProviderStreams>> = OrderedMap::new();
-    map.insert(
-        "pi-messages".to_string(),
-        pi_messages_streams(transport),
-    );
+    map.insert("pi-messages".to_string(), pi_messages_streams(transport));
     let baseline = if gateway == DEFAULT_RADIUS_GATEWAY {
         get_all_builtin_models("radius")
     } else {

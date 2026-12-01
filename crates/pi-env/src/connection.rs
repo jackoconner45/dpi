@@ -569,9 +569,9 @@ impl Connection {
                 // This task reported the exit; a teardown elsewhere aborts it instead of finding it here.
                 waiter_session.child_waiter.lock().unwrap().take();
                 let error = match (waiter_session.ready.load(Ordering::SeqCst), code) {
-                    (false, Some(code)) => {
-                        RemoteError::lost(format!("pi-env exited with code {code} before it was ready"))
-                    }
+                    (false, Some(code)) => RemoteError::lost(format!(
+                        "pi-env exited with code {code} before it was ready"
+                    )),
                     _ => RemoteError::lost("pi-env connection lost"),
                 };
                 teardown(&inner, &waiter_session, error).await;
@@ -811,10 +811,7 @@ enum DaemonExit {
 }
 
 /// Start the daemon process and take its three pipes, appending the `serve --token <hex>` arguments.
-fn spawn_daemon(
-    command: Vec<String>,
-    token: &str,
-) -> Result<DaemonPipes, RemoteError> {
+fn spawn_daemon(command: Vec<String>, token: &str) -> Result<DaemonPipes, RemoteError> {
     let Some((program, args)) = command.split_first() else {
         return Err(RemoteError::spawn_error("No daemon command"));
     };

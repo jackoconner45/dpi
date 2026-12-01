@@ -27,9 +27,9 @@ use crate::auth::{AuthProvider, UnauthorizedContext};
 use crate::error::{McpError, OAuthError};
 use crate::http::McpFetch;
 use crate::oauth::client_settings::{
-    DEFAULT_REDIRECT_URL, McpClientMetadataDocuments, McpOAuthClientOptions, McpOAuthSettings,
-    McpOAuthServerStore, create_oauth_client_provider, loopback_settings,
-    registered_redirect_urls, timed_fetch,
+    DEFAULT_REDIRECT_URL, McpClientMetadataDocuments, McpOAuthClientOptions, McpOAuthServerStore,
+    McpOAuthSettings, create_oauth_client_provider, loopback_settings, registered_redirect_urls,
+    timed_fetch,
 };
 use crate::oauth::flow::{
     OAuthFlowOptions, OAuthFlowResult, OAuthState, authorize_mcp, parse_www_authenticate,
@@ -117,7 +117,10 @@ impl StoreAuthProvider {
         // A later call starts its own refresh rather than joining this one.
         {
             let mut slot = self.refreshing.lock().await;
-            if slot.as_ref().is_some_and(|current| Arc::ptr_eq(current, &gate)) {
+            if slot
+                .as_ref()
+                .is_some_and(|current| Arc::ptr_eq(current, &gate))
+            {
                 *slot = None;
             }
         }

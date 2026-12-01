@@ -66,15 +66,19 @@ pub fn no_provider_message(api: &str) -> String {
 /// Wraps a registration with the api check the original performs around every one.
 fn api_checked(api: &ClassifierApi, inner: ClassifyMember) -> ClassifyMember {
     let expected = api.clone();
-    Arc::new(move |model: &ClassifierModel, context: &ClassifierContext, options| {
-        if model.api != expected {
-            let message = mismatched_api_message(model.api.as_str(), expected.as_str());
-            let model = model.clone();
-            return Box::pin(async move { classifier_error_result(&model, &message, false) })
-                as std::pin::Pin<Box<dyn std::future::Future<Output = ClassifierResult> + Send>>;
-        }
-        inner(model, context, options)
-    })
+    Arc::new(
+        move |model: &ClassifierModel, context: &ClassifierContext, options| {
+            if model.api != expected {
+                let message = mismatched_api_message(model.api.as_str(), expected.as_str());
+                let model = model.clone();
+                return Box::pin(async move { classifier_error_result(&model, &message, false) })
+                    as std::pin::Pin<
+                        Box<dyn std::future::Future<Output = ClassifierResult> + Send>,
+                    >;
+            }
+            inner(model, context, options)
+        },
+    )
 }
 
 /// The process-wide registry, in registration order.
@@ -133,12 +137,15 @@ mod tests {
     use super::*;
 
     fn member() -> ClassifyMember {
-        Arc::new(|model: &ClassifierModel, _context: &ClassifierContext, _options| {
-            let model = model.clone();
-            Box::pin(async move {
-                classifier_error_result(&model, "reached the adapter", false)
-            }) as std::pin::Pin<Box<dyn std::future::Future<Output = ClassifierResult> + Send>>
-        })
+        Arc::new(
+            |model: &ClassifierModel, _context: &ClassifierContext, _options| {
+                let model = model.clone();
+                Box::pin(
+                    async move { classifier_error_result(&model, "reached the adapter", false) },
+                )
+                    as std::pin::Pin<Box<dyn std::future::Future<Output = ClassifierResult> + Send>>
+            },
+        )
     }
 
     fn context() -> ClassifierContext {
@@ -171,12 +178,7 @@ mod tests {
         register_classifier_api_provider(ClassifierApi::from("refusal-api"), member(), None);
         let provider =
             get_classifier_api_provider(&ClassifierApi::from("refusal-api")).expect("registered");
-        let result = (provider.classify)(
-            &model("other-api"),
-            &context(),
-            None,
-        )
-        .await;
+        let result = (provider.classify)(&model("other-api"), &context(), None).await;
         assert_eq!(
             error_of(result),
             "Mismatched api: other-api expected refusal-api"
@@ -196,21 +198,17 @@ mod tests {
         );
         let provider =
             get_classifier_api_provider(&ClassifierApi::from("classifier-test-api")).expect("reg");
-        let result = (provider.classify)(
-            &model("classifier-test-api"),
-            &context(),
-            None,
-        )
-        .await;
+        let result = (provider.classify)(&model("classifier-test-api"), &context(), None).await;
         assert!(result.answers.is_empty());
-        assert_eq!(result.api, pi_ai_core::ClassifierApi::from("classifier-test-api"));
+        assert_eq!(
+            result.api,
+            pi_ai_core::ClassifierApi::from("classifier-test-api")
+        );
         assert_eq!(error_of(result), "reached the adapter");
     }
 
     #[test]
     fn an_unregistered_api_has_no_provider() {
-        assert!(
-            get_classifier_api_provider(&ClassifierApi::from("nothing-registered")).is_none()
-        );
+        assert!(get_classifier_api_provider(&ClassifierApi::from("nothing-registered")).is_none());
     }
 }

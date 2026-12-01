@@ -26,8 +26,8 @@ use crate::oauth::callback::{
     CallbackPageRenderer, OAuthCallbackServer, OAuthCallbackServerOptions,
 };
 use crate::oauth::client_settings::{
-    McpClientMetadataDocuments, McpOAuthServerStore, McpOAuthSettings, offers_client_metadata_document,
-    server_specific_path,
+    McpClientMetadataDocuments, McpOAuthServerStore, McpOAuthSettings,
+    offers_client_metadata_document, server_specific_path,
 };
 use crate::oauth::sign_in::{McpAuthorizationResponse, McpSignInRedirect, cancellable};
 
@@ -78,8 +78,11 @@ pub async fn listen_for_loopback_sign_in(
             .and_then(|url| Url::parse(url).ok())
             .and_then(|url| url.port())
     });
-    let offers_document =
-        offers_client_metadata_document(&options.settings, options.client_metadata_documents.as_ref(), &loopback.url);
+    let offers_document = offers_client_metadata_document(
+        &options.settings,
+        options.client_metadata_documents.as_ref(),
+        &loopback.url,
+    );
     let extra_paths = if offers_document {
         // The redirect URI of a server-specific Client ID Metadata Document.
         vec![server_specific_path(&loopback.path, &options.server_url)]
@@ -242,9 +245,12 @@ mod tests {
         assert_eq!(response.code, "abc");
         assert_eq!(response.iss.as_deref(), Some("https://auth.example"));
         assert_eq!(
-            response_from_redirect_url("http://127.0.0.1:4321/other?code=a&state=state-1", &sign_in)
-                .expect_err("wrong path")
-                .to_string(),
+            response_from_redirect_url(
+                "http://127.0.0.1:4321/other?code=a&state=state-1",
+                &sign_in
+            )
+            .expect_err("wrong path")
+            .to_string(),
             "The redirect URL does not match this sign-in's redirect URI"
         );
         assert_eq!(

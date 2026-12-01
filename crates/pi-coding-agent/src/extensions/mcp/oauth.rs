@@ -35,10 +35,8 @@ use pi_mcp::McpError;
 use pi_mcp::oauth::callback::OAuthCallbackPage;
 // The store traits are part of this module's re-export surface: `cli.rs` implements
 // `McpOAuthServerStore` through this path, so the supertrait has to be nameable here too.
+pub use pi_mcp::oauth::client_settings::{ClientRegistration, McpClientMetadataDocuments};
 pub use pi_mcp::oauth::client_settings::{McpOAuthServerStore, McpOAuthStateStore};
-pub use pi_mcp::oauth::client_settings::{
-    ClientRegistration, McpClientMetadataDocuments,
-};
 use pi_mcp::oauth::flow::OAuthState;
 use pi_mcp::oauth::types::{OAuthTokens, parse_client_information, parse_oauth_tokens};
 use serde_json::Value;
@@ -308,7 +306,6 @@ impl McpOAuthStateStore for ServerStore {
         })?;
         Ok(())
     }
-
 }
 
 #[async_trait]
@@ -452,9 +449,9 @@ fn tokens_to_json(tokens: &OAuthTokens) -> JsonValue {
 #[must_use]
 pub fn render_callback_page(page: &OAuthCallbackPage) -> String {
     match page {
-        OAuthCallbackPage::Ok => {
-            pi_ai::oauth::oauth_page::oauth_success_html("Signed in to the MCP server. You may now close this page.")
-        }
+        OAuthCallbackPage::Ok => pi_ai::oauth::oauth_page::oauth_success_html(
+            "Signed in to the MCP server. You may now close this page.",
+        ),
         OAuthCallbackPage::Error { message, details } => {
             pi_ai::oauth::oauth_page::oauth_error_html(message, details.as_deref())
         }

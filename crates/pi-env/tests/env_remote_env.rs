@@ -15,14 +15,14 @@ mod support;
 use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
-use chord::context::background_context;
 use chord::Context;
+use chord::context::background_context;
 use pi_env::connection::{Connection, ConnectionOptions};
 use pi_env::durable::error::{ExecutionError, FileError};
 use pi_env::durable::types::{
-    CreateDirOptions, CreateTempFileOptions, ExecutionEnv, FileContent,
-    FileInfo, FileListing, ListFilesOptions, OpenBinaryReaderOptions, RemoveOptions,
-    ScanLinesOptions, ShellCommand, ShellExecOptions, ShellOutputInfo, ShellStream,
+    CreateDirOptions, CreateTempFileOptions, ExecutionEnv, FileContent, FileInfo, FileListing,
+    ListFilesOptions, OpenBinaryReaderOptions, RemoveOptions, ScanLinesOptions, ShellCommand,
+    ShellExecOptions, ShellOutputInfo, ShellStream,
 };
 use pi_env::errors::to_file_error;
 use pi_env::remote_env::{RemoteExecutionEnv, RemoteExecutionEnvOptions};
@@ -249,7 +249,10 @@ async fn read_text_file_reads_the_known_size_in_one_opened_handle() {
         .read_text_file("file.txt", &context())
         .await
         .expect("read");
-    assert_eq!(file_ok(json!(text)), expected_result(&fixture, "read_text_file"));
+    assert_eq!(
+        file_ok(json!(text)),
+        expected_result(&fixture, "read_text_file")
+    );
     let frames = settled(&harness, &fixture["read_text_file"]["clientFrames"]).await;
     assert_frame_runs(&harness, &fixture["read_text_file"]["clientFrames"]).await;
     // The port reads sequentially: one `pread` of the whole size, then the close.
@@ -273,21 +276,26 @@ async fn read_text_file_of_unknown_size_reads_until_an_empty_chunk() {
         Some("pread") if received.json.get("offset").is_none() => {
             // The first read returns data, the second the end of the stream.
             let first = received.id == 3;
-            vec![result_with(id, json!({}), if first { b"streamed" } else { b"" })]
+            vec![result_with(
+                id,
+                json!({}),
+                if first { b"streamed" } else { b"" },
+            )]
         }
         Some("close") => vec![result(id, json!({}))],
         _ => Vec::new(),
     });
     let env = environment(&harness, EnvOptions::default());
-    let text = env
-        .read_text_file("fifo", &context())
-        .await
-        .expect("read");
+    let text = env.read_text_file("fifo", &context()).await.expect("read");
     assert_eq!(
         file_ok(json!(text)),
         expected_result(&fixture, "read_text_file_unknown_size")
     );
-    assert_frames(&harness, &fixture["read_text_file_unknown_size"]["clientFrames"]).await;
+    assert_frames(
+        &harness,
+        &fixture["read_text_file_unknown_size"]["clientFrames"],
+    )
+    .await;
 }
 
 #[tokio::test]
@@ -320,36 +328,38 @@ async fn read_binary_file_returns_the_bytes() {
 async fn binary_reader_fstats_reads_in_chunks_and_scans_on_the_daemon() {
     let fixture = fixture("env_remote_env.json");
     let pread_index = Arc::new(Mutex::new(0usize));
-    let harness = daemon(info(), move |received, id| match received.json["op"].as_str() {
-        Some("open") => vec![result(
-            id,
-            json!({ "handle": 7, "stat": { "name": "data", "kind": "file", "size": 700000, "mtimeSec": 1700000000, "mtimeNsec": 500000000 } }),
-        )],
-        Some("fstat") => vec![result(
-            id,
-            json!({ "name": "data", "kind": "file", "size": 700000, "mtimeSec": 1700000000, "mtimeNsec": 500000000 }),
-        )],
-        Some("pread") => {
-            let mut index = pread_index.lock().unwrap();
-            *index += 1;
-            let length = received.json["length"].as_u64().unwrap() as usize;
-            let fill = [0x61u8, 0x62, 0x63][(*index - 1).min(2)];
-            vec![result_with(id, json!({}), &vec![fill; length])]
+    let harness = daemon(info(), move |received, id| {
+        match received.json["op"].as_str() {
+            Some("open") => vec![result(
+                id,
+                json!({ "handle": 7, "stat": { "name": "data", "kind": "file", "size": 700000, "mtimeSec": 1700000000, "mtimeNsec": 500000000 } }),
+            )],
+            Some("fstat") => vec![result(
+                id,
+                json!({ "name": "data", "kind": "file", "size": 700000, "mtimeSec": 1700000000, "mtimeNsec": 500000000 }),
+            )],
+            Some("pread") => {
+                let mut index = pread_index.lock().unwrap();
+                *index += 1;
+                let length = received.json["length"].as_u64().unwrap() as usize;
+                let fill = [0x61u8, 0x62, 0x63][(*index - 1).min(2)];
+                vec![result_with(id, json!({}), &vec![fill; length])]
+            }
+            Some("scanLines") => vec![result(
+                id,
+                json!({
+                    "newlines": 9,
+                    "start": 0,
+                    "end": 11,
+                    "firstLineEnd": 5,
+                    "lastLineStart": 6,
+                    "selectedBytes": 11,
+                    "firstLineBytes": 5,
+                }),
+            )],
+            Some("close") => vec![result(id, json!({}))],
+            _ => Vec::new(),
         }
-        Some("scanLines") => vec![result(
-            id,
-            json!({
-                "newlines": 9,
-                "start": 0,
-                "end": 11,
-                "firstLineEnd": 5,
-                "lastLineStart": 6,
-                "selectedBytes": 11,
-                "firstLineBytes": 5,
-            }),
-        )],
-        Some("close") => vec![result(id, json!({}))],
-        _ => Vec::new(),
     });
     let env = environment(&harness, EnvOptions::default());
     let reader = env
@@ -392,23 +402,25 @@ async fn binary_reader_fstats_reads_in_chunks_and_scans_on_the_daemon() {
 async fn read_text_lines_reads_lines_over_positional_reads() {
     let fixture = fixture("env_remote_env.json");
     let preads = Arc::new(Mutex::new(0usize));
-    let harness = daemon(info(), move |received, id| match received.json["op"].as_str() {
-        Some("open") => vec![result(
-            id,
-            json!({ "handle": 1, "stat": { "name": "lines", "kind": "file", "size": 12, "mtimeSec": 0, "mtimeNsec": 0 } }),
-        )],
-        Some("pread") => {
-            let mut count = preads.lock().unwrap();
-            *count += 1;
-            let bytes: &[u8] = match *count {
-                1 => b"one\ntwo\n",
-                2 => b"three",
-                _ => b"",
-            };
-            vec![result_with(id, json!({}), bytes)]
+    let harness = daemon(info(), move |received, id| {
+        match received.json["op"].as_str() {
+            Some("open") => vec![result(
+                id,
+                json!({ "handle": 1, "stat": { "name": "lines", "kind": "file", "size": 12, "mtimeSec": 0, "mtimeNsec": 0 } }),
+            )],
+            Some("pread") => {
+                let mut count = preads.lock().unwrap();
+                *count += 1;
+                let bytes: &[u8] = match *count {
+                    1 => b"one\ntwo\n",
+                    2 => b"three",
+                    _ => b"",
+                };
+                vec![result_with(id, json!({}), bytes)]
+            }
+            Some("close") => vec![result(id, json!({}))],
+            _ => Vec::new(),
         }
-        Some("close") => vec![result(id, json!({}))],
-        _ => Vec::new(),
     });
     let env = environment(&harness, EnvOptions::default());
     let lines = env
@@ -434,7 +446,10 @@ async fn write_file_sends_the_bytes_in_the_write_request() {
         .await
         .expect("write");
     // A unit result: `undefined` is dropped by `JSON.stringify`, so the fixture holds only `ok`.
-    assert_eq!(json!({ "ok": true }), expected_result(&fixture, "write_file_small"));
+    assert_eq!(
+        json!({ "ok": true }),
+        expected_result(&fixture, "write_file_small")
+    );
     assert_frames(&harness, &fixture["write_file_small"]["clientFrames"]).await;
 }
 
@@ -498,13 +513,9 @@ async fn truncate_flush_rename_and_remove_use_their_ops() {
 
     let harness = daemon(info(), |_received, id| vec![result(id, json!({}))]);
     let env = environment(&harness, EnvOptions::default());
-    env.create_dir(
-        "new",
-        CreateDirOptions { recursive: true },
-        &context(),
-    )
-    .await
-    .expect("mkdir");
+    env.create_dir("new", CreateDirOptions { recursive: true }, &context())
+        .await
+        .expect("mkdir");
     env.remove(
         "new",
         RemoveOptions {
@@ -542,7 +553,10 @@ async fn file_info_reports_kind_size_and_mtime_and_rejects_other_kinds() {
     });
     let env = environment(&harness, EnvOptions::default());
     let link = env.file_info("link", &context()).await.expect("symlink");
-    let other = env.file_info("socket", &context()).await.expect_err("other");
+    let other = env
+        .file_info("socket", &context())
+        .await
+        .expect_err("other");
     let expected = expected_result(&fixture, "file_info");
     assert_eq!(file_ok(file_info_value(&link)), expected["symlink"]);
     assert_eq!(file_err(&other), expected["other"]);
@@ -620,7 +634,10 @@ async fn canonical_path_comes_from_the_daemon() {
         vec![result(id, json!({ "path": "/work/real" }))]
     });
     let env = environment(&harness, EnvOptions::default());
-    let real = env.canonical_path("link", &context()).await.expect("realpath");
+    let real = env
+        .canonical_path("link", &context())
+        .await
+        .expect("realpath");
     assert_eq!(
         file_ok(json!(real)),
         expected_result(&fixture, "canonical_path")
@@ -634,7 +651,10 @@ async fn exists_maps_not_found_to_false_and_keeps_other_errors() {
     let harness = daemon(info(), |received, id| {
         let name = received.json["path"].as_str().unwrap_or_default();
         if name.ends_with("missing") {
-            vec![error(id, json!({ "code": "ENOENT", "message": "no such file" }))]
+            vec![error(
+                id,
+                json!({ "code": "ENOENT", "message": "no such file" }),
+            )]
         } else if name.ends_with("denied") {
             vec![error(id, json!({ "code": "EACCES", "message": "denied" }))]
         } else {
@@ -668,10 +688,7 @@ async fn temp_directories_and_files_are_named_by_the_daemon() {
         .create_temp_dir(Some("oracle-"), &context())
         .await
         .expect("temp dir");
-    assert_eq!(
-        file_ok(json!(dir)),
-        expected_result(&fixture, "temp_dir")
-    );
+    assert_eq!(file_ok(json!(dir)), expected_result(&fixture, "temp_dir"));
     assert_frame_runs(&harness, &fixture["temp_dir"]["clientFrames"]).await;
 
     let harness = daemon(info(), |received, id| match received.json["op"].as_str() {
@@ -714,7 +731,9 @@ async fn temp_directories_and_files_are_named_by_the_daemon() {
     assert_eq!(write.json["parents"], false);
     assert_eq!(
         write.json["path"].as_str().unwrap().len() - "/tmp/tmp-x1y2/".len(),
-        fixture["temp_file"]["result"]["nameLength"].as_u64().unwrap() as usize
+        fixture["temp_file"]["result"]["nameLength"]
+            .as_u64()
+            .unwrap() as usize
     );
 }
 
@@ -723,7 +742,11 @@ async fn exec_sends_the_merged_environment_and_reports_output_events() {
     let fixture = fixture("env_remote_env.json");
     let harness = daemon(info(), |_received, id| {
         vec![
-            event(id, json!({ "kind": "output", "stream": "stdout" }), b"out\n"),
+            event(
+                id,
+                json!({ "kind": "output", "stream": "stdout" }),
+                b"out\n",
+            ),
             event(
                 id,
                 json!({
@@ -752,11 +775,7 @@ async fn exec_sends_the_merged_environment_and_reports_output_events() {
             ShellCommand::Shell("echo out".to_string()),
             Some(ShellExecOptions {
                 cwd: Some("sub".to_string()),
-                env: Some(
-                    [("B".to_string(), "two".to_string())]
-                        .into_iter()
-                        .collect(),
-                ),
+                env: Some([("B".to_string(), "two".to_string())].into_iter().collect()),
                 timeout: Some(5.0),
                 // The fixture's `onOutput` doubles for both callbacks; the context is not passed.
                 on_output: Some(Arc::new(move |text: &str, info: ShellOutputInfo| {
@@ -804,28 +823,23 @@ fn exec_output_value(text: &str, info: ShellOutputInfo) -> Value {
 async fn exec_carries_the_shell_path_spill_and_window_options() {
     let fixture = fixture("env_remote_env.json");
     let harness = daemon(info(), |_received, id| {
-        vec![result(id, json!({ "exitCode": 2, "spillPath": "/tmp/s.1" }))]
+        vec![result(
+            id,
+            json!({ "exitCode": 2, "spillPath": "/tmp/s.1" }),
+        )]
     });
     let env = environment(
         &harness,
         EnvOptions {
             shell_path: Some("/bin/bash".to_string()),
-            shell_env: Some(
-                [("P".to_string(), "q".to_string())]
-                    .into_iter()
-                    .collect(),
-            ),
+            shell_env: Some([("P".to_string(), "q".to_string())].into_iter().collect()),
         },
     );
     let result = env
         .exec(
             ShellCommand::Shell("big".to_string()),
             Some(ShellExecOptions {
-                env: Some(
-                    [("D".to_string(), "4".to_string())]
-                        .into_iter()
-                        .collect(),
-                ),
+                env: Some([("D".to_string(), "4".to_string())].into_iter().collect()),
                 spill: Some(pi_env::durable::types::ShellSpillOptions {
                     after_bytes: 10,
                     after_lines: 2,
@@ -869,11 +883,7 @@ async fn exec_with_an_argv_command_sends_the_argv() {
             ]),
             Some(ShellExecOptions {
                 inherit_env: Some(false),
-                env: Some(
-                    [("C".to_string(), "3".to_string())]
-                        .into_iter()
-                        .collect(),
-                ),
+                env: Some([("C".to_string(), "3".to_string())].into_iter().collect()),
                 cwd: Some("/work".to_string()),
                 ..ShellExecOptions::default()
             }),
@@ -1022,12 +1032,11 @@ async fn list_files_reports_a_daemon_that_cannot_list() {
         .list_files("src", None, &context())
         .await
         .expect_err("not supported");
-    assert_eq!(file_err(&error), expected_result(&fixture, "list_files_unsupported"));
-    assert_frames(
-        &harness,
-        &fixture["list_files_unsupported"]["clientFrames"],
-    )
-    .await;
+    assert_eq!(
+        file_err(&error),
+        expected_result(&fixture, "list_files_unsupported")
+    );
+    assert_frames(&harness, &fixture["list_files_unsupported"]["clientFrames"]).await;
 }
 
 #[tokio::test]
@@ -1124,8 +1133,16 @@ async fn node_error_codes_map_onto_file_error_codes() {
                 None,
             ),
         };
-        assert_eq!(error.code.as_str(), expected["code"].as_str().unwrap(), "{input}");
-        assert_eq!(error.message, expected["message"].as_str().unwrap(), "{input}");
+        assert_eq!(
+            error.code.as_str(),
+            expected["code"].as_str().unwrap(),
+            "{input}"
+        );
+        assert_eq!(
+            error.message,
+            expected["message"].as_str().unwrap(),
+            "{input}"
+        );
         assert_eq!(
             error.path.as_deref(),
             expected.get("path").and_then(Value::as_str),

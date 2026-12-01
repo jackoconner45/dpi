@@ -96,12 +96,14 @@ impl RemoteTerminal {
         // Queued like a write so it is written after the input and resizes issued before it, as the
         // original's synchronous `request` calls are.
         let (reply_tx, reply_rx) = tokio::sync::oneshot::channel();
-        let _ = self
-            .cmd_tx
-            .send(("ptyForeground".to_string(), json, Vec::new(), self.session, Some(reply_tx)));
-        let reply = reply_rx
-            .await
-            .map_err(|_| RemoteError::closed())??;
+        let _ = self.cmd_tx.send((
+            "ptyForeground".to_string(),
+            json,
+            Vec::new(),
+            self.session,
+            Some(reply_tx),
+        ));
+        let reply = reply_rx.await.map_err(|_| RemoteError::closed())??;
         let foreground = reply.json.get("foreground").cloned().unwrap_or(Value::Null);
         if foreground.is_null() {
             return Ok(None);

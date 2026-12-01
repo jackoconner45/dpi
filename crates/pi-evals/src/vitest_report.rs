@@ -211,22 +211,40 @@ pub struct UsageSummary {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     /// `inputTokens`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub input_tokens: Option<f64>,
     /// `outputTokens`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub output_tokens: Option<f64>,
     /// `reasoningTokens`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub reasoning_tokens: Option<f64>,
     /// `totalTokens`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub total_tokens: Option<f64>,
     /// `toolCalls`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub tool_calls: Option<f64>,
     /// `retries`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub retries: Option<f64>,
     /// `metadata`, a JSON object.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -238,7 +256,10 @@ pub struct UsageSummary {
 #[serde(rename_all = "camelCase")]
 pub struct TimingSummary {
     /// `totalMs`, finite.
-    #[serde(skip_serializing_if = "Option::is_none", serialize_with = "js_number_option")]
+    #[serde(
+        skip_serializing_if = "Option::is_none",
+        serialize_with = "js_number_option"
+    )]
     pub total_ms: Option<f64>,
     /// `metadata`, a JSON object.
     #[serde(skip_serializing_if = "Option::is_none")]

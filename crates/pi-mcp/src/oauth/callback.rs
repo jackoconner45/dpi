@@ -60,8 +60,7 @@ impl OAuthCallbackPage {
 }
 
 /// How a page is rendered, `renderPage`.
-pub type CallbackPageRenderer =
-    Arc<dyn Fn(&OAuthCallbackPage) -> String + Send + Sync>;
+pub type CallbackPageRenderer = Arc<dyn Fn(&OAuthCallbackPage) -> String + Send + Sync>;
 
 /// [`OAuthCallbackServer::listen`] options.
 #[derive(Clone)]
@@ -134,9 +133,11 @@ impl OAuthCallbackServer {
         let redirect_host = options.redirect_host.unwrap_or_else(|| host.clone());
         let path = options.path.unwrap_or_else(|| "/callback".to_string());
         let listener = TcpListener::bind((host.as_str(), options.port.unwrap_or(0))).await?;
-        let address = listener
-            .local_addr()
-            .map_err(|error| McpError::transport(format!("OAuth callback server did not bind to TCP: {error}")))?;
+        let address = listener.local_addr().map_err(|error| {
+            McpError::transport(format!(
+                "OAuth callback server did not bind to TCP: {error}"
+            ))
+        })?;
         let mut paths = vec![path.clone()];
         paths.extend(options.extra_paths.iter().cloned());
         let pending: Arc<Mutex<HashMap<String, Pending>>> = Arc::new(Mutex::new(HashMap::new()));
@@ -225,11 +226,8 @@ impl OAuthCallbackServer {
                 },
             );
         }
-        match tokio::time::timeout(
-            std::time::Duration::from_millis(self.timeout_ms),
-            receiver,
-        )
-        .await
+        match tokio::time::timeout(std::time::Duration::from_millis(self.timeout_ms), receiver)
+            .await
         {
             Ok(Ok(Ok(callback))) => Ok(callback),
             Ok(Ok(Err(message))) => Err(McpError::transport(message)),
@@ -244,12 +242,8 @@ impl OAuthCallbackServer {
 
     /// Reject every pending wait and stop accepting.
     pub fn close(&self) {
-        let drained: Vec<(String, Pending)> = self
-            .pending
-            .lock()
-            .expect("pending")
-            .drain()
-            .collect();
+        let drained: Vec<(String, Pending)> =
+            self.pending.lock().expect("pending").drain().collect();
         for (_, pending) in drained {
             let _ = pending
                 .sender
@@ -258,7 +252,6 @@ impl OAuthCallbackServer {
         self.shutdown.notify_waiters();
         self.accept_task.abort();
     }
-
 }
 
 impl Drop for OAuthCallbackServer {

@@ -125,7 +125,11 @@ async fn watch_reports_ready_changes_and_overflow_in_order() {
             vec![result(received.id, remote_info_with_watch())]
         }
         REQUEST => vec![
-            event(received.id, json!({ "kind": "ready", "mode": "polling" }), b""),
+            event(
+                received.id,
+                json!({ "kind": "ready", "mode": "polling" }),
+                b"",
+            ),
             event(
                 received.id,
                 json!({ "kind": "change", "mode": "polling", "paths": ["/w/a.txt"] }),
@@ -136,7 +140,11 @@ async fn watch_reports_ready_changes_and_overflow_in_order() {
                 json!({ "kind": "change", "paths": ["/w/b.txt", "/w/c.txt"] }),
                 b"",
             ),
-            event(received.id, json!({ "kind": "change", "overflow": true }), b""),
+            event(
+                received.id,
+                json!({ "kind": "change", "overflow": true }),
+                b"",
+            ),
             result(received.id, json!({})),
         ],
         _ => Vec::new(),
@@ -158,7 +166,10 @@ async fn watch_reports_ready_changes_and_overflow_in_order() {
     tokio::time::sleep(Duration::from_millis(150)).await;
     watcher.stop(&background_context()).await;
 
-    assert_eq!(Value::Array(changes.lock().unwrap().clone()), expected["changes"]);
+    assert_eq!(
+        Value::Array(changes.lock().unwrap().clone()),
+        expected["changes"]
+    );
     assert_eq!(
         json!({ "mode": "polling" }),
         json!({ "mode": expected["modeAfterOpen"] })
@@ -166,7 +177,9 @@ async fn watch_reports_ready_changes_and_overflow_in_order() {
     settle(&harness, 2).await;
     assert_eq!(
         frames_value(&harness.record.lock().unwrap().clone()),
-        Value::Array(wire_without_ids(expected["clientFrames"].as_array().unwrap()))
+        Value::Array(wire_without_ids(
+            expected["clientFrames"].as_array().unwrap()
+        ))
     );
 }
 
@@ -179,7 +192,11 @@ async fn a_change_in_polling_mode_switches_the_reported_mode() {
             vec![result(received.id, remote_info_with_watch())]
         }
         REQUEST => vec![
-            event(received.id, json!({ "kind": "ready", "mode": "native" }), b""),
+            event(
+                received.id,
+                json!({ "kind": "ready", "mode": "native" }),
+                b"",
+            ),
             event(
                 received.id,
                 json!({ "kind": "change", "mode": "polling", "paths": ["/w/a"] }),
@@ -212,21 +229,36 @@ async fn a_change_in_polling_mode_switches_the_reported_mode() {
 #[tokio::test]
 async fn an_error_event_becomes_a_failed_change_and_ends_the_watch() {
     let fixture = fixture("env_watch.json");
-    for (name, code) in [("error_event", "permission_denied"), ("error_event_invalid", "EIO")] {
+    for (name, code) in [
+        ("error_event", "permission_denied"),
+        ("error_event_invalid", "EIO"),
+    ] {
         let expected = &fixture[name];
-        let message = if code == "permission_denied" { "denied" } else { "i/o" };
+        let message = if code == "permission_denied" {
+            "denied"
+        } else {
+            "i/o"
+        };
         let harness = scripted_daemon(Timing::default(), move |received| match received.type_ {
             REQUEST if received.json["op"] == "hello" => {
                 vec![result(received.id, remote_info_with_watch())]
             }
             REQUEST => vec![
-                event(received.id, json!({ "kind": "ready", "mode": "native" }), b""),
+                event(
+                    received.id,
+                    json!({ "kind": "ready", "mode": "native" }),
+                    b"",
+                ),
                 event(
                     received.id,
                     json!({ "kind": "error", "code": code, "message": message }),
                     b"",
                 ),
-                event(received.id, json!({ "kind": "change", "paths": ["/w/after"] }), b""),
+                event(
+                    received.id,
+                    json!({ "kind": "change", "paths": ["/w/after"] }),
+                    b"",
+                ),
             ],
             _ => Vec::new(),
         });
@@ -258,8 +290,16 @@ async fn stop_cancels_the_watch_and_drops_later_changes() {
             vec![result(received.id, remote_info_with_watch())]
         }
         REQUEST => vec![
-            event(received.id, json!({ "kind": "ready", "mode": "native" }), b""),
-            event(received.id, json!({ "kind": "change", "paths": ["/w/1"] }), b""),
+            event(
+                received.id,
+                json!({ "kind": "ready", "mode": "native" }),
+                b"",
+            ),
+            event(
+                received.id,
+                json!({ "kind": "change", "paths": ["/w/1"] }),
+                b"",
+            ),
         ],
         _ => Vec::new(),
     });
@@ -276,15 +316,23 @@ async fn stop_cancels_the_watch_and_drops_later_changes() {
     watcher.stop(&background_context()).await;
     watcher.stop(&background_context()).await;
 
-    assert_eq!(Value::Array(changes.lock().unwrap().clone()), expected["changes"]);
+    assert_eq!(
+        Value::Array(changes.lock().unwrap().clone()),
+        expected["changes"]
+    );
     settle(&harness, 3).await;
     let frames = harness.record.lock().unwrap().clone();
-    let cancels: Vec<&Received> = frames.iter().filter(|frame| frame.type_ == CANCEL).collect();
+    let cancels: Vec<&Received> = frames
+        .iter()
+        .filter(|frame| frame.type_ == CANCEL)
+        .collect();
     assert_eq!(cancels.len(), 1, "one cancel for the watch request");
     assert_eq!(cancels[0].json, json!({}));
     assert_eq!(
         frames_value(&frames),
-        Value::Array(wire_without_ids(expected["clientFrames"].as_array().unwrap()))
+        Value::Array(wire_without_ids(
+            expected["clientFrames"].as_array().unwrap()
+        ))
     );
 }
 
@@ -328,10 +376,15 @@ async fn a_lost_connection_is_retried_and_reports_overflow() {
     tokio::time::sleep(Duration::from_millis(1600)).await;
     watcher.stop(&background_context()).await;
 
-    assert_eq!(Value::Array(changes.lock().unwrap().clone()), expected["changes"]);
+    assert_eq!(
+        Value::Array(changes.lock().unwrap().clone()),
+        expected["changes"]
+    );
     settle(&harness, 4).await;
     assert_eq!(
         frames_value(&harness.record.lock().unwrap().clone()),
-        Value::Array(wire_without_ids(expected["clientFrames"].as_array().unwrap()))
+        Value::Array(wire_without_ids(
+            expected["clientFrames"].as_array().unwrap()
+        ))
     );
 }

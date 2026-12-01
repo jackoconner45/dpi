@@ -983,8 +983,7 @@ impl State {
         self.selector = None;
         self.model_selector = None;
         self.redraw();
-        self.tui
-            .set_focus(Some(Rc::clone(&self.editor_slot)));
+        self.tui.set_focus(Some(Rc::clone(&self.editor_slot)));
     }
 
     /// The login dialog the flow talks to, if one is mounted.

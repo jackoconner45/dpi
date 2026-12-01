@@ -794,9 +794,9 @@ fn install_virtual_model_members(
                         reply,
                     })
                     .map_err(|_| format!("the extension at {extension} is no longer running"))?;
-                let answer = answer
-                    .recv()
-                    .map_err(|_| format!("the extension at {extension} exited before answering"))??;
+                let answer = answer.recv().map_err(|_| {
+                    format!("the extension at {extension} exited before answering")
+                })??;
                 serde_json::to_string(&answer).map_err(|error| {
                     format!(
                         "a virtual model router of the extension at {extension} answered \
@@ -1085,11 +1085,7 @@ fn run_vm(
                 };
                 let _ = reply.send(result);
             }
-            Request::UiInput {
-                kind,
-                input,
-                reply,
-            } => {
+            Request::UiInput { kind, input, reply } => {
                 let answer = context.with(|ctx| input_answer(&ctx, &kind, &input));
                 let result = match answer {
                     Ok(value) => {

@@ -15,19 +15,33 @@ fn discovered_cases_parse_or_are_refused_with_the_originals_message() {
     for case in fixture["parse"].as_array().unwrap() {
         let name = case["name"].as_str().unwrap();
         let expected = &case["parse"];
-        match (parse_discovered_cases(&case["input"]), expected["ok"].as_bool().unwrap()) {
+        match (
+            parse_discovered_cases(&case["input"]),
+            expected["ok"].as_bool().unwrap(),
+        ) {
             (Ok(cases), true) => {
                 assert_eq!(
-                    Value::Array(cases.iter().map(|case| serde_json::to_value(case).unwrap()).collect()),
+                    Value::Array(
+                        cases
+                            .iter()
+                            .map(|case| serde_json::to_value(case).unwrap())
+                            .collect()
+                    ),
                     expected["value"],
                     "{name}"
                 );
             }
             (Err(error), false) => {
-                assert_eq!(error.0, expected["error"]["message"].as_str().unwrap(), "{name}");
+                assert_eq!(
+                    error.0,
+                    expected["error"]["message"].as_str().unwrap(),
+                    "{name}"
+                );
                 assert_eq!(expected["error"]["name"], "TypeError", "{name}");
             }
-            (Ok(cases), false) => panic!("{name}: parsed {} cases, expected a refusal", cases.len()),
+            (Ok(cases), false) => {
+                panic!("{name}: parsed {} cases, expected a refusal", cases.len())
+            }
             (Err(error), true) => panic!("{name}: refused {error}, expected cases"),
         }
     }

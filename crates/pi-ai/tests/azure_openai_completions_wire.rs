@@ -11,8 +11,8 @@ use pi_ai_core::stream::AssistantMessageEventStream;
 use pi_ai_core::{AnyModel, Model};
 
 use pi_ai::apply_auth::CallerOptions;
-use pi_ai::auth::{AuthResult, ProviderAuth, Signal};
 use pi_ai::auth::{ApiKeyAuth, AuthContext};
+use pi_ai::auth::{AuthResult, ProviderAuth, Signal};
 use pi_ai::http::{HttpClient, HttpError, HttpRequest, HttpResponse};
 use pi_ai::provider_registry::{
     ApiImplementations, ClassifierImplementations, CreateProviderOptions, Provider,
@@ -240,4 +240,3 @@ async fn without_azure_fields_the_model_keeps_its_own_coordinates() {
         request.body
     );
 }
-

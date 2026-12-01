@@ -31,8 +31,8 @@ use crate::error::{McpError, OAuthError};
 use crate::http::McpFetch;
 use crate::oauth::callback::OAuthCallback;
 use crate::oauth::client_settings::{
-    ClientRegistration, McpClientMetadataDocuments, McpOAuthClientOptions, McpOAuthSettings,
-    McpOAuthServerStore, create_oauth_client_provider, offers_client_metadata_document,
+    ClientRegistration, McpClientMetadataDocuments, McpOAuthClientOptions, McpOAuthServerStore,
+    McpOAuthSettings, create_oauth_client_provider, offers_client_metadata_document,
     registered_redirect_urls, timed_fetch,
 };
 use crate::oauth::flow::{
@@ -145,7 +145,11 @@ pub async fn start_mcp_sign_in(options: &McpSignInOptions) -> Result<McpSignInSt
     if !step_up && refresh_before_sign_in(options).await? {
         return Ok(McpSignInStart::Authorized);
     }
-    cancellable(options.signal.as_ref(), start_browser_step(options, step_up)).await
+    cancellable(
+        options.signal.as_ref(),
+        start_browser_step(options, step_up),
+    )
+    .await
 }
 
 /// Refresh the stored tokens, unless `cimd` is to replace a registered client. `true` when the
@@ -178,7 +182,12 @@ async fn refresh_before_sign_in(options: &McpSignInOptions) -> Result<bool, McpE
                     let Some(state) = store.load().await? else {
                         return Ok(());
                     };
-                    if state.tokens.as_ref().and_then(|tokens| tokens.refresh_token.as_ref()).is_none() {
+                    if state
+                        .tokens
+                        .as_ref()
+                        .and_then(|tokens| tokens.refresh_token.as_ref())
+                        .is_none()
+                    {
                         return Ok(());
                     }
                     if client.settings.client_registration == ClientRegistration::Cimd
@@ -220,7 +229,10 @@ async fn start_browser_step(
 ) -> Result<McpSignInStart, McpError> {
     let stored = options.store.load().await?;
     if let Some(stored) = &stored {
-        options.store.save(state_for_sign_in(stored, options)).await?;
+        options
+            .store
+            .save(state_for_sign_in(stored, options))
+            .await?;
     }
     let slot: Arc<Mutex<Option<Url>>> = Arc::new(Mutex::new(None));
     let captured = Arc::clone(&slot);
@@ -257,11 +269,7 @@ async fn start_browser_step(
             challenged
         },
     ]);
-    authorize_mcp(
-        &provider,
-        &flow_options(options, scope.clone(), true),
-    )
-    .await?;
+    authorize_mcp(&provider, &flow_options(options, scope.clone(), true)).await?;
     let authorization_url = slot
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)

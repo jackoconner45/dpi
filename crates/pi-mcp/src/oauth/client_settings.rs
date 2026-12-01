@@ -32,15 +32,12 @@ use url::Url;
 use crate::error::{McpError, OAuthError};
 use crate::http::{McpFetch, McpHttpRequest, McpHttpResponse};
 use crate::oauth::flow::OAuthClientMetadataDocument;
-use crate::oauth::provider::{
-    McpOAuthProvider, McpOAuthProviderOptions, RedirectHandler,
-};
+use crate::oauth::provider::{McpOAuthProvider, McpOAuthProviderOptions, RedirectHandler};
 // The store traits are part of this module's public surface: `McpOAuthServerStore` extends it, so a
 // caller implementing the server store has to name both.
 pub use crate::oauth::provider::McpOAuthStateStore;
 use crate::oauth::types::{
-    AuthorizationServerMetadata, OAuthClientInformationFull, OAuthClientMetadata,
-    host_name,
+    AuthorizationServerMetadata, OAuthClientInformationFull, OAuthClientMetadata, host_name,
 };
 
 /// Client settings of one MCP server, usually from the application's configuration.
@@ -167,7 +164,8 @@ pub trait McpOAuthServerStore: McpOAuthStateStore {
 }
 
 /// The future a refresh lock runs.
-pub type RefreshWork = std::pin::Pin<Box<dyn std::future::Future<Output = Result<(), McpError>> + Send>>;
+pub type RefreshWork =
+    std::pin::Pin<Box<dyn std::future::Future<Output = Result<(), McpError>> + Send>>;
 
 /// The OAuth client of one MCP server: where its state lives, its settings, and the application's
 /// identity.
@@ -210,24 +208,32 @@ pub fn create_oauth_client_provider(
     let document_resolver: Option<crate::oauth::provider::MetadataDocumentResolver> =
         if offers_client_metadata_document(&settings, documents.as_ref(), redirect_url) {
             let documents = documents.clone();
-            Some(Arc::new(move |metadata: Option<&AuthorizationServerMetadata>| {
-                let Some(documents) = documents.as_ref() else {
-                    return Ok(None);
-                };
-                if !documents.lists_redirect_url(&document_redirect) {
-                    return Err(McpError::transport(format!(
-                        "oauth.clientRegistration \"cimd\" needs Client ID Metadata Documents that list the redirect URI {document_redirect}"
-                    )));
-                }
-                let document =
-                    client_metadata_document(&server_url, &document_redirect, metadata, &documents.base_url);
-                if document.is_none() && settings.client_registration == ClientRegistration::Cimd {
-                    return Err(McpError::transport(
-                        "The authorization server does not support Client ID Metadata Documents for public clients; remove oauth.clientRegistration \"cimd\"",
-                    ));
-                }
-                Ok(document)
-            }))
+            Some(Arc::new(
+                move |metadata: Option<&AuthorizationServerMetadata>| {
+                    let Some(documents) = documents.as_ref() else {
+                        return Ok(None);
+                    };
+                    if !documents.lists_redirect_url(&document_redirect) {
+                        return Err(McpError::transport(format!(
+                            "oauth.clientRegistration \"cimd\" needs Client ID Metadata Documents that list the redirect URI {document_redirect}"
+                        )));
+                    }
+                    let document = client_metadata_document(
+                        &server_url,
+                        &document_redirect,
+                        metadata,
+                        &documents.base_url,
+                    );
+                    if document.is_none()
+                        && settings.client_registration == ClientRegistration::Cimd
+                    {
+                        return Err(McpError::transport(
+                            "The authorization server does not support Client ID Metadata Documents for public clients; remove oauth.clientRegistration \"cimd\"",
+                        ));
+                    }
+                    Ok(document)
+                },
+            ))
         } else {
             None
         };
@@ -259,8 +265,9 @@ pub fn create_oauth_client_provider(
         client_metadata_document: document_resolver,
         client_id: settings.client_id.clone(),
         client_secret: settings.client_secret.clone(),
-        store: Some(Arc::new(McpServerStoreAdapter(options.store.clone()))
-            as Arc<dyn McpOAuthStateStore>),
+        store: Some(
+            Arc::new(McpServerStoreAdapter(options.store.clone())) as Arc<dyn McpOAuthStateStore>
+        ),
         on_redirect,
     })
 }
@@ -356,7 +363,9 @@ pub fn callback_id(server_url: &str) -> Option<String> {
 /// Redirect URIs a stored client was registered with.
 #[must_use]
 pub fn registered_redirect_urls(client: Option<&OAuthClientInformationFull>) -> Vec<String> {
-    client.map(|client| client.redirect_uris.clone()).unwrap_or_default()
+    client
+        .map(|client| client.redirect_uris.clone())
+        .unwrap_or_default()
 }
 
 /// Bounds each request to the authorization server, so an unresponsive one cannot hold the refresh
@@ -527,8 +536,13 @@ mod tests {
             server_specific_path("/callback", "https://mcp.example/mcp"),
             format!("/callback/{id}")
         );
-        assert_eq!(server_specific_path("/", "https://mcp.example"), format!("/{id_of_root}",
-            id_of_root = callback_id("https://mcp.example").expect("id")));
+        assert_eq!(
+            server_specific_path("/", "https://mcp.example"),
+            format!(
+                "/{id_of_root}",
+                id_of_root = callback_id("https://mcp.example").expect("id")
+            )
+        );
     }
 
     #[test]
@@ -581,7 +595,10 @@ mod tests {
         )
         .expect("document");
         let id = callback_id("https://mcp.example/mcp").expect("id");
-        assert_eq!(document.url, format!("https://pi.dev/oauth/{id}/client.json"));
+        assert_eq!(
+            document.url,
+            format!("https://pi.dev/oauth/{id}/client.json")
+        );
         assert_eq!(
             document.redirect_url,
             format!("http://127.0.0.1:1234/callback/{id}")
@@ -604,12 +621,14 @@ mod tests {
             token_endpoint_auth_methods_supported: Some(vec!["client_secret_basic".into()]),
             ..with_iss
         };
-        assert!(client_metadata_document(
-            "https://mcp.example",
-            "http://127.0.0.1:1/callback",
-            Some(&without_none),
-            "https://pi.dev/oauth"
-        )
-        .is_none());
+        assert!(
+            client_metadata_document(
+                "https://mcp.example",
+                "http://127.0.0.1:1/callback",
+                Some(&without_none),
+                "https://pi.dev/oauth"
+            )
+            .is_none()
+        );
     }
 }

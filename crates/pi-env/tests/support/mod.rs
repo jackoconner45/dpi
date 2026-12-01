@@ -111,83 +111,91 @@ where
     let record: Record = Arc::new(Mutex::new(Vec::new()));
     let daemon_record = Arc::clone(&record);
     let handler = Arc::new(Mutex::new(handler));
-    let launch: Arc<dyn Fn(Vec<String>) -> DuplexDaemon + Send + Sync> = Arc::new(move |args: Vec<String>| {
-        // `serve --token <hex>`: the daemon must echo the token in its sync line.
-        let token = args.last().cloned().unwrap_or_default();
-        let (client_stdin, mut daemon_stdin) = tokio::io::duplex(256 * 1024);
-        let (mut daemon_stdout, client_stdout) = tokio::io::duplex(256 * 1024);
-        let (mut daemon_stderr, client_stderr) = tokio::io::duplex(8192);
-        let (exit_tx, exit_rx) = tokio::sync::oneshot::channel::<i32>();
-        let record = Arc::clone(&daemon_record);
-        let handler = Arc::clone(&handler);
-        let chunk = timing.chunk;
-        let chunk_delay = timing.chunk_delay;
-        let noise = timing.sync_noise;
-        tokio::spawn(async move {
-            let _ = daemon_stderr.flush().await;
-            if let Some(noise) = noise {
-                write_chunked(&mut daemon_stdout, noise.as_bytes(), chunk, chunk_delay).await;
-            }
-            write_chunked(
-                &mut daemon_stdout,
-                format!("PI-ENV {token}\n").as_bytes(),
-                chunk,
-                chunk_delay,
-            )
-            .await;
-            let mut buffered: Vec<u8> = Vec::new();
-            let mut read = [0u8; 8192];
-            'stream: loop {
-                let count = match daemon_stdin.read(&mut read).await {
-                    Ok(0) | Err(_) => break,
-                    Ok(count) => count,
-                };
-                buffered.extend_from_slice(&read[..count]);
-                loop {
-                    if buffered.len() < 4 {
-                        continue 'stream;
-                    }
-                    let length = u32::from_be_bytes([
-                        buffered[0],
-                        buffered[1],
-                        buffered[2],
-                        buffered[3],
-                    ]) as usize;
-                    if buffered.len() < 4 + length {
-                        continue 'stream;
-                    }
-                    let body: Vec<u8> = buffered[4..4 + length].to_vec();
-                    buffered.drain(..4 + length);
-                    let received = parse(&body, length);
-                    record.lock().unwrap().push(received.clone());
-                    let actions = {
-                        let mut handler = handler.lock().unwrap();
-                        handler(&received)
+    let launch: Arc<dyn Fn(Vec<String>) -> DuplexDaemon + Send + Sync> =
+        Arc::new(move |args: Vec<String>| {
+            // `serve --token <hex>`: the daemon must echo the token in its sync line.
+            let token = args.last().cloned().unwrap_or_default();
+            let (client_stdin, mut daemon_stdin) = tokio::io::duplex(256 * 1024);
+            let (mut daemon_stdout, client_stdout) = tokio::io::duplex(256 * 1024);
+            let (mut daemon_stderr, client_stderr) = tokio::io::duplex(8192);
+            let (exit_tx, exit_rx) = tokio::sync::oneshot::channel::<i32>();
+            let record = Arc::clone(&daemon_record);
+            let handler = Arc::clone(&handler);
+            let chunk = timing.chunk;
+            let chunk_delay = timing.chunk_delay;
+            let noise = timing.sync_noise;
+            tokio::spawn(async move {
+                let _ = daemon_stderr.flush().await;
+                if let Some(noise) = noise {
+                    write_chunked(&mut daemon_stdout, noise.as_bytes(), chunk, chunk_delay).await;
+                }
+                write_chunked(
+                    &mut daemon_stdout,
+                    format!("PI-ENV {token}\n").as_bytes(),
+                    chunk,
+                    chunk_delay,
+                )
+                .await;
+                let mut buffered: Vec<u8> = Vec::new();
+                let mut read = [0u8; 8192];
+                'stream: loop {
+                    let count = match daemon_stdin.read(&mut read).await {
+                        Ok(0) | Err(_) => break,
+                        Ok(count) => count,
                     };
-                    for action in actions {
-                        match action {
-                            Action::Frame(bytes) => {
-                                write_chunked(&mut daemon_stdout, &bytes, chunk, chunk_delay).await;
-                            }
-                            Action::Stderr(text) => {
-                                write_chunked(&mut daemon_stderr, text.as_bytes(), 0, chunk_delay).await;
-                            }
-                            Action::Exit(code) => {
-                                let _ = exit_tx.send(code);
-                                return;
+                    buffered.extend_from_slice(&read[..count]);
+                    loop {
+                        if buffered.len() < 4 {
+                            continue 'stream;
+                        }
+                        let length = u32::from_be_bytes([
+                            buffered[0],
+                            buffered[1],
+                            buffered[2],
+                            buffered[3],
+                        ]) as usize;
+                        if buffered.len() < 4 + length {
+                            continue 'stream;
+                        }
+                        let body: Vec<u8> = buffered[4..4 + length].to_vec();
+                        buffered.drain(..4 + length);
+                        let received = parse(&body, length);
+                        record.lock().unwrap().push(received.clone());
+                        let actions = {
+                            let mut handler = handler.lock().unwrap();
+                            handler(&received)
+                        };
+                        for action in actions {
+                            match action {
+                                Action::Frame(bytes) => {
+                                    write_chunked(&mut daemon_stdout, &bytes, chunk, chunk_delay)
+                                        .await;
+                                }
+                                Action::Stderr(text) => {
+                                    write_chunked(
+                                        &mut daemon_stderr,
+                                        text.as_bytes(),
+                                        0,
+                                        chunk_delay,
+                                    )
+                                    .await;
+                                }
+                                Action::Exit(code) => {
+                                    let _ = exit_tx.send(code);
+                                    return;
+                                }
                             }
                         }
                     }
                 }
+            });
+            DuplexDaemon {
+                stdin: client_stdin,
+                stdout: client_stdout,
+                stderr: client_stderr,
+                exit: Some(exit_rx),
             }
         });
-        DuplexDaemon {
-            stdin: client_stdin,
-            stdout: client_stdout,
-            stderr: client_stderr,
-            exit: Some(exit_rx),
-        }
-    });
     Harness {
         record,
         command: CommandSource::Duplex(DuplexLaunch {
