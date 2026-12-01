@@ -40,10 +40,14 @@ run_check() { # <label> <command...>
   local output status
   output=$("$@" 2>&1)
   status=$?
+  # Every check keeps its full output: a summary that shows only the last three lines hides the
+  # one scenario that differed in the middle of a 37-scenario run.
+  local log="/tmp/pi-verify-$(printf '%s' "$label" | tr -c 'a-zA-Z0-9' '-').log"
+  printf '%s\n' "$output" > "$log"
   if [ $status -eq 0 ]; then
     record PASS "$label" "$(printf '%s' "$output" | tail -1)"
   else
-    record FAIL "$label" "exit $status: $(printf '%s' "$output" | tail -3 | tr '\n' ' ')"
+    record FAIL "$label" "exit $status: $(printf '%s' "$output" | tail -3 | tr '\n' ' ') (log: $log)"
   fi
 }
 
