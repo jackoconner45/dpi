@@ -328,6 +328,7 @@ mod tests {
         let entries = vec![SessionEntry::BranchSummary {
             id: "s".into(),
             summary: "text".into(),
+            timestamp_ms: 0.0,
             usage: Some(usage(7.0, 0.0, 0.25)),
         }];
         let breakdown = usage_cost_breakdown(&entries);
@@ -341,6 +342,7 @@ mod tests {
         let entries = vec![SessionEntry::BranchSummary {
             id: "s".into(),
             summary: "text".into(),
+            timestamp_ms: 0.0,
             usage: None,
         }];
         assert!(usage_cost_breakdown(&entries).is_empty());

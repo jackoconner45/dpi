@@ -123,6 +123,10 @@ pub enum SessionEntry {
         timestamp_ms: f64,
         /// The summary that replaced the history.
         summary: String,
+        /// How many tokens the history held before it was compacted.
+        ///
+        /// The summary card prints it, which is the only reader.
+        tokens_before: i64,
         /// Usage from the model call that generated the summary, when it reported one.
         ///
         /// The cost breakdown attributes it to `Tools/summaries`, which is why the session reads it.
@@ -159,6 +163,8 @@ pub enum SessionEntry {
         id: String,
         /// The summary text.
         summary: String,
+        /// When it was written, in milliseconds since the epoch.
+        timestamp_ms: f64,
         /// Usage from the model call that generated the summary, when it reported one.
         usage: Option<pi_ai_core::Usage>,
     },

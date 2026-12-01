@@ -25,11 +25,13 @@ use pi_tui::layout_node::StackEntry;
 use crate::core::agent_session::events::AgentSessionEvent;
 use crate::core::agent_session::seams::SessionEntry;
 use crate::core::agent_session::skill::parse_skill_block;
-use crate::messages::BashExecutionMessage;
+use crate::messages::{BashExecutionMessage, BranchSummaryMessage, CompactionSummaryMessage};
 use crate::modes::interactive::components::assistant_message::{
     AssistantMessageSnapshot, AssistantMessageView,
 };
 use crate::modes::interactive::components::bash_execution::{BashCompletion, BashExecution};
+use crate::modes::interactive::components::branch_summary_message::BranchSummaryMessageComponent;
+use crate::modes::interactive::components::compaction_summary_message::CompactionSummaryMessageComponent;
 use crate::modes::interactive::components::skill_invocation_message::SkillInvocationMessageComponent;
 use crate::modes::interactive::components::tool_execution::{
     ToolExecutionComponent, ToolExecutionOptions, ToolExecutionResult, ToolRendererEntry,
@@ -589,11 +591,50 @@ impl ChatViewport {
                         _ => {}
                     }
                 }
-                SessionEntry::Compaction { summary, .. } => {
-                    self.push_info(format!("Context compacted: {summary}"))
+                SessionEntry::Compaction {
+                    id,
+                    summary,
+                    tokens_before,
+                    timestamp_ms,
+                    ..
+                } => {
+                    let mut component = CompactionSummaryMessageComponent::new(
+                        CompactionSummaryMessage {
+                            summary: summary.clone(),
+                            tokens_before: *tokens_before,
+                            timestamp: pi_ai_core::JsNumber::new(*timestamp_ms),
+                        },
+                        None,
+                        1,
+                        Vec::new(),
+                        Some(id.clone()),
+                        None,
+                    );
+                    component.set_expanded(self.tools_expanded);
+                    self.push_notice(Rc::new(RefCell::new(Spacer::new(1))) as SharedComponent);
+                    self.push_notice(Rc::new(RefCell::new(component)) as SharedComponent);
                 }
-                SessionEntry::BranchSummary { summary, .. } => {
-                    self.push_info(format!("Branch summary: {summary}"))
+                SessionEntry::BranchSummary {
+                    id,
+                    summary,
+                    timestamp_ms,
+                    ..
+                } => {
+                    let mut component = BranchSummaryMessageComponent::new(
+                        BranchSummaryMessage {
+                            summary: summary.clone(),
+                            from_id: None,
+                            timestamp: pi_ai_core::JsNumber::new(*timestamp_ms),
+                        },
+                        None,
+                        1,
+                        Vec::new(),
+                        Some(id.clone()),
+                        None,
+                    );
+                    component.set_expanded(self.tools_expanded);
+                    self.push_notice(Rc::new(RefCell::new(Spacer::new(1))) as SharedComponent);
+                    self.push_notice(Rc::new(RefCell::new(component)) as SharedComponent);
                 }
                 _ => {}
             }
@@ -1281,6 +1322,59 @@ mod tests {
         );
         let rendered = info.borrow().render(80).join("\n");
         assert!(rendered.contains(theme.fg_ansi("warning").unwrap()));
+    }
+
+    /// The plain text of a component's lines, with SGR sequences removed.
+    fn plain_text(lines: &[String]) -> String {
+        lines
+            .iter()
+            .map(|line| {
+                let mut out = String::new();
+                let mut chars = line.chars();
+                while let Some(character) = chars.next() {
+                    if character == '\u{1b}' {
+                        for next in chars.by_ref() {
+                            if next.is_ascii_alphabetic() {
+                                break;
+                            }
+                        }
+                        continue;
+                    }
+                    out.push(character);
+                }
+                out
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    #[test]
+    fn a_compaction_entry_draws_the_summary_card_not_a_plain_line() {
+        // `interactive-mode.ts` replays a compaction boundary as `CompactionSummaryMessageComponent`
+        // (the boxed `[compaction]` card); a plain "Context compacted: ..." line is a different
+        // presentation, and the card is what the original draws on resume.
+        let mut viewport = ChatViewport::with_cwd(".".to_owned());
+        viewport.restore(&[SessionEntry::Compaction {
+            id: "c1".to_owned(),
+            timestamp_ms: 0.0,
+            summary: "earlier turns, summarised".to_owned(),
+            tokens_before: 42_000,
+            usage: None,
+        }]);
+        let rendered = viewport
+            .children()
+            .iter()
+            .map(|child| plain_text(&child.borrow().render(80)))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(
+            rendered.contains("compaction"),
+            "the card's label is missing: {rendered:?}"
+        );
+        assert!(
+            !rendered.contains("Context compacted:"),
+            "the plain info line was drawn instead of the card: {rendered:?}"
+        );
     }
 
     #[test]

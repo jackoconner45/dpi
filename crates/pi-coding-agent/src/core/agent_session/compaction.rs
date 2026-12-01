@@ -768,6 +768,7 @@ mod tests {
                 id: "c".to_owned(),
                 timestamp_ms: 10.0,
                 summary: "s".to_owned(),
+                tokens_before: 0,
                 usage: None,
             },
         ];

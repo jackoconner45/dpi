@@ -2577,7 +2577,7 @@ fn seam_entry(entry: crate::session_manager::SessionEntry) -> Option<SessionEntr
         File::Compaction {
             id,
             summary,
-            tokens_before: _,
+            tokens_before,
             timestamp,
             usage,
             ..
@@ -2586,13 +2586,20 @@ fn seam_entry(entry: crate::session_manager::SessionEntry) -> Option<SessionEntr
             timestamp_ms: crate::session_manager::store::timestamp_ms_from_iso(&timestamp)
                 .unwrap_or(0.0),
             summary,
+            tokens_before: tokens_before as i64,
             usage: usage.and_then(|value| serde_json::from_str(&value.to_json_text()).ok()),
         }),
         File::BranchSummary {
-            id, summary, usage, ..
+            id,
+            summary,
+            usage,
+            timestamp,
+            ..
         } => Some(SessionEntry::BranchSummary {
             id,
             summary,
+            timestamp_ms: crate::session_manager::store::timestamp_ms_from_iso(&timestamp)
+                .unwrap_or(0.0),
             usage: usage.and_then(|value| serde_json::from_str(&value.to_json_text()).ok()),
         }),
         File::Usage {
