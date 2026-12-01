@@ -88,7 +88,7 @@ crates/pi-tui/src` → ~30 distinct sites outside `chord`. Opening the original 
 | extension custom components (`ctx.ui.custom`) | `modes/interactive/tui_renderer.rs:3543` answers `DIALOG_CANCELLED` for every dialog kind except select/confirm/input/editor | `modes/interactive/interactive-mode.ts` mounts the component; this is why `/llama` has no manager UI and `snake.ts`/`space-invaders.ts`/`modal-editor.ts` close instantly |
 | `/bug` and `/share` cancel signals | `core/bug_report_upload.rs:119` passes `signal: None`; `tui_renderer.rs:3925` creates a token nothing cancels; both flows run on the render thread | `bug-report.ts:186,193` passes and polls `loader.signal`; `session-share.ts:174` runs the gist/upload async with the loader |
 | codemode worker pool | `extensions/codemode/execute.rs:54-58` — no `PI_CODEMODE_MAX_WORKERS`, no `reserveCodemodeWorker`, no 60 s wait | `execute.ts:61-110,591` |
-| `resources_discover` return value | dispatched but discarded (`modes/print_host.rs:305-311`, `tui_renderer.rs:6466`); the session's `ResourceProvider` has no `extend_resources` | `interactive-mode.ts` applies the offered paths to the loader — measured: `dynamic-resources` adds a skill in TS, not in the port |
+| ~~`resources_discover` return value~~ **fixed** | the session parses the offered skill paths into an overlay and rebuilds the prompt; `dynamic-resources` now has its skill in `sections.skills` | `interactive-mode.ts` applies the offered paths to the loader |
 | `ctx.ui.custom` components | `tui_renderer.rs:3543` answers every non-text dialog `cancelled`, so an extension's own component never mounts (`/llama`, snake, space-invaders, modal-editor) | `showExtensionCustom` mounts the component and routes input to it |
 | `markPathIgnoredByCloudSync` | absent (`utils/paths.rs:15-22`) | three `xattr`/`setfattr` spawns (`utils/paths.ts:169-184`), called for the install root |
 | `httpProxy` setting | schema only (`settings_schema.rs:288`), no consumer | `applyHttpProxySettings` (`core/http-dispatcher.ts:45`, `main.ts:134`) |
@@ -230,11 +230,15 @@ port, 5 load but silently lose behaviour, 1 env-dependent on both sides.**
 
 ### Silent behaviour losses (both exit 0)
 
-- `pi.registerTool` inside a `session_start` handler (`dynamic-tools`): the tool now reaches
-  `toolsAdded` and the registry (dedup by name, and the prompt's sections are rebuilt after the
-  dispatch), but its `promptSnippet` line still does not appear in `sections.tools`; the snippet is
-  present in the builder's own input (measured with a temporary debug print), so the remaining gap is
-  in the section the message carries, not in registration. Recorded here with that evidence.
+- `pi.registerTool` inside a `session_start` handler (`dynamic-tools`): the tool reaches
+  `toolsAdded` and the registry (dedup by name, sections rebuilt after the dispatch), but its
+  `promptSnippet` line still does not appear in `sections.tools`; the snippet is in the builder's own
+  input (measured with a temporary debug print), so the remaining gap is in the message the run
+  carries, not in registration.
+- `event.systemPromptOptions.sections` (`prompt-customizer`): the event now carries the map and the
+  reply's edited `systemPromptOptions` is read back into the run's options (sections and
+  selectedTools) — the throw is gone and the edit is proven to reach the runner — but the section
+  still does not appear in the emitted message for the same reason as the snippet above.
 - A `resources_discover` handler's return value is ignored (`dynamic-resources`).
 - `event.systemPromptOptions.sections` is `undefined` (`prompt-customizer` throws).
 - `ctx.ui.theme` is `undefined` (`status-line`, `working-indicator` throw, then no-op).
