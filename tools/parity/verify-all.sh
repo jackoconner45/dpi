@@ -49,7 +49,9 @@ run_check() { # <label> <command...>
 
 if [ $QUICK -eq 0 ]; then
   run_check "cargo fmt --check" cargo fmt --check
-  run_check "cargo clippy (excl. chord)" cargo clippy --workspace --exclude chord --all-targets
+  # `--no-deps`: `pi-env` depends on `chord`, so without it the excluded crate's warnings come back
+  # through the dependency graph and the check can never pass.
+  run_check "cargo clippy (excl. chord)" cargo clippy --workspace --exclude chord --all-targets --no-deps
   run_check "cargo test (excl. chord)" bash -c \
     "cargo test --workspace --exclude chord --no-fail-fast 2>&1 | tee /tmp/pi-verify-test.log | grep -E '^test result' | grep -v ' 0 failed' | grep -q . && exit 1 || exit 0"
 else
