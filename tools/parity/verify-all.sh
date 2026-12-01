@@ -51,9 +51,11 @@ if [ $QUICK -eq 0 ]; then
   run_check "cargo fmt --check" cargo fmt --check
   # `--no-deps`: `pi-env` depends on `chord`, so without it the excluded crate's warnings come back
   # through the dependency graph and the check can never pass.
-  run_check "cargo clippy (excl. chord)" cargo clippy --workspace --exclude chord --all-targets --no-deps
+  run_check "cargo clippy (excl. chord)" cargo gc clippy --workspace --exclude chord --all-targets --no-deps
+  # Cargo goes through cargo gc (see ~/.pi/agent/AGENTS.md): it collects the artifacts the current
+  # lockfile and toolchain cannot use after each run, so target/ stops growing with every commit.
   run_check "cargo test (excl. chord)" bash -c \
-    "cargo test --workspace --exclude chord --no-fail-fast 2>&1 | tee /tmp/pi-verify-test.log | grep -E '^test result' | grep -v ' 0 failed' | grep -q . && exit 1 || exit 0"
+    "cargo gc test --workspace --exclude chord --no-fail-fast 2>&1 | tee /tmp/pi-verify-test.log | grep -E '^test result' | grep -v ' 0 failed' | grep -q . && exit 1 || exit 0"
 else
   record SKIP "cargo fmt/clippy/test" "--quick"
 fi

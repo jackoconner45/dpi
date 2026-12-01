@@ -39,6 +39,13 @@ than fabricating success. Wiring them later means replacing one arm each.
 | The `docs` system-prompt section names the port's own checkout (`/home/malachi/rust-pi/...`) | `tools/parity/rpc_compare.sh` normalises each side's root | The correct documentation path for the binary that is running; normalised in the harness so the rest of the section is still compared. |
 | A compaction card on resume vs a plain info line | fixed in `1fa3fe9`; the card is now constructed | Was a bug, kept here as history of the check. |
 
+## Open, found by the testing pass (docs/TEST-REPORT.md §2)
+
+| Difference | Effect | Where |
+| --- | --- | --- |
+| `/bug`'s report lists auto-discovered user extensions as `source: "local"` where the original says `"auto"`, and omits the four `builtin:*` rows | metadata only; the local bundle, its screens and the other report fields match | `DefaultResourceLoader::apply_extension_source_info` / `default_source_info_for_path`; built-ins are dropped before loading (F4) |
+| The active extension-tool set after a resume differs: the port has the six `pi-goal-x` tools, the original has `subagent_supervisor`; entry counts differ by one | a resumed session's declared/exported tool list differs; needs a `registerTool` activation-policy investigation | F6 in the report; `check-export.sh` reports it as a note |
+
 ## Fallbacks that are narrower than the original SDKs
 
 | Area | Port | Original | Effect |
