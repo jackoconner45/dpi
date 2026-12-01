@@ -418,6 +418,185 @@
 		return Object.assign({}, transcript, { messages: head ? [head, ...messages] : messages });
 	}
 
+	// --- streaming tool-call arguments -------------------------------------------------------
+	//
+	// `ToolCallArgumentsStream` (pi-ai's `utils/streaming-json.ts`): the raw argument text of one
+	// streaming tool call, and the arguments parsed so far. A provider keeps one per call, appends
+	// each `input_json_delta` to it, and shows the partial value it answers; when the call ends it
+	// takes `finish()`'s one full parse instead.
+
+	/** A parsed value that is a JSON object, or `undefined`. */
+	function jsonObjectOrUndefined(text) {
+		let value;
+		try {
+			value = JSON.parse(text);
+		} catch {
+			return undefined;
+		}
+		if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
+		return value;
+	}
+
+	/**
+	 * `text` with every open container closed, or `undefined` when it cannot be closed at all.
+	 *
+	 * A string that is still open is closed as it stands, which is what makes a partial value show its
+	 * text while it streams; a trailing escape is completed first so the closing quote is not escaped.
+	 */
+	function closeOpenJson(text) {
+		const closers = [];
+		let inString = false;
+		let escaped = false;
+		for (const character of text) {
+			if (inString) {
+				if (escaped) escaped = false;
+				else if (character === "\\") escaped = true;
+				else if (character === '"') inString = false;
+				continue;
+			}
+			if (character === '"') inString = true;
+			else if (character === "{" || character === "[") closers.push(character === "{" ? "}" : "]");
+			else if (character === "}" || character === "]") {
+				if (closers.length === 0) return undefined;
+				closers.pop();
+			}
+		}
+		let closed = text;
+		if (inString) closed += escaped ? '\\\\"' : '"';
+		for (let index = closers.length - 1; index >= 0; index -= 1) closed += closers[index];
+		return closed;
+	}
+
+	/**
+	 * The arguments a partial argument text stands for, `StreamingJsonParser.snapshot`'s contract.
+	 *
+	 * The document parses as it stands, or the unfinished tail is dropped and what is left is closed:
+	 * a cut at the last complete member boundary first, then at the start of an unfinished string, so
+	 * the value shown lags the text by at most the member being written. A text that cannot be read
+	 * at all shows no arguments yet.
+	 */
+	function partialJsonObject(text) {
+		const value = jsonObjectOrUndefined(text);
+		if (value !== undefined) return value;
+		// The positions a member or element ends at, and where an unfinished string begins.
+		const boundaries = [];
+		let inString = false;
+		let escaped = false;
+		let depth = 0;
+		let stringStart = -1;
+		for (let index = 0; index < text.length; index += 1) {
+			const character = text[index];
+			if (inString) {
+				if (escaped) escaped = false;
+				else if (character === "\\") escaped = true;
+				else if (character === '"') inString = false;
+				continue;
+			}
+			if (character === '"') {
+				inString = true;
+				stringStart = index;
+			} else if (character === "{" || character === "[") depth += 1;
+			else if (character === "}" || character === "]") depth -= 1;
+			else if (character === "," && depth > 0) boundaries.push(index);
+		}
+		if (inString && stringStart >= 0) boundaries.push(stringStart);
+		// The unfinished token is at the end, so the most recent boundary is the one that usually
+		// works; the search is bounded so a pathological text cannot cost a pass per member.
+		const limit = Math.max(0, boundaries.length - 64);
+		for (let index = boundaries.length - 1; index >= limit; index -= 1) {
+			const head = text.slice(0, boundaries[index]).replace(/[\s,]+$/, "");
+			if (head === "") continue;
+			const closed = closeOpenJson(head);
+			if (closed === undefined) continue;
+			const candidate = jsonObjectOrUndefined(closed);
+			if (candidate !== undefined) return candidate;
+		}
+		const closed = closeOpenJson(text);
+		return closed === undefined ? {} : (jsonObjectOrUndefined(closed) || {});
+	}
+
+	/**
+	 * The arguments of one streaming tool call.
+	 *
+	 * `append` takes one delta of argument text and answers the arguments so far; `replace` takes the
+	 * provider's complete text and answers what is missing from it; `finish` parses the whole text
+	 * once and reports arguments it could not read, which is the original's `argumentsError`.
+	 */
+	class ToolCallArgumentsStream {
+		constructor() {
+			this._text = "";
+			this._snapshot = undefined;
+			this._arguments = {};
+		}
+
+		/** The raw argument text received so far. */
+		get text() {
+			return this._text;
+		}
+
+		/** Append one piece of argument text; answers the partial arguments unless they did not change. */
+		append(delta) {
+			this._text += String(delta);
+			return this._partial();
+		}
+
+		/** Take the provider's complete text: the missing piece, and the partial arguments. */
+		replace(text) {
+			const next = String(text);
+			if (next.startsWith(this._text)) {
+				const delta = next.slice(this._text.length);
+				return { delta, arguments: delta === "" ? this._partial() : this.append(delta) };
+			}
+			this._text = "";
+			this._snapshot = undefined;
+			return { delta: undefined, arguments: this.append(next) };
+		}
+
+		/** The final arguments: one full parse, or the reason they could not be read. */
+		finish() {
+			const text = this._text;
+			if (text.trim() === "") return { arguments: {} };
+			try {
+				let parsed;
+				try {
+					parsed = JSON.parse(text);
+				} catch (error) {
+					return {
+						arguments: {},
+						argumentsError: `${error && error.message ? error.message : String(error)}\n\nReceived arguments:\n${text}`,
+					};
+				}
+				if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+					return {
+						arguments: {},
+						argumentsError: `Tool arguments must be a JSON object\n\nReceived arguments:\n${text}`,
+					};
+				}
+				return { arguments: parsed };
+			} catch (error) {
+				return {
+					arguments: {},
+					argumentsError: `${error && error.message ? error.message : String(error)}\n\nReceived arguments:\n${text}`,
+				};
+			}
+		}
+
+		_partial() {
+			const snapshot = partialJsonObject(this._text);
+			this._snapshot = snapshot;
+			this._arguments = snapshot;
+			return this._arguments;
+		}
+	}
+
+	/** `parseToolCallArguments`: the final arguments of a complete text. */
+	function parseToolCallArguments(text) {
+		if (text === undefined || String(text).trim() === "") return { arguments: {} };
+		const stream = new ToolCallArgumentsStream();
+		stream.append(String(text));
+		return stream.finish();
+	}
+
 	/** The catalog helpers: the host owns the catalog, so these ask it rather than inventing one. */
 	function catalogModels(provider) {
 		try {
@@ -606,6 +785,9 @@
 		hasApi,
 		// identifiers and the transcript helpers built on them
 		uuidv7,
+		// streaming tool-call arguments
+		ToolCallArgumentsStream,
+		parseToolCallArguments,
 		contentText,
 		getSystemMessageText,
 		getCurrentSystemMessage,

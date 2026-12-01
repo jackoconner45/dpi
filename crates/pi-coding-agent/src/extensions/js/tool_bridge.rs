@@ -46,11 +46,9 @@ use crate::typebox::to_json_schema;
 
 /// Installs the two bridges into `__host`.
 pub(crate) fn install<'js>(ctx: &Ctx<'js>, host: &Object<'js>) -> JsResult<()> {
-    let ctx_handle = ctx.clone();
     host.set(
         "toolDefinition",
         Function::new(ctx.clone(), move |kind: String, cwd: String| -> String {
-            let _ = &ctx_handle;
             match build(&kind, &cwd, None, &Json::Null) {
                 Ok(tool) => {
                     let definition = tool.definition().clone();
@@ -62,11 +60,11 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, host: &Object<'js>) -> JsResult<()> {
         })?,
     )?;
 
-    let bridge = ctx.clone();
+    // The closures capture nothing from the context: a `Ctx` kept alive by a function stored *in*
+    // that context is a reference cycle, and QuickJS asserts at teardown when one survives.
     host.set(
         "toolCall",
         Function::new(ctx.clone(), move |request: String| -> String {
-            let _ = &bridge;
             match call(&request) {
                 Ok(value) => json!({ "ok": true, "value": value }).to_string(),
                 Err(message) => json!({ "ok": false, "message": message }).to_string(),
