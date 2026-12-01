@@ -306,8 +306,8 @@ mod tests {
     /// overlap another one: `clear_for_test` in one test emptied the faux provider another had just
     /// registered, and the suite failed only when the two ran on different threads.
     fn registry_lock() -> std::sync::MutexGuard<'static, ()> {
-        static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-        LOCK.lock()
+        compat_registry::test_lock()
+            .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 

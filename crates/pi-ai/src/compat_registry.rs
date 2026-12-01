@@ -295,15 +295,21 @@ pub fn no_api_provider_message(api: &str) -> String {
     format!("No API provider registered for api: {api}")
 }
 
+/// The one lock every test that clears or registers in this process-global registry takes.
+///
+/// `compat.rs`'s tests share it: a module-local mutex in each module serialises that module's tests
+/// against themselves and not against the other module's `clear`, which is how a `clear` in
+/// `compat_registry`'s tests erased the faux provider `compat`'s test had just registered.
+#[cfg(test)]
+pub(crate) fn test_lock() -> &'static std::sync::Mutex<()> {
+    static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+    LOCK.get_or_init(|| std::sync::Mutex::new(()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::sync::OnceLock;
-
-    fn test_lock() -> &'static Mutex<()> {
-        static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
-        LOCK.get_or_init(|| Mutex::new(()))
-    }
 
     fn empty_streams() -> Arc<ProviderStreams> {
         let member: crate::provider_registry::StreamMember = Arc::new(|_, _, _| {
@@ -348,11 +354,9 @@ mod tests {
 
     #[tokio::test]
     async fn a_mismatched_model_gets_a_terminal_error_event() {
-        {
-            let _guard = test_lock().lock().expect("test lock is never poisoned");
-            clear_api_providers();
-            register_api_provider("openai-responses", empty_streams(), None);
-        }
+        let _guard = test_lock().lock().expect("test lock is never poisoned");
+        clear_api_providers();
+        register_api_provider("openai-responses", empty_streams(), None);
         let entry = get_api_provider("openai-responses").expect("registered");
         let model = model("anthropic-messages");
         let context = pi_ai_core::TranscriptContext {
