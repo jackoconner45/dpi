@@ -1,119 +1,203 @@
-# WORKLIST — the authoritative gap list
+# WORKLIST — the measured gap list
 
-Written 2026-12-01 during the goal baseline audit. This file supersedes
-`crates/pi-coding-agent/docs/REMAINING.md` for deciding what is left: that document is badly stale
-(it lists eight items as open that are implemented, and has two contradictory `### 5.3` sections,
-one saying fullscreen is "not ported" and the other saying it is "done").
+Rewritten 2026-12-01 (second pass) from a live run of every harness and a read of both trees. This file
+supersedes every earlier status note, and it supersedes `crates/pi-coding-agent/docs/REMAINING.md`,
+`docs/COMPLETENESS.md` and the state column of `docs/PACKAGES.md`: those were measured against earlier
+checkouts and now understate the port in several places (each stale claim is listed in §5).
 
-Everything below was measured live against `/home/malachi/pi`, not read from an older note. Each
-row names what was run and what it produced.
+Nothing below is inherited. Each row names the command or the file:line that produced it.
 
-## Measured baseline (all re-run during this audit)
+Source of truth: `/home/malachi/pi` (the TypeScript package) and the built binary
+`target/debug/pi`. The port is compared against that checkout, not against a released version.
 
-| Check | Result |
+## 1. Measured baseline
+
+Commands run from `/home/malachi/rust-pi`, in this order, on 2026-12-01 after commit `04ca36a`:
+
+| Check | Command | Result |
+| --- | --- | --- |
+| build | `cargo build --workspace --all-targets` | **green**, 8m03s, 5 rustc warnings |
+| tests | `cargo test --workspace --no-fail-fast` | 193 targets; **2 red**: `-p chord --lib` (out of scope) and `-p pi-ai --test providers_all_oracle` — fixed, see §2 |
+| format | `cargo fmt --check` | **146 files drifted** — fixed |
+| lints | `cargo clippy --workspace --all-targets` | **49 warnings**: 17 in `chord` (out of scope by the goal), **32 in scope** |
+| TUI frames | `tools/parity/compare.sh` | **28/28 IDENTICAL** |
+| extension hooks | `tools/parity/check-extensions.sh` | IDENTICAL |
+| installed set | `tools/parity/check-extensions.sh --installed` | tool list IDENTICAL, system prompt IDENTICAL |
+| extension render | `tools/parity/check-extensions.sh --render` | IDENTICAL |
+| extension API | `tools/parity/check-api-members.sh` | IDENTICAL |
+| print mode | `tools/parity/print_compare.sh` | stdout/stderr/exit IDENTICAL |
+| RPC | `tools/parity/rpc_compare.sh` | was **DIFF** — fixed, see §2 |
+| `--help` with the real agent dir | `node … cli.ts --help` vs `target/debug/pi --help`, both with `~/.pi/agent` | was **16 stderr lines vs 0** — fixed, see §2 |
+
+The TUI/RPC harnesses bind tmux socket `parity` and `127.0.0.1:18080`; the numbers above are from a
+run where nothing else owned them.
+
+## 2. Fixed in this pass (each was a real, measurable divergence)
+
+1. **`providers_all_generated.rs` had drifted from its generator.** `radius` declared
+   `apis: ["pi-messages", "pi-decision"], single_api: false`; the original's `builtinProviders()` builds
+   a single-api provider (`node tools/gen-provider-catalog.mjs --check` reported the drift, and
+   `node tools/gen-golden.mjs ai_providers` produced the fixture the port's table disagreed with).
+   Regenerated; `-p pi-ai --test providers_all_oracle` is green.
+2. **`cargo fmt`** across 146 files.
+3. **RPC system-message member order.** The `SystemMessage` type declares `toolsAdded` before
+   `timestamp` (the type oracle pins that), but the original's live message is built as
+   `{ role, content, sections, timestamp }` and the agent loop appends the tool declarations, so
+   `JSON.stringify` writes `timestamp` first. `modes/json_event.rs` now rebuilds that order for
+   `message_start`/`message_end`/`agent_end`. `rpc_compare.sh` additionally normalises each side's own
+   docs path (`packages/coding-agent` vs the repo root), which was the only remaining difference.
+4. **Startup diagnostics.** `pi --help` printed four skill-frontmatter warnings and a package-theme
+   warning that the original never prints: `cli/session_builder.rs::discover()` merged
+   skill/prompt/theme diagnostics into the startup list, while the original keeps them on
+   `getSkills().diagnostics` / `getThemes().diagnostics` only. Removed from the startup list.
+5. **Extension load-failure text.** A module with no factory reported
+   `the extension has no default-exported factory (…)`; the original says
+   `Extension does not export a valid factory function: <path>`. `JsLoadError::NoFactory` now carries the
+   path and the sentence matches.
+
+## 3. Every "not ported" marker, triaged
+
+`grep -rn "not ported\|Not ported\|unported\|not implemented" crates/pi-coding-agent/src
+crates/pi-ai/src crates/pi-env/src crates/pi-evals/src crates/pi-codemode/src crates/pi-schema/src
+crates/pi-tui/src` → ~30 distinct sites outside `chord`. Opening the original module for each:
+
+### 3a. Stale — the thing is implemented elsewhere (delete the paragraph)
+
+| Marker | Reality |
 | --- | --- |
-| `cargo build` | green |
-| `tools/parity/compare.sh` (28 TUI scenarios) | **28/28 IDENTICAL** |
-| `tools/parity/check-extensions.sh` (hook dispatch) | IDENTICAL |
-| `tools/parity/check-extensions.sh --installed` | tool list + system prompt IDENTICAL |
-| `tools/parity/check-extensions.sh --render` | IDENTICAL |
-| `tools/parity/check-api-members.sh` | IDENTICAL |
-| `tools/parity/print_compare.sh` | stdout/stderr/exit IDENTICAL |
-| `tools/parity/rpc_compare.sh` | stdout differs **only** by the docs path each binary names for its own checkout; stderr/exit IDENTICAL |
-| `cargo test --workspace --no-fail-fast` | 3 failing targets (below) |
+| `core/bug_report.rs:13-27` | metadata/diagnostics/summary live in `modes/interactive/bug_report.rs:619,689,791`; `/bug` is mounted (`commands/command.rs:138`) |
+| `utils/syntax_highlight.rs:15-22`, `core/tools/renderers/write.rs:9-13`, `extensions/codemode/renderer.rs:24-26` | `highlight()` runs: `utils/highlight_engine.rs:103` executes vendored highlight.js 10.7.3 in QuickJS; called from `renderers/index.rs:231` and `theme.rs:769` |
+| `core/model_runtime.rs:502` | `createVirtualModel` is `core/virtual_models.rs:351`, registered at `core/model_registry.rs:871`, route crosses as a VM handle at `extensions/js/engine.rs:765-800` |
+| `modes/rpc/host/bash.rs:4-5` | the glue is there (`:26`): prefix, abort token, chunk events, transcript record |
+| `utils/version_check.rs:9-13` | the request is ported (`:343`) |
+| `package_manager_cli.rs:37-40` | catalog refresh network half is ported (`core/remote_catalog_provider.rs`) |
+| `modes/interactive/components/llama/ui.rs:24-32` "no `ctx.ui.custom`" | the JS prelude *does* implement `ctx.ui.custom` (`extensions/js/prelude.js:1550`); the host answers every non-text dialog `cancelled` — see §4 |
+| `dispatch.rs:18-20`, `models_registry.rs:19-22`, `provider_catalog.rs:21-22`, `provider_registry.rs:23` | the named pieces exist (`apply_auth.rs`, `models_facade.rs`, `catalog_refresh.rs`); these headers describe an earlier slice |
+| `compat_registry.rs:15-19` | its own builtins *are* installed (`:240-262`); `missing_builtin_api_ids()` is empty |
+| `codex/mod.rs:23-25`, `codex/websocket.rs:386-388` | `session_resources.rs` exists; the *wiring* is what is missing (§4) |
+| `config.rs:19`, `cli/config_selector.rs:122` | theme watcher exists and is stopped; the marker is about a watcher the original also no-ops |
+| `utils/paths.rs:15-22`, `trust_manager.rs:10` | only `markPathIgnoredByCloudSync` is genuinely absent (§4) |
+| `extensions/builtin.rs:147-176` | defensive: every `builtin:` path has an implementation |
 
-## The user's real extensions: proven working, not merely listed
+### 3b. Genuinely stubbed (work to do)
 
-The `.pi/agent/extensions` set was driven through both binaries under tmux, comparing settled
-frames and the `--mode json` system message. Extensions: `sudo.js`, `tinyfish.js`, `wait.js`,
-`evolving-skills/` (`index.js`, `prompt.js`, `skills.js`).
+| Gap | Port | Original |
+| --- | --- | --- |
+| extension custom components (`ctx.ui.custom`) | `modes/interactive/tui_renderer.rs:3543` answers `DIALOG_CANCELLED` for every dialog kind except select/confirm/input/editor | `modes/interactive/interactive-mode.ts` mounts the component; this is why `/llama` has no manager UI and `snake.ts`/`space-invaders.ts`/`modal-editor.ts` close instantly |
+| `/bug` and `/share` cancel signals | `core/bug_report_upload.rs:119` passes `signal: None`; `tui_renderer.rs:3925` creates a token nothing cancels; both flows run on the render thread | `bug-report.ts:186,193` passes and polls `loader.signal`; `session-share.ts:174` runs the gist/upload async with the loader |
+| codemode worker pool | `extensions/codemode/execute.rs:54-58` — no `PI_CODEMODE_MAX_WORKERS`, no `reserveCodemodeWorker`, no 60 s wait | `execute.ts:61-110,591` |
+| `markPathIgnoredByCloudSync` | absent (`utils/paths.rs:15-22`) | three `xattr`/`setfattr` spawns (`utils/paths.ts:169-184`), called for the install root |
+| `httpProxy` setting | schema only (`settings_schema.rs:288`), no consumer | `applyHttpProxySettings` (`core/http-dispatcher.ts:45`, `main.ts:134`) |
+| `pi update` on a managed install | falls through to `npm install -g` (`package_manager_cli.rs:1256-1259`) | routes `PI_MANAGED_INSTALL_ROOT` to the installer API |
+| MCP browser sign-in | `extensions/mcp/cli.rs:1573-1610` uses pi-ai's callback server: no `state` check, no `iss`, pi-ai's failure wording | `pi_mcp::oauth::loopback`/`callback` are ported (`crates/pi-mcp/src/oauth/`), carry the original words (`callback.rs:101,406`) and are unused |
+| extension argument completions | `getArgumentCompletions` dropped at the JS boundary (`extensions/js/api.rs:583-590`), never attached to palette rows (`tui_renderer.rs:4521-4544`) | passed through for every registered command (`interactive-mode.ts:906-914`) — the port loses the menu, not just a keypress |
+| `/login` completer | missing (`tui_renderer.rs` has `/model` and `/thinking` only) | `interactive-mode.ts:884-895` |
+| compaction/branch summary rows | components exist but are never constructed; `chat_viewport.rs:591-597` prints a plain info line | `interactive-mode.ts:3913-3927,4128-4154` renders `CompactionSummaryMessageComponent` / `BranchSummaryMessageComponent` |
+| `pi-ai` telemetry | `crates/pi-ai/src/telemetry.rs` is a 4-line PLACEHOLDER; no `pi-telemetry` dependency | `telemetry.ts` schema + `observeModelRequest`, called from `models.ts:945,967,995` |
 
-- All five register on startup — `[Extensions] compprobe.js, evolving-skills, sudo.js, tinyfish.js,
-  wait.js` matches the original byte for byte.
-- The tool *definitions* the model receives are **byte-identical** for all seven tools:
-  `read`, `bash`, `edit`, `write`, `web_search`, `web_fetch`, `wait`. `web_search`/`web_fetch` come
-  from `tinyfish.js` and `wait` from `wait.js`, so the TypeScript-compiled-to-JS extensions are
-  running their own `registerTool` path natively in QuickJS.
-- `sudo.js`'s `tool_call` hook fires: a `TOOLCALL` turn produces the identical tool row in both.
-- `/sudo` and `/evolve` produce identical output (only the scratch-directory path differs).
-- System prompt sections `preamble`, `tools`, `rules`, `cwd` are IDENTICAL; `docs` differs only by
-  which checkout it names, which is the same benign difference `rpc_compare.sh` shows.
+### 3c. Proprietary — stub honestly, wire when the user has a server
 
-### One real divergence, and the port is the correct side
+| Gap | Why |
+| --- | --- |
+| `/bug` upload arm, `/update` | Pi's own endpoints (`pi.dev/api/…`) |
+| `/share` Radius gateway arm | radius gateway; the gist arm is implemented and is the fallback |
+| managed self-update via `pi.dev/api/installer/releases` | same; must refuse rather than run npm |
+| radius provider dynamic catalogue | gateway `/models`; without it a custom gateway yields **zero** models (`providers_all.rs:250-254`) |
+| OpenRouter catalog personalisation | models/user endpoint |
 
-`/sudo status` (and any extension command with `getArgumentCompletions` whose completion exactly
-matches the typed argument) behaves differently. Minimised with a probe extension:
+### 3d. Out of scope by the goal
 
-```
-pi.registerCommand("compprobe", {
-  getArgumentCompletions: (prefix) => "status".startsWith(prefix) ? [{ value: "status", label: "Show status" }] : null,
-  handler: async (args, ctx) => ctx.ui.notify("ARGS=[" + args + "]", "info"),
-});
-```
+`crates/chord`, `packages/durable`, `apps/p2`, `apps/p3`, `apps/p2-mac`. `crates/pi-env` stands in for
+the minimal `pi-durable` env contract it needs (documented in `crates/pi-env/src/lib.rs`).
 
-- **Original**: `/compprobe status` + Enter leaves the text sitting in the editor, unexecuted. A
-  **second** Enter runs it. The first Enter is swallowed by the exact-match completion.
-- **Port**: the first Enter runs it; a second Enter is harmless.
+## 4. The work that is left, by area
 
-So the port executes one keystroke earlier. This is not a bug to "fix" — matching the original here
-would mean reproducing a lost keystroke. It is recorded as a deliberate, documented divergence, and
-needs a line in the divergence register (`docs/PACKAGES.md` / crate docs) so it is not mistaken for
-drift later. Nothing else about command dispatch differs.
+### pi-ai (audited export by export against 215 TS modules)
 
-## The three failing test targets
+Ported 63 / partial 24 / missing 7. No chat adapter is orphaned: all ten are reachable from
+`providers_all.rs:562-601`.
 
-1. `-p chord --lib` — **out of scope** by the goal (chord and durable are excluded). Left red on
-   purpose; not to be fixed, not to be "worked around".
-2. `-p pi-coding-agent --test excluded` — one problem:
-   `modes/interactive/components/extension_editor_slot.rs has no counterpart in the original, or its
-   path differs`. The file is a genuine port-internal helper (`setEditorComponent`'s input-owning
-   slot) with no upstream module of that name. The manifest needs an entry for it — the check
-   treats any Rust module without an upstream counterpart as a manifest error. `S`.
-3. `-p pi-coding-agent --test coding_agent_interactive_commands` — two failures, both the same
-   assertion: `driver.editor_focused()` is false after a dialog is cancelled.
-   - `extension_ui::a_confirm_dialog_records_the_answer_the_prelude_expects`
-   - `share_and_bug::the_driver_mounts_bug_dialogs_and_cancel_restores_the_editor`
+- **Anthropic workload identity federation** is refused (`anthropic.rs:1915`; detection at
+  `:1763-1784` is a ready hook). Original does the OIDC exchange (`api/anthropic-messages.ts:587-615`).
+- **Vertex ADC absent** (`google_vertex.rs:273-278`): no `GOOGLE_APPLICATION_CREDENTIALS`, no gcloud
+  file, no metadata server.
+- **Bedrock credential chain**: SSO, assume-role/web-identity, `credential_process`, IMDS/container
+  (`bedrock/credentials.rs:18-30,338`); signer lacks clock-skew and key cache (`bedrock/sigv4.rs:24-30`).
+- **`x-opencode-session` never sent** — `apply_auth.rs:247-256` is an unconditional `None`
+  (`providers/opencode-headers.ts`).
+- **Per-provider classifier maps unwired**: `classifiers_for` (`providers_all.rs:476-502`) has one
+  branch (`pi-decision`). openai, github-copilot, opencode, openrouter, typesafe, cloudflare-workers-ai
+  are empty; `copilotV1`'s `/v1` rewrite is missing.
+- **Per-provider filters unwired**: `builtin_catalog` hardcodes `CatalogFilters::default()`
+  (`providers_all.rs:420-424`), so the Copilot account allow-list and the OpenAI OAuth filter never apply.
+- **`Models` facade is five free functions**: `complete`, `completeSimple`, `getAuth`, `login`,
+  `logout`, `refresh`, `getAvailable*`, `getAvailableOfType`, `withClientIdentity`, `hasApi` and the
+  deferred trio are absent (`models.ts:755-1285`); there is no aggregate `Models` type.
+- **compat entry points absent**: `stream`/`streamSimple`/`complete`/`completeSimple`, `withEnvApiKey`,
+  `registerFauxProvider` (`compat.ts:162,226-320`), plus `env-api-keys.ts` they need.
+- **Codex sockets not cleaned up**: `register_session_resource_cleanup` is never called from
+  `codex/websocket.rs` although `session_resources.rs` is ported.
+- **radius refresh hook**: provider has no `refresh_models` member, so the dynamic catalogue never runs.
+- **`personalizeOpenRouterCatalog`** missing (`providers/openrouter-api.ts`).
+- **telemetry** as above.
+- **Orphans to wire or delete**: `cloudflare.rs`, `cloudflare_ai_binding.rs`.
+- **MISSING utilities**: `env-api-keys.ts`, `node-http-proxy.ts` (proxy delegated to `HttpClient`),
+  `model-catalog.ts` (`flatten*`), `sleep.ts` free function, `getModelType`/`isModelType` helpers.
 
-   Cancel does not return focus to the editor. This is an interactive-mode regression introduced
-   during the custom-editor work: `extension_editor_slot.rs` owns the keystrokes now, and the cancel
-   path does not re-focus the slot. `S`–`M`. It is a real user-visible bug (after cancelling a
-   dialog you would have to click/refocus), so it is not merely a stale test.
+### interactive mode (64 TS modules, 73 Rust modules)
 
-## Genuinely open, verified by reading both sides
+Covered by the 35 TUI scenarios: `interactive-mode`, `tui-renderer`, `chat-viewport`, `footer`,
+`custom-editor`, `keybinding-hints`, `dynamic-border`, `model-selector`, `settings-selector`/`-submenu`,
+`tree-selector`, `user-message-selector`, `user-message`, `assistant-message`, `markdown-transform`,
+`tool-execution` (**read renderer only**), `bash-execution`, `status-indicator`, `custom-message`,
+`pi-logo`, plus `model-search`, theme tables and the resource loader by suites.
 
-None of these are "does the feature exist" — they are the residue after checking each claim.
+**No scenario at all** for: `bug-report`, `external-editor` (Ctrl+G), `model-catalog-refresh`,
+`program-resume-reporter`, `program-status-reporter`, `session-share`, `theme-controller`,
+`system-theme`, `thinking-selector`, `session-selector`(+search), `scoped-models-selector`,
+`trust-selector`, `login-dialog`, `oauth-selector`, `radius-login-selector`, `auth-url`,
+`provider-brand`, `first-time-setup`, `extension-input`, `extension-selector`, `extension-editor`,
+`custom-entry`, `bordered-loader`, `countdown-timer`, `branch-summary-message`,
+`skill-invocation-message`, `mermaid`, `armin`, `earendil-announcement`, `easter-egg-3d`,
+`visual-truncate`. Two scenario names (`theme`, `skills`) are stale: neither is a command in either
+binary, so both submit a prompt.
 
-- `core/bug-report-upload.ts` — not ported. `/bug` works, the upload arm reports
-  `UPLOAD_UNAVAILABLE` and offers the zip the original offers. `M`.
-- `core/share`'s Radius arm — not ported; `/share` falls through to the gist as the original does
-  with no credential. Needs an async credential read the sync UI thread cannot await, plus
-  `POST {gateway}/v1/artifacts`. `L` if in scope.
-- `pi-ai`: Vertex ADC, Anthropic workload identity federation, codex `session-resources` cleanup —
-  each documented with a refusal instead of a fabricated request. `M` each.
-- `pi-mcp` OAuth modules are ported but unverified against a mock authorization server. `S` to
-  verify, more if it fails.
-- `api.registerVirtualModel` from a scripted extension: the route is a function the JSON queue
-  cannot carry. Named at the point of skip. `M`.
-- The bug-report summary request has no cancel signal, so Escape during it cannot abort. `S`.
+Table parity is otherwise good: theme tokens 56/56 identical in order/description/fallback, keybinding
+oracles regenerate with zero diffs, tool renderer registry identical, `dark.json`/`light.json`
+byte-equal, builtin slash-command tables identical.
 
-## Orchestration notes for whoever works this list
+### coding-agent, non-TUI
 
-- The tree has **272 uncommitted modifications**. Two agents must never edit the same file; assign
-  by file, not by feature, and land one `cargo test` per slice.
-- `cargo` itself is safe to run concurrently from separate worktrees but **not** two `cargo test`
-  on the same `target/` — they lock and serialise, which looks like a hang. Serialise the test runs,
-  or give a lane its own `CARGO_TARGET_DIR`.
-- Parity harnesses bind tmux socket `parity` and the mock provider on `127.0.0.1:18080`. A lane
-  that runs them must use a distinct `PARITY_SOCKET`/port, or it will capture another lane's frames
-  and produce phantom diffs.
+Genuine residue is the stub list in §3b. Everything else that the module headers call unported is
+implemented; `/share`'s gist arm, the bug-report bundle, managed-install detection, RPC bash, extension
+flags in print/RPC all work.
 
-## Progress log
+## 5. Stale claims this pass corrected
 
-- **task-2 done.** `modes/interactive/components/extension_editor_slot` added to `CONTRACT_MODULES`
-  (`--test excluded` 4/4 green). Root cause of the two `interactive_commands` failures was focus
-  being set on the inner `CustomEditor` while the layout mounts the `ExtensionEditorSlot` wrapper;
-  every selector-close, tree-fork, model/thinking-select, startup (`run_with`) and `TestDriver::new`
-  path now focuses the slot, and `editor_focused()` asks the slot. `-p pi-coding-agent`: 1856 passed,
-  0 failed. `compare.sh` still 28/28 IDENTICAL.
-- **task-1 finding:** `crates/pi-coding-agent/docs/REMAINING.md` is stale (8 items listed open are
-  implemented; duplicate `### 5.3`). Trust this file instead.
+- `docs/PACKAGES.md` says the interactive mode, CLI entry points and image pipeline remain — the
+  interactive mode and CLI are ported and 28 scenarios compare identical.
+- `docs/COMPLETENESS.md` measures `docs/suites` coverage that has since grown; its "no suite" residue
+  list is out of date.
+- `crates/pi-coding-agent/docs/REMAINING.md` lists eight finished items as open and repeats `### 5.3`.
+- The per-module headers in §3a each describe a slice boundary as if it were the final state.
+- `docs/GAPS.md` is generated and accurate at the marker level, but many markers are the stale ones
+  above; regenerate it after the headers are fixed.
+
+## 6. How to work this list
+
+- One writer per file. Assign lanes by file, never by feature: this tree has several modules a single
+  feature touches.
+- `cargo` is safe across worktrees but two `cargo test` runs against one `target/` serialise and look
+  like a hang. Give each lane its own `CARGO_TARGET_DIR` or serialise the runs.
+- The parity harnesses own tmux socket `parity` and `127.0.0.1:18080`. A lane must set its own
+  `PARITY_SOCKET` and port, or it captures another lane's frames.
+- A `DIFF` under load can be a captured mid-stream frame; re-run the scenario before believing it.
+- Regenerate, never hand-edit: `tools/gen-provider-catalog.mjs`, `tools/gen-golden.mjs`,
+  `tools/check-generated.sh`, `tools/verify-oracles.sh`.
+
+## 7. Progress log
+
+- **2026-12-01, baseline pass.** Committed the 1,263-file work-in-progress tree (after adding the
+  generated fixture directories to `.gitignore`), reformatted the workspace, fixed the provider-table
+  drift, the RPC member order and the startup diagnostics, and replaced this file with the measured
+  list above. Parity at that point: 28/28 TUI, all extension checks, print and RPC identical.
