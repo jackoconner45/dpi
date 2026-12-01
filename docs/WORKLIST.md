@@ -92,7 +92,8 @@ crates/pi-tui/src` → ~30 distinct sites outside `chord`. Opening the original 
 | MCP browser sign-in | `extensions/mcp/cli.rs:1573-1610` uses pi-ai's callback server: no `state` check, no `iss`, pi-ai's failure wording | `pi_mcp::oauth::loopback`/`callback` are ported (`crates/pi-mcp/src/oauth/`), carry the original words (`callback.rs:101,406`) and are unused |
 | extension argument completions | `getArgumentCompletions` dropped at the JS boundary (`extensions/js/api.rs:583-590`), never attached to palette rows (`tui_renderer.rs:4521-4544`) | passed through for every registered command (`interactive-mode.ts:906-914`) — the port loses the menu, not just a keypress |
 | `/login` completer | missing (`tui_renderer.rs` has `/model` and `/thinking` only) | `interactive-mode.ts:884-895` |
-| compaction/branch summary rows | components exist but are never constructed; `chat_viewport.rs:591-597` prints a plain info line | `interactive-mode.ts:3913-3927,4128-4154` renders `CompactionSummaryMessageComponent` / `BranchSummaryMessageComponent` |
+| `/login` argument completer | missing from the palette; `/model` and `/thinking` have one | `interactive-mode.ts:884-895` (`getLoginProviderCompletionOptions` over the picker's providers) |
+| compaction live path | the card now replays on resume (`1fa3fe9`); the event that follows a compaction in the same process is still the spinner only | `interactive-mode.ts:3897-3934` clears and re-renders with the card, then the cost notice (no counterpart for the notice) |
 | `pi-ai` telemetry | `crates/pi-ai/src/telemetry.rs` is a 4-line PLACEHOLDER; no `pi-telemetry` dependency | `telemetry.ts` schema + `observeModelRequest`, called from `models.ts:945,967,995` |
 
 ### 3c. Proprietary — stub honestly, wire when the user has a server
