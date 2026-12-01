@@ -330,6 +330,10 @@ pub struct TuiBase<S: Screen> {
     show_hardware_cursor: Cell<bool>,
     clear_on_shrink: Cell<bool>,
     full_redraws: Cell<u64>,
+    /// The last size a frame was drawn at, so input dispatch can ask for the size while the terminal is
+    /// borrowed. `poll_terminal_input` holds the terminal mutably for the whole input pass, and a screen's
+    /// viewport handling asks for columns/rows - re-borrowing there is a `RefCell` double borrow.
+    cached_size: Cell<Option<(usize, usize)>>,
     last_render_at: Cell<Option<Instant>>,
     focus_order_counter: Cell<u64>,
     color_scheme_listeners: RefCell<Vec<(u64, ColorSchemeListener)>>,
@@ -338,6 +342,8 @@ pub struct TuiBase<S: Screen> {
     /// replies are attributed to the oldest, matching the original's `pendingTerminalColorQueries`.
     pending_color_queries: RefCell<Vec<PendingColorQuery>>,
     on_debug: RefCell<Option<Box<dyn Fn()>>>,
+    suspend_signal_handler: RefCell<Option<Box<dyn FnMut()>>>,
+    suspend_signal_listening: Cell<bool>,
 }
 
 impl<S: Screen + 'static> TuiBase<S> {
@@ -362,12 +368,15 @@ impl<S: Screen + 'static> TuiBase<S> {
             show_hardware_cursor: Cell::new(false),
             clear_on_shrink: Cell::new(false),
             full_redraws: Cell::new(0),
+            cached_size: Cell::new(None),
             last_render_at: Cell::new(None),
             focus_order_counter: Cell::new(0),
             color_scheme_listeners: RefCell::new(Vec::new()),
             color_scheme_notifications: Cell::new(false),
             pending_color_queries: RefCell::new(Vec::new()),
             on_debug: RefCell::new(None),
+            suspend_signal_handler: RefCell::new(None),
+            suspend_signal_listening: Cell::new(false),
         }))
     }
 
@@ -378,12 +387,18 @@ impl<S: Screen + 'static> TuiBase<S> {
 
     /// Terminal width in columns.
     pub fn columns(&self) -> usize {
-        self.terminal.borrow().columns()
+        match self.cached_size.get() {
+            Some((columns, _)) => columns,
+            None => self.terminal.borrow().columns(),
+        }
     }
 
     /// Terminal height in rows.
     pub fn rows(&self) -> usize {
-        self.terminal.borrow().rows()
+        match self.cached_size.get() {
+            Some((_, rows)) => rows,
+            None => self.terminal.borrow().rows(),
+        }
     }
 
     /// Frames drawn in full, as opposed to differentially.
@@ -497,21 +512,10 @@ impl<S: Screen + 'static> TuiBase<S> {
 
     /// Unmount every root component.
     pub fn clear(&self) {
-        let removed: Vec<SharedComponent> = self
-            .children
-            .borrow_mut()
-            .drain(..)
-            .map(|entry| entry.component)
-            .collect();
-        let focused_removed = removed.iter().any(|child| {
-            self.focused
-                .borrow()
-                .as_ref()
-                .is_some_and(|focused| Rc::ptr_eq(focused, child))
-        });
-        if focused_removed {
-            self.set_focus(None);
-        }
+        // The original's `clear` is exactly `this.children = []`: it does not touch focus. The port
+        // used to drop focus here too, which the original never does — and which panicked when a
+        // focused component cleared the tree from inside its own input handler.
+        self.children.borrow_mut().clear();
         self.request_render(false);
     }
 
@@ -606,13 +610,25 @@ impl<S: Screen + 'static> TuiBase<S> {
         }
 
         if let Some(previous) = self.focused.borrow().as_ref() {
-            previous.borrow_mut().set_focused(false);
+            // `try_borrow_mut`, not `borrow_mut`: a component may call `set_focus` from inside its
+            // own `handle_input`, and at that moment it is borrowed mutably by the dispatcher. The
+            // original has no equivalent hazard — `focused` is a plain property there — so a hard
+            // borrow would abort on an entirely ordinary pattern (a list that focuses a sibling
+            // when it is clicked). When the borrow is taken, `handle_input` clears the flag once
+            // the dispatch unwinds.
+            if let Ok(mut previous) = previous.try_borrow_mut() {
+                previous.set_focused(false);
+            }
         }
 
         *self.focused.borrow_mut() = next_focus.clone();
 
         if let Some(next) = next_focus.as_ref() {
-            next.borrow_mut().set_focused(true);
+            // Same hazard as the previous-focus clear above: the component taking focus may itself be
+            // mid-dispatch, e.g. a submenu that focuses itself on the click that opened it.
+            if let Ok(mut next) = next.try_borrow_mut() {
+                next.set_focused(true);
+            }
         }
 
         let focused_overlay = next_focus.as_ref().and_then(|next| {
@@ -1081,6 +1097,7 @@ impl<S: Screen + 'static> TuiBase<S> {
     pub fn start(this: &Rc<RefCell<Self>>) {
         this.borrow().stopped.set(false);
         this.borrow().owns_terminal.set(true);
+        this.borrow().update_suspend_signal_listener();
         {
             let base = this.borrow();
             base.screen.borrow_mut().before_start(&base);
@@ -1143,7 +1160,7 @@ impl<S: Screen + 'static> TuiBase<S> {
     pub fn on_terminal_color_scheme_change(
         this: &Rc<RefCell<Self>>,
         listener: ColorSchemeListener,
-    ) -> impl Fn() {
+    ) -> impl Fn() + use<S> {
         let id = this.borrow().listener_counter.get() + 1;
         this.borrow().listener_counter.set(id);
         this.borrow()
@@ -1181,6 +1198,40 @@ impl<S: Screen + 'static> TuiBase<S> {
         *self.on_debug.borrow_mut() = handler;
     }
 
+    /// Set the handler called on `SIGTSTP` while this TUI owns the terminal.
+    pub fn set_suspend_signal_handler(&self, handler: Option<Box<dyn FnMut()>>) {
+        *self.suspend_signal_handler.borrow_mut() = handler;
+        self.update_suspend_signal_listener();
+    }
+
+    /// Listen for `SIGTSTP` only while owning the terminal and a handler is installed.
+    fn update_suspend_signal_listener(&self) {
+        let listen = self.owns_terminal.get() && self.suspend_signal_handler.borrow().is_some();
+        if listen == self.suspend_signal_listening.get() {
+            return;
+        }
+        self.suspend_signal_listening.set(listen);
+        #[cfg(unix)]
+        {
+            suspend_signal::set_listening(listen);
+        }
+    }
+
+    /// Run the registered suspend handler if `SIGTSTP` arrived while owning the terminal.
+    pub fn poll_suspend_signal(&self) -> bool {
+        #[cfg(unix)]
+        {
+            if !self.suspend_signal_listening.get() || !suspend_signal::take_pending() {
+                return false;
+            }
+            if let Some(handler) = self.suspend_signal_handler.borrow_mut().as_mut() {
+                handler();
+                return true;
+            }
+        }
+        false
+    }
+
     fn query_cell_size(&self) {
         // Cell size is only used to lay out images, so a terminal without image support is not asked.
         if crate::terminal_image::capabilities().images.is_none() {
@@ -1200,7 +1251,9 @@ impl<S: Screen + 'static> TuiBase<S> {
         self.terminal.borrow_mut().show_cursor();
         self.terminal.borrow_mut().stop();
         self.screen.borrow_mut().after_stop(self, options);
+        // Last, so a `SIGTSTP` during restore is caught rather than stopping half-restored.
         self.owns_terminal.set(false);
+        self.update_suspend_signal_listener();
     }
 
     /// Whether `stop` has been called.
@@ -1221,6 +1274,12 @@ impl<S: Screen + 'static> TuiBase<S> {
 
     /// Draw one frame through the screen.
     pub fn draw(&self) {
+        // Recorded here, where a borrow of the terminal is safe (no input pass is in progress), and read by
+        // `columns`/`rows` during input dispatch, which holds the terminal mutably.
+        self.cached_size.set(Some((
+            self.terminal.borrow().columns(),
+            self.terminal.borrow().rows(),
+        )));
         self.screen.borrow_mut().draw(self);
     }
 
@@ -1288,6 +1347,29 @@ impl<S: Screen + 'static> TuiBase<S> {
         self.queued_wakeup.borrow().is_some()
     }
 
+    /// Advance the terminal's clock and deliver any input that arrived.
+    ///
+    /// Returns whether anything was handled. The host calls this from its own loop: a real terminal
+    /// reads stdin on a background thread, and this is the only way that input reaches the renderer
+    /// without the library owning an event loop. A virtual terminal answers `false`.
+    pub fn poll_terminal_input(&self, now_ms: u64) -> bool {
+        if self.stopped.get() {
+            return false;
+        }
+        let _ = self.poll_suspend_signal();
+        let handled = self.terminal.borrow_mut().tick(now_ms);
+        if handled {
+            // Input is latency sensitive, so the frame it caused is not throttled.
+            self.queue_wakeup(Wakeup::Immediate);
+        }
+        handled
+    }
+
+    /// The next time the terminal has timer work, so a host can park until then.
+    pub fn terminal_deadline(&self) -> Option<u64> {
+        self.terminal.borrow().next_deadline()
+    }
+
     /// Draw the queued frame if its deadline passed. Returns whether a frame was drawn.
     ///
     /// The host calls this after its wakeup fires, and may call it spuriously at any time; a frame is
@@ -1313,20 +1395,27 @@ impl<S: Screen + 'static> TuiBase<S> {
         true
     }
 
-    /// Route terminal input: listeners first, then the focused component.
+    /// Route terminal input: terminal replies, the viewport listener, host listeners, then the
+    /// focused component.
+    ///
+    /// The order is the original's `handleTerminalInput` step for step, and two of the steps are
+    /// easy to get wrong:
+    ///
+    /// * The fullscreen renderer registers its viewport listener in its constructor, so it is
+    ///   first in the input-listener set and sees the input *before* any host listener can replace
+    ///   it. The port calls it directly at that position rather than through the listener list.
+    /// * The cell-size report (`CSI 6 ; h ; w t`) is consumed *after* the listener chain, not
+    ///   before it. Checking it first would swallow a sequence a host listener is entitled to see.
     pub fn handle_input(&self, data: &str) {
-        if self.consume_cell_size_response(data) {
+        if self.consume_terminal_color_response(data) {
             return;
         }
         if self.consume_terminal_color_scheme_report(data) {
             return;
         }
-        if self.consume_terminal_color_response(data) {
-            return;
-        }
 
-        // The fullscreen renderer's viewport input runs first, as the original's input listener
-        // does: scrolling keys, the wheel, selection and search act before the focused component.
+        // First in the original's listener set: scrolling keys, the wheel, selection and search
+        // act before the focused component and before any host listener.
         if self.screen.borrow_mut().viewport_input(self, data) {
             return;
         }
@@ -1344,6 +1433,11 @@ impl<S: Screen + 'static> TuiBase<S> {
             if current.is_empty() {
                 return;
             }
+        }
+
+        // A cell-size report is consumed only now, so unrelated input passes through.
+        if self.consume_cell_size_response(&current) {
+            return;
         }
 
         if let Some(handler_key) = self
@@ -1421,13 +1515,29 @@ impl<S: Screen + 'static> TuiBase<S> {
         let Some(focused) = self.get_focused_component() else {
             return;
         };
+        // The borrow must NOT span `handle_input`. A handler may mutate the tree — the editor's
+        // submit callback replaces the transcript, which calls `clear()` and therefore `set_focus`,
+        // which borrows this very component mutably. Holding the borrow across the call aborts with
+        // "RefCell already borrowed" on that entirely legitimate re-entrancy, and the original has
+        // no such restriction because its components are plain objects.
         {
-            let mut component = focused.borrow_mut();
+            let component = focused.borrow();
             // Release events only reach components that opted in, matching the original's filter.
             if is_key_release(&current) && !component.wants_key_release() {
                 return;
             }
-            component.handle_input(&current);
+        }
+        focused.borrow_mut().handle_input(&current);
+        // `set_focus` could not clear this component's flag while it was borrowed for dispatch, and
+        // focus may have moved away during the call. Clear it now that the borrow is released, so a
+        // component that lost focus does not keep drawing a cursor.
+        if !self
+            .focused
+            .borrow()
+            .as_ref()
+            .is_some_and(|current| Rc::ptr_eq(current, &focused))
+        {
+            focused.borrow_mut().set_focused(false);
         }
         // Input is latency sensitive: skip the throttle.
         self.content_changed.set(true);
@@ -2002,6 +2112,56 @@ impl<F: FnMut(&str)> BoundedWriter<F> {
     }
 }
 
+#[cfg(unix)]
+mod suspend_signal {
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    #[cfg(any(
+        target_os = "macos",
+        target_os = "freebsd",
+        target_os = "openbsd",
+        target_os = "netbsd",
+        target_os = "dragonfly"
+    ))]
+    const SIGTSTP: i32 = 18;
+    #[cfg(not(any(
+        target_os = "macos",
+        target_os = "freebsd",
+        target_os = "openbsd",
+        target_os = "netbsd",
+        target_os = "dragonfly"
+    )))]
+    const SIGTSTP: i32 = 20;
+    const SIG_DFL: usize = 0;
+
+    static SUSPEND_PENDING: AtomicBool = AtomicBool::new(false);
+
+    unsafe extern "C" {
+        fn signal(sig: i32, handler: usize) -> usize;
+    }
+
+    extern "C" fn handle_sigtstp(_sig: i32) {
+        SUSPEND_PENDING.store(true, Ordering::Release);
+    }
+
+    pub fn set_listening(listen: bool) {
+        let handler = if listen {
+            handle_sigtstp as *const () as usize
+        } else {
+            SUSPEND_PENDING.store(false, Ordering::Release);
+            SIG_DFL
+        };
+        // SAFETY: installs either an async-signal-safe atomic store handler or `SIG_DFL`.
+        unsafe {
+            signal(SIGTSTP, handler);
+        }
+    }
+
+    pub fn take_pending() -> bool {
+        SUSPEND_PENDING.swap(false, Ordering::AcqRel)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2080,6 +2240,23 @@ mod tests {
             TuiMode::Regular,
             NoPaint,
         )
+    }
+
+    /// Input dispatch holds the terminal mutably for the whole pass, and a screen asks the base for its
+    /// size inside that pass (`AltScreen::handle_viewport_input` -> `size`). Re-borrowing the `RefCell`
+    /// there panicked on the first keystroke in fullscreen; the size is answered from the last frame.
+    #[test]
+    fn the_size_answers_while_the_terminal_is_borrowed() {
+        let base = TuiBase::new(
+            Box::new(VirtualTerminal::new(80, 24)),
+            TuiMode::Fullscreen,
+            NoPaint,
+        );
+        base.borrow().draw();
+        let cell = base.borrow();
+        let _guard = cell.terminal.borrow_mut();
+        assert_eq!(cell.columns(), 80);
+        assert_eq!(cell.rows(), 24);
     }
 
     #[test]
@@ -2175,6 +2352,68 @@ mod tests {
         base.borrow().set_focus(Some(Rc::clone(&child)));
         base.borrow().handle_input("x");
         assert_eq!(input_of(&child), "x");
+    }
+
+    #[test]
+    fn a_handler_may_clear_the_tree_from_inside_its_own_input() {
+        // The interactive mode does exactly this: the editor's submit callback replaces the
+        // transcript, which calls `clear()` and re-adds children. Two bugs met here — `handle_input`
+        // held the focused component's borrow across the call, and `clear` dropped focus, which
+        // borrowed it mutably again — and either one aborted with "RefCell already borrowed".
+        struct Clearing {
+            base: RefCell<Option<std::rc::Weak<RefCell<TuiBase<NoPaint>>>>>,
+            seen: String,
+        }
+        impl Component for Clearing {
+            fn render(&self, _width: usize) -> Vec<String> {
+                vec![String::new()]
+            }
+            fn handle_input(&mut self, data: &str) {
+                self.seen.push_str(data);
+                if let Some(base) = self.base.borrow().as_ref().and_then(|weak| weak.upgrade()) {
+                    // Each call takes and releases its own borrow, as a real host does: holding one
+                    // across `set_focus` would re-enter the base itself and is not what this tests.
+                    base.borrow().clear();
+                    // `set_focus` borrows the focused component mutably, so this aborts if
+                    // `handle_input` still holds that borrow.
+                    base.borrow().set_focus(Some(
+                        Rc::new(RefCell::new(Recorder::new(&["next"]))) as SharedComponent
+                    ));
+                }
+            }
+            fn invalidate(&mut self) {}
+            fn is_focusable(&self) -> bool {
+                true
+            }
+            fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
+                self
+            }
+        }
+
+        let base = base();
+        let clearing: SharedComponent = Rc::new(RefCell::new(Clearing {
+            base: RefCell::new(Some(Rc::downgrade(&base))),
+            seen: String::new(),
+        }));
+        base.borrow().add_child(Rc::clone(&clearing));
+        base.borrow().set_focus(Some(Rc::clone(&clearing)));
+        // `TuiBase::handle_input` takes `&self`, so `base.borrow().handle_input(..)` would hold a
+        // `Ref` across the entire dispatch — and the handler's own accesses would then re-enter.
+        // A real host calls it through a borrow it does not otherwise hold, which is what this
+        // pointer dance reproduces: take the address, drop the borrow, then call.
+        let base_ptr: *const TuiBase<NoPaint> = &*base.borrow();
+        // SAFETY: the `Rc` above keeps the `TuiBase` alive for this scope, and no `RefMut` into the
+        // base is live at this point, so the shared reference is valid for the call.
+        unsafe { &*base_ptr }.handle_input("q");
+        assert!(base.borrow().children().is_empty(), "the tree was cleared");
+        // The handler's own `set_focus` is what took effect, which proves the focus path ran while
+        // the component's input was still being dispatched. `clear` itself left focus alone.
+        assert!(
+            base.borrow()
+                .get_focused_component()
+                .is_some_and(|focused| !Rc::ptr_eq(&focused, &clearing)),
+            "the handler replaced focus, so the focus path ran during input dispatch"
+        );
     }
 
     #[test]

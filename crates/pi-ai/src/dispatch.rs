@@ -36,6 +36,20 @@ pub enum DispatchError {
         /// The model's id.
         id: String,
     },
+    /// The model is not a classifier model, so it cannot be classified.
+    NotAClassifierModel {
+        /// The model's provider.
+        provider: ProviderId,
+        /// The model's id.
+        id: String,
+    },
+    /// The classifier context carries images the model does not accept.
+    ClassifierInputUnsupported {
+        /// The model's provider.
+        provider: pi_ai_core::ids::ProviderId,
+        /// The model's id.
+        id: String,
+    },
 }
 
 impl DispatchError {
@@ -46,6 +60,20 @@ impl DispatchError {
             Self::UnknownProvider(provider) => format!("Unknown provider: {}", provider.as_str()),
             Self::NotAChatModel { provider, id } => {
                 format!("Model {}/{} is not a chat model", provider.as_str(), id)
+            }
+            Self::NotAClassifierModel { provider, id } => {
+                format!(
+                    "Model {}/{} is not a classifier model",
+                    provider.as_str(),
+                    id
+                )
+            }
+            Self::ClassifierInputUnsupported { provider, id } => {
+                format!(
+                    "Model {}/{} does not accept image input",
+                    provider.as_str(),
+                    id
+                )
             }
         }
     }
@@ -122,6 +150,78 @@ pub fn merge_headers(
         merged.insert(name.to_string(), value.clone());
     }
     Some(merged)
+}
+
+/// `assertClassifierModel`: a model that can be classified, or the refusal.
+///
+/// Mirrors `require_chat_model` for the classifier path: the original asserts the model is a
+/// classifier before looking its provider up, so a chat model from an unknown provider reports the
+/// type, not the provider.
+pub fn require_classifier_model(model: &AnyModel) -> Result<(), DispatchError> {
+    if model.model_type() == ModelType::Classifier {
+        return Ok(());
+    }
+    Err(DispatchError::NotAClassifierModel {
+        provider: model.provider().clone(),
+        id: model.id().to_string(),
+    })
+}
+
+/// `assertClassifierInputSupported`: images need a model that accepts image input.
+pub fn require_classifier_input_supported(
+    model: &pi_ai_core::ClassifierModel,
+    context: &pi_ai_core::ClassifierContext,
+) -> Result<(), DispatchError> {
+    let has_images = context
+        .images
+        .as_ref()
+        .is_some_and(|images| !images.is_empty());
+    if has_images
+        && !model
+            .input
+            .iter()
+            .any(|modality| modality == &pi_ai_core::ModelInputModality::Image)
+    {
+        return Err(DispatchError::ClassifierInputUnsupported {
+            provider: model.provider.clone(),
+            id: model.id.clone(),
+        });
+    }
+    Ok(())
+}
+
+/// `classifierErrorResult`: the failure a classifier call reports instead of throwing.
+#[must_use]
+pub fn classifier_error_result(
+    model: &pi_ai_core::ClassifierModel,
+    message: &str,
+    aborted: bool,
+) -> pi_ai_core::ClassifierResult {
+    pi_ai_core::ClassifierResult {
+        api: model.api.clone(),
+        provider: model.provider.clone(),
+        model: model.id.clone(),
+        answers: pi_ai_core::json::OrderedMap::new(),
+        usage: None,
+        response_id: None,
+        stop_reason: if aborted {
+            pi_ai_core::ClassifierStopReason::Aborted
+        } else {
+            pi_ai_core::ClassifierStopReason::Error
+        },
+        error_message: Some(message.to_string()),
+        timestamp: pi_ai_core::JsNumber::new(now_millis()),
+        extra: Default::default(),
+    }
+}
+
+/// The wall clock in milliseconds, matching `Date.now()`.
+fn now_millis() -> f64 {
+    use std::time::{SystemTime, UNIX_EPOCH};
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_millis() as f64)
+        .unwrap_or(0.0)
 }
 
 #[cfg(test)]

@@ -15,11 +15,12 @@ use pi_schema::Value as JsonValue;
 use crate::context::Context;
 use crate::data::{ChordError, ChordErrorKind, ReleasedReason};
 use crate::delta::{Prepared, Tracker};
-use crate::documents::address_source::{AddressSource, WatchHandle};
-use crate::documents::batch::{AddressId, Batch};
+use crate::documents::address_source::AddressSource;
 use crate::documents::definition::StateDefinition;
 use crate::documents::documents::Core;
 use crate::documents::error::DocumentError;
+use crate::state::batch::{Batch, Delivered};
+use crate::state::watchable::WatchHandle;
 
 /// The definition a slot's values are of: the one that hydrated it last, and the first declaration
 /// until then.
@@ -155,20 +156,20 @@ pub struct SingletonSlot {
     tracker: Option<Tracker>,
     /// Whether the document is in memory: always, for an in-memory slot.
     loaded: bool,
-    address: AddressSource,
+    address: Rc<AddressSource>,
 }
 
 impl SingletonSlot {
     /// A slot of `definition` on `batch`, owned by the object `core` describes.
     pub fn new(core: Rc<Core>, definition: Rc<StateDefinition>, batch: Rc<Batch>) -> SingletonSlot {
-        let name = definition.name().to_string();
         SingletonSlot {
             core,
             definition: SlotDefinition::new(definition),
             initial: None,
             tracker: None,
             loaded: true,
-            address: AddressSource::new(batch, AddressId::new(name, "")),
+            // Its value is set when the document is hydrated: the frame reads the slot, not the source.
+            address: AddressSource::new(batch, JsonValue::Null),
         }
     }
 
@@ -250,7 +251,8 @@ impl SingletonSlot {
         if before.is_some() {
             // A value changed outside a commit (a migration): its frame is a root replacement.
             let value = self.read();
-            self.address.replaced(value);
+            self.address
+                .replaced(&(Rc::clone(&self.address) as Rc<dyn Delivered>), value);
             return Ok(true);
         }
         Ok(false)
@@ -278,7 +280,11 @@ impl SingletonSlot {
                 tracker.adopt(prepared)?;
             }
         }
-        self.address.written(&before, prepared);
+        self.address.written(
+            &(Rc::clone(&self.address) as Rc<dyn Delivered>),
+            &before,
+            prepared,
+        );
         Ok(())
     }
 
@@ -286,13 +292,8 @@ impl SingletonSlot {
     pub fn retire(&mut self) {
         self.tracker = None;
         let initial = self.read();
-        self.address.retired(initial);
-    }
-
-    /// Delivers this commit's frame to the slot's watches.
-    pub fn deliver(&mut self, context: &Context) {
-        let value = self.read();
-        self.address.deliver(value, context);
+        self.address
+            .retired(&(Rc::clone(&self.address) as Rc<dyn Delivered>), initial);
     }
 
     /// Its object ended or no attempt declares it any more: the document goes and its watches end.
@@ -387,14 +388,6 @@ impl Slot {
         match self {
             Slot::Singleton(slot) => slot.retire(),
             Slot::Keyed(slot) => slot.retire(key),
-        }
-    }
-
-    /// Delivers this commit's frame for the document at `key`.
-    pub fn deliver(&mut self, key: &str, context: &Context) {
-        match self {
-            Slot::Singleton(slot) => slot.deliver(context),
-            Slot::Keyed(slot) => slot.deliver(key, context),
         }
     }
 

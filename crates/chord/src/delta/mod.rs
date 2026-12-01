@@ -8,17 +8,21 @@
 // * [`pending`]: the pending queue, which folds a backlog of ops into the newest value per leaf, and past
 //   10,000 ops becomes "replace with the current value";
 // * [`pieces`]: the array overlay's piece list, which the tracker's array drafts are made of;
+// * [`diff`]: the structural diff, the ops that turn one revision into another (a derive's and a
+//   framed source's frames carry them);
 // * [`tracker`]: the copy-on-write tracker - drafts, `prepare`/`adopt`, `append_text` - and the ops a
 //   commit emits. `docs/STATUS.md` lists what its first cut leaves out.
 //
-// Not ported yet: the structural diff (`diff.ts`, 525 lines) and the wire encoder/decoder
-// (`encode`/`decode` with the path dictionary). They belong to the link slice, and the driver a watch
-// delivers ops for is the tracker. See `docs/STATUS.md`.
+// Not ported yet: the wire encoder/decoder (`encode`/`decode` with the path dictionary). It belongs
+// to the link slice, and the driver a watch delivers ops for is the tracker.
 
+pub mod diff;
 pub mod op;
 pub mod pending;
 pub mod pieces;
 pub mod tracker;
+
+pub use diff::diff_revisions;
 
 pub use op::{
     Op, OpError, Path, RESERVED_SEGMENTS, Seg, apply, apply_immutable, assert_safe_path, is_base,

@@ -25,6 +25,15 @@
 /// `DEFAULT_CODEX_BASE_URL`.
 pub const DEFAULT_CODEX_BASE_URL: &str = "https://chatgpt.com/backend-api";
 
+/// `DEFAULT_MAX_RETRIES`: the SSE retry loop's own default, which is no retry at all.
+pub const DEFAULT_MAX_RETRIES: u32 = 0;
+
+/// `BASE_DELAY_MS`: the first backoff step; each later attempt doubles it.
+pub const BASE_DELAY_MS: f64 = 1000.0;
+
+/// `DEFAULT_MAX_RETRY_DELAY_MS`: the cap on a delay the *server* asked for.
+pub const DEFAULT_MAX_RETRY_DELAY_MS: f64 = 60_000.0;
+
 /// The statuses that are retryable on their own.
 const RETRYABLE_STATUSES: &[u16] = &[429, 500, 502, 503, 504];
 
@@ -62,34 +71,43 @@ pub fn is_retryable_error(status: u16, error_text: &str) -> bool {
     if RETRYABLE_STATUSES.contains(&status) {
         return true;
     }
-    const TEXT_MARKERS: &[&str] = &[
-        "overloaded",
-        "service unavailable",
-        "upstream connect",
-        "connection refused",
-    ];
     let lowered = error_text.to_lowercase();
-    if TEXT_MARKERS.iter().any(|marker| lowered.contains(marker)) {
+    if lowered.contains("overloaded") {
         return true;
     }
-    // `rate.?limit`: the `.` is a regex wildcard, so it matches ANY single character or none -
-    // `ratelimit`, `rate limit`, `rate-limit`, `rate_limit` and even `rateXlimit`. Measured:
-    // enumerating only the separators I expected would have been wrong.
-    rate_limit_at(&lowered)
+    // `service.?unavailable`, `upstream.?connect`, `connection.?refused`: one wildcard each.
+    const PATTERNS: [(&str, &str); 3] = [
+        ("service", "unavailable"),
+        ("upstream", "connect"),
+        ("connection", "refused"),
+    ];
+    if PATTERNS
+        .iter()
+        .any(|(left, right)| optional_character_between(&lowered, left, right))
+    {
+        return true;
+    }
+    // `rate.?limit` is the same shape.
+    optional_character_between(&lowered, "rate", "limit")
 }
 
-/// Whether `text` contains `rate`, then at most one character, then `limit`.
-fn rate_limit_at(text: &str) -> bool {
-    text.match_indices("rate").any(|(index, _)| {
-        let after = &text[index + "rate".len()..];
-        if after.starts_with("limit") {
+/// Whether `text` contains `left`, then at most one character, then `right`.
+///
+/// The original's patterns spell the separator `.?`, which matches *any* single character or none:
+/// `service.?unavailable` matches `serviceunavailable`, `service unavailable` and
+/// `service-unavailable`, but not `service--unavailable`. Enumerating only the separators I expected
+/// was wrong the first time; the suite pins `serviceXunavailable` so it cannot come back.
+fn optional_character_between(text: &str, left: &str, right: &str) -> bool {
+    text.match_indices(left).any(|(index, _)| {
+        let after = &text[index + left.len()..];
+        if after.starts_with(right) {
             return true;
         }
         // One character may intervene. `char_indices` rather than a byte offset, so a multi-byte
         // character is consumed whole, as the regex would.
         let mut characters = after.char_indices();
         match (characters.next(), characters.next()) {
-            (Some((_, _)), Some((next, _))) => after[next..].starts_with("limit"),
+            (Some(_), Some((next, _))) => after[next..].starts_with(right),
             _ => false,
         }
     })
@@ -127,6 +145,65 @@ pub fn resolve_codex_websocket_url(base_url: Option<&str>) -> String {
         return format!("ws://{rest}");
     }
     url
+}
+
+/// `getRetryAfterDelayMs`: the delay the server asked for, in milliseconds.
+///
+/// `retry-after-ms` wins over `retry-after`, which may be a number of seconds or an HTTP date. A
+/// negative result is clamped to zero, and a value that cannot be parsed at all means "no request",
+/// so the caller falls back to its own backoff.
+#[must_use]
+pub fn get_retry_after_delay_ms(headers: &crate::headers::Headers, now_ms: f64) -> Option<f64> {
+    if let Some(retry_after_ms) = headers.get("retry-after-ms") {
+        // `Number("")` is 0, so an empty value is a zero delay rather than no value at all.
+        if retry_after_ms.is_empty() {
+            return Some(0.0);
+        }
+        if let Ok(millis) = retry_after_ms.trim().parse::<f64>() {
+            if millis.is_finite() {
+                return Some(millis.max(0.0));
+            }
+        }
+    }
+    let retry_after = headers.get("retry-after")?;
+    if retry_after.is_empty() {
+        return None;
+    }
+    if let Ok(seconds) = retry_after.trim().parse::<f64>() {
+        if seconds.is_finite() {
+            return Some((seconds * 1000.0).max(0.0));
+        }
+    }
+    crate::retry::parse_http_date(retry_after).map(|date| (date - now_ms).max(0.0))
+}
+
+/// `validateRetryDelayMs`: the delay, or the failure a cap turns it into.
+///
+/// A cap of `0` disables the check, which is the caller's way of saying "wait as long as the server
+/// says".
+///
+/// # Errors
+///
+/// The message of `RetryDelayExceededError` when the delay is over the cap.
+pub fn validate_retry_delay_ms(
+    delay_ms: f64,
+    max_retry_delay_ms: Option<f64>,
+) -> Result<f64, String> {
+    let max_retry_delay_ms = max_retry_delay_ms.unwrap_or(DEFAULT_MAX_RETRY_DELAY_MS);
+    if max_retry_delay_ms > 0.0 && delay_ms > max_retry_delay_ms {
+        return Err(format!(
+            "Server requested {}s retry delay (max: {}s)",
+            (delay_ms / 1000.0).ceil(),
+            (max_retry_delay_ms / 1000.0).ceil()
+        ));
+    }
+    Ok(delay_ms)
+}
+
+/// `BASE_DELAY_MS * 2 ** attempt`: the backoff for an attempt with no server hint.
+#[must_use]
+pub fn backoff_delay_ms(attempt: u32) -> f64 {
+    BASE_DELAY_MS * 2f64.powi(i32::try_from(attempt).unwrap_or(i32::MAX))
 }
 
 #[cfg(test)]
@@ -256,6 +333,63 @@ mod tests {
         }
         // Two intervening characters do not, because `.` matches exactly one.
         assert!(!is_retryable_error(200, "rate__limit"));
+    }
+
+    /// The other three patterns spell the same wildcard, which the port must not narrow to a space.
+    #[test]
+    fn the_other_wildcards_match_any_single_character_too() {
+        for text in [
+            "serviceunavailable",
+            "service unavailable",
+            "service-unavailable",
+            "serviceXunavailable",
+            "upstreamconnect",
+            "upstream connect",
+            "upstreamXconnect",
+            "connectionrefused",
+            "connection refused",
+            "connectionXrefused",
+        ] {
+            assert!(is_retryable_error(200, text), "matches: {text}");
+        }
+        assert!(!is_retryable_error(200, "service__unavailable"));
+        assert!(!is_retryable_error(200, "connection__refused"));
+        assert!(is_retryable_error(200, "OVERLOADED"));
+    }
+
+    #[test]
+    fn the_server_delay_is_read_from_either_header() {
+        let headers = crate::headers::Headers::from_pairs([("retry-after-ms", "5")]);
+        assert_eq!(get_retry_after_delay_ms(&headers, 0.0), Some(5.0));
+        let headers = crate::headers::Headers::from_pairs([("retry-after", "2")]);
+        assert_eq!(get_retry_after_delay_ms(&headers, 0.0), Some(2000.0));
+        // A negative value is clamped, and an HTTP date becomes the time left from `now`.
+        let headers = crate::headers::Headers::from_pairs([("retry-after", "-3")]);
+        assert_eq!(get_retry_after_delay_ms(&headers, 0.0), Some(0.0));
+        let headers =
+            crate::headers::Headers::from_pairs([("retry-after", "Thu, 01 Jan 1970 00:01:00 GMT")]);
+        assert_eq!(get_retry_after_delay_ms(&headers, 30_000.0), Some(30_000.0));
+        let headers = crate::headers::Headers::new();
+        assert_eq!(get_retry_after_delay_ms(&headers, 0.0), None);
+    }
+
+    #[test]
+    fn a_delay_over_the_cap_is_refused_and_zero_disables_the_cap() {
+        assert_eq!(validate_retry_delay_ms(5000.0, None), Ok(5000.0));
+        assert_eq!(validate_retry_delay_ms(5000.0, Some(5000.0)), Ok(5000.0));
+        assert_eq!(
+            validate_retry_delay_ms(5000.0, Some(1000.0)),
+            Err("Server requested 5s retry delay (max: 1s)".to_string())
+        );
+        assert_eq!(validate_retry_delay_ms(900_000.0, Some(0.0)), Ok(900_000.0));
+    }
+
+    #[test]
+    fn the_backoff_doubles_with_each_attempt() {
+        assert_eq!(backoff_delay_ms(0), 1000.0);
+        assert_eq!(backoff_delay_ms(1), 2000.0);
+        assert_eq!(backoff_delay_ms(2), 4000.0);
+        assert_eq!(backoff_delay_ms(3), 8000.0);
     }
 
     #[test]

@@ -47,6 +47,10 @@ SUITES = {
     "chord_foundation": ("crates/chord/tests/fixtures/chord_foundation.json", "chord"),
     "chord_tracker": ("crates/chord/tests/fixtures/chord_tracker.json", "chord"),
     "chord_documents": ("crates/chord/tests/fixtures/chord_documents.json", "chord"),
+    "coding_agent_bash_execution": (
+        "crates/pi-coding-agent/tests/fixtures/coding_agent_bash_execution.json",
+        "pi-coding-agent",
+    ),
 }
 
 

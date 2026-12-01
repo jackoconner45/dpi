@@ -1,0 +1,1904 @@
+{
+	"tokens": [
+		{
+			"name": "accent",
+			"slot": "foreground",
+			"description": "Primary accent color (logo, selected items, cursor)",
+			"fallback": null
+		},
+		{
+			"name": "border",
+			"slot": "foreground",
+			"description": "Normal borders",
+			"fallback": null
+		},
+		{
+			"name": "borderAccent",
+			"slot": "foreground",
+			"description": "Highlighted borders",
+			"fallback": null
+		},
+		{
+			"name": "borderMuted",
+			"slot": "foreground",
+			"description": "Subtle borders",
+			"fallback": null
+		},
+		{
+			"name": "success",
+			"slot": "foreground",
+			"description": "Success states",
+			"fallback": null
+		},
+		{
+			"name": "error",
+			"slot": "foreground",
+			"description": "Error states",
+			"fallback": null
+		},
+		{
+			"name": "warning",
+			"slot": "foreground",
+			"description": "Warning states",
+			"fallback": null
+		},
+		{
+			"name": "muted",
+			"slot": "foreground",
+			"description": "Secondary/dimmed text",
+			"fallback": null
+		},
+		{
+			"name": "dim",
+			"slot": "foreground",
+			"description": "Very dimmed text (more subtle than muted)",
+			"fallback": null
+		},
+		{
+			"name": "text",
+			"slot": "foreground",
+			"description": "Default text color (usually empty string)",
+			"fallback": null
+		},
+		{
+			"name": "thinkingText",
+			"slot": "foreground",
+			"description": "Thinking block text color",
+			"fallback": null
+		},
+		{
+			"name": "scrollbarTrack",
+			"slot": "foreground",
+			"description": "Fullscreen scrollbar track foreground (falls back to muted when omitted)",
+			"fallback": "muted"
+		},
+		{
+			"name": "scrollbarThumb",
+			"slot": "foreground",
+			"description": "Fullscreen scrollbar thumb foreground (falls back to text when omitted)",
+			"fallback": "text"
+		},
+		{
+			"name": "selectedBg",
+			"slot": "background",
+			"description": "Selected item background",
+			"fallback": null
+		},
+		{
+			"name": "searchMatchBg",
+			"slot": "background",
+			"description": "Transcript search match background and current-match text (falls back to selectedBg when omitted)",
+			"fallback": "selectedBg"
+		},
+		{
+			"name": "searchMatchText",
+			"slot": "foreground",
+			"description": "Transcript search match text and current-match background (falls back to text when omitted)",
+			"fallback": "text"
+		},
+		{
+			"name": "userMessageBg",
+			"slot": "background",
+			"description": "User message background",
+			"fallback": null
+		},
+		{
+			"name": "userMessageText",
+			"slot": "foreground",
+			"description": "User message text color",
+			"fallback": null
+		},
+		{
+			"name": "customMessageBg",
+			"slot": "background",
+			"description": "Custom message background (hook-injected messages)",
+			"fallback": null
+		},
+		{
+			"name": "customMessageText",
+			"slot": "foreground",
+			"description": "Custom message text color",
+			"fallback": null
+		},
+		{
+			"name": "customMessageLabel",
+			"slot": "foreground",
+			"description": "Custom message type label color",
+			"fallback": null
+		},
+		{
+			"name": "toolPendingBg",
+			"slot": "background",
+			"description": "Tool execution box (pending state)",
+			"fallback": null
+		},
+		{
+			"name": "toolSuccessBg",
+			"slot": "background",
+			"description": "Tool execution box (success state)",
+			"fallback": null
+		},
+		{
+			"name": "toolErrorBg",
+			"slot": "background",
+			"description": "Tool execution box (error state)",
+			"fallback": null
+		},
+		{
+			"name": "toolTitle",
+			"slot": "foreground",
+			"description": "Tool execution box title color",
+			"fallback": null
+		},
+		{
+			"name": "toolOutput",
+			"slot": "foreground",
+			"description": "Tool execution box output text color",
+			"fallback": null
+		},
+		{
+			"name": "mdHeading",
+			"slot": "foreground",
+			"description": "Markdown heading text",
+			"fallback": null
+		},
+		{
+			"name": "mdLink",
+			"slot": "foreground",
+			"description": "Markdown link text",
+			"fallback": null
+		},
+		{
+			"name": "mdLinkUrl",
+			"slot": "foreground",
+			"description": "Markdown link URL",
+			"fallback": null
+		},
+		{
+			"name": "mdCode",
+			"slot": "foreground",
+			"description": "Markdown inline code",
+			"fallback": null
+		},
+		{
+			"name": "mdCodeBlock",
+			"slot": "foreground",
+			"description": "Markdown code block content",
+			"fallback": null
+		},
+		{
+			"name": "mdCodeBlockBorder",
+			"slot": "foreground",
+			"description": "Markdown code block fences",
+			"fallback": null
+		},
+		{
+			"name": "mdQuote",
+			"slot": "foreground",
+			"description": "Markdown blockquote text",
+			"fallback": null
+		},
+		{
+			"name": "mdQuoteBorder",
+			"slot": "foreground",
+			"description": "Markdown blockquote border",
+			"fallback": null
+		},
+		{
+			"name": "mdHr",
+			"slot": "foreground",
+			"description": "Markdown horizontal rule",
+			"fallback": null
+		},
+		{
+			"name": "mdListBullet",
+			"slot": "foreground",
+			"description": "Markdown list bullets/numbers",
+			"fallback": null
+		},
+		{
+			"name": "toolDiffAdded",
+			"slot": "foreground",
+			"description": "Added lines in tool diffs",
+			"fallback": null
+		},
+		{
+			"name": "toolDiffRemoved",
+			"slot": "foreground",
+			"description": "Removed lines in tool diffs",
+			"fallback": null
+		},
+		{
+			"name": "toolDiffContext",
+			"slot": "foreground",
+			"description": "Context lines in tool diffs",
+			"fallback": null
+		},
+		{
+			"name": "syntaxComment",
+			"slot": "foreground",
+			"description": "Syntax highlighting: comments",
+			"fallback": null
+		},
+		{
+			"name": "syntaxKeyword",
+			"slot": "foreground",
+			"description": "Syntax highlighting: keywords",
+			"fallback": null
+		},
+		{
+			"name": "syntaxFunction",
+			"slot": "foreground",
+			"description": "Syntax highlighting: function names",
+			"fallback": null
+		},
+		{
+			"name": "syntaxVariable",
+			"slot": "foreground",
+			"description": "Syntax highlighting: variable names",
+			"fallback": null
+		},
+		{
+			"name": "syntaxString",
+			"slot": "foreground",
+			"description": "Syntax highlighting: string literals",
+			"fallback": null
+		},
+		{
+			"name": "syntaxNumber",
+			"slot": "foreground",
+			"description": "Syntax highlighting: number literals",
+			"fallback": null
+		},
+		{
+			"name": "syntaxType",
+			"slot": "foreground",
+			"description": "Syntax highlighting: type names",
+			"fallback": null
+		},
+		{
+			"name": "syntaxOperator",
+			"slot": "foreground",
+			"description": "Syntax highlighting: operators",
+			"fallback": null
+		},
+		{
+			"name": "syntaxPunctuation",
+			"slot": "foreground",
+			"description": "Syntax highlighting: punctuation",
+			"fallback": null
+		},
+		{
+			"name": "thinkingOff",
+			"slot": "foreground",
+			"description": "Thinking level border: off",
+			"fallback": null
+		},
+		{
+			"name": "thinkingMinimal",
+			"slot": "foreground",
+			"description": "Thinking level border: minimal",
+			"fallback": null
+		},
+		{
+			"name": "thinkingLow",
+			"slot": "foreground",
+			"description": "Thinking level border: low",
+			"fallback": null
+		},
+		{
+			"name": "thinkingMedium",
+			"slot": "foreground",
+			"description": "Thinking level border: medium",
+			"fallback": null
+		},
+		{
+			"name": "thinkingHigh",
+			"slot": "foreground",
+			"description": "Thinking level border: high",
+			"fallback": null
+		},
+		{
+			"name": "thinkingXhigh",
+			"slot": "foreground",
+			"description": "Thinking level border: xhigh",
+			"fallback": null
+		},
+		{
+			"name": "thinkingMax",
+			"slot": "foreground",
+			"description": "Thinking level border: max (falls back to thinkingXhigh when omitted)",
+			"fallback": "thinkingXhigh"
+		},
+		{
+			"name": "bashMode",
+			"slot": "foreground",
+			"description": "Editor border color in bash mode",
+			"fallback": null
+		}
+	],
+	"tokenPartitions": {
+		"foreground": [
+			"accent",
+			"border",
+			"borderAccent",
+			"borderMuted",
+			"success",
+			"error",
+			"warning",
+			"muted",
+			"dim",
+			"text",
+			"thinkingText",
+			"scrollbarTrack",
+			"scrollbarThumb",
+			"searchMatchText",
+			"userMessageText",
+			"customMessageText",
+			"customMessageLabel",
+			"toolTitle",
+			"toolOutput",
+			"mdHeading",
+			"mdLink",
+			"mdLinkUrl",
+			"mdCode",
+			"mdCodeBlock",
+			"mdCodeBlockBorder",
+			"mdQuote",
+			"mdQuoteBorder",
+			"mdHr",
+			"mdListBullet",
+			"toolDiffAdded",
+			"toolDiffRemoved",
+			"toolDiffContext",
+			"syntaxComment",
+			"syntaxKeyword",
+			"syntaxFunction",
+			"syntaxVariable",
+			"syntaxString",
+			"syntaxNumber",
+			"syntaxType",
+			"syntaxOperator",
+			"syntaxPunctuation",
+			"thinkingOff",
+			"thinkingMinimal",
+			"thinkingLow",
+			"thinkingMedium",
+			"thinkingHigh",
+			"thinkingXhigh",
+			"thinkingMax",
+			"bashMode"
+		],
+		"background": [
+			"selectedBg",
+			"searchMatchBg",
+			"userMessageBg",
+			"customMessageBg",
+			"toolPendingBg",
+			"toolSuccessBg",
+			"toolErrorBg"
+		],
+		"required": [
+			"accent",
+			"border",
+			"borderAccent",
+			"borderMuted",
+			"success",
+			"error",
+			"warning",
+			"muted",
+			"dim",
+			"text",
+			"thinkingText",
+			"selectedBg",
+			"userMessageBg",
+			"userMessageText",
+			"customMessageBg",
+			"customMessageText",
+			"customMessageLabel",
+			"toolPendingBg",
+			"toolSuccessBg",
+			"toolErrorBg",
+			"toolTitle",
+			"toolOutput",
+			"mdHeading",
+			"mdLink",
+			"mdLinkUrl",
+			"mdCode",
+			"mdCodeBlock",
+			"mdCodeBlockBorder",
+			"mdQuote",
+			"mdQuoteBorder",
+			"mdHr",
+			"mdListBullet",
+			"toolDiffAdded",
+			"toolDiffRemoved",
+			"toolDiffContext",
+			"syntaxComment",
+			"syntaxKeyword",
+			"syntaxFunction",
+			"syntaxVariable",
+			"syntaxString",
+			"syntaxNumber",
+			"syntaxType",
+			"syntaxOperator",
+			"syntaxPunctuation",
+			"thinkingOff",
+			"thinkingMinimal",
+			"thinkingLow",
+			"thinkingMedium",
+			"thinkingHigh",
+			"thinkingXhigh",
+			"bashMode"
+		],
+		"optional": [
+			"scrollbarTrack",
+			"scrollbarThumb",
+			"searchMatchBg",
+			"searchMatchText",
+			"thinkingMax"
+		]
+	},
+	"tokenChecks": {
+		"accepted": 56,
+		"templates": [
+			"Theme token {name} has unknown fallback ${descriptor.fallback}",
+			"Theme token {name} has fallback ${descriptor.fallback} in a different color slot"
+		]
+	},
+	"fallbacks": [
+		{
+			"name": "everyToken",
+			"stated": {
+				"accent": "accent-value",
+				"border": "border-value",
+				"borderAccent": "borderAccent-value",
+				"borderMuted": "borderMuted-value",
+				"success": "success-value",
+				"error": "error-value",
+				"warning": "warning-value",
+				"muted": "muted-value",
+				"dim": "dim-value",
+				"text": "text-value",
+				"thinkingText": "thinkingText-value",
+				"scrollbarTrack": "scrollbarTrack-value",
+				"scrollbarThumb": "scrollbarThumb-value",
+				"selectedBg": "selectedBg-value",
+				"searchMatchBg": "searchMatchBg-value",
+				"searchMatchText": "searchMatchText-value",
+				"userMessageBg": "userMessageBg-value",
+				"userMessageText": "userMessageText-value",
+				"customMessageBg": "customMessageBg-value",
+				"customMessageText": "customMessageText-value",
+				"customMessageLabel": "customMessageLabel-value",
+				"toolPendingBg": "toolPendingBg-value",
+				"toolSuccessBg": "toolSuccessBg-value",
+				"toolErrorBg": "toolErrorBg-value",
+				"toolTitle": "toolTitle-value",
+				"toolOutput": "toolOutput-value",
+				"mdHeading": "mdHeading-value",
+				"mdLink": "mdLink-value",
+				"mdLinkUrl": "mdLinkUrl-value",
+				"mdCode": "mdCode-value",
+				"mdCodeBlock": "mdCodeBlock-value",
+				"mdCodeBlockBorder": "mdCodeBlockBorder-value",
+				"mdQuote": "mdQuote-value",
+				"mdQuoteBorder": "mdQuoteBorder-value",
+				"mdHr": "mdHr-value",
+				"mdListBullet": "mdListBullet-value",
+				"toolDiffAdded": "toolDiffAdded-value",
+				"toolDiffRemoved": "toolDiffRemoved-value",
+				"toolDiffContext": "toolDiffContext-value",
+				"syntaxComment": "syntaxComment-value",
+				"syntaxKeyword": "syntaxKeyword-value",
+				"syntaxFunction": "syntaxFunction-value",
+				"syntaxVariable": "syntaxVariable-value",
+				"syntaxString": "syntaxString-value",
+				"syntaxNumber": "syntaxNumber-value",
+				"syntaxType": "syntaxType-value",
+				"syntaxOperator": "syntaxOperator-value",
+				"syntaxPunctuation": "syntaxPunctuation-value",
+				"thinkingOff": "thinkingOff-value",
+				"thinkingMinimal": "thinkingMinimal-value",
+				"thinkingLow": "thinkingLow-value",
+				"thinkingMedium": "thinkingMedium-value",
+				"thinkingHigh": "thinkingHigh-value",
+				"thinkingXhigh": "thinkingXhigh-value",
+				"thinkingMax": "thinkingMax-value",
+				"bashMode": "bashMode-value"
+			},
+			"resolved": {
+				"accent": "accent-value",
+				"border": "border-value",
+				"borderAccent": "borderAccent-value",
+				"borderMuted": "borderMuted-value",
+				"success": "success-value",
+				"error": "error-value",
+				"warning": "warning-value",
+				"muted": "muted-value",
+				"dim": "dim-value",
+				"text": "text-value",
+				"thinkingText": "thinkingText-value",
+				"scrollbarTrack": "scrollbarTrack-value",
+				"scrollbarThumb": "scrollbarThumb-value",
+				"selectedBg": "selectedBg-value",
+				"searchMatchBg": "searchMatchBg-value",
+				"searchMatchText": "searchMatchText-value",
+				"userMessageBg": "userMessageBg-value",
+				"userMessageText": "userMessageText-value",
+				"customMessageBg": "customMessageBg-value",
+				"customMessageText": "customMessageText-value",
+				"customMessageLabel": "customMessageLabel-value",
+				"toolPendingBg": "toolPendingBg-value",
+				"toolSuccessBg": "toolSuccessBg-value",
+				"toolErrorBg": "toolErrorBg-value",
+				"toolTitle": "toolTitle-value",
+				"toolOutput": "toolOutput-value",
+				"mdHeading": "mdHeading-value",
+				"mdLink": "mdLink-value",
+				"mdLinkUrl": "mdLinkUrl-value",
+				"mdCode": "mdCode-value",
+				"mdCodeBlock": "mdCodeBlock-value",
+				"mdCodeBlockBorder": "mdCodeBlockBorder-value",
+				"mdQuote": "mdQuote-value",
+				"mdQuoteBorder": "mdQuoteBorder-value",
+				"mdHr": "mdHr-value",
+				"mdListBullet": "mdListBullet-value",
+				"toolDiffAdded": "toolDiffAdded-value",
+				"toolDiffRemoved": "toolDiffRemoved-value",
+				"toolDiffContext": "toolDiffContext-value",
+				"syntaxComment": "syntaxComment-value",
+				"syntaxKeyword": "syntaxKeyword-value",
+				"syntaxFunction": "syntaxFunction-value",
+				"syntaxVariable": "syntaxVariable-value",
+				"syntaxString": "syntaxString-value",
+				"syntaxNumber": "syntaxNumber-value",
+				"syntaxType": "syntaxType-value",
+				"syntaxOperator": "syntaxOperator-value",
+				"syntaxPunctuation": "syntaxPunctuation-value",
+				"thinkingOff": "thinkingOff-value",
+				"thinkingMinimal": "thinkingMinimal-value",
+				"thinkingLow": "thinkingLow-value",
+				"thinkingMedium": "thinkingMedium-value",
+				"thinkingHigh": "thinkingHigh-value",
+				"thinkingXhigh": "thinkingXhigh-value",
+				"thinkingMax": "thinkingMax-value",
+				"bashMode": "bashMode-value"
+			},
+			"thrown": null
+		},
+		{
+			"name": "onlyFallbacksStated",
+			"stated": {
+				"text": "#000000",
+				"muted": "#111111",
+				"selectedBg": "#222222"
+			},
+			"resolved": null,
+			"thrown": "Theme token thinkingMax has unresolved fallback thinkingXhigh"
+		},
+		{
+			"name": "nothingStated",
+			"stated": {},
+			"resolved": null,
+			"thrown": "Theme token scrollbarTrack has unresolved fallback muted"
+		}
+	],
+	"colorValueSchema": "{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}]}",
+	"themeSchema": "{\"type\":\"object\",\"required\":[\"name\",\"colors\"],\"properties\":{\"$schema\":{\"type\":\"string\",\"description\":\"JSON schema reference\"},\"name\":{\"type\":\"string\",\"pattern\":\"^[^/]+$\",\"description\":\"Theme name. Must not contain '/' because it is reserved for automatic light/dark theme settings.\"},\"appearance\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"dark\"},{\"type\":\"string\",\"const\":\"light\"}],\"description\":\"Background the theme is designed for. Detected from the theme colors when omitted.\"},\"vars\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}]}},\"description\":\"Reusable color variables\"},\"colors\":{\"type\":\"object\",\"required\":[\"accent\",\"border\",\"borderAccent\",\"borderMuted\",\"success\",\"error\",\"warning\",\"muted\",\"dim\",\"text\",\"thinkingText\",\"selectedBg\",\"userMessageBg\",\"userMessageText\",\"customMessageBg\",\"customMessageText\",\"customMessageLabel\",\"toolPendingBg\",\"toolSuccessBg\",\"toolErrorBg\",\"toolTitle\",\"toolOutput\",\"mdHeading\",\"mdLink\",\"mdLinkUrl\",\"mdCode\",\"mdCodeBlock\",\"mdCodeBlockBorder\",\"mdQuote\",\"mdQuoteBorder\",\"mdHr\",\"mdListBullet\",\"toolDiffAdded\",\"toolDiffRemoved\",\"toolDiffContext\",\"syntaxComment\",\"syntaxKeyword\",\"syntaxFunction\",\"syntaxVariable\",\"syntaxString\",\"syntaxNumber\",\"syntaxType\",\"syntaxOperator\",\"syntaxPunctuation\",\"thinkingOff\",\"thinkingMinimal\",\"thinkingLow\",\"thinkingMedium\",\"thinkingHigh\",\"thinkingXhigh\",\"bashMode\"],\"properties\":{\"accent\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Primary accent color (logo, selected items, cursor)\"},\"border\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Normal borders\"},\"borderAccent\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Highlighted borders\"},\"borderMuted\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Subtle borders\"},\"success\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Success states\"},\"error\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Error states\"},\"warning\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Warning states\"},\"muted\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Secondary/dimmed text\"},\"dim\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Very dimmed text (more subtle than muted)\"},\"text\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Default text color (usually empty string)\"},\"thinkingText\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking block text color\"},\"scrollbarTrack\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Fullscreen scrollbar track foreground (falls back to muted when omitted)\"},\"scrollbarThumb\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Fullscreen scrollbar thumb foreground (falls back to text when omitted)\"},\"selectedBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Selected item background\"},\"searchMatchBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Transcript search match background and current-match text (falls back to selectedBg when omitted)\"},\"searchMatchText\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Transcript search match text and current-match background (falls back to text when omitted)\"},\"userMessageBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"User message background\"},\"userMessageText\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"User message text color\"},\"customMessageBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Custom message background (hook-injected messages)\"},\"customMessageText\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Custom message text color\"},\"customMessageLabel\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Custom message type label color\"},\"toolPendingBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Tool execution box (pending state)\"},\"toolSuccessBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Tool execution box (success state)\"},\"toolErrorBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Tool execution box (error state)\"},\"toolTitle\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Tool execution box title color\"},\"toolOutput\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Tool execution box output text color\"},\"mdHeading\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown heading text\"},\"mdLink\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown link text\"},\"mdLinkUrl\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown link URL\"},\"mdCode\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown inline code\"},\"mdCodeBlock\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown code block content\"},\"mdCodeBlockBorder\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown code block fences\"},\"mdQuote\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown blockquote text\"},\"mdQuoteBorder\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown blockquote border\"},\"mdHr\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown horizontal rule\"},\"mdListBullet\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Markdown list bullets/numbers\"},\"toolDiffAdded\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Added lines in tool diffs\"},\"toolDiffRemoved\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Removed lines in tool diffs\"},\"toolDiffContext\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Context lines in tool diffs\"},\"syntaxComment\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: comments\"},\"syntaxKeyword\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: keywords\"},\"syntaxFunction\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: function names\"},\"syntaxVariable\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: variable names\"},\"syntaxString\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: string literals\"},\"syntaxNumber\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: number literals\"},\"syntaxType\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: type names\"},\"syntaxOperator\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: operators\"},\"syntaxPunctuation\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Syntax highlighting: punctuation\"},\"thinkingOff\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: off\"},\"thinkingMinimal\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: minimal\"},\"thinkingLow\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: low\"},\"thinkingMedium\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: medium\"},\"thinkingHigh\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: high\"},\"thinkingXhigh\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: xhigh\"},\"thinkingMax\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Thinking level border: max (falls back to thinkingXhigh when omitted)\"},\"bashMode\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Editor border color in bash mode\"}},\"description\":\"Theme color definitions (scrollbar, thinkingMax, and search highlight colors are optional and use compatible fallbacks)\",\"additionalProperties\":false},\"export\":{\"type\":\"object\",\"properties\":{\"pageBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Page background color\"},\"cardBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Card/container background color\"},\"infoBg\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Hex color (#RGB or #RRGGBB), OKLCH or OKHSL color, variable reference, or empty string for terminal default\"},{\"type\":\"integer\",\"minimum\":0,\"maximum\":255,\"description\":\"256-color palette index (0-255)\"}],\"description\":\"Info sections background (system prompt, notices)\"}},\"description\":\"Optional colors for HTML export (defaults derived from userMessageBg if not specified)\",\"additionalProperties\":false}},\"title\":\"Pi Coding Agent Theme\",\"description\":\"Theme schema for Pi coding agent\",\"additionalProperties\":false}",
+	"themeCases": [
+		{
+			"name": "empty",
+			"json": "{}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "required",
+					"message": "must have required properties name, colors",
+					"params": {
+						"requiredProperties": [
+							"name",
+							"colors"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /: must have required properties name, colors"
+		},
+		{
+			"name": "notObject",
+			"json": "5",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /: must be object"
+		},
+		{
+			"name": "null",
+			"json": "null",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /: must be object"
+		},
+		{
+			"name": "minimal",
+			"json": "{\"name\":\"minimal\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		},
+		{
+			"name": "withVars",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"vars\":{\"base\":\"#123456\",\"alt\":7}}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		},
+		{
+			"name": "withAppearance",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"appearance\":\"dark\"}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		},
+		{
+			"name": "badAppearance",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"appearance\":\"dim\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/appearance",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "dark"
+					}
+				},
+				{
+					"path": "/appearance",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "light"
+					}
+				},
+				{
+					"path": "/appearance",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /appearance: must be equal to constant\n  - /appearance: must be equal to constant\n  - /appearance: must match a schema in anyOf"
+		},
+		{
+			"name": "withExport",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"export\":{\"pageBg\":\"#000\",\"cardBg\":255}}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		},
+		{
+			"name": "badExport",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"export\":{\"infoBg\":true}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/export/infoBg",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/export/infoBg",
+					"keyword": "type",
+					"message": "must be integer",
+					"params": {
+						"type": "integer"
+					}
+				},
+				{
+					"path": "/export/infoBg",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /export/infoBg: must be string\n  - /export/infoBg: must be integer\n  - /export/infoBg: must match a schema in anyOf"
+		},
+		{
+			"name": "unknownRootMember",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"bogus\":1}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/bogus",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "",
+					"keyword": "additionalProperties",
+					"message": "must not have additional properties",
+					"params": {
+						"additionalProperties": [
+							"bogus"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /bogus: schema is false\n  - /: must not have additional properties"
+		},
+		{
+			"name": "unknownColorMember",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\",\"bogus\":\"#fff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/colors/bogus",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "/colors",
+					"keyword": "additionalProperties",
+					"message": "must not have additional properties",
+					"params": {
+						"additionalProperties": [
+							"bogus"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /colors/bogus: schema is false\n  - /colors: must not have additional properties"
+		},
+		{
+			"name": "slashName",
+			"json": "{\"name\":\"dark/light\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/name",
+					"keyword": "pattern",
+					"message": "must match pattern \"^[^/]+$\"",
+					"params": {
+						"pattern": "^[^/]+$"
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme name \"dark/light\": theme names cannot contain \"/\" because it is reserved for automatic light/dark theme settings."
+		},
+		{
+			"name": "emptyName",
+			"json": "{\"name\":\"\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/name",
+					"keyword": "pattern",
+					"message": "must match pattern \"^[^/]+$\"",
+					"params": {
+						"pattern": "^[^/]+$"
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /name: must match pattern \"^[^/]+$\""
+		},
+		{
+			"name": "numberName",
+			"json": "{\"name\":5,\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/name",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /name: must be string"
+		},
+		{
+			"name": "missingColors",
+			"json": "{\"name\":\"themed\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "required",
+					"message": "must have required properties colors",
+					"params": {
+						"requiredProperties": [
+							"colors"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /: must have required properties colors"
+		},
+		{
+			"name": "accentOnly",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#fff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/colors",
+					"keyword": "required",
+					"message": "must have required properties border, borderAccent, borderMuted, success, error, warning, muted, dim, text, thinkingText, selectedBg, userMessageBg, userMessageText, customMessageBg, customMessageText, customMessageLabel, toolPendingBg, toolSuccessBg, toolErrorBg, toolTitle, toolOutput, mdHeading, mdLink, mdLinkUrl, mdCode, mdCodeBlock, mdCodeBlockBorder, mdQuote, mdQuoteBorder, mdHr, mdListBullet, toolDiffAdded, toolDiffRemoved, toolDiffContext, syntaxComment, syntaxKeyword, syntaxFunction, syntaxVariable, syntaxString, syntaxNumber, syntaxType, syntaxOperator, syntaxPunctuation, thinkingOff, thinkingMinimal, thinkingLow, thinkingMedium, thinkingHigh, thinkingXhigh, bashMode",
+					"params": {
+						"requiredProperties": [
+							"border",
+							"borderAccent",
+							"borderMuted",
+							"success",
+							"error",
+							"warning",
+							"muted",
+							"dim",
+							"text",
+							"thinkingText",
+							"selectedBg",
+							"userMessageBg",
+							"userMessageText",
+							"customMessageBg",
+							"customMessageText",
+							"customMessageLabel",
+							"toolPendingBg",
+							"toolSuccessBg",
+							"toolErrorBg",
+							"toolTitle",
+							"toolOutput",
+							"mdHeading",
+							"mdLink",
+							"mdLinkUrl",
+							"mdCode",
+							"mdCodeBlock",
+							"mdCodeBlockBorder",
+							"mdQuote",
+							"mdQuoteBorder",
+							"mdHr",
+							"mdListBullet",
+							"toolDiffAdded",
+							"toolDiffRemoved",
+							"toolDiffContext",
+							"syntaxComment",
+							"syntaxKeyword",
+							"syntaxFunction",
+							"syntaxVariable",
+							"syntaxString",
+							"syntaxNumber",
+							"syntaxType",
+							"syntaxOperator",
+							"syntaxPunctuation",
+							"thinkingOff",
+							"thinkingMinimal",
+							"thinkingLow",
+							"thinkingMedium",
+							"thinkingHigh",
+							"thinkingXhigh",
+							"bashMode"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\nMissing required color tokens:\n  - bashMode\n  - border\n  - borderAccent\n  - borderMuted\n  - customMessageBg\n  - customMessageLabel\n  - customMessageText\n  - dim\n  - error\n  - mdCode\n  - mdCodeBlock\n  - mdCodeBlockBorder\n  - mdHeading\n  - mdHr\n  - mdLink\n  - mdLinkUrl\n  - mdListBullet\n  - mdQuote\n  - mdQuoteBorder\n  - muted\n  - selectedBg\n  - success\n  - syntaxComment\n  - syntaxFunction\n  - syntaxKeyword\n  - syntaxNumber\n  - syntaxOperator\n  - syntaxPunctuation\n  - syntaxString\n  - syntaxType\n  - syntaxVariable\n  - text\n  - thinkingHigh\n  - thinkingLow\n  - thinkingMedium\n  - thinkingMinimal\n  - thinkingOff\n  - thinkingText\n  - thinkingXhigh\n  - toolDiffAdded\n  - toolDiffContext\n  - toolDiffRemoved\n  - toolErrorBg\n  - toolOutput\n  - toolPendingBg\n  - toolSuccessBg\n  - toolTitle\n  - userMessageBg\n  - userMessageText\n  - warning\n\nPlease add these colors to your theme's \"colors\" object.\nSee the built-in themes (dark.json, light.json) for reference values."
+		},
+		{
+			"name": "badColorValue",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":300,\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "maximum",
+					"message": "must be <= 255",
+					"params": {
+						"comparison": "<=",
+						"limit": 255
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /colors/accent: must be string\n  - /colors/accent: must be <= 255\n  - /colors/accent: must match a schema in anyOf"
+		},
+		{
+			"name": "floatColorValue",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":3.5,\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be integer",
+					"params": {
+						"type": "integer"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /colors/accent: must be string\n  - /colors/accent: must be integer\n  - /colors/accent: must match a schema in anyOf"
+		},
+		{
+			"name": "negativeColorValue",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":-1,\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /colors/accent: must be string\n  - /colors/accent: must be >= 0\n  - /colors/accent: must match a schema in anyOf"
+		},
+		{
+			"name": "paletteColorValue",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":255,\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"}}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		},
+		{
+			"name": "badVars",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"vars\":{\"base\":true}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/vars/base",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/vars/base",
+					"keyword": "type",
+					"message": "must be integer",
+					"params": {
+						"type": "integer"
+					}
+				},
+				{
+					"path": "/vars/base",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /vars/base: must be string\n  - /vars/base: must be integer\n  - /vars/base: must match a schema in anyOf"
+		},
+		{
+			"name": "twoUnknownRoot",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\"},\"y\":1,\"z\":2}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/y",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "/z",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "",
+					"keyword": "additionalProperties",
+					"message": "must not have additional properties",
+					"params": {
+						"additionalProperties": [
+							"y",
+							"z"
+						]
+					}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\n\nOther errors:\n  - /y: schema is false\n  - /z: schema is false\n  - /: must not have additional properties"
+		},
+		{
+			"name": "mixed",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":3.5,\"bogus\":1},\"zzz\":2}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/zzz",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "",
+					"keyword": "additionalProperties",
+					"message": "must not have additional properties",
+					"params": {
+						"additionalProperties": [
+							"zzz"
+						]
+					}
+				},
+				{
+					"path": "/colors",
+					"keyword": "required",
+					"message": "must have required properties border, borderAccent, borderMuted, success, error, warning, muted, dim, text, thinkingText, selectedBg, userMessageBg, userMessageText, customMessageBg, customMessageText, customMessageLabel, toolPendingBg, toolSuccessBg, toolErrorBg, toolTitle, toolOutput, mdHeading, mdLink, mdLinkUrl, mdCode, mdCodeBlock, mdCodeBlockBorder, mdQuote, mdQuoteBorder, mdHr, mdListBullet, toolDiffAdded, toolDiffRemoved, toolDiffContext, syntaxComment, syntaxKeyword, syntaxFunction, syntaxVariable, syntaxString, syntaxNumber, syntaxType, syntaxOperator, syntaxPunctuation, thinkingOff, thinkingMinimal, thinkingLow, thinkingMedium, thinkingHigh, thinkingXhigh, bashMode",
+					"params": {
+						"requiredProperties": [
+							"border",
+							"borderAccent",
+							"borderMuted",
+							"success",
+							"error",
+							"warning",
+							"muted",
+							"dim",
+							"text",
+							"thinkingText",
+							"selectedBg",
+							"userMessageBg",
+							"userMessageText",
+							"customMessageBg",
+							"customMessageText",
+							"customMessageLabel",
+							"toolPendingBg",
+							"toolSuccessBg",
+							"toolErrorBg",
+							"toolTitle",
+							"toolOutput",
+							"mdHeading",
+							"mdLink",
+							"mdLinkUrl",
+							"mdCode",
+							"mdCodeBlock",
+							"mdCodeBlockBorder",
+							"mdQuote",
+							"mdQuoteBorder",
+							"mdHr",
+							"mdListBullet",
+							"toolDiffAdded",
+							"toolDiffRemoved",
+							"toolDiffContext",
+							"syntaxComment",
+							"syntaxKeyword",
+							"syntaxFunction",
+							"syntaxVariable",
+							"syntaxString",
+							"syntaxNumber",
+							"syntaxType",
+							"syntaxOperator",
+							"syntaxPunctuation",
+							"thinkingOff",
+							"thinkingMinimal",
+							"thinkingLow",
+							"thinkingMedium",
+							"thinkingHigh",
+							"thinkingXhigh",
+							"bashMode"
+						]
+					}
+				},
+				{
+					"path": "/colors/bogus",
+					"keyword": "boolean",
+					"message": "schema is false",
+					"params": {}
+				},
+				{
+					"path": "/colors",
+					"keyword": "additionalProperties",
+					"message": "must not have additional properties",
+					"params": {
+						"additionalProperties": [
+							"bogus"
+						]
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "type",
+					"message": "must be integer",
+					"params": {
+						"type": "integer"
+					}
+				},
+				{
+					"path": "/colors/accent",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			],
+			"accepted": false,
+			"thrown": "Invalid theme \"label\":\n\nMissing required color tokens:\n  - bashMode\n  - border\n  - borderAccent\n  - borderMuted\n  - customMessageBg\n  - customMessageLabel\n  - customMessageText\n  - dim\n  - error\n  - mdCode\n  - mdCodeBlock\n  - mdCodeBlockBorder\n  - mdHeading\n  - mdHr\n  - mdLink\n  - mdLinkUrl\n  - mdListBullet\n  - mdQuote\n  - mdQuoteBorder\n  - muted\n  - selectedBg\n  - success\n  - syntaxComment\n  - syntaxFunction\n  - syntaxKeyword\n  - syntaxNumber\n  - syntaxOperator\n  - syntaxPunctuation\n  - syntaxString\n  - syntaxType\n  - syntaxVariable\n  - text\n  - thinkingHigh\n  - thinkingLow\n  - thinkingMedium\n  - thinkingMinimal\n  - thinkingOff\n  - thinkingText\n  - thinkingXhigh\n  - toolDiffAdded\n  - toolDiffContext\n  - toolDiffRemoved\n  - toolErrorBg\n  - toolOutput\n  - toolPendingBg\n  - toolSuccessBg\n  - toolTitle\n  - userMessageBg\n  - userMessageText\n  - warning\n\nPlease add these colors to your theme's \"colors\" object.\nSee the built-in themes (dark.json, light.json) for reference values.\n\nOther errors:\n  - /zzz: schema is false\n  - /: must not have additional properties\n  - /colors/bogus: schema is false\n  - /colors: must not have additional properties\n  - /colors/accent: must be string\n  - /colors/accent: must be integer\n  - /colors/accent: must match a schema in anyOf"
+		},
+		{
+			"name": "optionalTokensOnly",
+			"json": "{\"name\":\"themed\",\"colors\":{\"accent\":\"#ffffff\",\"border\":\"#ffffff\",\"borderAccent\":\"#ffffff\",\"borderMuted\":\"#ffffff\",\"success\":\"#ffffff\",\"error\":\"#ffffff\",\"warning\":\"#ffffff\",\"muted\":\"#ffffff\",\"dim\":\"#ffffff\",\"text\":\"#ffffff\",\"thinkingText\":\"#ffffff\",\"selectedBg\":\"#ffffff\",\"userMessageBg\":\"#ffffff\",\"userMessageText\":\"#ffffff\",\"customMessageBg\":\"#ffffff\",\"customMessageText\":\"#ffffff\",\"customMessageLabel\":\"#ffffff\",\"toolPendingBg\":\"#ffffff\",\"toolSuccessBg\":\"#ffffff\",\"toolErrorBg\":\"#ffffff\",\"toolTitle\":\"#ffffff\",\"toolOutput\":\"#ffffff\",\"mdHeading\":\"#ffffff\",\"mdLink\":\"#ffffff\",\"mdLinkUrl\":\"#ffffff\",\"mdCode\":\"#ffffff\",\"mdCodeBlock\":\"#ffffff\",\"mdCodeBlockBorder\":\"#ffffff\",\"mdQuote\":\"#ffffff\",\"mdQuoteBorder\":\"#ffffff\",\"mdHr\":\"#ffffff\",\"mdListBullet\":\"#ffffff\",\"toolDiffAdded\":\"#ffffff\",\"toolDiffRemoved\":\"#ffffff\",\"toolDiffContext\":\"#ffffff\",\"syntaxComment\":\"#ffffff\",\"syntaxKeyword\":\"#ffffff\",\"syntaxFunction\":\"#ffffff\",\"syntaxVariable\":\"#ffffff\",\"syntaxString\":\"#ffffff\",\"syntaxNumber\":\"#ffffff\",\"syntaxType\":\"#ffffff\",\"syntaxOperator\":\"#ffffff\",\"syntaxPunctuation\":\"#ffffff\",\"thinkingOff\":\"#ffffff\",\"thinkingMinimal\":\"#ffffff\",\"thinkingLow\":\"#ffffff\",\"thinkingMedium\":\"#ffffff\",\"thinkingHigh\":\"#ffffff\",\"thinkingXhigh\":\"#ffffff\",\"bashMode\":\"#ffffff\",\"scrollbarTrack\":\"#000\",\"thinkingMax\":\"#fff\"}}",
+			"valid": true,
+			"errors": [],
+			"accepted": true,
+			"thrown": null
+		}
+	],
+	"huggingFace": {
+		"rateLimitCases": [
+			{
+				"ratelimit": null,
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "t=30",
+				"thrown": "Hugging Face rate limit reached; retry in 30s"
+			},
+			{
+				"ratelimit": "limit=100;t=30",
+				"thrown": "Hugging Face rate limit reached; retry in 30s"
+			},
+			{
+				"ratelimit": "limit=100; t=30",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "limit=100, t=30",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "t=abc",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "xt=30",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "limit=1;t=0",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"ratelimit": "limit=1;t=120;reset=5",
+				"thrown": "Hugging Face rate limit reached; retry in 120s"
+			}
+		],
+		"retryAfterCases": [
+			{
+				"retryAfter": null,
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"retryAfter": "",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"retryAfter": "30",
+				"thrown": "Hugging Face rate limit reached; retry in 30s"
+			},
+			{
+				"retryAfter": " 30 ",
+				"thrown": "Hugging Face rate limit reached; retry in 30s"
+			},
+			{
+				"retryAfter": "0",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"retryAfter": "abc",
+				"thrown": "Hugging Face rate limit reached"
+			},
+			{
+				"retryAfter": "-5",
+				"thrown": "Hugging Face rate limit reached; retry in -5s"
+			},
+			{
+				"retryAfter": "1.5",
+				"thrown": "Hugging Face rate limit reached; retry in 1.5s"
+			}
+		],
+		"detailsCases": [
+			{
+				"name": "quantizations",
+				"payload": {
+					"id": "owner/repo",
+					"gated": false,
+					"siblings": [
+						{
+							"rfilename": "model-Q4_K_M-00001-of-00002.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q4_K_M-00002-of-00002.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q8_0.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-q4_0.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q4_K_S.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-F16.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-BF16.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-UD-Q4_K_M.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-IQ4_XS.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-MXFP4.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-MXFP4_MOE.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-F32.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "mmproj-model-f16.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "README.md",
+							"size": 1000
+						},
+						{
+							"rfilename": "config.json",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q4K.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "sub/dir/ggml-model-Q2_K.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q4_0.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q3.K.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-IQ2_XXS.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q5_K_M.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "Q4_K_M.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "q4_k_m.gguf",
+							"size": 1000
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q4_K_M",
+						"size": 4000
+					},
+					{
+						"name": "BF16",
+						"size": 1000
+					},
+					{
+						"name": "F16",
+						"size": 1000
+					},
+					{
+						"name": "F32",
+						"size": 1000
+					},
+					{
+						"name": "IQ2_XXS",
+						"size": 1000
+					},
+					{
+						"name": "IQ4_XS",
+						"size": 1000
+					},
+					{
+						"name": "MXFP4",
+						"size": 1000
+					},
+					{
+						"name": "MXFP4_MOE",
+						"size": 1000
+					},
+					{
+						"name": "Q2_K",
+						"size": 1000
+					},
+					{
+						"name": "Q4_K_S",
+						"size": 1000
+					},
+					{
+						"name": "Q5_K_M",
+						"size": 1000
+					},
+					{
+						"name": "Q8_0",
+						"size": 1000
+					},
+					{
+						"name": "UD-Q4_K_M",
+						"size": 1000
+					},
+					{
+						"name": "Q4_0",
+						"size": 2000
+					}
+				],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "unknownSize",
+				"payload": {
+					"id": "owner/repo",
+					"gated": "auto",
+					"siblings": [
+						{
+							"rfilename": "model-Q4_K_M-00001-of-00002.gguf",
+							"size": 1000
+						},
+						{
+							"rfilename": "model-Q4_K_M-00002-of-00002.gguf"
+						},
+						{
+							"rfilename": "model-Q8_0.gguf",
+							"size": 2000
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q4_K_M"
+					},
+					{
+						"name": "Q8_0",
+						"size": 2000
+					}
+				],
+				"gated": "auto",
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "gated",
+				"payload": {
+					"id": "owner/repo",
+					"gated": "manual",
+					"siblings": []
+				},
+				"quantizations": [],
+				"gated": "manual",
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "gatedTrue",
+				"payload": {
+					"id": "owner/repo",
+					"gated": true,
+					"siblings": []
+				},
+				"quantizations": [],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "noId",
+				"payload": {
+					"gated": false,
+					"siblings": [
+						{
+							"rfilename": "model-Q5_K_M.gguf",
+							"size": 5
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q5_K_M",
+						"size": 5
+					}
+				],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "noSiblings",
+				"payload": {
+					"id": "owner/repo"
+				},
+				"quantizations": [],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "invalid",
+				"payload": [
+					1,
+					2,
+					3
+				],
+				"quantizations": [],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "sizeNotNumber",
+				"payload": {
+					"id": "owner/repo",
+					"siblings": [
+						{
+							"rfilename": "model-Q6_K.gguf",
+							"size": "12"
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q6_K"
+					}
+				],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "nestedDirectory",
+				"payload": {
+					"id": "owner/repo",
+					"siblings": [
+						{
+							"rfilename": "sub/dir/ggml-model-Q3_K_L.gguf",
+							"size": 9
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q3_K_L",
+						"size": 9
+					}
+				],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "uppercaseExtension",
+				"payload": {
+					"id": "owner/repo",
+					"siblings": [
+						{
+							"rfilename": "model-Q4_K_M.GGUF",
+							"size": 9
+						}
+					]
+				},
+				"quantizations": [
+					{
+						"name": "Q4_K_M",
+						"size": 9
+					}
+				],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			},
+			{
+				"name": "mmprojOnly",
+				"payload": {
+					"id": "owner/repo",
+					"siblings": [
+						{
+							"rfilename": "mmproj-model-f16.gguf",
+							"size": 9
+						}
+					]
+				},
+				"quantizations": [],
+				"gated": false,
+				"id": "owner/repo",
+				"thrown": null
+			}
+		],
+		"failureCases": [
+			{
+				"status": 400,
+				"withError": "nope",
+				"withoutError": "Hugging Face returned HTTP 400"
+			},
+			{
+				"status": 404,
+				"withError": "nope",
+				"withoutError": "Hugging Face returned HTTP 404"
+			},
+			{
+				"status": 500,
+				"withError": "nope",
+				"withoutError": "Hugging Face returned HTTP 500"
+			}
+		],
+		"searchCases": [
+			{
+				"name": "mixed",
+				"payload": [
+					{
+						"id": "owner/one",
+						"downloads": 12
+					},
+					{
+						"id": "owner/two"
+					},
+					{
+						"id": 5,
+						"downloads": 3
+					},
+					{
+						"downloads": 4
+					},
+					{
+						"id": "owner/three",
+						"downloads": "many"
+					}
+				],
+				"models": [
+					{
+						"id": "owner/one",
+						"downloads": 12
+					},
+					{
+						"id": "owner/two",
+						"downloads": 0
+					},
+					{
+						"id": "owner/three",
+						"downloads": 0
+					}
+				],
+				"thrown": null
+			},
+			{
+				"name": "invalid",
+				"payload": {
+					"items": []
+				},
+				"models": null,
+				"thrown": "Hugging Face returned invalid search results"
+			}
+		],
+		"requestCases": [
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": "llama",
+				"url": "https://huggingface.co/api/models?search=llama&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": "qwen 2.5",
+				"url": "https://huggingface.co/api/models?search=qwen+2.5&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": "a b/c?d&e=f#g+h",
+				"url": "https://huggingface.co/api/models?search=a+b%2Fc%3Fd%26e%3Df%23g%2Bh&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": "ünïcode 100%",
+				"url": "https://huggingface.co/api/models?search=%C3%BCn%C3%AFcode+100%25&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": "",
+				"url": "https://huggingface.co/api/models?search=&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co",
+				"token": null,
+				"query": null,
+				"url": "https://huggingface.co/api/models/owner/repo?blobs=true",
+				"detailResult": "x"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": "llama",
+				"url": "https://huggingface.co/api/models?search=llama&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": "qwen 2.5",
+				"url": "https://huggingface.co/api/models?search=qwen+2.5&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": "a b/c?d&e=f#g+h",
+				"url": "https://huggingface.co/api/models?search=a+b%2Fc%3Fd%26e%3Df%23g%2Bh&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": "ünïcode 100%",
+				"url": "https://huggingface.co/api/models?search=%C3%BCn%C3%AFcode+100%25&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": "",
+				"url": "https://huggingface.co/api/models?search=&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://huggingface.co/",
+				"token": "secret",
+				"query": null,
+				"url": "https://huggingface.co/api/models/owner/repo?blobs=true",
+				"detailResult": "x"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": "llama",
+				"url": "https://mirror.example.com/api/models?search=llama&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": "qwen 2.5",
+				"url": "https://mirror.example.com/api/models?search=qwen+2.5&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": "a b/c?d&e=f#g+h",
+				"url": "https://mirror.example.com/api/models?search=a+b%2Fc%3Fd%26e%3Df%23g%2Bh&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": "ünïcode 100%",
+				"url": "https://mirror.example.com/api/models?search=%C3%BCn%C3%AFcode+100%25&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": "",
+				"url": "https://mirror.example.com/api/models?search=&filter=gguf&sort=downloads&direction=-1&limit=20"
+			},
+			{
+				"baseUrl": "https://mirror.example.com///",
+				"token": null,
+				"query": null,
+				"url": "https://mirror.example.com/api/models/owner/repo?blobs=true",
+				"detailResult": "x"
+			}
+		],
+		"tokenCases": [
+			{
+				"name": "fromEnvironment",
+				"homeFallback": false,
+				"token": "env-token"
+			},
+			{
+				"name": "envBeatsFile",
+				"homeFallback": false,
+				"token": "env-token"
+			},
+			{
+				"name": "explicitPath",
+				"homeFallback": false,
+				"token": "explicit-token"
+			},
+			{
+				"name": "blankPathFallsThrough",
+				"homeFallback": true
+			},
+			{
+				"name": "hfHome",
+				"homeFallback": false,
+				"token": "hf-home-token"
+			},
+			{
+				"name": "xdgCache",
+				"homeFallback": false,
+				"token": "xdg-token"
+			},
+			{
+				"name": "hfHomeBeatsXdg",
+				"homeFallback": false,
+				"token": "hf-home-token"
+			},
+			{
+				"name": "nothing",
+				"homeFallback": true
+			},
+			{
+				"name": "missingPath",
+				"homeFallback": true
+			},
+			{
+				"name": "emptyToken",
+				"homeFallback": true
+			}
+		],
+		"orderedQuantizations": [
+			"Q4_K_M",
+			"BF16",
+			"F16",
+			"F32",
+			"IQ2_XXS",
+			"IQ4_XS",
+			"MXFP4",
+			"MXFP4_MOE",
+			"Q2_K",
+			"Q4_K_S",
+			"Q5_K_M",
+			"Q8_0",
+			"UD-Q4_K_M",
+			"Q4_0"
+		]
+	}
+}

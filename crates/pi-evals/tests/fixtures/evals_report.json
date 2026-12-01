@@ -1,0 +1,1527 @@
+{
+	"all_scored_pairs": {
+		"expectedRuns": [
+			{
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			}
+		],
+		"observations": [
+			{
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 1200,
+				"toolCalls": 4,
+				"totalMs": 2100.5,
+				"estimatedCostUsd": 0.0123,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 900,
+				"toolCalls": 3,
+				"totalMs": 1800.25,
+				"estimatedCostUsd": 0.0091,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 1500,
+				"toolCalls": 6,
+				"totalMs": 3200,
+				"estimatedCostUsd": 0.02,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 1100,
+				"toolCalls": 5,
+				"totalMs": 2600,
+				"estimatedCostUsd": 0.014,
+				"outcome": "scored",
+				"score": 1
+			}
+		],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Add model",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 0.5,
+					"treatmentPassRate": 1,
+					"lift": 0.5,
+					"flags": [
+						"treatment-saturated"
+					],
+					"totalTokens": {
+						"eligiblePairs": 2,
+						"controlMean": 1350,
+						"treatmentMean": 1000,
+						"meanDelta": -350
+					},
+					"toolCalls": {
+						"eligiblePairs": 2,
+						"controlMean": 5,
+						"treatmentMean": 4,
+						"meanDelta": -1
+					},
+					"totalMs": {
+						"eligiblePairs": 2,
+						"controlMean": 2650.25,
+						"treatmentMean": 2200.125,
+						"meanDelta": -450.125
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 2,
+						"controlMean": 0.01615,
+						"treatmentMean": 0.011550000000000001,
+						"meanDelta": -0.0046
+					}
+				}
+			],
+			"blockedPairs": [],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 2,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 2,
+						"total": 2700
+					},
+					"toolCalls": {
+						"availableRuns": 2,
+						"total": 10
+					},
+					"totalMs": {
+						"availableRuns": 2,
+						"total": 5300.5
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 2,
+						"total": 0.0323
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 2,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 2,
+						"total": 2000
+					},
+					"toolCalls": {
+						"availableRuns": 2,
+						"total": 8
+					},
+					"totalMs": {
+						"availableRuns": 2,
+						"total": 4400.25
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 2,
+						"total": 0.023100000000000002
+					}
+				}
+			]
+		},
+		"text": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Add model\n         Pairs  2/2 eligible\n     Pass rate  +50.0 pp (with 100.0%, without 50.0%)\n         Flags  treatment-saturated\n        Tokens  -350.0 (with 1000.0, without 1350.0, 2 pairs)\n         Tools  -1.0 (with 4.0, without 5.0, 2 pairs)\n       Latency  -450.1ms (with 2200.1ms, without 2650.3ms, 2 pairs)\n     Est. cost  -$0.0046 (with $0.0116, without $0.0162, 2 pairs)\n  Operational totals\n    without_docs: 2 runs, 2700 tokens, 10 tools, 5.30s, $0.0323 cost\n    with_docs: 2 runs, 2000 tokens, 8 tools, 4.40s, $0.0231 cost"
+	},
+	"flags": {
+		"expectedRuns": [
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			}
+		],
+		"observations": [
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Audit",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Models",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Tools",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Flaky",
+				"caseId": "unstable",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2,
+				"outcome": "scored",
+				"score": 1
+			}
+		],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Audit",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 1,
+					"treatmentPassRate": 1,
+					"lift": 0,
+					"flags": [
+						"no-lift",
+						"control-saturated",
+						"treatment-saturated"
+					],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				},
+				{
+					"evalSet": "Flaky",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 0.5,
+					"treatmentPassRate": 1,
+					"lift": 0.5,
+					"flags": [
+						"treatment-saturated",
+						"flaky"
+					],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				},
+				{
+					"evalSet": "Models",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 1,
+					"treatmentPassRate": 0,
+					"lift": -1,
+					"flags": [
+						"negative-delta",
+						"control-saturated"
+					],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				},
+				{
+					"evalSet": "Tools",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 1,
+					"treatmentPassRate": 1,
+					"lift": 0,
+					"flags": [
+						"no-lift",
+						"control-saturated",
+						"treatment-saturated"
+					],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				}
+			],
+			"blockedPairs": [],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 8,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 8,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				}
+			]
+		},
+		"text": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Audit\n         Pairs  2/2 eligible\n     Pass rate  +0.0 pp (with 100.0%, without 100.0%)\n         Flags  no-lift, control-saturated, treatment-saturated\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Flaky\n         Pairs  2/2 eligible\n     Pass rate  +50.0 pp (with 100.0%, without 50.0%)\n         Flags  treatment-saturated, flaky\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Models\n         Pairs  2/2 eligible\n     Pass rate  -100.0 pp (with 0.0%, without 100.0%)\n         Flags  negative-delta, control-saturated\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Tools\n         Pairs  2/2 eligible\n     Pass rate  +0.0 pp (with 100.0%, without 100.0%)\n         Flags  no-lift, control-saturated, treatment-saturated\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Operational totals\n    without_docs: 8 runs, unavailable (0/8 measured), unavailable (0/8 measured), unavailable (0/8 measured), unavailable (0/8 measured)\n    with_docs: 8 runs, unavailable (0/8 measured), unavailable (0/8 measured), unavailable (0/8 measured), unavailable (0/8 measured)"
+	},
+	"blocked_pairs": {
+		"expectedRuns": [
+			{
+				"evalSet": "Blocked",
+				"caseId": "missing",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "missing",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "errored",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "errored",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "duplicate",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "duplicate",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "answers",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "answers",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Fine",
+				"caseId": "ok",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Fine",
+				"caseId": "ok",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			}
+		],
+		"observations": [
+			{
+				"evalSet": "Blocked",
+				"caseId": "missing",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "errored",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "errored",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "errored",
+				"totalTokens": 10
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "duplicate",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "duplicate",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "duplicate",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "answers",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Blocked",
+				"caseId": "answers",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Fine",
+				"caseId": "ok",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Fine",
+				"caseId": "ok",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 0
+			},
+			{
+				"evalSet": "Fine",
+				"caseId": "unscheduled",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			}
+		],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Blocked",
+					"totalPairs": 4,
+					"eligiblePairs": 1,
+					"blockedPairs": 3,
+					"controlPassRate": null,
+					"treatmentPassRate": null,
+					"lift": null,
+					"flags": [],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				},
+				{
+					"evalSet": "Fine",
+					"totalPairs": 2,
+					"eligiblePairs": 1,
+					"blockedPairs": 1,
+					"controlPassRate": null,
+					"treatmentPassRate": null,
+					"lift": null,
+					"flags": [],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				}
+			],
+			"blockedPairs": [
+				{
+					"evalSet": "Blocked",
+					"caseId": "duplicate",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"without_docs: expected 1 observation, found 2"
+					]
+				},
+				{
+					"evalSet": "Blocked",
+					"caseId": "errored",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"with_docs: errored"
+					]
+				},
+				{
+					"evalSet": "Blocked",
+					"caseId": "missing",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"with_docs: expected 1 observation, found 0"
+					]
+				},
+				{
+					"evalSet": "Fine",
+					"caseId": "unscheduled",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"without_docs: design expected 1 run, found 0",
+						"without_docs: expected 0 observations, found 1",
+						"with_docs: design expected 1 run, found 0"
+					]
+				}
+			],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 7,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 4,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 1,
+						"total": 10
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				}
+			]
+		},
+		"text": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Blocked\n         Pairs  1/4 eligible\n     Pass rate  withheld because pairs are blocked\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Fine\n         Pairs  1/2 eligible\n     Pass rate  withheld because pairs are blocked\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Operational totals\n    without_docs: 7 runs, unavailable (0/7 measured), unavailable (0/7 measured), unavailable (0/7 measured), unavailable (0/7 measured)\n    with_docs: 4 runs, 10 tokens (1/4 measured), unavailable (0/4 measured), unavailable (0/4 measured), unavailable (0/4 measured)\n  Blocked pairs\n    Blocked/duplicate/openai-codex/gpt-5.6-sol/run-1: without_docs: expected 1 observation, found 2\n    Blocked/errored/openai-codex/gpt-5.6-sol/run-1: with_docs: errored\n    Blocked/missing/openai-codex/gpt-5.6-sol/run-1: with_docs: expected 1 observation, found 0\n    Fine/unscheduled/openai-codex/gpt-5.6-sol/run-1: without_docs: design expected 1 run, found 0; without_docs: expected 0 observations, found 1; with_docs: design expected 1 run, found 0"
+	},
+	"metrics_partial": {
+		"expectedRuns": [
+			{
+				"evalSet": "Metrics",
+				"caseId": "partial",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "partial",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "full",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "full",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			}
+		],
+		"observations": [
+			{
+				"evalSet": "Metrics",
+				"caseId": "partial",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 100,
+				"toolCalls": 2,
+				"estimatedCostUsd": 0.001,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "partial",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalMs": 900,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "full",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 300,
+				"toolCalls": 5,
+				"totalMs": 1200.5,
+				"estimatedCostUsd": 0.003,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Metrics",
+				"caseId": "full",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"totalTokens": 200,
+				"toolCalls": 4,
+				"totalMs": 1000,
+				"estimatedCostUsd": 0.002,
+				"outcome": "scored",
+				"score": 1
+			}
+		],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Metrics",
+					"totalPairs": 2,
+					"eligiblePairs": 2,
+					"blockedPairs": 0,
+					"controlPassRate": 1,
+					"treatmentPassRate": 1,
+					"lift": 0,
+					"flags": [
+						"no-lift",
+						"control-saturated",
+						"treatment-saturated"
+					],
+					"totalTokens": {
+						"eligiblePairs": 1,
+						"controlMean": 300,
+						"treatmentMean": 200,
+						"meanDelta": -100
+					},
+					"toolCalls": {
+						"eligiblePairs": 1,
+						"controlMean": 5,
+						"treatmentMean": 4,
+						"meanDelta": -1
+					},
+					"totalMs": {
+						"eligiblePairs": 1,
+						"controlMean": 1200.5,
+						"treatmentMean": 1000,
+						"meanDelta": -200.5
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 1,
+						"controlMean": 0.003,
+						"treatmentMean": 0.002,
+						"meanDelta": -0.001
+					}
+				}
+			],
+			"blockedPairs": [],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 2,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 2,
+						"total": 400
+					},
+					"toolCalls": {
+						"availableRuns": 2,
+						"total": 7
+					},
+					"totalMs": {
+						"availableRuns": 1,
+						"total": 1200.5
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 2,
+						"total": 0.004
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 2,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 1,
+						"total": 200
+					},
+					"toolCalls": {
+						"availableRuns": 1,
+						"total": 4
+					},
+					"totalMs": {
+						"availableRuns": 2,
+						"total": 1900
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 1,
+						"total": 0.002
+					}
+				}
+			]
+		},
+		"text": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Metrics\n         Pairs  2/2 eligible\n     Pass rate  +0.0 pp (with 100.0%, without 100.0%)\n         Flags  no-lift, control-saturated, treatment-saturated\n        Tokens  -100.0 (with 200.0, without 300.0, 1 pairs)\n         Tools  -1.0 (with 4.0, without 5.0, 1 pairs)\n       Latency  -200.5ms (with 1000.0ms, without 1200.5ms, 1 pairs)\n     Est. cost  -$0.0010 (with $0.0020, without $0.0030, 1 pairs)\n  Operational totals\n    without_docs: 2 runs, 400 tokens, 7 tools, 1.20s (1/2 measured), $0.0040 cost\n    with_docs: 2 runs, 200 tokens (1/2 measured), 4 tools (1/2 measured), 1.90s, $0.0020 cost (1/2 measured)"
+	},
+	"withheld": {
+		"expectedRuns": [
+			{
+				"evalSet": "Withheld",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"evalSet": "Withheld",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			}
+		],
+		"observations": [
+			{
+				"evalSet": "Withheld",
+				"caseId": "case",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "scored",
+				"score": 1
+			},
+			{
+				"evalSet": "Withheld",
+				"caseId": "case",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1,
+				"outcome": "unscored"
+			}
+		],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Withheld",
+					"totalPairs": 1,
+					"eligiblePairs": 0,
+					"blockedPairs": 1,
+					"controlPassRate": null,
+					"treatmentPassRate": null,
+					"lift": null,
+					"flags": [],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				}
+			],
+			"blockedPairs": [
+				{
+					"evalSet": "Withheld",
+					"caseId": "case",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"with_docs: unscored"
+					]
+				}
+			],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 1,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 1,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				}
+			]
+		},
+		"text": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Withheld\n         Pairs  0/1 eligible\n     Pass rate  withheld because pairs are blocked\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Operational totals\n    without_docs: 1 runs, unavailable (0/1 measured), unavailable (0/1 measured), unavailable (0/1 measured), unavailable (0/1 measured)\n    with_docs: 1 runs, unavailable (0/1 measured), unavailable (0/1 measured), unavailable (0/1 measured), unavailable (0/1 measured)\n  Blocked pairs\n    Withheld/case/openai-codex/gpt-5.6-sol/run-1: with_docs: unscored"
+	},
+	"no_observations": {
+		"expectedRuns": [],
+		"observations": [],
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [],
+			"blockedPairs": [],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 0,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 0,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				}
+			]
+		},
+		"text": ""
+	},
+	"empty_text": ""
+}

@@ -254,6 +254,11 @@ impl Component for Text {
 }
 
 /// A container that pads and paints all of its children.
+///
+/// The cache mirrors the original's `RenderCache`: it is keyed by the child lines' identity, the
+/// width, and a *sample* of the background painter's output. The sample is what lets `set_bg` skip
+/// invalidation and still repaint: swapping the painter changes the sample string, so the cache
+/// misses. Comparing the `Styler` itself would not work, because two closures are never equal.
 pub struct Box {
     children: Vec<SharedComponent>,
     padding_x: usize,
@@ -263,9 +268,21 @@ pub struct Box {
 }
 
 struct BoxCache {
+    /// The width the frame was painted at.
     width: usize,
+    /// The concatenated child lines, un-padded, as the cache key.
+    ///
+    /// Kept rather than only the painted lines because the original's validity check compares
+    /// child-line array identity, and the port's equivalent is comparing the rendered lines.
+    child_lines: Vec<String>,
+    /// The background painter's output for a fixed sample string, or `None` with no painter.
+    bg_sample: Option<String>,
+    /// The painted frame, returned as-is on a hit.
     lines: Vec<String>,
 }
+
+/// The string both sides feed the background painter to detect that it changed.
+const BG_SAMPLE: &str = "test";
 
 impl Box {
     /// An empty box with the given padding and optional background painter.
@@ -277,6 +294,11 @@ impl Box {
             bg,
             cache: RefCell::new(None),
         }
+    }
+
+    /// The background painter's output for the cache sample, as the original samples it.
+    fn bg_sample(&self) -> Option<String> {
+        self.bg.as_ref().map(|bg| bg(BG_SAMPLE))
     }
 
     /// Add a child.
@@ -318,19 +340,38 @@ impl Box {
 
 impl Component for Box {
     fn render(&self, width: usize) -> Vec<String> {
+        // The original returns nothing at all for a childless box: no padding, no background. A box
+        // with padding but no content is an empty region, not a block of blank rows.
+        if self.children.is_empty() {
+            *self.cache.borrow_mut() = None;
+            return Vec::new();
+        }
+
+        let content_width = width.saturating_sub(self.padding_x * 2).max(1);
+        let mut child_lines: Vec<String> = Vec::new();
+        for child in &self.children {
+            child_lines.extend(child.borrow().render(content_width));
+        }
+        if child_lines.is_empty() {
+            *self.cache.borrow_mut() = None;
+            return Vec::new();
+        }
+
+        let bg_sample = self.bg_sample();
         if let Some(cache) = self.cache.borrow().as_ref() {
-            if cache.width == width {
+            // Validity is the original's three-part check: same child lines, same width, and the
+            // painter still produces the same sample. The dialogue painter case is why the sample
+            // exists at all, since `set_bg` deliberately does not invalidate.
+            if cache.width == width
+                && cache.bg_sample == bg_sample
+                && cache.child_lines == child_lines
+            {
                 return cache.lines.clone();
             }
         }
 
-        let content_width = width.saturating_sub(self.padding_x * 2).max(1);
-        let mut content: Vec<String> = Vec::new();
-        for child in &self.children {
-            content.extend(child.borrow().render(content_width));
-        }
-
-        let pad_line = " ".repeat(width);
+        // Padding is applied on top of the unpadded child lines, so the cache key above stays the
+        // raw child output and an unchanged child subtree keeps hitting its own cache.
         let paint = |line: &str| -> String {
             match &self.bg {
                 Some(bg) => crate::transform::apply_background_to_line(line, width, &**bg),
@@ -341,20 +382,22 @@ impl Component for Box {
             }
         };
 
-        let mut result = Vec::with_capacity(content.len() + self.padding_y * 2);
+        let mut result = Vec::with_capacity(child_lines.len() + self.padding_y * 2);
         for _ in 0..self.padding_y {
-            result.push(paint(&pad_line));
+            result.push(paint(""));
         }
         let margin = " ".repeat(self.padding_x);
-        for line in &content {
-            result.push(paint(&format!("{margin}{line}{margin}")));
+        for line in &child_lines {
+            result.push(paint(&format!("{margin}{line}")));
         }
         for _ in 0..self.padding_y {
-            result.push(paint(&pad_line));
+            result.push(paint(""));
         }
 
         *self.cache.borrow_mut() = Some(BoxCache {
             width,
+            child_lines,
+            bg_sample,
             lines: result.clone(),
         });
         result

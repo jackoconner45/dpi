@@ -612,6 +612,10 @@ export async function generate() {
 			keys: testCase.keys ?? [],
 			click: testCase.click,
 			handled: Boolean(result?.handled),
+			// A click that lands on the editor's own rows, or in its dropdown, focuses it. Recording
+			// this is what keeps the port's `MouseResult.focus` honest: `handled` alone cannot tell
+			// `{handled: true}` from `{handled: true, focus: true}`.
+			focus: result?.focus === true,
 			before,
 			after: state(editor, testCase.width),
 		});

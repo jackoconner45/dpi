@@ -1,0 +1,1624 @@
+{
+	"fixedNow": 1731000000000,
+	"scenarios": {
+		"workers_direct_result": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "@cf/cloudflare/clef",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":{\"model\":\"clef\",\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}},\"usage\":{\"input_tokens\":100,\"output_tokens\":10}}}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "@cf/cloudflare/clef",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"usage": {
+					"input": 100,
+					"output": 10,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 110,
+					"cost": {
+						"input": 0.00001,
+						"output": 0.0000020000000000000003,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0.000012,
+						"totalFromProvider": false
+					}
+				}
+			}
+		},
+		"workers_run_record": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "typesafe/jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":{\"state\":\"Completed\",\"result\":{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}},\"usage\":{\"input_tokens\":100,\"output_tokens\":10,\"input_tokens_details\":{\"cached_tokens\":40,\"cache_write_tokens\":10}}}}}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"typesafe/jev\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "typesafe/jev",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"usage": {
+					"input": 50,
+					"output": 10,
+					"cacheRead": 40,
+					"cacheWrite": 10,
+					"totalTokens": 110,
+					"cost": {
+						"input": 0.000005,
+						"output": 0.0000020000000000000003,
+						"cacheRead": 4e-7,
+						"cacheWrite": 2.0000000000000002e-7,
+						"total": 0.0000076,
+						"totalFromProvider": false
+					}
+				}
+			}
+		},
+		"workers_failed": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "typesafe/jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":false,\"errors\":[{\"message\":\"first\"},{\"code\":7},{\"message\":\"second\"}]}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"typesafe/jev\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "typesafe/jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Cloudflare Workers AI error: first; second"
+			}
+		},
+		"workers_failed_without_messages": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "typesafe/jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":false,\"errors\":[{}]}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"typesafe/jev\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "typesafe/jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Cloudflare Workers AI request failed"
+			}
+		},
+		"workers_incomplete": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "typesafe/jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":{\"state\":\"Queued\"}}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"typesafe/jev\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "typesafe/jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Cloudflare Workers AI run did not complete (state: Queued)"
+			}
+		},
+		"workers_unexpected": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "typesafe/jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":\"nope\"}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"typesafe/jev\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "typesafe/jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Cloudflare Workers AI returned an unexpected response"
+			}
+		},
+		"workers_clef_images": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "@cf/cloudflare/clef",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					},
+					{
+						"type": "image",
+						"mimeType": "image/webp",
+						"data": "REVG"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}}",
+			"request": {
+				"url": "https://api.cloudflare.com/client/v4/accounts/acc/ai/run",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"@cf/cloudflare/clef\",\"input\":{\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"images\":[\"data:image/png;base64,QUJD\",\"data:image/webp;base64,REVG\"]}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "@cf/cloudflare/clef",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000
+			}
+		},
+		"typesafe_assets": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}},\"usage\":{\"input_tokens\":50,\"output_tokens\":5},\"id\":\"resp-1\"}",
+			"request": {
+				"url": "https://api.typesafe.test/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json",
+					"TypeSafe-Danger-Zone-Images": "true"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":[\"<image-1>\",{\"text\":\"hi\"}],\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"assets\":{\"<image-1>\":{\"type\":\"image\",\"format\":\"png\",\"data_base64\":\"QUJD\"}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"responseId": "resp-1",
+				"usage": {
+					"input": 50,
+					"output": 5,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 55,
+					"cost": {
+						"input": 0.0005,
+						"output": 0.0001,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0.0006000000000000001,
+						"totalFromProvider": false
+					}
+				}
+			}
+		},
+		"typesafe_openrouter_state_urls": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "openrouter",
+				"baseUrl": "https://openrouter.ai/api/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}},\"usage\":{\"input_tokens\":50,\"output_tokens\":5,\"cost\":0.25,\"is_byok\":false}}",
+			"request": {
+				"url": "https://openrouter.ai/api/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":[{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:image/png;base64,QUJD\"}},{\"text\":\"hi\"}],\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "openrouter",
+				"model": "jev",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000,
+				"usage": {
+					"input": 50,
+					"output": 5,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 55,
+					"cost": {
+						"input": 0.0005,
+						"output": 0.0001,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0.25,
+						"totalFromProvider": true
+					}
+				}
+			}
+		},
+		"typesafe_compat_overrides": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000,
+				"compat": {
+					"imageInput": "images",
+					"sendImageOptInHeader": false
+				}
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}",
+			"request": {
+				"url": "https://api.typesafe.test/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}},\"images\":[\"data:image/png;base64,QUJD\"]}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {
+					"sentiment": {
+						"type": "choice",
+						"choice": "good",
+						"probabilities": {
+							"good": 0.75,
+							"bad": 0.25
+						},
+						"confidence": 0.75
+					},
+					"quality": {
+						"type": "score",
+						"score": 7,
+						"confidence": 0.5
+					},
+					"spam": {
+						"type": "bool",
+						"probability": 0.125
+					}
+				},
+				"stopReason": "stop",
+				"timestamp": 1731000000000
+			}
+		},
+		"typesafe_webp_refused": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/webp",
+						"data": "REVG"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}",
+			"request": null,
+			"requestCount": 0,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "System One API accepts PNG and JPEG images for jev, got image/webp"
+			}
+		},
+		"workers_too_many_images": {
+			"transport": "workers",
+			"model": {
+				"type": "classifier",
+				"id": "@cf/cloudflare/clef",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"baseUrl": "https://api.cloudflare.com/client/v4/accounts/acc/ai",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 0.1,
+					"output": 0.2,
+					"cacheRead": 0.01,
+					"cacheWrite": 0.02
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					},
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					},
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					},
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					},
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"success\":true,\"result\":{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}}",
+			"request": null,
+			"requestCount": 0,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "cloudflare-workers-ai",
+				"model": "@cf/cloudflare/clef",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Cloudflare Workers AI accepts at most 4 images for @cf/cloudflare/clef, got 5"
+			}
+		},
+		"typesafe_images_unsupported": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				},
+				"images": [
+					{
+						"type": "image",
+						"mimeType": "image/png",
+						"data": "QUJD"
+					}
+				]
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}",
+			"request": null,
+			"requestCount": 0,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "System One API does not support image input for jev"
+			}
+		},
+		"typesafe_wrong_api": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}",
+			"request": null,
+			"requestCount": 0,
+			"result": {
+				"api": "cloudflare-workers-ai-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "Unsupported classifier API: cloudflare-workers-ai-system-one"
+			}
+		},
+		"typesafe_no_api_key": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75},\"quality\":{\"type\":\"score\",\"score\":7,\"confidence\":0.5},\"spam\":{\"type\":\"noul\",\"noul\":0.125}}}",
+			"request": null,
+			"requestCount": 0,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "No API key for provider: typesafe"
+			}
+		},
+		"typesafe_error_status": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 400,
+			"replyText": "{\"error\":{\"message\":\"bad request\"}}",
+			"request": {
+				"url": "https://api.typesafe.test/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "System One API error (400): {\"error\":{\"message\":\"bad request\"}}"
+			}
+		},
+		"typesafe_error_status_text": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 502,
+			"replyText": "gateway down",
+			"request": {
+				"url": "https://api.typesafe.test/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}"
+			},
+			"requestCount": 3,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"errorMessage": "System One API error (502): gateway down"
+			}
+		},
+		"typesafe_missing_answer": {
+			"transport": "typesafe",
+			"model": {
+				"type": "classifier",
+				"id": "jev",
+				"name": "Jev",
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"baseUrl": "https://api.typesafe.test/v1",
+				"input": [
+					"text",
+					"image"
+				],
+				"cost": {
+					"input": 10,
+					"output": 20,
+					"cacheRead": 1,
+					"cacheWrite": 2
+				},
+				"contextWindow": 128000
+			},
+			"context": {
+				"state": {
+					"text": "hi"
+				},
+				"questions": {
+					"sentiment": {
+						"type": "choice",
+						"instructions": "pick",
+						"criteria": {
+							"good": "n",
+							"bad": "m"
+						}
+					},
+					"quality": {
+						"type": "score",
+						"instructions": "grade",
+						"criteria": [
+							"low",
+							"high"
+						]
+					},
+					"spam": {
+						"type": "bool",
+						"instructions": "is spam",
+						"criteria": {
+							"true": "t",
+							"false": "f"
+						}
+					}
+				}
+			},
+			"options": {
+				"apiKey": "k"
+			},
+			"responseStatus": 200,
+			"replyText": "{\"answers\":{\"sentiment\":{\"type\":\"choice\",\"choice\":\"good\",\"probabilities\":{\"good\":0.75,\"bad\":0.25},\"confidence\":0.75}},\"usage\":{\"input_tokens\":10,\"output_tokens\":2}}",
+			"request": {
+				"url": "https://api.typesafe.test/v1/systemone",
+				"method": "POST",
+				"headers": {
+					"User-Agent": "pi/1.6.1 (linux; node/v26.7.0; x64)",
+					"authorization": "Bearer k",
+					"content-type": "application/json"
+				},
+				"bodyText": "{\"model\":\"jev\",\"state\":{\"text\":\"hi\"},\"questions\":{\"sentiment\":{\"type\":\"choice\",\"instructions\":\"pick\",\"criteria\":{\"good\":\"n\",\"bad\":\"m\"}},\"quality\":{\"type\":\"score\",\"instructions\":\"grade\",\"criteria\":[\"low\",\"high\"]},\"spam\":{\"type\":\"noul\",\"instructions\":\"is spam\",\"criteria\":{\"true\":\"t\",\"false\":\"f\"}}}}"
+			},
+			"requestCount": 1,
+			"result": {
+				"api": "typesafe-system-one",
+				"provider": "typesafe",
+				"model": "jev",
+				"answers": {},
+				"stopReason": "error",
+				"timestamp": 1731000000000,
+				"usage": {
+					"input": 10,
+					"output": 2,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"totalTokens": 12,
+					"cost": {
+						"input": 0.0001,
+						"output": 0.00004,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"total": 0.00014000000000000001,
+						"totalFromProvider": false
+					}
+				},
+				"errorMessage": "System One API did not return an answer for quality"
+			}
+		}
+	}
+}

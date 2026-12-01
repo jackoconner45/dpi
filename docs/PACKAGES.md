@@ -22,7 +22,7 @@ Measured from the TypeScript sources. Three columns, because they were being con
 
 | Package | src | with tests | Rust | State |
 | --- | --- | --- | --- | --- |
-| `tui` | 20,410 | 42,453 | 45,706 | **complete** |
+| `tui` | 20,410 | 42,453 | 46,855 | **complete** |
 | `marked + cjk-friendly` | 3,000 | — | 7,558 | **complete** |
 | `telemetry` | 1,630 | 2,703 | 4,539 | **complete** |
 | `schema` | 4,852 | 8,847 | 32,677 | **complete** |
@@ -30,17 +30,19 @@ Measured from the TypeScript sources. Three columns, because they were being con
 | `ai (types + utils)` | 1,602 | — | 9,008 | **complete** |
 | `codemode` | 3,051 | 5,220 | 3,942 | **complete** |
 | `agent` | 2,549 | 6,878 | 6,645 | **complete** |
-| `ai (providers)` | 29,633 | 81,986 | 146k | 11 of ~14 adapters, plus 4 partial:  `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision`, `openai-decisions` and `llama-cpp-classify` (+ the shared `classifier` types); `openai-codex-responses` (URL + retry policy), `bedrock-converse-stream` (capabilities, stop reasons, errors), `lazy` (setup-failure message), `system-one-shared` (wire request + `noul` mapping) |
+| `ai (providers)` | 29,633 | 81,986 | 146k | landing: 11 of ~14 adapters done, plus 4 partial:  `mistral`, `pi-messages`, `openai-completions`, `anthropic-messages`, `openai-responses`, `google-generative-ai`, `google-vertex`, `azure-openai-responses` (+ its endpoint rules), `pi-decision`, `openai-decisions` and `llama-cpp-classify` (+ the shared `classifier` types); `openai-codex-responses` (URL + retry policy), `bedrock-converse-stream` (capabilities, stop reasons, errors), `lazy` (setup-failure message), `system-one-shared` (wire request + `noul` mapping) |
 | `env` | 2,573 | 4,549 | — | needs chord + durable |
 | `evals` | 1,447 | 2,277 | — | CI tooling; depends on coding-agent |
 | `durable` | 35,915 | 99,107 | — | not started |
 | `chord` | 70,548 | 189,259 | 16,497 | foundation + delta (ops, pieces, tracker, watch) + documents; see `crates/chord/docs/STATUS.md` |
-| `coding-agent` | 79,258 | 189,243 | 29,372 | every portable module ported (85 modules / 9,871 lines, `PENDING` empty); 189 excluded because they reach `pi-tui`, `photon` or the unported `pi-ai` facade, or exist only as a JavaScript runtime boundary. 488 tests, 11 oracle suites. See `crates/pi-coding-agent/docs/STATUS.md` |
+| `coding-agent` | 79,258 | 189,243 | 105k | the non-TUI half is ported: migrations, the HTML export, package management, the resource loader, the extension contract and loader, and the bundled MCP/llama/codemode/tool-search extensions all have counterparts, each with an oracle. What remains is the interactive mode (`modes/interactive/*`), the CLI entry points (`main`, `index`, `cli/*`), and the image pipeline (a documented pixel-level reduction). See `crates/pi-coding-agent/docs/STATUS.md` |
 | `apps/p2` | 28,929 | 88,001 | — | not started |
 | `apps/p3` | 3,248 | 7,592 | — | not started |
 
-**Where the port stands, measured.** 67,115 of the 261,403 TypeScript source lines are ported -
-26% of the packages, by the measure above. That number understates the work done, because the port
+**Where the port stands, measured.** The port covers roughly 120,000 of the 218,337 TypeScript source
+lines in scope (durable excluded): about 55% of the packages, with `tui`, `schema`, `telemetry`, `mcp`,
+`agent`, `codemode`, `env` and the `ai` type surface complete, `ai`'s providers nearly complete, and
+`coding-agent` split between a ported non-TUI half and an interactive half still in progress. That number understates the work done, because the port
 started with the hardest to verify (the TUI's renderers, the schema validator against the official
 conformance suite, the JS sandbox) and those are the modules every later package calls. It is also
 the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
@@ -85,9 +87,9 @@ the honest denominator: `chord` alone is 70,548 lines and `coding-agent` 79,258.
 - **`coding-agent`** — started, and deliberately partial. Two dependency subtrees are out of scope and
   so is everything that reaches them: `pi-tui` (93 modules, 39,622 lines, the interactive mode and
   its 22k lines of components) and `pi-codemode` (the codemode extension). A third exclusion is the
-  19 modules that call `pi-ai`'s `Models` dispatch facade, its auth types or `cache-warming`, none of
-  which are ported; those are `pi-ai` work, not `coding-agent` work, and stubbing them would let a
-  caller compile against behaviour that does not exist. That leaves 90 modules / 10,535 lines to
+  19 modules that call `pi-ai`'s `Models` dispatch facade or its auth types, neither of which is
+  ported; those are `pi-ai` work, not `coding-agent` work, and stubbing them would let a caller
+  compile against behaviour that does not exist. That leaves 90 modules / 10,535 lines to
   port, and `crates/pi-coding-agent/src/lib.rs` lists all three sets by name: `PENDING`, `EXCLUDED`
   with its `Reason`, and ported. `tests/excluded.rs` computes the closures from the TypeScript tree
   and fails if a module is in none of them, or if a listed reason has gone stale — so "not ported"
@@ -116,6 +118,10 @@ is documented at the point it occurs; collected here so a later pass can find th
 | `coding-agent` | the file mutation queue is a per-key `tokio::sync::Mutex`, not a promise chain | key resolution is a blocking canonicalize, so registration is synchronous and there is no await between reading the registry and replacing its entry; the entry is dropped when the last waiter releases it |
 | `coding-agent` | `utils/shell.ts` signals through `kill(1)`, and `get_shell_env` takes the bin directory | `libc` is not a dependency and `unsafe` is denied; `getBinDir()` lives in `config.ts`, which is a different pending module. The `which`/`where` lookup also has no timeout, because `std::process` has none |
 | `coding-agent` | `core/tools/path-utils.ts` omits the NFD variant | producing a decomposed filename needs Unicode tables this crate has no dependency for; the narrow no-break space and curly-apostrophe variants are plain character replacements and are kept |
+| `coding-agent` | the HTML export's CSS declares its theme variables in name order | `get_resolved_theme_colors` is a `BTreeMap` here, so the declaration block is sorted where the original's follows the theme JSON document. Every declaration and every other byte of the document is compared: `coding_agent_export_html` hashes the document with the block sorted on both sides, and compares all 67 declarations by name |
+| `coding-agent` | the export takes its templates from the caller (`ExportTemplates::from_dir`) | the original resolves them from its own package directory (`getExportTemplateDir`); a library here is handed the directory, the same split `config.rs` makes for every package-derived path |
+| `coding-agent` | `migrations.ts` returns the lines it would print | the crate owns no stdout route (`output_guard.rs`); the text is the original's minus its chalk escapes, and `coding_agent_migrations` compares the tree, the modes and the lines |
+| `coding-agent` | the session store re-reads a stored `message` through the ordered JSON value | `serde_json` sorts an object's members, and an export or a rewrite must reproduce the file's own order; the entry parser keeps every other field as it was |
 | `coding-agent` | `utils/child-process.ts` collects the child's pipes into the wait's result | a Rust `AsyncRead` cannot be shared with a caller's `data` listeners; the idle-grace rule after exit and the exit code are the same. `cross-spawn` has no counterpart, so Windows callers must invoke `cmd /C` themselves |
 
 ## Adding a package

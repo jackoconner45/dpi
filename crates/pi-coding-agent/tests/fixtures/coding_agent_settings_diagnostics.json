@@ -1,0 +1,252 @@
+{
+	"generatedBy": "tools/suites/coding_agent_settings_diagnostics.mjs",
+	"sources": [
+		"packages/coding-agent/src/core/settings-diagnostics.ts"
+	],
+	"collect": [
+		{
+			"name": "none",
+			"errors": [],
+			"diagnostics": [],
+			"secondCall": []
+		},
+		{
+			"name": "with-path",
+			"errors": [
+				{
+					"scope": "global",
+					"path": "/home/user/.pi/settings.json",
+					"error": {
+						"message": "Unexpected token }"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"level": "warning",
+					"message": "Invalid settings file /home/user/.pi/settings.json: Unexpected token }"
+				}
+			],
+			"secondCall": []
+		},
+		{
+			"name": "without-path",
+			"errors": [
+				{
+					"scope": "project",
+					"error": {
+						"message": "Unexpected end of JSON input"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"level": "warning",
+					"message": "Invalid project settings: Unexpected end of JSON input"
+				}
+			],
+			"secondCall": []
+		},
+		{
+			"name": "both-scopes",
+			"errors": [
+				{
+					"scope": "global",
+					"path": "/g/settings.json",
+					"error": {
+						"message": "bad global"
+					}
+				},
+				{
+					"scope": "project",
+					"error": {
+						"message": "bad project"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"level": "warning",
+					"message": "Invalid settings file /g/settings.json: bad global"
+				},
+				{
+					"level": "warning",
+					"message": "Invalid project settings: bad project"
+				}
+			],
+			"secondCall": []
+		},
+		{
+			"name": "empty-path",
+			"errors": [
+				{
+					"scope": "global",
+					"path": "",
+					"error": {
+						"message": "empty path"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"level": "warning",
+					"message": "Invalid global settings: empty path"
+				}
+			],
+			"secondCall": []
+		},
+		{
+			"name": "message-only",
+			"errors": [
+				{
+					"scope": "project",
+					"path": null,
+					"error": {
+						"message": ""
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"level": "warning",
+					"message": "Invalid project settings: "
+				}
+			],
+			"secondCall": []
+		}
+	],
+	"deduplicate": [
+		{
+			"name": "empty",
+			"input": [],
+			"output": []
+		},
+		{
+			"name": "single",
+			"input": [
+				{
+					"level": "warning",
+					"message": "a"
+				}
+			],
+			"output": [
+				{
+					"level": "warning",
+					"message": "a"
+				}
+			]
+		},
+		{
+			"name": "identical",
+			"input": [
+				{
+					"level": "warning",
+					"message": "Invalid settings file /x: bad"
+				},
+				{
+					"level": "warning",
+					"message": "Invalid settings file /x: bad"
+				}
+			],
+			"output": [
+				{
+					"level": "warning",
+					"message": "Invalid settings file /x: bad"
+				}
+			]
+		},
+		{
+			"name": "same-message-different-level",
+			"input": [
+				{
+					"level": "warning",
+					"message": "same"
+				},
+				{
+					"level": "error",
+					"message": "same"
+				}
+			],
+			"output": [
+				{
+					"level": "warning",
+					"message": "same"
+				},
+				{
+					"level": "error",
+					"message": "same"
+				}
+			]
+		},
+		{
+			"name": "order-preserved",
+			"input": [
+				{
+					"level": "warning",
+					"message": "first"
+				},
+				{
+					"level": "warning",
+					"message": "second"
+				},
+				{
+					"level": "warning",
+					"message": "first"
+				},
+				{
+					"level": "error",
+					"message": "third"
+				},
+				{
+					"level": "warning",
+					"message": "second"
+				}
+			],
+			"output": [
+				{
+					"level": "warning",
+					"message": "first"
+				},
+				{
+					"level": "warning",
+					"message": "second"
+				},
+				{
+					"level": "error",
+					"message": "third"
+				}
+			]
+		},
+		{
+			"name": "nul-in-message",
+			"input": [
+				{
+					"level": "warning",
+					"message": "a\u0000b"
+				},
+				{
+					"level": "warning",
+					"message": "a"
+				},
+				{
+					"level": "warning",
+					"message": "b"
+				}
+			],
+			"output": [
+				{
+					"level": "warning",
+					"message": "a\u0000b"
+				},
+				{
+					"level": "warning",
+					"message": "a"
+				},
+				{
+					"level": "warning",
+					"message": "b"
+				}
+			]
+		}
+	]
+}

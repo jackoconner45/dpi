@@ -1,0 +1,379 @@
+{
+	"ready_and_changes": {
+		"changes": [
+			{
+				"kind": "paths",
+				"paths": [
+					"/w/a.txt"
+				]
+			},
+			{
+				"kind": "paths",
+				"paths": [
+					"/w/b.txt",
+					"/w/c.txt"
+				]
+			},
+			{
+				"kind": "overflow"
+			}
+		],
+		"modeAfterOpen": "polling",
+		"modeAfterStop": "polling",
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"mode": "polling",
+					"pollIntervalMs": 1000,
+					"maxDirectories": 5,
+					"op": "watch"
+				},
+				"length": 254,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"change_switches_to_polling": {
+		"modeAfterEvents": "polling",
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"error_event": {
+		"changes": [
+			{
+				"kind": "failed",
+				"error": {
+					"name": "FileError",
+					"code": "permission_denied",
+					"message": "denied"
+				}
+			}
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"error_event_invalid": {
+		"changes": [
+			{
+				"kind": "failed",
+				"error": {
+					"name": "FileError",
+					"code": "invalid",
+					"message": "i/o"
+				}
+			}
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"stop_cancels": {
+		"changes": [
+			{
+				"kind": "paths",
+				"paths": [
+					"/w/1"
+				]
+			}
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 5,
+				"id": 2,
+				"json": {},
+				"length": 11,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"reconnect_reports_overflow": {
+		"changes": [
+			{
+				"kind": "overflow"
+			}
+		],
+		"elapsedMs": 1846,
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"targets": [
+						{
+							"path": "/w",
+							"recursive": true,
+							"exclude": {
+								"hidden": true,
+								"names": [
+									"node_modules"
+								]
+							}
+						},
+						{
+							"path": "/w/file.txt",
+							"recursive": false,
+							"exclude": {
+								"hidden": false,
+								"names": []
+							}
+						}
+					],
+					"op": "watch"
+				},
+				"length": 196,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	}
+}

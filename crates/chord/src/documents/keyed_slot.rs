@@ -18,13 +18,14 @@ use pi_schema::Value as JsonValue;
 use crate::context::Context;
 use crate::data::{ChordError, InvalidReason};
 use crate::delta::{Prepared, Tracker};
-use crate::documents::address_source::{AddressSource, WatchHandle};
-use crate::documents::batch::AddressId;
+use crate::documents::address_source::AddressSource;
 use crate::documents::definition::StateDefinition;
 use crate::documents::documents::Core;
 use crate::documents::error::DocumentError;
 use crate::documents::key::{compare_text, stored_text};
 use crate::documents::slot::SlotDefinition;
+use crate::state::batch::Delivered;
+use crate::state::watchable::WatchHandle;
 
 /// One keyed document in memory: its key, its tracker and the definition version its value is at.
 struct Resident {
@@ -39,7 +40,7 @@ struct Resident {
 pub struct KeySource {
     key: String,
     initial: JsonValue,
-    address: AddressSource,
+    address: Rc<AddressSource>,
 }
 
 impl KeySource {
@@ -201,7 +202,9 @@ impl KeyedSlot {
         for (key, value) in values {
             if let Some(source) = self.sources.iter_mut().find(|source| source.key == key) {
                 source.initial = initial.clone();
-                source.address.replaced(value);
+                source
+                    .address
+                    .replaced(&(Rc::clone(&source.address) as Rc<dyn Delivered>), value);
             }
         }
         Ok(watched_changed)
@@ -252,7 +255,11 @@ impl KeyedSlot {
             }
         }
         if let Some(source) = self.sources.iter_mut().find(|source| source.key == key) {
-            source.address.written(&before, prepared);
+            source.address.written(
+                &(Rc::clone(&source.address) as Rc<dyn Delivered>),
+                &before,
+                prepared,
+            );
         }
         Ok(())
     }
@@ -262,15 +269,9 @@ impl KeyedSlot {
         self.residents.retain(|resident| resident.key != key);
         if let Some(source) = self.sources.iter_mut().find(|source| source.key == key) {
             let initial = source.initial.clone();
-            source.address.retired(initial);
-        }
-    }
-
-    /// Delivers this commit's frame for the document at `key`.
-    pub fn deliver(&mut self, key: &str, context: &Context) {
-        let value = self.peek(key);
-        if let Some(source) = self.sources.iter_mut().find(|source| source.key == key) {
-            source.address.deliver(value, context);
+            source
+                .address
+                .retired(&(Rc::clone(&source.address) as Rc<dyn Delivered>), initial);
         }
     }
 
@@ -289,10 +290,7 @@ impl KeyedSlot {
             self.sources.push(KeySource {
                 key: key.to_string(),
                 initial,
-                address: AddressSource::new(
-                    self.core.batch(),
-                    AddressId::new(self.definition.current().name().to_string(), key),
-                ),
+                address: AddressSource::new(self.core.batch(), JsonValue::Null),
             });
         }
         let value = self.peek(key);

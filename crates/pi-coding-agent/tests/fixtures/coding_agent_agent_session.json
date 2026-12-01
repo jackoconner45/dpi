@@ -1,0 +1,433 @@
+{
+	"generatedBy": "tools/suites/coding_agent_agent_session.mjs",
+	"source": "packages/coding-agent/src/core/agent-session.ts",
+	"groups": {
+		"plainTurn": {
+			"events": [
+				{
+					"type": "agent_start"
+				},
+				{
+					"type": "turn_start"
+				},
+				{
+					"type": "message_start",
+					"role": "system"
+				},
+				{
+					"type": "message_end",
+					"role": "system"
+				},
+				{
+					"type": "message_start",
+					"role": "user"
+				},
+				{
+					"type": "message_end",
+					"role": "user"
+				},
+				{
+					"type": "message_start",
+					"role": "assistant"
+				},
+				{
+					"type": "message_update",
+					"role": "assistant"
+				},
+				{
+					"type": "message_end",
+					"role": "assistant"
+				},
+				{
+					"type": "turn_end"
+				},
+				{
+					"type": "agent_end",
+					"willRetry": false
+				},
+				{
+					"type": "agent_settled",
+					"aborted": false
+				}
+			],
+			"roles": [
+				"system",
+				"user",
+				"assistant"
+			],
+			"texts": [
+				"",
+				"hi",
+				"hello there"
+			],
+			"activeTools": [],
+			"callableTools": [],
+			"thinkingLevel": "off",
+			"availableLevels": [
+				"off"
+			],
+			"supportsThinking": false,
+			"pendingMessageCount": 0,
+			"isIdle": true,
+			"stats": {
+				"userMessages": 1,
+				"assistantMessages": 1,
+				"toolCalls": 0,
+				"toolResults": 0,
+				"totalMessages": 3
+			},
+			"lastAssistantText": "hello there"
+		},
+		"toolTurn": {
+			"events": [
+				{
+					"type": "agent_start"
+				},
+				{
+					"type": "turn_start"
+				},
+				{
+					"type": "message_start",
+					"role": "system"
+				},
+				{
+					"type": "message_end",
+					"role": "system"
+				},
+				{
+					"type": "message_start",
+					"role": "user"
+				},
+				{
+					"type": "message_end",
+					"role": "user"
+				},
+				{
+					"type": "message_start",
+					"role": "assistant"
+				},
+				{
+					"type": "message_update",
+					"role": "assistant"
+				},
+				{
+					"type": "message_end",
+					"role": "assistant"
+				},
+				{
+					"type": "tool_execution_start",
+					"toolName": "echo_tool"
+				},
+				{
+					"type": "tool_execution_end",
+					"toolName": "echo_tool"
+				},
+				{
+					"type": "message_start",
+					"role": "toolResult"
+				},
+				{
+					"type": "message_end",
+					"role": "toolResult"
+				},
+				{
+					"type": "turn_end"
+				},
+				{
+					"type": "turn_start"
+				},
+				{
+					"type": "message_start",
+					"role": "assistant"
+				},
+				{
+					"type": "message_update",
+					"role": "assistant"
+				},
+				{
+					"type": "message_end",
+					"role": "assistant"
+				},
+				{
+					"type": "turn_end"
+				},
+				{
+					"type": "agent_end",
+					"willRetry": false
+				},
+				{
+					"type": "agent_settled",
+					"aborted": false
+				}
+			],
+			"roles": [
+				"system",
+				"user",
+				"assistant",
+				"toolResult",
+				"assistant"
+			],
+			"texts": [
+				"",
+				"use the tool please",
+				"",
+				"echo:hi",
+				"done"
+			],
+			"activeTools": [
+				"echo_tool"
+			],
+			"callableTools": [
+				"echo_tool"
+			],
+			"thinkingLevel": "off",
+			"availableLevels": [
+				"off"
+			],
+			"supportsThinking": false,
+			"pendingMessageCount": 0,
+			"isIdle": true,
+			"stats": {
+				"userMessages": 1,
+				"assistantMessages": 2,
+				"toolCalls": 1,
+				"toolResults": 1,
+				"totalMessages": 5
+			},
+			"lastAssistantText": "done"
+		},
+		"thinking": {
+			"plain": {
+				"levels": [
+					"off"
+				],
+				"supportsThinking": false,
+				"cycle": null
+			},
+			"reasoning": {
+				"levels": [
+					"off",
+					"minimal",
+					"low",
+					"medium",
+					"high"
+				],
+				"supportsThinking": true,
+				"visited": [
+					"off",
+					"minimal",
+					"low",
+					"medium",
+					"high",
+					"off",
+					"minimal",
+					"low",
+					"medium"
+				]
+			},
+			"clampPlain": [
+				[
+					"off",
+					"off"
+				],
+				[
+					"minimal",
+					"off"
+				],
+				[
+					"low",
+					"off"
+				],
+				[
+					"medium",
+					"off"
+				],
+				[
+					"high",
+					"off"
+				],
+				[
+					"xhigh",
+					"off"
+				],
+				[
+					"max",
+					"off"
+				]
+			],
+			"clampReasoning": [
+				[
+					"off",
+					"off"
+				],
+				[
+					"minimal",
+					"minimal"
+				],
+				[
+					"low",
+					"low"
+				],
+				[
+					"medium",
+					"medium"
+				],
+				[
+					"high",
+					"high"
+				],
+				[
+					"xhigh",
+					"high"
+				],
+				[
+					"max",
+					"high"
+				]
+			]
+		},
+		"skillBlocks": [
+			{
+				"text": "<skill name=\"review\" location=\"/s/review.md\">\nReferences are relative to /s.\n\nbody\n</skill>",
+				"parsed": {
+					"name": "review",
+					"location": "/s/review.md",
+					"content": "References are relative to /s.\n\nbody"
+				}
+			},
+			{
+				"text": "<skill name=\"review\" location=\"/s/review.md\">\nbody\n</skill>\n\nthe docs",
+				"parsed": {
+					"name": "review",
+					"location": "/s/review.md",
+					"content": "body",
+					"userMessage": "the docs"
+				}
+			},
+			{
+				"text": "<skill name=\"a\" location=\"b\">\nmentions \n</skill> in prose\n</skill>",
+				"parsed": {
+					"name": "a",
+					"location": "b",
+					"content": "mentions \n</skill> in prose"
+				}
+			},
+			{
+				"text": "just a prompt",
+				"parsed": null
+			},
+			{
+				"text": "<skill name=\"a\" location=\"b\">\nunterminated",
+				"parsed": null
+			},
+			{
+				"text": "<skill name=\"a\" location=\"b\">\nbody\n</skill>\n\n   ",
+				"parsed": {
+					"name": "a",
+					"location": "b",
+					"content": "body"
+				}
+			},
+			{
+				"text": "<skill name=\"a\" location=\"b\">\nbody\n</skill>\ntrailing without a blank line",
+				"parsed": null
+			}
+		],
+		"compaction": {
+			"messageTokens": [
+				100,
+				50,
+				10
+			],
+			"estimate": {
+				"tokens": 130,
+				"usageTokens": 120,
+				"trailingTokens": 10,
+				"lastUsageIndex": 1
+			},
+			"shouldCompact": [
+				[
+					1000,
+					8192,
+					true,
+					false
+				],
+				[
+					8000,
+					8192,
+					true,
+					true
+				],
+				[
+					8000,
+					8192,
+					false,
+					false
+				],
+				[
+					10,
+					0,
+					true,
+					true
+				]
+			]
+		},
+		"retryClassification": [
+			{
+				"text": "503 Service Unavailable",
+				"retryable": true,
+				"overflow": false
+			},
+			{
+				"text": "429 Too Many Requests",
+				"retryable": true,
+				"overflow": false
+			},
+			{
+				"text": "overloaded_error: Overloaded",
+				"retryable": true,
+				"overflow": false
+			},
+			{
+				"text": "connection reset by peer",
+				"retryable": true,
+				"overflow": false
+			},
+			{
+				"text": "fetch failed",
+				"retryable": true,
+				"overflow": false
+			},
+			{
+				"text": "insufficient_quota: You exceeded your current quota",
+				"retryable": false,
+				"overflow": false
+			},
+			{
+				"text": "prompt is too long: 210000 tokens > 200000 maximum",
+				"retryable": false,
+				"overflow": true
+			},
+			{
+				"text": "the model output was interrupted",
+				"retryable": false,
+				"overflow": false
+			},
+			{
+				"text": "Monthly usage limit reached",
+				"retryable": false,
+				"overflow": false
+			},
+			{
+				"text": "Throttling error: Too many tokens",
+				"retryable": false,
+				"overflow": false
+			},
+			{
+				"text": "upstream connect error or disconnect/reset before headers",
+				"retryable": true,
+				"overflow": false
+			}
+		]
+	}
+}

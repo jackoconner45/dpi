@@ -215,8 +215,14 @@ async fn forward_stream(
     // `if (hasResult(source)) result = await source.result()`: consulted either way, but it only
     // decides the outcome when no terminal event carried a message - `push` recorded that one
     // already and `end` will not replace it.
+    //
+    // A source that ended with a result and pushed no terminal event (a provider whose stream is a
+    // refusal, for instance) has its message only on `result()`. Dropping it would end the outer
+    // stream with nothing, which the agent reports as "the stream ended without a done or error
+    // event" instead of the refusal's own text.
     let source_result = source.result.as_ref().and_then(|result| result());
-    let final_result = last_terminal.or(source_result);
+    let member_result = source.stream.result();
+    let final_result = last_terminal.or(source_result).or(member_result);
 
     if let Some(observer) = observer {
         if let Some(on_result) = observer.on_result.as_deref() {
@@ -357,6 +363,39 @@ mod tests {
         );
         let result = settled(&stream).await.expect("a result");
         assert_eq!(text_of(&result), "from-source-result");
+    }
+
+    /// A source that pushes no event and ends with a message, the shape a refusing member stream has.
+    fn ending_with_result(result: AssistantMessage) -> LazySource {
+        let (sender, stream) = AssistantMessageEventStream::new(StreamTiming::frozen());
+        sender.end(Some(result));
+        LazySource {
+            stream,
+            result: None,
+        }
+    }
+
+    /// A member stream that ends with a result and pushes no terminal event still tells the caller
+    /// why: without this fallback the outer stream ends with nothing and the agent reports "the
+    /// assistant message stream ended without a done or error event" instead of the member's text.
+    #[tokio::test]
+    async fn a_member_result_ending_the_stream_is_forwarded() {
+        let mut refused = message("the provider has no stream implementation");
+        refused.stop_reason = StopReason::Error;
+        refused.error_message = Some("the provider has no stream implementation".to_string());
+        let stream = lazy_stream(
+            &model(),
+            move || async move { Ok(ending_with_result(refused.clone())) },
+            None,
+            None,
+            || 7.0,
+        );
+        let result = settled(&stream).await.expect("a result");
+        assert_eq!(result.stop_reason, StopReason::Error);
+        assert_eq!(
+            result.error_message.as_deref(),
+            Some("the provider has no stream implementation")
+        );
     }
 
     /// Measured: a setup failure is a terminal `error` event, not a thrown exception.

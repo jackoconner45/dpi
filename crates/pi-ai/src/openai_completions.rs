@@ -57,7 +57,9 @@
 // The original pushes one mutable `output` object into every event and its consumer copies on
 // dequeue, so a recorded `partial` carries state the turn wrote after the push. The port pushes owned
 // values, so its `partial` is the state at push time. `openai_completions_oracle` names the cases
-// whose recording is affected in `PARTIAL_ALIASING_CASES`, exactly as `mistral_oracle` does.
+// whose recording is affected in `PARTIAL_ALIASING_CASES`, exactly as `mistral_oracle` does. The
+// agent loop, which is where `--mode json` reads `message_update.usage`, gets the aliased value from
+// `AssistantMessageEventStream::latest_usage` instead of the event's snapshot.
 
 use std::collections::HashMap;
 

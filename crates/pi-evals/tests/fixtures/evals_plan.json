@@ -1,0 +1,930 @@
+{
+	"variants": [
+		"without_docs",
+		"with_docs"
+	],
+	"parse": [
+		{
+			"name": "ordinary_names",
+			"input": [
+				{
+					"name": "Add model > adds the model",
+					"file": "/repo/packages/evals/evals/models.docs.eval.ts"
+				},
+				{
+					"name": "Add model > removes the model",
+					"file": "/repo/packages/evals/evals/models.docs.eval.ts"
+				},
+				{
+					"name": "Docs audit > lists stale docs",
+					"file": "/repo/packages/evals/evals/audit.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": true,
+				"value": [
+					{
+						"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+						"fullName": "Add model > adds the model",
+						"evalSet": "Add model",
+						"caseId": "adds the model"
+					},
+					{
+						"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+						"fullName": "Add model > removes the model",
+						"evalSet": "Add model",
+						"caseId": "removes the model"
+					},
+					{
+						"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+						"fullName": "Docs audit > lists stale docs",
+						"evalSet": "Docs audit",
+						"caseId": "lists stale docs"
+					}
+				]
+			},
+			"plans": [
+				{
+					"runsPerVariant": 1,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							}
+						]
+					}
+				},
+				{
+					"runsPerVariant": 2,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							}
+						]
+					}
+				},
+				{
+					"runsPerVariant": 3,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > adds the model",
+								"evalSet": "Add model",
+								"caseId": "adds the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "/repo/packages/evals/evals/models.docs.eval.ts",
+								"fullName": "Add model > removes the model",
+								"evalSet": "Add model",
+								"caseId": "removes the model",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "/repo/packages/evals/evals/audit.docs.eval.ts",
+								"fullName": "Docs audit > lists stale docs",
+								"evalSet": "Docs audit",
+								"caseId": "lists stale docs",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "empty",
+			"input": [],
+			"parse": {
+				"ok": true,
+				"value": []
+			},
+			"plans": [
+				{
+					"runsPerVariant": 1,
+					"plan": {
+						"ok": true,
+						"value": []
+					}
+				},
+				{
+					"runsPerVariant": 2,
+					"plan": {
+						"ok": true,
+						"value": []
+					}
+				},
+				{
+					"runsPerVariant": 3,
+					"plan": {
+						"ok": true,
+						"value": []
+					}
+				}
+			]
+		},
+		{
+			"name": "not_an_array",
+			"input": {
+				"name": "x"
+			},
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Discovered eval cases must be an array."
+				}
+			}
+		},
+		{
+			"name": "missing_name",
+			"input": [
+				{
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Discovered eval case is invalid."
+				}
+			}
+		},
+		{
+			"name": "missing_file",
+			"input": [
+				{
+					"name": "A > b"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Discovered eval case is invalid."
+				}
+			}
+		},
+		{
+			"name": "no_separator",
+			"input": [
+				{
+					"name": "adds the model",
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Documentation eval must use \"<eval set> > <case>\": adds the model"
+				}
+			}
+		},
+		{
+			"name": "blank_eval_set",
+			"input": [
+				{
+					"name": " > case",
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Documentation eval must use \"<eval set> > <case>\":  > case"
+				}
+			}
+		},
+		{
+			"name": "blank_case",
+			"input": [
+				{
+					"name": "Set >  ",
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Documentation eval must use \"<eval set> > <case>\": Set >  "
+				}
+			}
+		},
+		{
+			"name": "two_separators",
+			"input": [
+				{
+					"name": "A > b > c",
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Documentation eval must use \"<eval set> > <case>\": A > b > c"
+				}
+			}
+		},
+		{
+			"name": "duplicate_identity",
+			"input": [
+				{
+					"name": "A > b",
+					"file": "x.docs.eval.ts"
+				},
+				{
+					"name": "A > b",
+					"file": "y.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Duplicate eval case identity: A > b"
+				}
+			}
+		},
+		{
+			"name": "same_case_different_set",
+			"input": [
+				{
+					"name": "A > b",
+					"file": "x.docs.eval.ts"
+				},
+				{
+					"name": "A > c",
+					"file": "x.docs.eval.ts"
+				}
+			],
+			"parse": {
+				"ok": true,
+				"value": [
+					{
+						"file": "x.docs.eval.ts",
+						"fullName": "A > b",
+						"evalSet": "A",
+						"caseId": "b"
+					},
+					{
+						"file": "x.docs.eval.ts",
+						"fullName": "A > c",
+						"evalSet": "A",
+						"caseId": "c"
+					}
+				]
+			},
+			"plans": [
+				{
+					"runsPerVariant": 1,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							}
+						]
+					}
+				},
+				{
+					"runsPerVariant": 2,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							}
+						]
+					}
+				},
+				{
+					"runsPerVariant": 3,
+					"plan": {
+						"ok": true,
+						"value": [
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > b",
+								"evalSet": "A",
+								"caseId": "b",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 1
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 2
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "without_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							},
+							{
+								"file": "x.docs.eval.ts",
+								"fullName": "A > c",
+								"evalSet": "A",
+								"caseId": "c",
+								"variant": "with_docs",
+								"model": "openai-codex/gpt-5.6-sol",
+								"runNumber": 3
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"plan_errors": [
+		{
+			"name": "no_provider",
+			"cases": [
+				{
+					"name": "A > b",
+					"file": "x"
+				}
+			],
+			"model": "model",
+			"runs": 1,
+			"plan": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Model identity must contain a provider and model."
+				}
+			}
+		},
+		{
+			"name": "leading_slash",
+			"cases": [
+				{
+					"name": "A > b",
+					"file": "x"
+				}
+			],
+			"model": "/model",
+			"runs": 1,
+			"plan": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Model identity must contain a provider and model."
+				}
+			}
+		},
+		{
+			"name": "trailing_slash",
+			"cases": [
+				{
+					"name": "A > b",
+					"file": "x"
+				}
+			],
+			"model": "provider/",
+			"runs": 1,
+			"plan": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Model identity must contain a provider and model."
+				}
+			}
+		},
+		{
+			"name": "zero_runs",
+			"cases": [
+				{
+					"name": "A > b",
+					"file": "x"
+				}
+			],
+			"model": "provider/model",
+			"runs": 0,
+			"plan": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Runs per variant must be a positive integer."
+				}
+			}
+		},
+		{
+			"name": "fractional_runs",
+			"cases": [
+				{
+					"name": "A > b",
+					"file": "x"
+				}
+			],
+			"model": "provider/model",
+			"runs": 1.5,
+			"plan": {
+				"ok": false,
+				"error": {
+					"name": "TypeError",
+					"message": "Runs per variant must be a positive integer."
+				}
+			}
+		},
+		{
+			"name": "no_cases",
+			"cases": [],
+			"model": "provider/model",
+			"runs": 2,
+			"plan": {
+				"ok": true,
+				"value": []
+			}
+		}
+	]
+}

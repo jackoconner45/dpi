@@ -34,7 +34,7 @@ and `tools/gen-*-tables.mjs` regenerate the Unicode, LaTeX and case-fold tables.
 
 | Crate | Source package | State |
 | --- | --- | --- |
-| `pi-tui` | `packages/tui` | complete - 395 tests, 15 oracle suites |
+| `pi-tui` | `packages/tui` | complete - 415 tests, 15 oracle suites |
 | `pi-tui-marked` | `marked` + `marked-cjk-friendly` | complete - 20 tests |
 | `pi-schema` | `packages/schema` | complete - 94 tests, official JSON-Schema-Test-Suite conformance |
 | `pi-telemetry` | `packages/telemetry` | complete - 29 tests |
@@ -42,7 +42,11 @@ and `tools/gen-*-tables.mjs` regenerate the Unicode, LaTeX and case-fold tables.
 | `pi-ai-core` | `packages/ai` (types + runtime helpers) | complete - 170 tests |
 | `pi-codemode` | `packages/codemode` | complete - 72 tests, QuickJS sandbox |
 | `pi-agent` | `packages/agent` | complete - 32 tests, 61 oracle cases |
-| `pi-ai` | `packages/ai` (providers) | in progress - 1 of ~14 providers, 101 tests |
+| `pi-ai` | `packages/ai` (providers) | in progress - every adapter except Bedrock and Codex Responses; OAuth flows, the image surface and the catalog refresh are landing |
+| `pi-coding-agent` | `packages/coding-agent` | in progress - every mode runs end to end (interactive, print, JSON, RPC, the CLI subcommands); remaining work is extension-side fidelity and a short list in `crates/pi-coding-agent/docs/STATUS.md` |
+| `pi-env`, `pi-evals` | `packages/env`, `packages/evals` | ported, oracles landing |
+| `chord` | `packages/chord` | foundation, delta, documents |
+| `pi-durable` | `packages/durable` | not ported, and out of scope for this port |
 
 The workspace is 1,071 tests across nine crates and 25 oracle suites, all green and all proven to
 compare. One documented difference remains and is named per scenario rather than left as a failing
@@ -59,5 +63,7 @@ Its only two runtime dependencies are `unicode-segmentation` and `unicode-width`
 tables. The clipboard - the original's Node N-API addon - is a trait with a command-backed
 implementation (`wl-paste`/`xclip`, `pbpaste`, `clip`) plus a headless fallback.
 
-The rest of the repo - `coding-agent` (79k LOC), `chord` (70k), `durable` (36k), the provider
-implementations in `ai` (30k) and the applications - is not started. See `docs/PACKAGES.md`.
+`coding-agent`'s remaining extension and dialog work and `chord`'s host/link/store/remote layers are the
+two large pieces
+still open; `apps/p2` and `apps/p3` are React applications built on `chord` and `durable`, so they are
+out of scope for this port. See `docs/PACKAGES.md` for the per-package measurement.

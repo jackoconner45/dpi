@@ -32,8 +32,15 @@
 
 use pi_ai_core::json::{JsonObject, JsonValue, OrderedMap};
 use pi_ai_core::{
-    ClassifierAnswer, ClassifierBoolAnswer, ClassifierChoiceAnswer, ClassifierContext,
-    ClassifierImage, ClassifierQuestion, ClassifierScoreAnswer, JsNumber,
+    ClassifierAnswer, ClassifierApi, ClassifierBoolAnswer, ClassifierChoiceAnswer,
+    ClassifierContext, ClassifierImage, ClassifierModel, ClassifierQuestion, ClassifierResult,
+    ClassifierScoreAnswer, ClassifierStopReason, JsNumber, PiDecisionOptions,
+};
+
+use crate::classifier_shared::{ClassifierCall, parse_classifier_usage, post_classifier_request};
+use crate::error_body::{format_provider_error, normalize_provider_error};
+use crate::openrouter_cost::{
+    ReportedCost, UpstreamDetails, apply_reported_cost, is_openrouter_model,
 };
 
 /// A refusal from the pure half: a message the caller prefixes with its transport's label.
@@ -237,6 +244,234 @@ pub fn body_of(request: &WireRequest) -> JsonObject {
         body.insert("assets", JsonValue::Object(assets.clone()));
     }
     body
+}
+
+/// The compatibility settings of one System One service, with both fields resolved.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ResolvedSystemOneCompat {
+    /// How the service takes the context's images.
+    pub image_input: ImageInput,
+    /// Whether the service needs its experimental image opt-in header.
+    pub send_image_opt_in_header: bool,
+}
+
+/// The differences between the services that serve System One models.
+///
+/// Two transports call [`classify_system_one`] through this: `cloudflare-workers-ai-system-one` (the
+/// Workers AI REST envelope, whose run record nests the output) and `typesafe-system-one` (the native
+/// protocol, which OpenRouter also serves). Everything else about the call - the wire body, the image
+/// forms, the answers - is shared.
+pub trait SystemOneTransport: Send + Sync {
+    /// The classifier api this transport implements.
+    fn api(&self) -> &ClassifierApi;
+
+    /// The service name the transport's messages carry.
+    fn label(&self) -> &'static str;
+
+    /// The compatibility settings a model that does not set them in `compat` gets.
+    fn detect_compat(&self, model: &ClassifierModel) -> ResolvedSystemOneCompat;
+
+    /// The absolute request URL.
+    fn url(&self, model: &ClassifierModel) -> String;
+
+    /// Wraps the System One request in the service's envelope.
+    fn payload(&self, model: &ClassifierModel, request: &WireRequest) -> JsonObject;
+
+    /// Extracts the System One output - `{answers, usage}`, and `id` when reported - from the
+    /// service's response envelope.
+    fn output(&self, body: &JsonValue) -> Result<JsonValue, SystemOneError>;
+}
+
+/// `classifySystemOne`: one System One classification over a transport.
+///
+/// Every failure except the two dispatch refusals ends as a `ClassifierResult` with `stopReason`
+/// `error` (or `aborted`), because the original catches and reports rather than throwing. Those two
+/// refusals - a model on the wrong api, and a model asked for images it does not accept - are reported
+/// the same way, through the same catch, so nothing escapes.
+///
+/// `compat` is a `JsonObject` in this crate (`ProviderCompat` is the schema-defined superset), so the
+/// two members this path reads are looked up by name rather than by type: `imageInput` and
+/// `sendImageOptInHeader`. A member the model does not set falls back to what the transport detects.
+pub async fn classify_system_one(
+    transport: &dyn SystemOneTransport,
+    model: &ClassifierModel,
+    context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    call: &ClassifierCall,
+) -> ClassifierResult {
+    let mut output = ClassifierResult {
+        api: model.api.clone(),
+        provider: model.provider.clone(),
+        model: model.id.clone(),
+        answers: OrderedMap::new(),
+        usage: None,
+        response_id: None,
+        stop_reason: ClassifierStopReason::Stop,
+        error_message: None,
+        timestamp: JsNumber::new(call.timestamp),
+        extra: Default::default(),
+    };
+
+    // Read before the answers are parsed: a request with malformed answers was still billed, so its
+    // usage is reported with the error - which is why the response id and usage are assigned first.
+    let answered = match run_system_one(transport, model, context, options, call).await {
+        Ok(answered) => answered,
+        Err(message) => return failed(output, call, message),
+    };
+    output.response_id = answered.response_id;
+    output.usage = answered.usage;
+    match parse_answers(answered.output.get("answers"), context) {
+        Ok(answers) => output.answers = answers,
+        Err(fragment) => return failed(output, call, format!("{} {fragment}", transport.label())),
+    }
+    output
+}
+
+/// The transport's own output, with the two members read off it before the answers are parsed.
+struct SystemOneAnswer {
+    output: JsonValue,
+    usage: Option<pi_ai_core::Usage>,
+    response_id: Option<String>,
+}
+
+/// Marks a result as failed, keeping whatever was already read off the response.
+fn failed(
+    mut output: ClassifierResult,
+    call: &ClassifierCall,
+    message: String,
+) -> ClassifierResult {
+    output.stop_reason = if call
+        .hooks
+        .cancel
+        .as_ref()
+        .is_some_and(pi_ai_core::CancelToken::is_cancelled)
+    {
+        ClassifierStopReason::Aborted
+    } else {
+        ClassifierStopReason::Error
+    };
+    output.error_message = Some(message);
+    output
+}
+
+/// The call itself, with every failure already shaped into the message a caller reads.
+async fn run_system_one(
+    transport: &dyn SystemOneTransport,
+    model: &ClassifierModel,
+    context: &ClassifierContext,
+    options: Option<&PiDecisionOptions>,
+    call: &ClassifierCall,
+) -> Result<SystemOneAnswer, String> {
+    let label = transport.label();
+    if model.api != *transport.api() {
+        return Err(format!(
+            "Unsupported classifier API: {}",
+            model.api.as_str()
+        ));
+    }
+    let mut request = wire_request(context);
+    let mut call_options = options.cloned();
+    if let Some(images) = context.images.as_ref().filter(|images| !images.is_empty()) {
+        if !model.input.contains(&pi_ai_core::ModelInputModality::Image) {
+            return Err(format!(
+                "{label} does not support image input for {}",
+                model.id
+            ));
+        }
+        let detected = transport.detect_compat(model);
+        let declared = model
+            .compat
+            .as_ref()
+            .and_then(|compat| compat.get("imageInput"))
+            .and_then(JsonValue::as_str)
+            .and_then(ImageInput::from_wire);
+        add_images(
+            &model.id,
+            declared.unwrap_or(detected.image_input),
+            images,
+            &mut request,
+        )
+        .map_err(|fragment| format!("{label} {fragment}"))?;
+        let opted_in = model
+            .compat
+            .as_ref()
+            .and_then(|compat| compat.get("sendImageOptInHeader"))
+            .and_then(JsonValue::as_bool)
+            .unwrap_or(detected.send_image_opt_in_header);
+        if opted_in {
+            // `{...IMAGE_OPT_IN_HEADERS, ...options?.headers}`: the opt-in comes first, so the
+            // caller's own headers can override it.
+            let mut headers = pi_ai_core::json::OrderedMap::new();
+            headers.insert("TypeSafe-Danger-Zone-Images", Some("true".to_string()));
+            if let Some(caller) = options.and_then(|options| options.request.headers.as_ref()) {
+                for (name, value) in caller.iter_in_property_order() {
+                    headers.insert(name, value.clone());
+                }
+            }
+            let mut next = call_options.unwrap_or_default();
+            next.request.headers = Some(headers);
+            call_options = Some(next);
+        }
+    }
+
+    let body = transport.payload(model, &request);
+    let decoded = post_classifier_request(
+        label,
+        &transport.url(model),
+        model,
+        &body,
+        call_options.as_ref(),
+        call,
+        &[],
+    )
+    .await
+    .map_err(|error| {
+        format_provider_error(
+            &normalize_provider_error(&error),
+            Some(&format!("{label} error")),
+        )
+    })?;
+
+    let result = transport.output(&decoded)?;
+    let response_id = result
+        .get("id")
+        .and_then(JsonValue::as_str)
+        .filter(|id| !id.is_empty())
+        .map(str::to_string);
+    let usage = parse_classifier_usage(result.get("usage"), model).map(|mut usage| {
+        if is_openrouter_model(model.provider.as_str(), &model.base_url)
+            && let Some(reported) = result.get("usage")
+        {
+            apply_reported_cost(&mut usage, &reported_cost_of(reported));
+        }
+        usage
+    });
+    Ok(SystemOneAnswer {
+        output: result,
+        usage,
+        response_id,
+    })
+}
+
+/// OpenRouter's usage accounting, read from the usage object.
+///
+/// The original casts `result.usage as OpenRouterUsageAccounting`; `compat` and the usage body are
+/// untyped JSON here, so the same three members are read by name.
+fn reported_cost_of(usage: &JsonValue) -> ReportedCost {
+    let number =
+        |value: Option<&JsonValue>| value.and_then(JsonValue::as_number).map(JsNumber::get);
+    let details = usage.get("cost_details");
+    ReportedCost {
+        cost: number(usage.get("cost")),
+        is_byok: usage.get("is_byok").and_then(JsonValue::as_bool),
+        details: details.map(|details| UpstreamDetails {
+            upstream_inference_cost: number(details.get("upstream_inference_cost")),
+            upstream_inference_prompt_cost: number(details.get("upstream_inference_prompt_cost")),
+            upstream_inference_completions_cost: number(
+                details.get("upstream_inference_completions_cost"),
+            ),
+        }),
+    }
 }
 
 /// `probabilities`: the distribution, each entry checked to be a finite number.

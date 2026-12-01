@@ -372,10 +372,22 @@ async fn an_unawaited_call_is_recorded_as_cancelled() {
 async fn the_callers_signal_aborts_a_running_script() {
     let mut sandbox = Sandbox::new();
     let canceller = Canceller::new();
+    // The abort waits for the tool to be entered rather than for a wall-clock delay: under load the
+    // delay could elapse before the call was recorded, and the assertion below then indexed an empty
+    // list. Signal from inside the tool so the cancellation always lands on a call in flight.
+    let (started, entered) = tokio::sync::oneshot::channel::<()>();
+    let started = std::sync::Arc::new(std::sync::Mutex::new(Some(started)));
+    let signal = std::sync::Arc::clone(&started);
     sandbox
-        .register_tool(tool("hang", |_, _| async {
-            std::future::pending::<()>().await;
-            Ok(None)
+        .register_tool(tool("hang", move |_, _| {
+            let signal = std::sync::Arc::clone(&signal);
+            async move {
+                if let Some(sender) = signal.lock().expect("the lock").take() {
+                    let _ = sender.send(());
+                }
+                std::future::pending::<()>().await;
+                Ok(None)
+            }
         }))
         .expect("unique");
     let execution = sandbox.execute(
@@ -386,7 +398,7 @@ async fn the_callers_signal_aborts_a_running_script() {
         },
     );
     let abort = async {
-        tokio::time::sleep(Duration::from_millis(50)).await;
+        let _ = entered.await;
         canceller.cancel("user cancelled");
     };
     let (result, ()) = tokio::join!(execution, abort);

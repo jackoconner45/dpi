@@ -1,0 +1,303 @@
+{
+ "cases": [
+  {
+   "name": "empty",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "oauthOnly",
+   "printed": [],
+   "authProviders": [
+    "anthropic",
+    "openai"
+   ],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/auth.json",
+     "text": "{\n  \"anthropic\": {\n    \"type\": \"oauth\",\n    \"access\": \"a\",\n    \"refresh\": \"r\",\n    \"expires\": 1\n  },\n  \"openai\": {\n    \"type\": \"oauth\",\n    \"access\": \"b\"\n  }\n}",
+     "mode": 384
+    },
+    {
+     "path": "agent/oauth.json.migrated",
+     "text": "{\n  \"anthropic\": {\n    \"access\": \"a\",\n    \"refresh\": \"r\",\n    \"expires\": 1\n  },\n  \"openai\": {\n    \"access\": \"b\"\n  }\n}",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "apiKeysAndOauthConflict",
+   "printed": [],
+   "authProviders": [
+    "anthropic",
+    "groq"
+   ],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/auth.json",
+     "text": "{\n  \"anthropic\": {\n    \"type\": \"oauth\",\n    \"access\": \"a\"\n  },\n  \"groq\": {\n    \"type\": \"api_key\",\n    \"key\": \"sk-groq\"\n  }\n}",
+     "mode": 384
+    },
+    {
+     "path": "agent/oauth.json.migrated",
+     "text": "{\n  \"anthropic\": {\n    \"access\": \"a\"\n  }\n}",
+     "mode": 436
+    },
+    {
+     "path": "agent/settings.json",
+     "text": "{\n  \"theme\": \"dark\",\n  \"nested\": {\n    \"keep\": true\n  }\n}",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "authAlreadyPresent",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/auth.json",
+     "text": "{\n  \"anthropic\": {\n    \"type\": \"api_key\",\n    \"key\": \"existing\"\n  }\n}",
+     "mode": 436
+    },
+    {
+     "path": "agent/oauth.json",
+     "text": "{\n  \"anthropic\": {\n    \"access\": \"a\"\n  }\n}",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "malformedFiles",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/oauth.json",
+     "text": "{not json",
+     "mode": 436
+    },
+    {
+     "path": "agent/settings.json",
+     "text": "[]",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "sessionsFromAgentRoot",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/blank.jsonl",
+     "text": "\n",
+     "mode": 436
+    },
+    {
+     "path": "agent/not-a-session.jsonl",
+     "text": "{\"type\":\"message\"}\n",
+     "mode": 436
+    },
+    {
+     "path": "agent/sessions/--work-alpha--/a.jsonl",
+     "text": "{\"type\":\"session\",\"version\":3,\"id\":\"s1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"cwd\":\"/work/alpha\"}\n",
+     "mode": 436
+    },
+    {
+     "path": "agent/sessions/--work-beta--/b.jsonl",
+     "text": "{\"type\":\"session\",\"version\":3,\"id\":\"s2\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"cwd\":\"/work/beta\"}\n",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "commandsAndDeprecatedDirs",
+   "printed": [
+    "Migrated managed binaries tools/ → bin/",
+    "Migrated Global commands/ → prompts/",
+    "Migrated Project commands/ → prompts/"
+   ],
+   "authProviders": [],
+   "deprecationWarnings": [
+    "Global hooks/ directory found. Hooks have been renamed to extensions.",
+    "Project tools/ directory contains custom tools. Custom tools have been merged into extensions."
+   ],
+   "agentTree": [
+    {
+     "path": "agent/bin/fd",
+     "text": "binary",
+     "mode": 436
+    },
+    {
+     "path": "agent/bin/rg",
+     "text": "binary",
+     "mode": 436
+    },
+    {
+     "path": "agent/hooks/h.ts",
+     "text": "hook",
+     "mode": 436
+    },
+    {
+     "path": "agent/prompts/one.md",
+     "text": "global command",
+     "mode": 436
+    },
+    {
+     "path": "agent/tools/.DS_Store",
+     "text": "noise",
+     "mode": 436
+    }
+   ],
+   "projectTree": [
+    {
+     "path": "project/.pi/prompts/two.md",
+     "text": "project command",
+     "mode": 436
+    },
+    {
+     "path": "project/.pi/tools/custom-tool.ts",
+     "text": "custom",
+     "mode": 436
+    }
+   ],
+   "rootTree": []
+  },
+  {
+   "name": "toolsToBin",
+   "printed": [
+    "Migrated managed binaries tools/ → bin/"
+   ],
+   "authProviders": [],
+   "deprecationWarnings": [
+    "Global tools/ directory contains custom tools. Custom tools have been merged into extensions."
+   ],
+   "agentTree": [
+    {
+     "path": "agent/bin/fd",
+     "text": "fd-binary",
+     "mode": 436
+    },
+    {
+     "path": "agent/bin/rg.exe",
+     "text": "rg-binary",
+     "mode": 436
+    },
+    {
+     "path": "agent/tools/unrelated",
+     "text": "keep",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "toolsToBinTargetExists",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/bin/fd",
+     "text": "current",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "keybindingsLegacyNames",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/keybindings.json",
+     "text": "{\n  \"tui.input.submit\": \"enter\",\n  \"app.interrupt\": \"escape\"\n}\n",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "promptsAlreadyPresent",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/commands/one.md",
+     "text": "old",
+     "mode": 436
+    },
+    {
+     "path": "agent/prompts/one.md",
+     "text": "new",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "directAuthMigrateIsIdempotent",
+   "printed": [],
+   "authProviders": [
+    "radius"
+   ],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/auth.json",
+     "text": "{\n  \"radius\": {\n    \"type\": \"oauth\",\n    \"access\": \"r\"\n  }\n}",
+     "mode": 384
+    },
+    {
+     "path": "agent/oauth.json.migrated",
+     "text": "{\n  \"radius\": {\n    \"access\": \"r\"\n  }\n}",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  },
+  {
+   "name": "directSessionMigrateIsIdempotent",
+   "printed": [],
+   "authProviders": [],
+   "deprecationWarnings": [],
+   "agentTree": [
+    {
+     "path": "agent/sessions/--work-gamma--/c.jsonl",
+     "text": "{\"type\":\"session\",\"version\":3,\"id\":\"s1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\",\"cwd\":\"/work/gamma\"}\n",
+     "mode": 436
+    }
+   ],
+   "projectTree": [],
+   "rootTree": []
+  }
+ ]
+}

@@ -1,1 +1,9 @@
 /target
+
+# Scratch state, not source: the golden generators materialise these fixture trees in the checkout,
+# and `.pi/` holds this repo's own goal/session state.
+/worktree/
+/project-disabled/
+/coding_agent_agent_session
+/tools/__pycache__/
+/.pi/

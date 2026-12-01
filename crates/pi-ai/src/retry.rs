@@ -261,7 +261,7 @@ fn validate_server_delay(
 ///
 /// Only the absolute forms are accepted; an unparseable value yields `None`, which the caller turns
 /// into a `NaN` delay and then falls through to exponential backoff.
-fn parse_http_date(text: &str) -> Option<f64> {
+pub(crate) fn parse_http_date(text: &str) -> Option<f64> {
     // IMF-fixdate: `Sun, 06 Nov 1994 08:49:37 GMT`.
     const MONTHS: [&str; 12] = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",

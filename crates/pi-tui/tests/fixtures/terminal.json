@@ -1,0 +1,246 @@
+{
+	"negotiation": [
+		{
+			"sequence": "\u001b[?0u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 0
+			}
+		},
+		{
+			"sequence": "\u001b[?1u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 1
+			}
+		},
+		{
+			"sequence": "\u001b[?2u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 2
+			}
+		},
+		{
+			"sequence": "\u001b[?3u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 3
+			}
+		},
+		{
+			"sequence": "\u001b[?7u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 7
+			}
+		},
+		{
+			"sequence": "\u001b[?31u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 31
+			}
+		},
+		{
+			"sequence": "\u001b[?65535u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 65535
+			}
+		},
+		{
+			"sequence": "\u001b[?999999999999u",
+			"parsed": {
+				"type": "kitty-flags",
+				"flags": 999999999999
+			}
+		},
+		{
+			"sequence": "\u001b[?1;2c",
+			"parsed": {
+				"type": "device-attributes"
+			}
+		},
+		{
+			"sequence": "\u001b[?1c",
+			"parsed": {
+				"type": "device-attributes"
+			}
+		},
+		{
+			"sequence": "\u001b[?c",
+			"parsed": {
+				"type": "device-attributes"
+			}
+		},
+		{
+			"sequence": "\u001b[?61;4;6;7;14;21;22;23;24;28;32;42c",
+			"parsed": {
+				"type": "device-attributes"
+			}
+		},
+		{
+			"sequence": "\u001b[?1;2u",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?1;2m",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?u",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?1",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?1;",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?abc",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?abcu",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[A",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[1;5A",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[c",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b[?",
+			"parsed": null
+		},
+		{
+			"sequence": "a",
+			"parsed": null
+		},
+		{
+			"sequence": "",
+			"parsed": null
+		},
+		{
+			"sequence": "\u001b]8;;http://example.com\u0007",
+			"parsed": null
+		}
+	],
+	"escapeTimeout": [
+		{
+			"environment": {},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "50"
+			},
+			"timeoutMs": 50
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "0"
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "-5"
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "abc"
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": ""
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": " 25 "
+			},
+			"timeoutMs": 25
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "0x10"
+			},
+			"timeoutMs": 16
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "1e3"
+			},
+			"timeoutMs": 1000
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "Infinity"
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "12.9"
+			},
+			"timeoutMs": 12.9
+		},
+		{
+			"environment": {
+				"SSH_CONNECTION": "10.0.0.1 1 10.0.0.2 2"
+			},
+			"timeoutMs": 100
+		},
+		{
+			"environment": {
+				"SSH_TTY": "/dev/pts/1"
+			},
+			"timeoutMs": 100
+		},
+		{
+			"environment": {
+				"SSH_CONNECTION": ""
+			},
+			"timeoutMs": 10
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "50",
+				"SSH_CONNECTION": "10.0.0.1 1 10.0.0.2 2"
+			},
+			"timeoutMs": 50
+		},
+		{
+			"environment": {
+				"PI_TUI_ESC_TIMEOUT": "0",
+				"SSH_CONNECTION": "10.0.0.1 1 10.0.0.2 2"
+			},
+			"timeoutMs": 100
+		}
+	]
+}

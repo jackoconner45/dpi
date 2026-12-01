@@ -318,3 +318,69 @@ async fn the_composed_key_reaches_a_bridged_adapter() {
     let _ = AuthResult::default();
     let _ = CallerOptions::default();
 }
+
+/// Azure sends the deployment as the `model` member and the endpoint's api-version, which is what
+/// distinguishes it from the plain Responses adapter it wraps.
+#[tokio::test]
+async fn azure_sends_the_deployment_and_api_version() {
+    let client = Recorder::new();
+    let streams =
+        pi_ai::provider_bridges::azure_openai_responses_streams(parts(Arc::clone(&client)));
+    let model = model_for(
+        "azure-openai-responses",
+        "azure",
+        "https://my-resource.openai.azure.com",
+    );
+
+    // The endpoint fields are the caller's, so they travel in the composed options.
+    let composed = {
+        let options = CallerOptions {
+            api_key: Some("test-key".to_string()),
+            provider_options: options_object(&serde_json::json!({
+                "maxTokens": 42,
+                "azureResourceName": "my-resource",
+                "azureApiVersion": "v1",
+                "azureDeploymentName": "my-deployment",
+            })),
+            ..Default::default()
+        };
+        let auth = AuthResult {
+            auth: pi_ai::auth::ModelAuth {
+                api_key: Some("test-key".to_string()),
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        pi_ai::openai_completions_provider::composed_from_auth(&model, &auth, &options)
+            .expect("composes")
+    };
+
+    let stream = (streams.stream)(&model, &transcript(), composed);
+    for _ in 0..2000 {
+        while stream.next().is_some() {}
+        if stream.result().is_some() {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(1)).await;
+    }
+
+    let result = stream.result().expect("a terminal message");
+    let request = client
+        .request()
+        .unwrap_or_else(|| panic!("no request; terminal error: {:?}", result.error_message));
+    assert!(
+        request.url.contains("api-version="),
+        "azure's api-version query: {}",
+        request.url
+    );
+    assert!(
+        request.body.contains("my-deployment"),
+        "the deployment is the model member: {}",
+        request.body
+    );
+    assert!(
+        !request.body.contains("m-test"),
+        "not the model id: {}",
+        request.body
+    );
+}

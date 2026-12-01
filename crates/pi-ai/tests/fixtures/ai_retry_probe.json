@@ -1,0 +1,252 @@
+[
+	{
+		"text": "503",
+		"why": "503",
+		"retryable": true
+	},
+	{
+		"text": "error 5030",
+		"why": "5030",
+		"retryable": false
+	},
+	{
+		"text": "error 503",
+		"why": "503 looks like a code",
+		"retryable": true
+	},
+	{
+		"text": "request id 4291",
+		"why": "4291",
+		"retryable": false
+	},
+	{
+		"text": "429",
+		"why": "429",
+		"retryable": true
+	},
+	{
+		"text": "4290",
+		"why": "4290",
+		"retryable": false
+	},
+	{
+		"text": "500",
+		"why": "500",
+		"retryable": true
+	},
+	{
+		"text": "5002",
+		"why": "5002",
+		"retryable": false
+	},
+	{
+		"text": "502 Bad Gateway",
+		"why": "502",
+		"retryable": true
+	},
+	{
+		"text": "5021",
+		"why": "5021",
+		"retryable": false
+	},
+	{
+		"text": "rate limit",
+		"why": "rate.?limit",
+		"retryable": true
+	},
+	{
+		"text": "ratelimit",
+		"why": "rate.?limit",
+		"retryable": true
+	},
+	{
+		"text": "RATE LIMIT",
+		"why": "case fold",
+		"retryable": true
+	},
+	{
+		"text": "RateLimit exceeded",
+		"why": "rate.?limit",
+		"retryable": true
+	},
+	{
+		"text": "status:503",
+		"why": "503 delimited by punctuation",
+		"retryable": true
+	},
+	{
+		"text": "status-503-x",
+		"why": "503 delimited by dashes",
+		"retryable": true
+	},
+	{
+		"text": "a503b",
+		"why": "503 inside a word",
+		"retryable": false
+	},
+	{
+		"text": "overloaded",
+		"why": "overloaded",
+		"retryable": true
+	},
+	{
+		"text": "Overloaded",
+		"why": "overloaded, case folded",
+		"retryable": true
+	},
+	{
+		"text": "overloaded_error",
+		"why": "overloaded_error",
+		"retryable": true
+	},
+	{
+		"text": "server_busy",
+		"why": "server_busy",
+		"retryable": true
+	},
+	{
+		"text": "server busy",
+		"why": "server busy",
+		"retryable": false
+	},
+	{
+		"text": "too many requests",
+		"why": "too many requests",
+		"retryable": true
+	},
+	{
+		"text": "internal server error",
+		"why": "internal server error",
+		"retryable": true
+	},
+	{
+		"text": "internal error",
+		"why": "internal error",
+		"retryable": true
+	},
+	{
+		"text": "bad gateway",
+		"why": "bad gateway",
+		"retryable": false
+	},
+	{
+		"text": "service unavailable",
+		"why": "service unavailable",
+		"retryable": true
+	},
+	{
+		"text": "gateway timeout",
+		"why": "gateway timeout",
+		"retryable": true
+	},
+	{
+		"text": "timeout",
+		"why": "timeout",
+		"retryable": true
+	},
+	{
+		"text": "ETIMEDOUT",
+		"why": "ETIMEDOUT",
+		"retryable": true
+	},
+	{
+		"text": "ECONNRESET",
+		"why": "ECONNRESET",
+		"retryable": true
+	},
+	{
+		"text": "fetch failed",
+		"why": "fetch failed",
+		"retryable": true
+	},
+	{
+		"text": "socket hang up",
+		"why": "socket hang up",
+		"retryable": true
+	},
+	{
+		"text": "network error",
+		"why": "network error",
+		"retryable": true
+	},
+	{
+		"text": "connection reset",
+		"why": "connection reset",
+		"retryable": false
+	},
+	{
+		"text": "connection refused",
+		"why": "connection refused",
+		"retryable": true
+	},
+	{
+		"text": "insufficient_quota",
+		"why": "insufficient_quota",
+		"retryable": false
+	},
+	{
+		"text": "quota exceeded",
+		"why": "quota exceeded",
+		"retryable": false
+	},
+	{
+		"text": "billing hard limit",
+		"why": "billing hard limit",
+		"retryable": false
+	},
+	{
+		"text": "invalid api key",
+		"why": "invalid api key",
+		"retryable": false
+	},
+	{
+		"text": "credit balance is too low",
+		"why": "credit balance",
+		"retryable": false
+	},
+	{
+		"text": "your account is not active",
+		"why": "account inactive",
+		"retryable": false
+	},
+	{
+		"text": "insufficient_quota: overloaded",
+		"why": "limit beats retryable",
+		"retryable": false
+	},
+	{
+		"text": "rate limit exceeded on 503",
+		"why": "limit phrase and code",
+		"retryable": true
+	},
+	{
+		"text": "overload",
+		"why": "a prefix of `overloaded`",
+		"retryable": false
+	},
+	{
+		"text": "loadover",
+		"why": "a suffix of `overloaded`",
+		"retryable": false
+	},
+	{
+		"text": "time out",
+		"why": "a spaced form of `timeout`",
+		"retryable": true
+	},
+	{
+		"text": "",
+		"why": "the empty string",
+		"retryable": false
+	},
+	{
+		"text": "ok",
+		"why": "an unrelated word",
+		"retryable": false
+	},
+	{
+		"text": "the request succeeded",
+		"why": "an unrelated sentence",
+		"retryable": false
+	}
+]

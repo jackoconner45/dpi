@@ -1,0 +1,754 @@
+{
+	"composition": [
+		{
+			"name": "builtin-alone",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://p.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "alpha",
+						"name": "ALPHA",
+						"api": "anthropic-messages",
+						"baseUrl": "https://built.in/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					},
+					{
+						"id": "beta",
+						"name": "BETA",
+						"api": "openai-completions",
+						"baseUrl": "https://built.in/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					}
+				],
+				"allModels": [
+					"chat:alpha",
+					"chat:beta"
+				]
+			}
+		},
+		{
+			"name": "models-json-base-url-and-model",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://override.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "alpha",
+						"name": "ALPHA",
+						"api": "anthropic-messages",
+						"baseUrl": "https://override.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					},
+					{
+						"id": "beta",
+						"name": "BETA",
+						"api": "openai-completions",
+						"baseUrl": "https://override.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					},
+					{
+						"id": "gamma",
+						"name": "Gamma",
+						"api": "openai-completions",
+						"baseUrl": "https://override.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 128000
+					}
+				],
+				"allModels": [
+					"chat:alpha",
+					"chat:beta",
+					"chat:gamma"
+				]
+			}
+		},
+		{
+			"name": "models-json-compat-per-model",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://p.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "alpha",
+						"name": "alpha",
+						"api": "anthropic-messages",
+						"baseUrl": "https://built.in/v1",
+						"reasoning": false,
+						"contextWindow": 128000
+					},
+					{
+						"id": "beta",
+						"name": "BETA",
+						"api": "openai-completions",
+						"baseUrl": "https://built.in/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					}
+				],
+				"allModels": [
+					"chat:alpha",
+					"chat:beta"
+				]
+			}
+		},
+		{
+			"name": "extension-models-replace-the-catalog",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://ext.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "delta",
+						"name": "Delta",
+						"api": "anthropic-messages",
+						"baseUrl": "https://ext.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 1000
+					}
+				],
+				"allModels": [
+					"chat:delta"
+				]
+			}
+		},
+		{
+			"name": "extension-base-url-only-moves-every-model",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://moved.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "alpha",
+						"name": "ALPHA",
+						"api": "anthropic-messages",
+						"baseUrl": "https://moved.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					},
+					{
+						"id": "beta",
+						"name": "BETA",
+						"api": "openai-completions",
+						"baseUrl": "https://moved.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 200000
+					}
+				],
+				"allModels": [
+					"chat:alpha",
+					"chat:beta"
+				]
+			}
+		},
+		{
+			"name": "models-json-then-extension-then-override",
+			"provider": {
+				"id": "p",
+				"name": "p display",
+				"baseUrl": "https://ext.invalid/v1",
+				"apiKeyAuth": "Built-in key",
+				"oauthAuth": null,
+				"models": [
+					{
+						"id": "alpha",
+						"name": "From file",
+						"api": "anthropic-messages",
+						"baseUrl": "https://ext.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 128000
+					},
+					{
+						"id": "beta",
+						"name": "Overridden beta",
+						"api": "openai-completions",
+						"baseUrl": "https://ext.invalid/v1",
+						"reasoning": false,
+						"contextWindow": 64000
+					}
+				],
+				"allModels": [
+					"chat:alpha",
+					"chat:beta"
+				]
+			}
+		},
+		{
+			"name": "extension-oauth-only-provider-gets-no-api-key-handler",
+			"provider": {
+				"id": "p",
+				"name": "Ext OAuth",
+				"baseUrl": null,
+				"apiKeyAuth": null,
+				"oauthAuth": "Ext OAuth",
+				"models": [],
+				"allModels": []
+			}
+		}
+	],
+	"refusals": [
+		{
+			"name": "streamSimple-without-api",
+			"error": "Provider p: \"api\" is required when registering streamSimple.",
+			"configError": null
+		},
+		{
+			"name": "models-json-provider-states-nothing",
+			"error": "Provider p: must specify \"baseUrl\", \"headers\", \"compat\", \"modelOverrides\", or \"models\".",
+			"configError": null
+		},
+		{
+			"name": "models-json-oauth-without-base-url",
+			"error": "Provider p: \"baseUrl\" is required when \"oauth\" is set.",
+			"configError": null
+		},
+		{
+			"name": "model-without-api",
+			"error": "Provider p, model m: no \"api\" specified. Set at provider or model level.",
+			"configError": null
+		},
+		{
+			"name": "model-without-base-url",
+			"error": "Provider p: \"baseUrl\" is required when defining custom models.",
+			"configError": null
+		},
+		{
+			"name": "non-positive-context-window",
+			"error": null,
+			"configError": "Invalid models.json schema:\n  - providers.p.models.0.contextWindow: must be > 0\n\nFile: /home/malachi/.hermes/cache/scratch/pi-datalayer-U2L1DK/models.json"
+		},
+		{
+			"name": "api-key-handler-with-nothing-to-resolve",
+			"error": null,
+			"configError": null
+		}
+	],
+	"configuredAuthStatus": [
+		{
+			"name": "literal",
+			"config": {
+				"p": {
+					"apiKey": "sk-literal"
+				}
+			},
+			"status": {
+				"configured": true,
+				"source": "models_json_key"
+			}
+		},
+		{
+			"name": "command",
+			"config": {
+				"p": {
+					"apiKey": "!op read op://x"
+				}
+			},
+			"status": {
+				"configured": true,
+				"source": "models_json_command"
+			}
+		},
+		{
+			"name": "template-set",
+			"config": {
+				"p": {
+					"apiKey": "$PI_DATA_LAYER_SET"
+				}
+			},
+			"status": {
+				"configured": true,
+				"source": "environment",
+				"label": "PI_DATA_LAYER_SET"
+			}
+		},
+		{
+			"name": "template-unset",
+			"config": {
+				"p": {
+					"apiKey": "$PI_DATA_LAYER_MISSING"
+				}
+			},
+			"status": {
+				"configured": false
+			}
+		},
+		{
+			"name": "extension-wins",
+			"config": {
+				"p": {
+					"apiKey": "sk-config"
+				}
+			},
+			"extension": {
+				"apiKey": "sk-ext"
+			},
+			"status": {
+				"configured": true,
+				"source": "fallback"
+			}
+		},
+		{
+			"name": "extension-only",
+			"extension": {
+				"apiKey": "sk-ext"
+			},
+			"status": {
+				"configured": true,
+				"source": "fallback"
+			}
+		},
+		{
+			"name": "absent",
+			"config": {},
+			"status": null
+		}
+	],
+	"headers": [
+		{
+			"name": "three-sources",
+			"headers": {
+				"x-override": "o",
+				"x-model": "m",
+				"x-shared": "from-model",
+				"x-extension-model": "em"
+			},
+			"compatibility": {
+				"headers": {
+					"x-config": "c",
+					"x-shared": "from-model",
+					"x-extension": "e",
+					"x-override": "o",
+					"x-model": "m",
+					"x-extension-model": "em"
+				},
+				"authHeader": false
+			}
+		},
+		{
+			"name": "auth-header-flag",
+			"headers": null,
+			"compatibility": {
+				"headers": null,
+				"authHeader": true
+			}
+		},
+		{
+			"name": "provider-headers-are-not-model-headers",
+			"headers": null,
+			"compatibility": {
+				"headers": {
+					"x-provider": "p"
+				},
+				"authHeader": false
+			}
+		},
+		{
+			"name": "unresolvable-model-header",
+			"headers": null,
+			"error": "Failed to resolve model \"p/alpha\" header \"x-missing\" from environment variable: PI_DATA_LAYER_MISSING",
+			"compatibility": null
+		}
+	],
+	"virtual": [
+		{
+			"name": "create",
+			"model": {
+				"id": "v",
+				"name": "Virtual",
+				"api": "pi-virtual",
+				"provider": "p",
+				"baseUrl": "",
+				"reasoning": true,
+				"thinkingLevelMap": {
+					"off": null,
+					"minimal": null,
+					"low": "low",
+					"medium": null,
+					"high": "high",
+					"xhigh": null,
+					"max": null
+				},
+				"input": [
+					"text",
+					"image"
+				],
+				"contextWindow": 200000,
+				"maxTokens": 8000
+			}
+		},
+		{
+			"name": "create-defaults",
+			"model": {
+				"reasoning": false,
+				"thinkingLevelMap": {
+					"off": "off",
+					"minimal": null,
+					"low": null,
+					"medium": null,
+					"high": null,
+					"xhigh": null,
+					"max": null
+				},
+				"input": [
+					"text",
+					"image"
+				],
+				"contextWindow": 0,
+				"maxTokens": 0
+			}
+		},
+		{
+			"name": "hides-a-physical-chat-model",
+			"models": [
+				"alpha",
+				"v"
+			],
+			"allModels": [
+				"chat:alpha",
+				"image:img",
+				"chat:v"
+			]
+		},
+		{
+			"name": "lonely",
+			"id": "lonely",
+			"apiKeyName": "Virtual model",
+			"models": [
+				"v"
+			],
+			"streamError": "Virtual model p/v must be routed before streaming"
+		}
+	],
+	"branch": [
+		{
+			"name": "virtual-change-holds",
+			"selection": {
+				"provider": "p",
+				"modelId": "v"
+			}
+		},
+		{
+			"name": "physical-response-wins",
+			"selection": {
+				"provider": "p",
+				"modelId": "alpha"
+			}
+		},
+		{
+			"name": "unregistered-virtual-falls-back",
+			"selection": {
+				"provider": "p",
+				"modelId": "alpha"
+			}
+		},
+		{
+			"name": "virtual-response-is-skipped",
+			"selection": {
+				"provider": "p",
+				"modelId": "v"
+			}
+		},
+		{
+			"name": "empty-branch",
+			"selection": null
+		},
+		{
+			"name": "router-state",
+			"state": {
+				"step": 2
+			}
+		},
+		{
+			"name": "router-state-miss",
+			"state": null
+		}
+	],
+	"stores": [
+		{
+			"name": "in-memory",
+			"read": {
+				"models": [
+					"a",
+					"injected"
+				],
+				"lastModified": 10,
+				"checkedAt": 11,
+				"etag": "\"v1\""
+			},
+			"reread": [
+				"a"
+			],
+			"missing": null
+		},
+		{
+			"name": "after-delete",
+			"read": null
+		},
+		{
+			"name": "aborted",
+			"error": "aborted"
+		},
+		{
+			"name": "file",
+			"read": {
+				"models": [
+					"a"
+				],
+				"lastModified": 10,
+				"etag": "\"v1\""
+			},
+			"text": {
+				"p": {
+					"models": [
+						{
+							"id": "a",
+							"name": "A",
+							"api": "anthropic-messages",
+							"provider": "p",
+							"baseUrl": "https://built.in/v1",
+							"input": [
+								"text"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.1,
+								"cacheWrite": 0
+							},
+							"reasoning": false,
+							"contextWindow": 200000,
+							"maxTokens": 8192
+						}
+					],
+					"lastModified": 10,
+					"checkedAt": 11,
+					"etag": "\"v1\""
+				}
+			}
+		},
+		{
+			"name": "file-after-delete",
+			"read": null,
+			"text": {}
+		}
+	],
+	"auth": [
+		{
+			"name": "modify-writes",
+			"text": {
+				"p": {
+					"type": "api_key",
+					"key": "sk-one"
+				}
+			},
+			"read": {
+				"type": "api_key",
+				"key": "sk-one"
+			}
+		},
+		{
+			"name": "list",
+			"list": [
+				{
+					"providerId": "p",
+					"type": "api_key"
+				}
+			]
+		},
+		{
+			"name": "delete",
+			"text": {},
+			"read": null
+		},
+		{
+			"name": "command-key",
+			"list": [
+				{
+					"providerId": "p",
+					"type": "api_key"
+				}
+			],
+			"read": {
+				"type": "api_key",
+				"key": "resolved-key"
+			}
+		},
+		{
+			"name": "in-memory",
+			"read": {
+				"type": "api_key",
+				"key": "sk-memory"
+			},
+			"list": [
+				{
+					"providerId": "p",
+					"type": "api_key"
+				}
+			]
+		},
+		{
+			"name": "read-only",
+			"read": {
+				"type": "api_key",
+				"key": "!echo resolved-key"
+			},
+			"list": [
+				{
+					"providerId": "p",
+					"type": "api_key"
+				}
+			],
+			"write": "Read-only credential storage cannot modify auth.json"
+		},
+		{
+			"name": "read-only-invalid",
+			"error": "Invalid auth.json credential for provider \"p\""
+		},
+		{
+			"name": "one-off-read-unvalidated",
+			"value": {
+				"type": "api_key",
+				"key": 1
+			}
+		},
+		{
+			"name": "one-off-read",
+			"value": {
+				"type": "api_key",
+				"key": "!echo resolved-key"
+			},
+			"missing": null,
+			"absentFile": null
+		}
+	],
+	"cache": [
+		{
+			"name": "first-turn-is-not-a-miss",
+			"totals": {
+				"missedTokens": 0,
+				"missedCost": 0,
+				"missCount": 0
+			},
+			"misses": []
+		},
+		{
+			"name": "below-the-noise-floor",
+			"totals": {
+				"missedTokens": 0,
+				"missedCost": 0,
+				"missCount": 0
+			},
+			"misses": []
+		},
+		{
+			"name": "a-counted-miss",
+			"totals": {
+				"missedTokens": 4000,
+				"missedCost": 0.0036,
+				"missCount": 1
+			},
+			"misses": [
+				{
+					"missedTokens": 4000,
+					"missedCost": 0.0036,
+					"idleMs": 60000,
+					"modelChanged": false
+				}
+			]
+		},
+		{
+			"name": "a-provider-without-caching",
+			"totals": {
+				"missedTokens": 0,
+				"missedCost": 0,
+				"missCount": 0
+			},
+			"misses": []
+		},
+		{
+			"name": "a-total-miss-after-activity",
+			"totals": {
+				"missedTokens": 9000,
+				"missedCost": 0.0081,
+				"missCount": 1
+			},
+			"misses": [
+				{
+					"missedTokens": 9000,
+					"missedCost": 0.0081,
+					"idleMs": 1,
+					"modelChanged": false
+				}
+			]
+		},
+		{
+			"name": "a-compaction-resets",
+			"totals": {
+				"missedTokens": 0,
+				"missedCost": 0,
+				"missCount": 0
+			},
+			"misses": []
+		},
+		{
+			"name": "a-model-switch-counts",
+			"totals": {
+				"missedTokens": 9000,
+				"missedCost": 0.009,
+				"missCount": 1
+			},
+			"misses": [
+				{
+					"missedTokens": 9000,
+					"missedCost": 0.009,
+					"idleMs": 1,
+					"modelChanged": true
+				}
+			]
+		},
+		{
+			"name": "a-warmer-seeds",
+			"totals": {
+				"missedTokens": 9000,
+				"missedCost": 0.0081,
+				"missCount": 1
+			},
+			"misses": [
+				{
+					"missedTokens": 9000,
+					"missedCost": 0.0081,
+					"idleMs": 0,
+					"modelChanged": false
+				}
+			]
+		},
+		{
+			"name": "detect-on-a-pending-message",
+			"detected": {
+				"missedTokens": 4000,
+				"missedCost": 0.0036,
+				"idleMs": 60000,
+				"modelChanged": false
+			}
+		}
+	]
+}

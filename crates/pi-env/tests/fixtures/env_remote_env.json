@@ -1,0 +1,1670 @@
+{
+	"read_text_file": {
+		"result": {
+			"ok": true,
+			"value": "hello world"
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/file.txt",
+					"mode": "read",
+					"op": "open"
+				},
+				"length": 60,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"offset": 0,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 57,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"offset": 11,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"offset": 22,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 6,
+				"json": {
+					"offset": 33,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 7,
+				"json": {
+					"offset": 44,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 8,
+				"json": {
+					"offset": 55,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 9,
+				"json": {
+					"offset": 66,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 10,
+				"json": {
+					"offset": 77,
+					"length": 11,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 11,
+				"json": {
+					"handle": 1,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"read_text_file_unknown_size": {
+		"result": {
+			"ok": true,
+			"value": "streamed"
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/fifo",
+					"mode": "read",
+					"op": "open"
+				},
+				"length": 56,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"length": 65536,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 49,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"length": 65536,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 49,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"handle": 1,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"read_binary_file": {
+		"result": {
+			"ok": true,
+			"value": {
+				"bytesBase64": "AAH+/w=="
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/blob",
+					"mode": "read",
+					"op": "open"
+				},
+				"length": 56,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"offset": 0,
+					"length": 4,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 56,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"handle": 1,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"open_binary_reader": {
+		"result": {
+			"info": {
+				"ok": true,
+				"value": {
+					"name": "data",
+					"path": "/work/data",
+					"kind": "file",
+					"size": 700000,
+					"mtimeMs": 1700000000500
+				}
+			},
+			"read": 600000,
+			"scan": {
+				"ok": true,
+				"value": {
+					"newlines": 9,
+					"start": 0,
+					"end": 11,
+					"firstLineEnd": 5,
+					"lastLineStart": 6,
+					"selectedBytes": 11,
+					"firstLineBytes": 5
+				}
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/data",
+					"noFollow": false,
+					"op": "open"
+				},
+				"length": 59,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"handle": 7,
+					"op": "fstat"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"offset": 0,
+					"length": 262144,
+					"handle": 7,
+					"op": "pread"
+				},
+				"length": 61,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"offset": 262144,
+					"length": 262144,
+					"handle": 7,
+					"op": "pread"
+				},
+				"length": 66,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 6,
+				"json": {
+					"offset": 524288,
+					"length": 75712,
+					"handle": 7,
+					"op": "pread"
+				},
+				"length": 65,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 7,
+				"json": {
+					"startLine": 1,
+					"endLine": 2,
+					"handle": 7,
+					"op": "scanLines"
+				},
+				"length": 64,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 8,
+				"json": {
+					"handle": 7,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"read_text_lines": {
+		"result": {
+			"ok": true,
+			"value": [
+				"one",
+				"two",
+				"three"
+			]
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/lines",
+					"mode": "read",
+					"op": "open"
+				},
+				"length": 57,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"offset": 0,
+					"length": 65536,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 60,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"offset": 8,
+					"length": 65536,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 60,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"offset": 13,
+					"length": 65536,
+					"handle": 1,
+					"op": "pread"
+				},
+				"length": 61,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 6,
+				"json": {
+					"handle": 1,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"write_file_small": {
+		"result": {
+			"ok": true
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/out.txt",
+					"append": false,
+					"keep": false,
+					"op": "write"
+				},
+				"length": 80,
+				"payloadLength": 6,
+				"payloadHex": "68656c6c6f0a"
+			}
+		]
+	},
+	"write_file_chunked": {
+		"result": {
+			"ok": true
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/big.bin",
+					"append": false,
+					"keep": true,
+					"op": "write"
+				},
+				"length": 524361,
+				"payloadLength": 524288
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"handle": 3,
+					"op": "writeChunk"
+				},
+				"length": 524327,
+				"payloadLength": 524288
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"handle": 3,
+					"op": "writeChunk"
+				},
+				"length": 49,
+				"payloadLength": 10,
+				"payloadHex": "07070707070707070707"
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"handle": 3,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"append_file": {
+		"result": {
+			"ok": true
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/log.txt",
+					"append": true,
+					"keep": false,
+					"op": "write"
+				},
+				"length": 78,
+				"payloadLength": 5,
+				"payloadHex": "6d6f72650a"
+			}
+		]
+	},
+	"truncate_and_flush": {
+		"result": {
+			"truncated": {
+				"ok": true
+			},
+			"flushed": {
+				"ok": true
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/out.txt",
+					"size": 4,
+					"op": "truncate"
+				},
+				"length": 58,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"path": "/work/out.txt",
+					"op": "fsync"
+				},
+				"length": 46,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"rename_file": {
+		"result": {
+			"ok": true
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/a.txt",
+					"to": "/work/b.txt",
+					"op": "rename"
+				},
+				"length": 64,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"file_info": {
+		"result": {
+			"symlink": {
+				"ok": true,
+				"value": {
+					"name": "link",
+					"path": "/work/link",
+					"kind": "symlink",
+					"size": 3,
+					"mtimeMs": 1600000000250
+				}
+			},
+			"other": {
+				"ok": false,
+				"error": {
+					"name": "FileError",
+					"code": "invalid",
+					"message": "Unsupported file type",
+					"path": "/work/socket"
+				}
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/link",
+					"op": "lstat"
+				},
+				"length": 43,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"path": "/work/socket",
+					"op": "lstat"
+				},
+				"length": 45,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"list_dir": {
+		"result": {
+			"ok": true,
+			"value": [
+				{
+					"name": "a.txt",
+					"path": "/work/sub/a.txt",
+					"kind": "file",
+					"size": 2,
+					"mtimeMs": 1700000000500
+				},
+				{
+					"name": "b.txt",
+					"path": "/work/sub/b.txt",
+					"kind": "file",
+					"size": 1,
+					"mtimeMs": 1700000000500
+				},
+				{
+					"name": "dir",
+					"path": "/work/sub/dir",
+					"kind": "directory",
+					"size": 4096,
+					"mtimeMs": 1700000000500
+				}
+			]
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/sub",
+					"op": "opendir"
+				},
+				"length": 44,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"max": 1000,
+					"handle": 2,
+					"op": "readdir"
+				},
+				"length": 47,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"handle": 2,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"open_dir_reader": {
+		"result": {
+			"ok": true,
+			"value": {
+				"entries": [
+					{
+						"name": "a",
+						"path": "/work/sub/a",
+						"kind": "file",
+						"size": 1,
+						"mtimeMs": 1700000000500
+					},
+					{
+						"name": "b",
+						"path": "/work/sub/b",
+						"kind": "file",
+						"size": 2,
+						"mtimeMs": 1700000000500
+					},
+					{
+						"name": "c",
+						"path": "/work/sub/c",
+						"kind": "file",
+						"size": 3,
+						"mtimeMs": 1700000000500
+					}
+				],
+				"done": false
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/sub",
+					"op": "opendir"
+				},
+				"length": 44,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"max": 2,
+					"handle": 4,
+					"op": "readdir"
+				},
+				"length": 44,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"handle": 4,
+					"op": "close"
+				},
+				"length": 34,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"canonical_path": {
+		"result": {
+			"ok": true,
+			"value": "/work/real"
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/link",
+					"op": "realpath"
+				},
+				"length": 46,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exists": {
+		"result": {
+			"present": {
+				"ok": true,
+				"value": true
+			},
+			"missing": {
+				"ok": true,
+				"value": false
+			},
+			"denied": {
+				"ok": false,
+				"error": {
+					"name": "FileError",
+					"code": "permission_denied",
+					"message": "denied",
+					"path": "/work/denied"
+				}
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/there",
+					"op": "lstat"
+				},
+				"length": 44,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"path": "/work/missing",
+					"op": "lstat"
+				},
+				"length": 46,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"path": "/work/denied",
+					"op": "lstat"
+				},
+				"length": 45,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"create_and_remove": {
+		"result": {
+			"created": {
+				"ok": true
+			},
+			"removed": {
+				"ok": true
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/new",
+					"recursive": true,
+					"op": "mkdir"
+				},
+				"length": 59,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"path": "/work/new",
+					"recursive": true,
+					"force": true,
+					"op": "rm"
+				},
+				"length": 69,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"temp_dir": {
+		"result": {
+			"ok": true,
+			"value": "/tmp/tmp-x1y2"
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/tmp/oracle-",
+					"op": "mkdtemp"
+				},
+				"length": 47,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"temp_file": {
+		"result": {
+			"succeeded": true,
+			"dir": "/tmp/tmp-x1y2",
+			"nameLength": 36
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/tmp/tmp-",
+					"op": "mkdtemp"
+				},
+				"length": 44,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"path": "/tmp/tmp-x1y2/26417c5a-acb8-4dd3-9a04-ff34436b3fe8",
+					"append": false,
+					"parents": false,
+					"op": "write"
+				},
+				"length": 114,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exec_shell": {
+		"result": {
+			"result": {
+				"ok": true,
+				"value": {
+					"exitCode": 0,
+					"spillPath": "/tmp/spill.txt"
+				}
+			},
+			"output": [
+				{
+					"text": "out\n",
+					"info": {
+						"stream": "stdout"
+					}
+				},
+				{
+					"text": "err\n",
+					"info": {
+						"stream": "stderr",
+						"skipped": {
+							"bytes": 5,
+							"newlines": 1,
+							"endsWithNewline": true
+						}
+					}
+				}
+			]
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "echo out",
+					"cwd": "/work/sub",
+					"env": {
+						"B": "two"
+					},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 114,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exec_shell_path_spill_window": {
+		"result": {
+			"ok": true,
+			"value": {
+				"exitCode": 2,
+				"spillPath": "/tmp/s.1"
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "big",
+					"cwd": "/work",
+					"env": {
+						"P": "q",
+						"D": "4"
+					},
+					"inheritEnv": true,
+					"shellPath": "/bin/bash",
+					"spill": {
+						"afterBytes": 10,
+						"afterLines": 2
+					},
+					"window": {
+						"maxBytes": 100,
+						"maxLines": 20,
+						"minIntervalMs": 10,
+						"bytesPerSecond": 1000
+					},
+					"op": "exec"
+				},
+				"length": 240,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exec_argv": {
+		"result": {
+			"ok": true,
+			"value": {
+				"exitCode": 1
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"argv": [
+						"sh",
+						"-c",
+						"exit 1"
+					],
+					"cwd": "/work",
+					"env": {
+						"C": "3"
+					},
+					"inheritEnv": false,
+					"op": "exec"
+				},
+				"length": 99,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exec_errors": {
+		"result": [
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "timeout",
+					"message": "timeout:5",
+					"spillPath": "/tmp/s"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "aborted",
+					"message": "aborted"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "shell_unavailable",
+					"message": "no shell"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "spawn_error",
+					"message": "cannot spawn"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "unknown",
+					"message": "no such file"
+				}
+			}
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "a",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 94,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"command": "b",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 94,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"command": "c",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 94,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"command": "d",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 94,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 6,
+				"json": {
+					"command": "e",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"timeoutMs": 5000,
+					"op": "exec"
+				},
+				"length": 94,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"exec_invalid_timeout": {
+		"result": [
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "timeout",
+					"message": "Invalid timeout: must be a finite number of seconds"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "timeout",
+					"message": "Invalid timeout: must be a finite number of seconds"
+				}
+			},
+			{
+				"ok": false,
+				"error": {
+					"name": "ExecutionError",
+					"code": "timeout",
+					"message": "Invalid timeout: maximum is 2147483.647 seconds"
+				}
+			}
+		],
+		"clientFrames": []
+	},
+	"list_files": {
+		"result": {
+			"ok": true,
+			"value": {
+				"entries": [
+					{
+						"path": "src/a.ts",
+						"kind": "file"
+					},
+					{
+						"path": "src/lib",
+						"kind": "directory"
+					},
+					{
+						"path": "link",
+						"kind": "symlink"
+					}
+				],
+				"truncated": true
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"path": "/work/src",
+					"hidden": true,
+					"exclude": [
+						"x"
+					],
+					"maxEntries": 5,
+					"op": "listFiles"
+				},
+				"length": 91,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"list_files_unsupported": {
+		"result": {
+			"ok": false,
+			"error": {
+				"name": "FileError",
+				"code": "not_supported",
+				"message": "The pi-env daemon does not list files; update it",
+				"path": "/work/src"
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"list_files_invalid_options": {
+		"result": {
+			"ok": false,
+			"error": {
+				"name": "FileError",
+				"code": "invalid",
+				"message": "maxBytes must be a non-negative safe integer",
+				"path": "/work/src"
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"paths": {
+		"result": {
+			"tilde": {
+				"ok": true,
+				"value": "/home/oracle"
+			},
+			"homeFile": {
+				"ok": true,
+				"value": "/home/oracle/notes.txt"
+			},
+			"fileUrl": {
+				"ok": true,
+				"value": "/work/a b.txt"
+			},
+			"relative": {
+				"ok": true,
+				"value": "/work/sub/y"
+			},
+			"joined": {
+				"ok": true,
+				"value": "a/c"
+			}
+		},
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"length": 36,
+				"payloadLength": 0,
+				"payloadHex": ""
+			}
+		]
+	},
+	"abort_before_request": {
+		"result": {
+			"ok": false,
+			"error": {
+				"name": "FileError",
+				"code": "aborted",
+				"message": "aborted",
+				"path": "file.txt"
+			}
+		},
+		"clientFrames": []
+	},
+	"to_file_error": [
+		{
+			"input": "aborted",
+			"output": {
+				"code": "aborted",
+				"message": "aborted failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "ENOENT",
+			"output": {
+				"code": "not_found",
+				"message": "ENOENT failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "EACCES",
+			"output": {
+				"code": "permission_denied",
+				"message": "EACCES failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "EPERM",
+			"output": {
+				"code": "permission_denied",
+				"message": "EPERM failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "ENOTDIR",
+			"output": {
+				"code": "not_directory",
+				"message": "ENOTDIR failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "EISDIR",
+			"output": {
+				"code": "is_directory",
+				"message": "EISDIR failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "EINVAL",
+			"output": {
+				"code": "invalid",
+				"message": "EINVAL failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "SYMLINK",
+			"output": {
+				"code": "invalid",
+				"message": "SYMLINK failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "NOT_REGULAR",
+			"output": {
+				"code": "invalid",
+				"message": "NOT_REGULAR failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "ENOSPC",
+			"output": {
+				"code": "unknown",
+				"message": "ENOSPC failed",
+				"path": "/x"
+			}
+		},
+		{
+			"input": "no-path",
+			"output": {
+				"code": "not_found",
+				"message": "gone",
+				"path": "/fallback"
+			}
+		},
+		{
+			"input": "plain-error",
+			"output": {
+				"code": "unknown",
+				"message": "boom"
+			}
+		}
+	]
+}

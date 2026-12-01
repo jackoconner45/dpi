@@ -1,0 +1,559 @@
+{
+	"synth_provider": "synth",
+	"synth_models": [
+		{
+			"id": "alpha",
+			"name": "Alpha",
+			"reasoning": true,
+			"thinkingLevels": [
+				"low",
+				"medium",
+				"high"
+			],
+			"input": [
+				"text"
+			],
+			"output": [
+				"text"
+			],
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"cost": {
+				"input": 1,
+				"output": 2
+			}
+		},
+		{
+			"id": "beta",
+			"name": "Beta",
+			"reasoning": false,
+			"input": [
+				"text"
+			],
+			"output": [
+				"text"
+			],
+			"contextWindow": 100000,
+			"maxTokens": 4096,
+			"cost": {
+				"input": 1,
+				"output": 1
+			}
+		}
+	],
+	"find_initial_model": [
+		{
+			"label": "nothing configured",
+			"input": {
+				"isContinuing": false,
+				"has_scoped_models": false,
+				"default_provider": null,
+				"default_model_id": null,
+				"default_thinking_level": null,
+				"model_thinking_levels": {}
+			},
+			"model": "synth/alpha",
+			"thinking_level": "medium"
+		},
+		{
+			"label": "saved default",
+			"input": {
+				"isContinuing": false,
+				"has_scoped_models": false,
+				"default_provider": "synth",
+				"default_model_id": "beta",
+				"default_thinking_level": null,
+				"model_thinking_levels": {}
+			},
+			"model": "synth/beta",
+			"thinking_level": "medium"
+		},
+		{
+			"label": "saved default with global level",
+			"input": {
+				"isContinuing": false,
+				"has_scoped_models": false,
+				"default_provider": "synth",
+				"default_model_id": "beta",
+				"default_thinking_level": "high",
+				"model_thinking_levels": {}
+			},
+			"model": "synth/beta",
+			"thinking_level": "high"
+		},
+		{
+			"label": "per-model level beats global",
+			"input": {
+				"isContinuing": false,
+				"has_scoped_models": false,
+				"default_provider": "synth",
+				"default_model_id": "beta",
+				"default_thinking_level": "high",
+				"model_thinking_levels": {
+					"synth/beta": "low"
+				}
+			},
+			"model": "synth/beta",
+			"thinking_level": "low"
+		},
+		{
+			"label": "resume skips the scoped branch",
+			"input": {
+				"isContinuing": true,
+				"has_scoped_models": true,
+				"default_provider": "synth",
+				"default_model_id": "beta",
+				"default_thinking_level": null,
+				"model_thinking_levels": {}
+			},
+			"model": "synth/beta",
+			"thinking_level": "medium"
+		}
+	],
+	"create_session": [
+		{
+			"label": "default",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "tools allowlist",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [
+				"read",
+				"grep"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "tools modifiers amend the defaults",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [
+				"read",
+				"edit",
+				"write",
+				"grep"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "noTools all",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "noTools builtin",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "excludeTools after tools",
+			"model": "synth/alpha",
+			"thinking_level": "medium",
+			"tools": [
+				"read",
+				"bash"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:medium"
+			]
+		},
+		{
+			"label": "mixed tool list",
+			"error": "Invalid tools option: tool names cannot be mixed with +name or -name entries"
+		},
+		{
+			"label": "explicit thinking level",
+			"model": "synth/alpha",
+			"thinking_level": "high",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/alpha",
+				"thinking_level:high"
+			]
+		},
+		{
+			"label": "explicit model clamps the level",
+			"model": "synth/beta",
+			"thinking_level": "off",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/beta",
+				"thinking_level:off"
+			]
+		},
+		{
+			"label": "resume with a recorded level",
+			"model": "synth/beta",
+			"thinking_level": "off",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/beta",
+				"thinking_level:high",
+				"message"
+			]
+		},
+		{
+			"label": "resume without a recorded level",
+			"model": "synth/beta",
+			"thinking_level": "off",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": null,
+			"branch": [
+				"model_change:synth/beta",
+				"message",
+				"thinking_level:off"
+			]
+		},
+		{
+			"label": "resume with no credentials",
+			"model": "unknown/unknown",
+			"thinking_level": "off",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": "No models available. Use /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md",
+			"branch": [
+				"model_change:synth/beta",
+				"thinking_level:high",
+				"message"
+			]
+		},
+		{
+			"label": "no models available",
+			"model": "unknown/unknown",
+			"thinking_level": "off",
+			"tools": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"fallback": "No models available. Use /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md",
+			"branch": [
+				"thinking_level:off"
+			]
+		}
+	],
+	"services": {
+		"cwd": "$ROOT/project",
+		"agent_dir": "$ROOT/agent",
+		"members": [
+			"agentDir",
+			"cwd",
+			"diagnostics",
+			"modelRuntime",
+			"resourceLoader",
+			"settingsManager"
+		],
+		"valid_diagnostics": [
+			{
+				"type": "warning",
+				"message": "models.json error: Invalid models.json schema:\n  - providers: must have required properties providers\n\nFile: $ROOT/agent/models.json"
+			}
+		],
+		"broken_diagnostics": [
+			{
+				"type": "warning",
+				"message": "models.json error: Failed to parse models.json: Expected property name or '}' in JSON at position 2 (line 1 column 3)\n\nFile: $ROOT/agent/models.json"
+			}
+		]
+	},
+	"tool_lists": [
+		{
+			"entries": [],
+			"is_modifier": [],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		},
+		{
+			"entries": [
+				"read"
+			],
+			"is_modifier": [
+				false
+			],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		},
+		{
+			"entries": [
+				"read",
+				"grep"
+			],
+			"is_modifier": [
+				false,
+				false
+			],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		},
+		{
+			"entries": [
+				"read",
+				"+grep"
+			],
+			"is_modifier": [
+				false,
+				true
+			],
+			"error": "tool names cannot be mixed with +name or -name entries",
+			"applied_to_empty": [
+				"grep"
+			],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write",
+				"grep"
+			]
+		},
+		{
+			"entries": [
+				"+grep"
+			],
+			"is_modifier": [
+				true
+			],
+			"error": null,
+			"applied_to_empty": [
+				"grep"
+			],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write",
+				"grep"
+			]
+		},
+		{
+			"entries": [
+				"+grep",
+				"-bash"
+			],
+			"is_modifier": [
+				true,
+				true
+			],
+			"error": null,
+			"applied_to_empty": [
+				"grep"
+			],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"edit",
+				"write",
+				"grep"
+			]
+		},
+		{
+			"entries": [
+				"+re*"
+			],
+			"is_modifier": [
+				true
+			],
+			"error": "+name and -name entries take exact tool names, not patterns: +re*",
+			"applied_to_empty": [
+				"re*"
+			],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write",
+				"re*"
+			]
+		},
+		{
+			"entries": [
+				"*"
+			],
+			"is_modifier": [
+				false
+			],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		},
+		{
+			"entries": [
+				"+"
+			],
+			"is_modifier": [
+				true
+			],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		},
+		{
+			"entries": [
+				"-"
+			],
+			"is_modifier": [
+				true
+			],
+			"error": null,
+			"applied_to_empty": [],
+			"base": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			],
+			"applied_to_defaults": [
+				"read",
+				"bash",
+				"edit",
+				"write"
+			]
+		}
+	],
+	"import_error": "File not found: /tmp/missing.jsonl"
+}

@@ -22,7 +22,9 @@ use pi_ai::auth::InMemoryCredentialStore;
 use pi_ai::auth::{ApiKeyAuth, AuthContext, AuthResult, ProviderAuth, Signal};
 use pi_ai::http::{HttpClient, HttpError, HttpRequest, HttpResponse};
 use pi_ai::models_facade::{FacadeDeps, FacadeProvider, ProviderDispatch, stream};
-use pi_ai::provider_registry::{ApiImplementations, CreateProviderOptions, Provider};
+use pi_ai::provider_registry::{
+    ApiImplementations, ClassifierImplementations, CreateProviderOptions, Provider,
+};
 
 fn chat_model() -> Model {
     let text = r#"{"id":"gpt-test","name":"GPT Test","api":"openai-completions",
@@ -150,6 +152,7 @@ async fn a_request_reaches_the_wire_through_the_registry() {
         models: vec![AnyModel::Chat(chat_model())],
         auth: provider_auth(),
         api: ApiImplementations::Single(streams),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("provider creates");
 
@@ -220,6 +223,7 @@ async fn the_caller_options_reach_the_adapter_with_the_composed_members_over_the
         models: vec![AnyModel::Chat(chat_model())],
         auth: provider_auth(),
         api: ApiImplementations::Single(streams),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("provider creates");
 
@@ -311,6 +315,7 @@ async fn one_call_runs_from_the_facade_to_the_wire() {
             models: vec![AnyModel::Chat(chat_model())],
             auth: provider_auth(),
             api: ApiImplementations::Single(streams),
+            classifiers: ClassifierImplementations::empty(),
         })
         .expect("provider creates"),
     );
@@ -385,6 +390,7 @@ async fn a_model_with_no_api_implementation_reports_through_the_registry() {
             models: vec![AnyModel::Chat(chat_model())],
             auth: provider_auth(),
             api: ApiImplementations::ByApi(map),
+            classifiers: ClassifierImplementations::empty(),
         })
         .expect("provider creates"),
     );

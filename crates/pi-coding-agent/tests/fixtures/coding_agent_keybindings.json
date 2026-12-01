@@ -1,0 +1,10410 @@
+{
+	"keyId": {
+		"baseKeys": [
+			"escape",
+			"esc",
+			"enter",
+			"return",
+			"tab",
+			"space",
+			"backspace",
+			"delete",
+			"insert",
+			"clear",
+			"home",
+			"end",
+			"pageUp",
+			"pageDown",
+			"up",
+			"down",
+			"left",
+			"right",
+			"f1",
+			"f2",
+			"f3",
+			"f4",
+			"f5",
+			"f6",
+			"f7",
+			"f8",
+			"f9",
+			"f10",
+			"f11",
+			"f12",
+			"`",
+			"-",
+			"=",
+			"[",
+			"]",
+			"\\",
+			";",
+			"'",
+			",",
+			".",
+			"/",
+			"!",
+			"@",
+			"#",
+			"$",
+			"%",
+			"^",
+			"&",
+			"*",
+			"(",
+			")",
+			"_",
+			"+",
+			"|",
+			"~",
+			"{",
+			"}",
+			":",
+			"<",
+			">",
+			"?"
+		],
+		"cases": [
+			{
+				"value": "escape",
+				"valid": true
+			},
+			{
+				"value": "esc",
+				"valid": true
+			},
+			{
+				"value": "enter",
+				"valid": true
+			},
+			{
+				"value": "return",
+				"valid": true
+			},
+			{
+				"value": "tab",
+				"valid": true
+			},
+			{
+				"value": "space",
+				"valid": true
+			},
+			{
+				"value": "backspace",
+				"valid": true
+			},
+			{
+				"value": "delete",
+				"valid": true
+			},
+			{
+				"value": "insert",
+				"valid": true
+			},
+			{
+				"value": "clear",
+				"valid": true
+			},
+			{
+				"value": "home",
+				"valid": true
+			},
+			{
+				"value": "end",
+				"valid": true
+			},
+			{
+				"value": "pageUp",
+				"valid": true
+			},
+			{
+				"value": "pageDown",
+				"valid": true
+			},
+			{
+				"value": "up",
+				"valid": true
+			},
+			{
+				"value": "down",
+				"valid": true
+			},
+			{
+				"value": "left",
+				"valid": true
+			},
+			{
+				"value": "right",
+				"valid": true
+			},
+			{
+				"value": "f1",
+				"valid": true
+			},
+			{
+				"value": "f2",
+				"valid": true
+			},
+			{
+				"value": "f3",
+				"valid": true
+			},
+			{
+				"value": "f4",
+				"valid": true
+			},
+			{
+				"value": "f5",
+				"valid": true
+			},
+			{
+				"value": "f6",
+				"valid": true
+			},
+			{
+				"value": "f7",
+				"valid": true
+			},
+			{
+				"value": "f8",
+				"valid": true
+			},
+			{
+				"value": "f9",
+				"valid": true
+			},
+			{
+				"value": "f10",
+				"valid": true
+			},
+			{
+				"value": "f11",
+				"valid": true
+			},
+			{
+				"value": "f12",
+				"valid": true
+			},
+			{
+				"value": "`",
+				"valid": true
+			},
+			{
+				"value": "-",
+				"valid": true
+			},
+			{
+				"value": "=",
+				"valid": true
+			},
+			{
+				"value": "[",
+				"valid": true
+			},
+			{
+				"value": "]",
+				"valid": true
+			},
+			{
+				"value": "\\",
+				"valid": true
+			},
+			{
+				"value": ";",
+				"valid": true
+			},
+			{
+				"value": "'",
+				"valid": true
+			},
+			{
+				"value": ",",
+				"valid": true
+			},
+			{
+				"value": ".",
+				"valid": true
+			},
+			{
+				"value": "/",
+				"valid": true
+			},
+			{
+				"value": "!",
+				"valid": true
+			},
+			{
+				"value": "@",
+				"valid": true
+			},
+			{
+				"value": "#",
+				"valid": true
+			},
+			{
+				"value": "$",
+				"valid": true
+			},
+			{
+				"value": "%",
+				"valid": true
+			},
+			{
+				"value": "^",
+				"valid": true
+			},
+			{
+				"value": "&",
+				"valid": true
+			},
+			{
+				"value": "*",
+				"valid": true
+			},
+			{
+				"value": "(",
+				"valid": true
+			},
+			{
+				"value": ")",
+				"valid": true
+			},
+			{
+				"value": "_",
+				"valid": true
+			},
+			{
+				"value": "+",
+				"valid": true
+			},
+			{
+				"value": "|",
+				"valid": true
+			},
+			{
+				"value": "~",
+				"valid": true
+			},
+			{
+				"value": "{",
+				"valid": true
+			},
+			{
+				"value": "}",
+				"valid": true
+			},
+			{
+				"value": ":",
+				"valid": true
+			},
+			{
+				"value": "<",
+				"valid": true
+			},
+			{
+				"value": ">",
+				"valid": true
+			},
+			{
+				"value": "?",
+				"valid": true
+			},
+			{
+				"value": "ctrl+escape",
+				"valid": true
+			},
+			{
+				"value": "ctrl+esc",
+				"valid": true
+			},
+			{
+				"value": "ctrl+enter",
+				"valid": true
+			},
+			{
+				"value": "ctrl+return",
+				"valid": true
+			},
+			{
+				"value": "ctrl+tab",
+				"valid": true
+			},
+			{
+				"value": "ctrl+space",
+				"valid": true
+			},
+			{
+				"value": "ctrl+backspace",
+				"valid": true
+			},
+			{
+				"value": "ctrl+delete",
+				"valid": true
+			},
+			{
+				"value": "ctrl+insert",
+				"valid": true
+			},
+			{
+				"value": "ctrl+clear",
+				"valid": true
+			},
+			{
+				"value": "ctrl+home",
+				"valid": true
+			},
+			{
+				"value": "ctrl+end",
+				"valid": true
+			},
+			{
+				"value": "ctrl+pageUp",
+				"valid": true
+			},
+			{
+				"value": "ctrl+pageDown",
+				"valid": true
+			},
+			{
+				"value": "ctrl+up",
+				"valid": true
+			},
+			{
+				"value": "ctrl+down",
+				"valid": true
+			},
+			{
+				"value": "ctrl+left",
+				"valid": true
+			},
+			{
+				"value": "ctrl+right",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f1",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f2",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f3",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f4",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f5",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f6",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f7",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f8",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f9",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f10",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f11",
+				"valid": true
+			},
+			{
+				"value": "ctrl+f12",
+				"valid": true
+			},
+			{
+				"value": "ctrl+`",
+				"valid": true
+			},
+			{
+				"value": "ctrl+-",
+				"valid": true
+			},
+			{
+				"value": "ctrl+=",
+				"valid": true
+			},
+			{
+				"value": "ctrl+[",
+				"valid": true
+			},
+			{
+				"value": "ctrl+]",
+				"valid": true
+			},
+			{
+				"value": "ctrl+\\",
+				"valid": true
+			},
+			{
+				"value": "ctrl+;",
+				"valid": true
+			},
+			{
+				"value": "ctrl+'",
+				"valid": true
+			},
+			{
+				"value": "ctrl+,",
+				"valid": true
+			},
+			{
+				"value": "ctrl+.",
+				"valid": true
+			},
+			{
+				"value": "ctrl+/",
+				"valid": true
+			},
+			{
+				"value": "ctrl+!",
+				"valid": true
+			},
+			{
+				"value": "ctrl+@",
+				"valid": true
+			},
+			{
+				"value": "ctrl+#",
+				"valid": true
+			},
+			{
+				"value": "ctrl+$",
+				"valid": true
+			},
+			{
+				"value": "ctrl+%",
+				"valid": true
+			},
+			{
+				"value": "ctrl+^",
+				"valid": true
+			},
+			{
+				"value": "ctrl+&",
+				"valid": true
+			},
+			{
+				"value": "ctrl+*",
+				"valid": true
+			},
+			{
+				"value": "ctrl+(",
+				"valid": true
+			},
+			{
+				"value": "ctrl+)",
+				"valid": true
+			},
+			{
+				"value": "ctrl+_",
+				"valid": true
+			},
+			{
+				"value": "ctrl++",
+				"valid": true
+			},
+			{
+				"value": "ctrl+|",
+				"valid": true
+			},
+			{
+				"value": "ctrl+~",
+				"valid": true
+			},
+			{
+				"value": "ctrl+{",
+				"valid": true
+			},
+			{
+				"value": "ctrl+}",
+				"valid": true
+			},
+			{
+				"value": "ctrl+:",
+				"valid": true
+			},
+			{
+				"value": "ctrl+<",
+				"valid": true
+			},
+			{
+				"value": "ctrl+>",
+				"valid": true
+			},
+			{
+				"value": "ctrl+?",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+escape",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+esc",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+enter",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+return",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+tab",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+space",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+backspace",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+delete",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+insert",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+clear",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+home",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+end",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+pageUp",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+pageDown",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+up",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+down",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+left",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+right",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f1",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f2",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f3",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f4",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f5",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f6",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f7",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f8",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f9",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f10",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f11",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+f12",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+`",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+-",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+=",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+[",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+]",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+\\",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+;",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+'",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+,",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+.",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+/",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+!",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+@",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+#",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+$",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+%",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+^",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+&",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+*",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+(",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+)",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+_",
+				"valid": true
+			},
+			{
+				"value": "shift+alt++",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+|",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+~",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+{",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+}",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+:",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+<",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+>",
+				"valid": true
+			},
+			{
+				"value": "shift+alt+?",
+				"valid": true
+			},
+			{
+				"value": "a",
+				"valid": true
+			},
+			{
+				"value": "z",
+				"valid": true
+			},
+			{
+				"value": "9",
+				"valid": true
+			},
+			{
+				"value": "0",
+				"valid": true
+			},
+			{
+				"value": "A",
+				"valid": false
+			},
+			{
+				"value": "Z",
+				"valid": false
+			},
+			{
+				"value": "aa",
+				"valid": false
+			},
+			{
+				"value": "pageup",
+				"valid": false
+			},
+			{
+				"value": "pageUp",
+				"valid": true
+			},
+			{
+				"value": "PageUp",
+				"valid": false
+			},
+			{
+				"value": "escape",
+				"valid": true
+			},
+			{
+				"value": "Escape",
+				"valid": false
+			},
+			{
+				"value": "ctrl++",
+				"valid": true
+			},
+			{
+				"value": "ctrl+-",
+				"valid": true
+			},
+			{
+				"value": "ctrl+ctrl+c",
+				"valid": false
+			},
+			{
+				"value": "shift+shift+a",
+				"valid": false
+			},
+			{
+				"value": "alt+alt+alt+a",
+				"valid": false
+			},
+			{
+				"value": "super+super+a",
+				"valid": false
+			},
+			{
+				"value": "ctrl+shift+alt+super+p",
+				"valid": true
+			},
+			{
+				"value": "ctrl+shift+alt+super+ctrl+p",
+				"valid": false
+			},
+			{
+				"value": "ctrl+",
+				"valid": false
+			},
+			{
+				"value": "ctrl",
+				"valid": false
+			},
+			{
+				"value": "+",
+				"valid": true
+			},
+			{
+				"value": "-",
+				"valid": true
+			},
+			{
+				"value": "",
+				"valid": false
+			},
+			{
+				"value": " ",
+				"valid": false
+			},
+			{
+				"value": "ctrl+ ",
+				"valid": false
+			},
+			{
+				"value": " ctrl+a",
+				"valid": false
+			},
+			{
+				"value": "ctrl+a ",
+				"valid": false
+			},
+			{
+				"value": "ctrl+shift+ctrl+a",
+				"valid": false
+			},
+			{
+				"value": "meta+a",
+				"valid": false
+			},
+			{
+				"value": "ctrl+ü",
+				"valid": false
+			},
+			{
+				"value": "ctrl+\nctrl+a",
+				"valid": false
+			}
+		],
+		"values": [
+			{
+				"name": "escape",
+				"value": "escape",
+				"valid": true
+			},
+			{
+				"name": "esc",
+				"value": "esc",
+				"valid": true
+			},
+			{
+				"name": "enter",
+				"value": "enter",
+				"valid": true
+			},
+			{
+				"name": "return",
+				"value": "return",
+				"valid": true
+			},
+			{
+				"name": "tab",
+				"value": "tab",
+				"valid": true
+			},
+			{
+				"name": "space",
+				"value": "space",
+				"valid": true
+			},
+			{
+				"name": "backspace",
+				"value": "backspace",
+				"valid": true
+			},
+			{
+				"name": "delete",
+				"value": "delete",
+				"valid": true
+			},
+			{
+				"name": "insert",
+				"value": "insert",
+				"valid": true
+			},
+			{
+				"name": "clear",
+				"value": "clear",
+				"valid": true
+			},
+			{
+				"name": "home",
+				"value": "home",
+				"valid": true
+			},
+			{
+				"name": "end",
+				"value": "end",
+				"valid": true
+			},
+			{
+				"name": "pageUp",
+				"value": "pageUp",
+				"valid": true
+			},
+			{
+				"name": "pageDown",
+				"value": "pageDown",
+				"valid": true
+			},
+			{
+				"name": "up",
+				"value": "up",
+				"valid": true
+			},
+			{
+				"name": "down",
+				"value": "down",
+				"valid": true
+			},
+			{
+				"name": "left",
+				"value": "left",
+				"valid": true
+			},
+			{
+				"name": "right",
+				"value": "right",
+				"valid": true
+			},
+			{
+				"name": "f1",
+				"value": "f1",
+				"valid": true
+			},
+			{
+				"name": "f2",
+				"value": "f2",
+				"valid": true
+			},
+			{
+				"name": "f3",
+				"value": "f3",
+				"valid": true
+			},
+			{
+				"name": "f4",
+				"value": "f4",
+				"valid": true
+			},
+			{
+				"name": "f5",
+				"value": "f5",
+				"valid": true
+			},
+			{
+				"name": "f6",
+				"value": "f6",
+				"valid": true
+			},
+			{
+				"name": "f7",
+				"value": "f7",
+				"valid": true
+			},
+			{
+				"name": "f8",
+				"value": "f8",
+				"valid": true
+			},
+			{
+				"name": "f9",
+				"value": "f9",
+				"valid": true
+			},
+			{
+				"name": "f10",
+				"value": "f10",
+				"valid": true
+			},
+			{
+				"name": "f11",
+				"value": "f11",
+				"valid": true
+			},
+			{
+				"name": "f12",
+				"value": "f12",
+				"valid": true
+			},
+			{
+				"name": "`",
+				"value": "`",
+				"valid": true
+			},
+			{
+				"name": "-",
+				"value": "-",
+				"valid": true
+			},
+			{
+				"name": "=",
+				"value": "=",
+				"valid": true
+			},
+			{
+				"name": "[",
+				"value": "[",
+				"valid": true
+			},
+			{
+				"name": "]",
+				"value": "]",
+				"valid": true
+			},
+			{
+				"name": "\\",
+				"value": "\\",
+				"valid": true
+			},
+			{
+				"name": ";",
+				"value": ";",
+				"valid": true
+			},
+			{
+				"name": "'",
+				"value": "'",
+				"valid": true
+			},
+			{
+				"name": ",",
+				"value": ",",
+				"valid": true
+			},
+			{
+				"name": ".",
+				"value": ".",
+				"valid": true
+			},
+			{
+				"name": "/",
+				"value": "/",
+				"valid": true
+			},
+			{
+				"name": "!",
+				"value": "!",
+				"valid": true
+			},
+			{
+				"name": "@",
+				"value": "@",
+				"valid": true
+			},
+			{
+				"name": "#",
+				"value": "#",
+				"valid": true
+			},
+			{
+				"name": "$",
+				"value": "$",
+				"valid": true
+			},
+			{
+				"name": "%",
+				"value": "%",
+				"valid": true
+			},
+			{
+				"name": "^",
+				"value": "^",
+				"valid": true
+			},
+			{
+				"name": "&",
+				"value": "&",
+				"valid": true
+			},
+			{
+				"name": "*",
+				"value": "*",
+				"valid": true
+			},
+			{
+				"name": "(",
+				"value": "(",
+				"valid": true
+			},
+			{
+				"name": ")",
+				"value": ")",
+				"valid": true
+			},
+			{
+				"name": "_",
+				"value": "_",
+				"valid": true
+			},
+			{
+				"name": "+",
+				"value": "+",
+				"valid": true
+			},
+			{
+				"name": "|",
+				"value": "|",
+				"valid": true
+			},
+			{
+				"name": "~",
+				"value": "~",
+				"valid": true
+			},
+			{
+				"name": "{",
+				"value": "{",
+				"valid": true
+			},
+			{
+				"name": "}",
+				"value": "}",
+				"valid": true
+			},
+			{
+				"name": ":",
+				"value": ":",
+				"valid": true
+			},
+			{
+				"name": "<",
+				"value": "<",
+				"valid": true
+			},
+			{
+				"name": ">",
+				"value": ">",
+				"valid": true
+			},
+			{
+				"name": "?",
+				"value": "?",
+				"valid": true
+			},
+			{
+				"name": "ctrl+escape",
+				"value": "ctrl+escape",
+				"valid": true
+			},
+			{
+				"name": "ctrl+esc",
+				"value": "ctrl+esc",
+				"valid": true
+			},
+			{
+				"name": "ctrl+enter",
+				"value": "ctrl+enter",
+				"valid": true
+			},
+			{
+				"name": "ctrl+return",
+				"value": "ctrl+return",
+				"valid": true
+			},
+			{
+				"name": "ctrl+tab",
+				"value": "ctrl+tab",
+				"valid": true
+			},
+			{
+				"name": "ctrl+space",
+				"value": "ctrl+space",
+				"valid": true
+			},
+			{
+				"name": "ctrl+backspace",
+				"value": "ctrl+backspace",
+				"valid": true
+			},
+			{
+				"name": "ctrl+delete",
+				"value": "ctrl+delete",
+				"valid": true
+			},
+			{
+				"name": "ctrl+insert",
+				"value": "ctrl+insert",
+				"valid": true
+			},
+			{
+				"name": "ctrl+clear",
+				"value": "ctrl+clear",
+				"valid": true
+			},
+			{
+				"name": "ctrl+home",
+				"value": "ctrl+home",
+				"valid": true
+			},
+			{
+				"name": "ctrl+end",
+				"value": "ctrl+end",
+				"valid": true
+			},
+			{
+				"name": "ctrl+pageUp",
+				"value": "ctrl+pageUp",
+				"valid": true
+			},
+			{
+				"name": "ctrl+pageDown",
+				"value": "ctrl+pageDown",
+				"valid": true
+			},
+			{
+				"name": "ctrl+up",
+				"value": "ctrl+up",
+				"valid": true
+			},
+			{
+				"name": "ctrl+down",
+				"value": "ctrl+down",
+				"valid": true
+			},
+			{
+				"name": "ctrl+left",
+				"value": "ctrl+left",
+				"valid": true
+			},
+			{
+				"name": "ctrl+right",
+				"value": "ctrl+right",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f1",
+				"value": "ctrl+f1",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f2",
+				"value": "ctrl+f2",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f3",
+				"value": "ctrl+f3",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f4",
+				"value": "ctrl+f4",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f5",
+				"value": "ctrl+f5",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f6",
+				"value": "ctrl+f6",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f7",
+				"value": "ctrl+f7",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f8",
+				"value": "ctrl+f8",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f9",
+				"value": "ctrl+f9",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f10",
+				"value": "ctrl+f10",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f11",
+				"value": "ctrl+f11",
+				"valid": true
+			},
+			{
+				"name": "ctrl+f12",
+				"value": "ctrl+f12",
+				"valid": true
+			},
+			{
+				"name": "ctrl+`",
+				"value": "ctrl+`",
+				"valid": true
+			},
+			{
+				"name": "ctrl+-",
+				"value": "ctrl+-",
+				"valid": true
+			},
+			{
+				"name": "ctrl+=",
+				"value": "ctrl+=",
+				"valid": true
+			},
+			{
+				"name": "ctrl+[",
+				"value": "ctrl+[",
+				"valid": true
+			},
+			{
+				"name": "ctrl+]",
+				"value": "ctrl+]",
+				"valid": true
+			},
+			{
+				"name": "ctrl+\\",
+				"value": "ctrl+\\",
+				"valid": true
+			},
+			{
+				"name": "ctrl+;",
+				"value": "ctrl+;",
+				"valid": true
+			},
+			{
+				"name": "ctrl+'",
+				"value": "ctrl+'",
+				"valid": true
+			},
+			{
+				"name": "ctrl+,",
+				"value": "ctrl+,",
+				"valid": true
+			},
+			{
+				"name": "ctrl+.",
+				"value": "ctrl+.",
+				"valid": true
+			},
+			{
+				"name": "ctrl+/",
+				"value": "ctrl+/",
+				"valid": true
+			},
+			{
+				"name": "ctrl+!",
+				"value": "ctrl+!",
+				"valid": true
+			},
+			{
+				"name": "ctrl+@",
+				"value": "ctrl+@",
+				"valid": true
+			},
+			{
+				"name": "ctrl+#",
+				"value": "ctrl+#",
+				"valid": true
+			},
+			{
+				"name": "ctrl+$",
+				"value": "ctrl+$",
+				"valid": true
+			},
+			{
+				"name": "ctrl+%",
+				"value": "ctrl+%",
+				"valid": true
+			},
+			{
+				"name": "ctrl+^",
+				"value": "ctrl+^",
+				"valid": true
+			},
+			{
+				"name": "ctrl+&",
+				"value": "ctrl+&",
+				"valid": true
+			},
+			{
+				"name": "ctrl+*",
+				"value": "ctrl+*",
+				"valid": true
+			},
+			{
+				"name": "ctrl+(",
+				"value": "ctrl+(",
+				"valid": true
+			},
+			{
+				"name": "ctrl+)",
+				"value": "ctrl+)",
+				"valid": true
+			},
+			{
+				"name": "ctrl+_",
+				"value": "ctrl+_",
+				"valid": true
+			},
+			{
+				"name": "ctrl++",
+				"value": "ctrl++",
+				"valid": true
+			},
+			{
+				"name": "ctrl+|",
+				"value": "ctrl+|",
+				"valid": true
+			},
+			{
+				"name": "ctrl+~",
+				"value": "ctrl+~",
+				"valid": true
+			},
+			{
+				"name": "ctrl+{",
+				"value": "ctrl+{",
+				"valid": true
+			},
+			{
+				"name": "ctrl+}",
+				"value": "ctrl+}",
+				"valid": true
+			},
+			{
+				"name": "ctrl+:",
+				"value": "ctrl+:",
+				"valid": true
+			},
+			{
+				"name": "ctrl+<",
+				"value": "ctrl+<",
+				"valid": true
+			},
+			{
+				"name": "ctrl+>",
+				"value": "ctrl+>",
+				"valid": true
+			},
+			{
+				"name": "ctrl+?",
+				"value": "ctrl+?",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+escape",
+				"value": "shift+alt+escape",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+esc",
+				"value": "shift+alt+esc",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+enter",
+				"value": "shift+alt+enter",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+return",
+				"value": "shift+alt+return",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+tab",
+				"value": "shift+alt+tab",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+space",
+				"value": "shift+alt+space",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+backspace",
+				"value": "shift+alt+backspace",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+delete",
+				"value": "shift+alt+delete",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+insert",
+				"value": "shift+alt+insert",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+clear",
+				"value": "shift+alt+clear",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+home",
+				"value": "shift+alt+home",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+end",
+				"value": "shift+alt+end",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+pageUp",
+				"value": "shift+alt+pageUp",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+pageDown",
+				"value": "shift+alt+pageDown",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+up",
+				"value": "shift+alt+up",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+down",
+				"value": "shift+alt+down",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+left",
+				"value": "shift+alt+left",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+right",
+				"value": "shift+alt+right",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f1",
+				"value": "shift+alt+f1",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f2",
+				"value": "shift+alt+f2",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f3",
+				"value": "shift+alt+f3",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f4",
+				"value": "shift+alt+f4",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f5",
+				"value": "shift+alt+f5",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f6",
+				"value": "shift+alt+f6",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f7",
+				"value": "shift+alt+f7",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f8",
+				"value": "shift+alt+f8",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f9",
+				"value": "shift+alt+f9",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f10",
+				"value": "shift+alt+f10",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f11",
+				"value": "shift+alt+f11",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+f12",
+				"value": "shift+alt+f12",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+`",
+				"value": "shift+alt+`",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+-",
+				"value": "shift+alt+-",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+=",
+				"value": "shift+alt+=",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+[",
+				"value": "shift+alt+[",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+]",
+				"value": "shift+alt+]",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+\\",
+				"value": "shift+alt+\\",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+;",
+				"value": "shift+alt+;",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+'",
+				"value": "shift+alt+'",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+,",
+				"value": "shift+alt+,",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+.",
+				"value": "shift+alt+.",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+/",
+				"value": "shift+alt+/",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+!",
+				"value": "shift+alt+!",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+@",
+				"value": "shift+alt+@",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+#",
+				"value": "shift+alt+#",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+$",
+				"value": "shift+alt+$",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+%",
+				"value": "shift+alt+%",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+^",
+				"value": "shift+alt+^",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+&",
+				"value": "shift+alt+&",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+*",
+				"value": "shift+alt+*",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+(",
+				"value": "shift+alt+(",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+)",
+				"value": "shift+alt+)",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+_",
+				"value": "shift+alt+_",
+				"valid": true
+			},
+			{
+				"name": "shift+alt++",
+				"value": "shift+alt++",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+|",
+				"value": "shift+alt+|",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+~",
+				"value": "shift+alt+~",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+{",
+				"value": "shift+alt+{",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+}",
+				"value": "shift+alt+}",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+:",
+				"value": "shift+alt+:",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+<",
+				"value": "shift+alt+<",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+>",
+				"value": "shift+alt+>",
+				"valid": true
+			},
+			{
+				"name": "shift+alt+?",
+				"value": "shift+alt+?",
+				"valid": true
+			},
+			{
+				"name": "a",
+				"value": "a",
+				"valid": true
+			},
+			{
+				"name": "z",
+				"value": "z",
+				"valid": true
+			},
+			{
+				"name": "9",
+				"value": "9",
+				"valid": true
+			},
+			{
+				"name": "0",
+				"value": "0",
+				"valid": true
+			},
+			{
+				"name": "A",
+				"value": "A",
+				"valid": false
+			},
+			{
+				"name": "Z",
+				"value": "Z",
+				"valid": false
+			},
+			{
+				"name": "aa",
+				"value": "aa",
+				"valid": false
+			},
+			{
+				"name": "pageup",
+				"value": "pageup",
+				"valid": false
+			},
+			{
+				"name": "pageUp",
+				"value": "pageUp",
+				"valid": true
+			},
+			{
+				"name": "PageUp",
+				"value": "PageUp",
+				"valid": false
+			},
+			{
+				"name": "escape",
+				"value": "escape",
+				"valid": true
+			},
+			{
+				"name": "Escape",
+				"value": "Escape",
+				"valid": false
+			},
+			{
+				"name": "ctrl++",
+				"value": "ctrl++",
+				"valid": true
+			},
+			{
+				"name": "ctrl+-",
+				"value": "ctrl+-",
+				"valid": true
+			},
+			{
+				"name": "ctrl+ctrl+c",
+				"value": "ctrl+ctrl+c",
+				"valid": false
+			},
+			{
+				"name": "shift+shift+a",
+				"value": "shift+shift+a",
+				"valid": false
+			},
+			{
+				"name": "alt+alt+alt+a",
+				"value": "alt+alt+alt+a",
+				"valid": false
+			},
+			{
+				"name": "super+super+a",
+				"value": "super+super+a",
+				"valid": false
+			},
+			{
+				"name": "ctrl+shift+alt+super+p",
+				"value": "ctrl+shift+alt+super+p",
+				"valid": true
+			},
+			{
+				"name": "ctrl+shift+alt+super+ctrl+p",
+				"value": "ctrl+shift+alt+super+ctrl+p",
+				"valid": false
+			},
+			{
+				"name": "ctrl+",
+				"value": "ctrl+",
+				"valid": false
+			},
+			{
+				"name": "ctrl",
+				"value": "ctrl",
+				"valid": false
+			},
+			{
+				"name": "+",
+				"value": "+",
+				"valid": true
+			},
+			{
+				"name": "-",
+				"value": "-",
+				"valid": true
+			},
+			{
+				"name": "",
+				"value": "",
+				"valid": false
+			},
+			{
+				"name": " ",
+				"value": " ",
+				"valid": false
+			},
+			{
+				"name": "ctrl+ ",
+				"value": "ctrl+ ",
+				"valid": false
+			},
+			{
+				"name": " ctrl+a",
+				"value": " ctrl+a",
+				"valid": false
+			},
+			{
+				"name": "ctrl+a ",
+				"value": "ctrl+a ",
+				"valid": false
+			},
+			{
+				"name": "ctrl+shift+ctrl+a",
+				"value": "ctrl+shift+ctrl+a",
+				"valid": false
+			},
+			{
+				"name": "meta+a",
+				"value": "meta+a",
+				"valid": false
+			},
+			{
+				"name": "ctrl+ü",
+				"value": "ctrl+ü",
+				"valid": false
+			},
+			{
+				"name": "ctrl+\nctrl+a",
+				"value": "ctrl+\nctrl+a",
+				"valid": false
+			},
+			{
+				"name": "empty list",
+				"value": [],
+				"valid": true
+			},
+			{
+				"name": "one valid",
+				"value": [
+					"ctrl+a"
+				],
+				"valid": true
+			},
+			{
+				"name": "two valid",
+				"value": [
+					"ctrl+a",
+					"escape"
+				],
+				"valid": true
+			},
+			{
+				"name": "one invalid",
+				"value": [
+					"ctrl+a",
+					"bad key"
+				],
+				"valid": false
+			},
+			{
+				"name": "non-string item",
+				"value": [
+					1
+				],
+				"valid": false
+			},
+			{
+				"name": "number",
+				"value": 5,
+				"valid": false
+			},
+			{
+				"name": "null",
+				"value": null,
+				"valid": false
+			},
+			{
+				"name": "object",
+				"value": {},
+				"valid": false
+			}
+		]
+	},
+	"hosts": [
+		{
+			"name": "linux",
+			"platform": "linux",
+			"env": {},
+			"windowsKeybindings": false,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"ctrl+-"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+shift+up",
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+shift+down",
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+shift+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"shift+ctrl+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"alt+enter"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+up"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "linux wsl name",
+			"platform": "linux",
+			"env": {
+				"WSL_DISTRO_NAME": "Ubuntu"
+			},
+			"windowsKeybindings": true,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"alt+z"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"alt+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"ctrl+q"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+q"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"alt+v",
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "linux wsl interop",
+			"platform": "linux",
+			"env": {
+				"WSL_INTEROP": "/run/WSL/1_interop"
+			},
+			"windowsKeybindings": true,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"alt+z"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"alt+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"ctrl+q"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+q"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"alt+v",
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "linux wsl empty name",
+			"platform": "linux",
+			"env": {
+				"WSL_DISTRO_NAME": ""
+			},
+			"windowsKeybindings": false,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"ctrl+-"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+shift+up",
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+shift+down",
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+shift+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"shift+ctrl+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"alt+enter"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+up"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "win32",
+			"platform": "win32",
+			"env": {},
+			"windowsKeybindings": true,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"ctrl+z"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"alt+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"ctrl+q"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+q"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"alt+v",
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "darwin",
+			"platform": "darwin",
+			"env": {},
+			"windowsKeybindings": false,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"ctrl+-"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+shift+up",
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+shift+down",
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+shift+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"shift+ctrl+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"alt+enter"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+up"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"alt+left",
+						"ctrl+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"alt+right",
+						"ctrl+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		},
+		{
+			"name": "freebsd",
+			"platform": "freebsd",
+			"env": {},
+			"windowsKeybindings": false,
+			"entries": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"up"
+					],
+					"Move cursor up"
+				],
+				[
+					"tui.editor.cursorDown",
+					[
+						"down"
+					],
+					"Move cursor down"
+				],
+				[
+					"tui.editor.historyPrevious",
+					[],
+					"Select previous prompt history entry"
+				],
+				[
+					"tui.editor.historyNext",
+					[],
+					"Select next prompt history entry"
+				],
+				[
+					"tui.editor.cursorLeft",
+					[
+						"left",
+						"ctrl+b"
+					],
+					"Move cursor left"
+				],
+				[
+					"tui.editor.cursorRight",
+					[
+						"right",
+						"ctrl+f"
+					],
+					"Move cursor right"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					[
+						"alt+left",
+						"ctrl+left",
+						"alt+b"
+					],
+					"Move cursor word left"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					[
+						"alt+right",
+						"ctrl+right",
+						"alt+f"
+					],
+					"Move cursor word right"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					[
+						"home",
+						"ctrl+a"
+					],
+					"Move to line start"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					[
+						"end",
+						"ctrl+e"
+					],
+					"Move to line end"
+				],
+				[
+					"tui.editor.jumpForward",
+					[
+						"ctrl+]"
+					],
+					"Jump forward to character"
+				],
+				[
+					"tui.editor.jumpBackward",
+					[
+						"ctrl+alt+]"
+					],
+					"Jump backward to character"
+				],
+				[
+					"tui.editor.pageUp",
+					[
+						"pageUp",
+						"ctrl+pageUp"
+					],
+					"Page up"
+				],
+				[
+					"tui.editor.pageDown",
+					[
+						"pageDown",
+						"ctrl+pageDown"
+					],
+					"Page down"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					[
+						"backspace"
+					],
+					"Delete character backward"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					[
+						"delete",
+						"ctrl+d"
+					],
+					"Delete character forward"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					[
+						"ctrl+w",
+						"alt+backspace"
+					],
+					"Delete word backward"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					[
+						"alt+d",
+						"alt+delete"
+					],
+					"Delete word forward"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					[
+						"ctrl+u"
+					],
+					"Delete to line start"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					[
+						"ctrl+k"
+					],
+					"Delete to line end"
+				],
+				[
+					"tui.editor.yank",
+					[
+						"ctrl+y"
+					],
+					"Yank"
+				],
+				[
+					"tui.editor.yankPop",
+					[
+						"alt+y"
+					],
+					"Yank pop"
+				],
+				[
+					"tui.editor.undo",
+					[
+						"ctrl+-"
+					],
+					"Undo"
+				],
+				[
+					"tui.input.newLine",
+					[
+						"shift+enter",
+						"ctrl+j"
+					],
+					"Insert newline"
+				],
+				[
+					"tui.input.submit",
+					[
+						"enter"
+					],
+					"Submit input"
+				],
+				[
+					"tui.input.tab",
+					[
+						"tab"
+					],
+					"Tab / autocomplete"
+				],
+				[
+					"tui.input.copy",
+					[
+						"ctrl+c"
+					],
+					"Copy selection"
+				],
+				[
+					"tui.select.up",
+					[
+						"up"
+					],
+					"Move selection up"
+				],
+				[
+					"tui.select.down",
+					[
+						"down"
+					],
+					"Move selection down"
+				],
+				[
+					"tui.select.pageUp",
+					[
+						"pageUp"
+					],
+					"Selection page up"
+				],
+				[
+					"tui.select.pageDown",
+					[
+						"pageDown"
+					],
+					"Selection page down"
+				],
+				[
+					"tui.select.confirm",
+					[
+						"enter"
+					],
+					"Confirm selection"
+				],
+				[
+					"tui.select.cancel",
+					[
+						"escape",
+						"ctrl+c"
+					],
+					"Cancel selection"
+				],
+				[
+					"tui.altScreen.pageUp",
+					[
+						"pageUp"
+					],
+					"Scroll viewport up one page"
+				],
+				[
+					"tui.altScreen.pageDown",
+					[
+						"pageDown"
+					],
+					"Scroll viewport down one page"
+				],
+				[
+					"tui.altScreen.halfPageUp",
+					[],
+					"Scroll viewport up half a page"
+				],
+				[
+					"tui.altScreen.halfPageDown",
+					[],
+					"Scroll viewport down half a page"
+				],
+				[
+					"tui.altScreen.lineUp",
+					[],
+					"Scroll viewport up one line"
+				],
+				[
+					"tui.altScreen.lineDown",
+					[],
+					"Scroll viewport down one line"
+				],
+				[
+					"tui.altScreen.previousPrompt",
+					[
+						"ctrl+shift+up",
+						"ctrl+up"
+					],
+					"Jump to previous semantic prompt"
+				],
+				[
+					"tui.altScreen.nextPrompt",
+					[
+						"ctrl+shift+down",
+						"ctrl+down"
+					],
+					"Jump to next semantic prompt"
+				],
+				[
+					"tui.altScreen.search",
+					[
+						"ctrl+shift+f"
+					],
+					"Search the primary scroll view"
+				],
+				[
+					"tui.altScreen.searchNext",
+					[
+						"enter",
+						"ctrl+g"
+					],
+					"Select the next search match"
+				],
+				[
+					"tui.altScreen.searchPrevious",
+					[
+						"shift+enter",
+						"ctrl+shift+g"
+					],
+					"Select the previous search match"
+				],
+				[
+					"tui.altScreen.searchClose",
+					[
+						"escape"
+					],
+					"Close transcript search"
+				],
+				[
+					"tui.altScreen.top",
+					[
+						"ctrl+home"
+					],
+					"Scroll viewport to top"
+				],
+				[
+					"tui.altScreen.bottom",
+					[
+						"ctrl+end"
+					],
+					"Scroll viewport to bottom"
+				],
+				[
+					"app.interrupt",
+					[
+						"escape"
+					],
+					"Cancel or abort"
+				],
+				[
+					"app.clear",
+					[
+						"ctrl+c"
+					],
+					"Clear editor"
+				],
+				[
+					"app.exit",
+					[
+						"ctrl+d"
+					],
+					"Exit when editor is empty"
+				],
+				[
+					"app.suspend",
+					[
+						"ctrl+z"
+					],
+					"Suspend to background"
+				],
+				[
+					"app.thinking.cycle",
+					[
+						"shift+tab"
+					],
+					"Cycle thinking level"
+				],
+				[
+					"app.thinking.save",
+					[
+						"ctrl+s"
+					],
+					"Save thinking level"
+				],
+				[
+					"app.model.cycleForward",
+					[
+						"ctrl+p"
+					],
+					"Cycle to next model"
+				],
+				[
+					"app.model.cycleBackward",
+					[
+						"shift+ctrl+p"
+					],
+					"Cycle to previous model"
+				],
+				[
+					"app.model.select",
+					[
+						"ctrl+l"
+					],
+					"Open model selector"
+				],
+				[
+					"app.tools.expand",
+					[
+						"ctrl+o"
+					],
+					"Toggle tool output"
+				],
+				[
+					"app.thinking.toggle",
+					[
+						"ctrl+t"
+					],
+					"Toggle thinking blocks"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					[
+						"ctrl+n"
+					],
+					"Toggle named session filter"
+				],
+				[
+					"app.editor.external",
+					[
+						"ctrl+g"
+					],
+					"Open external editor"
+				],
+				[
+					"app.message.copy",
+					[
+						"ctrl+x"
+					],
+					"Copy selection or last assistant message"
+				],
+				[
+					"app.message.followUp",
+					[
+						"alt+enter"
+					],
+					"Queue follow-up message"
+				],
+				[
+					"app.message.dequeue",
+					[
+						"alt+up"
+					],
+					"Restore queued messages"
+				],
+				[
+					"app.clipboard.pasteImage",
+					[
+						"ctrl+v"
+					],
+					"Paste files on macOS, images, or text from clipboard"
+				],
+				[
+					"app.session.new",
+					[],
+					"Start a new session"
+				],
+				[
+					"app.session.tree",
+					[],
+					"Open session tree"
+				],
+				[
+					"app.session.fork",
+					[],
+					"Fork current session"
+				],
+				[
+					"app.session.resume",
+					[],
+					"Resume a session"
+				],
+				[
+					"app.tree.foldOrUp",
+					[
+						"ctrl+left",
+						"alt+left"
+					],
+					"Fold tree branch or move up"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					[
+						"ctrl+right",
+						"alt+right"
+					],
+					"Unfold tree branch or move down"
+				],
+				[
+					"app.tree.editLabel",
+					[
+						"shift+l"
+					],
+					"Edit tree label"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					[
+						"shift+t"
+					],
+					"Toggle tree label timestamps"
+				],
+				[
+					"app.session.togglePath",
+					[
+						"ctrl+p"
+					],
+					"Toggle session path display"
+				],
+				[
+					"app.session.toggleSort",
+					[
+						"ctrl+s"
+					],
+					"Toggle session sort mode"
+				],
+				[
+					"app.session.rename",
+					[
+						"ctrl+r"
+					],
+					"Rename session"
+				],
+				[
+					"app.session.delete",
+					[
+						"ctrl+d"
+					],
+					"Delete session"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					[
+						"ctrl+backspace"
+					],
+					"Delete session when query is empty"
+				],
+				[
+					"app.models.save",
+					[
+						"ctrl+s"
+					],
+					"Save model selection"
+				],
+				[
+					"app.models.enableAll",
+					[
+						"ctrl+a"
+					],
+					"Enable all models"
+				],
+				[
+					"app.models.clearAll",
+					[
+						"ctrl+x"
+					],
+					"Clear all models"
+				],
+				[
+					"app.models.toggleProvider",
+					[
+						"ctrl+p"
+					],
+					"Toggle all models for provider"
+				],
+				[
+					"app.models.reorderUp",
+					[
+						"alt+up"
+					],
+					"Move model up in order"
+				],
+				[
+					"app.models.reorderDown",
+					[
+						"alt+down"
+					],
+					"Move model down in order"
+				],
+				[
+					"app.tree.filter.default",
+					[
+						"ctrl+d"
+					],
+					"Tree filter: default view"
+				],
+				[
+					"app.tree.filter.noTools",
+					[
+						"ctrl+t"
+					],
+					"Tree filter: hide tool results"
+				],
+				[
+					"app.tree.filter.userOnly",
+					[
+						"ctrl+u"
+					],
+					"Tree filter: user messages only"
+				],
+				[
+					"app.tree.filter.labeledOnly",
+					[
+						"ctrl+l"
+					],
+					"Tree filter: labeled entries only"
+				],
+				[
+					"app.tree.filter.all",
+					[
+						"ctrl+a"
+					],
+					"Tree filter: show all entries"
+				],
+				[
+					"app.tree.filter.cycleForward",
+					[
+						"ctrl+o"
+					],
+					"Tree filter: cycle forward"
+				],
+				[
+					"app.tree.filter.cycleBackward",
+					[
+						"shift+ctrl+o"
+					],
+					"Tree filter: cycle backward"
+				]
+			]
+		}
+	],
+	"migrations": [
+		{
+			"name": "empty",
+			"raw": [],
+			"config": [],
+			"migrated": false
+		},
+		{
+			"name": "one legacy",
+			"raw": [
+				[
+					"undo",
+					"ctrl+u"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.undo",
+					"ctrl+u"
+				]
+			],
+			"migrated": true
+		},
+		{
+			"name": "every legacy name",
+			"raw": [
+				[
+					"cursorUp",
+					"ctrl+a"
+				],
+				[
+					"cursorDown",
+					"ctrl+a"
+				],
+				[
+					"cursorLeft",
+					"ctrl+a"
+				],
+				[
+					"cursorRight",
+					"ctrl+a"
+				],
+				[
+					"cursorWordLeft",
+					"ctrl+a"
+				],
+				[
+					"cursorWordRight",
+					"ctrl+a"
+				],
+				[
+					"cursorLineStart",
+					"ctrl+a"
+				],
+				[
+					"cursorLineEnd",
+					"ctrl+a"
+				],
+				[
+					"jumpForward",
+					"ctrl+a"
+				],
+				[
+					"jumpBackward",
+					"ctrl+a"
+				],
+				[
+					"pageUp",
+					"ctrl+a"
+				],
+				[
+					"pageDown",
+					"ctrl+a"
+				],
+				[
+					"deleteCharBackward",
+					"ctrl+a"
+				],
+				[
+					"deleteCharForward",
+					"ctrl+a"
+				],
+				[
+					"deleteWordBackward",
+					"ctrl+a"
+				],
+				[
+					"deleteWordForward",
+					"ctrl+a"
+				],
+				[
+					"deleteToLineStart",
+					"ctrl+a"
+				],
+				[
+					"deleteToLineEnd",
+					"ctrl+a"
+				],
+				[
+					"yank",
+					"ctrl+a"
+				],
+				[
+					"yankPop",
+					"ctrl+a"
+				],
+				[
+					"undo",
+					"ctrl+a"
+				],
+				[
+					"newLine",
+					"ctrl+a"
+				],
+				[
+					"submit",
+					"ctrl+a"
+				],
+				[
+					"tab",
+					"ctrl+a"
+				],
+				[
+					"copy",
+					"ctrl+a"
+				],
+				[
+					"selectUp",
+					"ctrl+a"
+				],
+				[
+					"selectDown",
+					"ctrl+a"
+				],
+				[
+					"selectPageUp",
+					"ctrl+a"
+				],
+				[
+					"selectPageDown",
+					"ctrl+a"
+				],
+				[
+					"selectConfirm",
+					"ctrl+a"
+				],
+				[
+					"selectCancel",
+					"ctrl+a"
+				],
+				[
+					"interrupt",
+					"ctrl+a"
+				],
+				[
+					"clear",
+					"ctrl+a"
+				],
+				[
+					"exit",
+					"ctrl+a"
+				],
+				[
+					"suspend",
+					"ctrl+a"
+				],
+				[
+					"cycleThinkingLevel",
+					"ctrl+a"
+				],
+				[
+					"cycleModelForward",
+					"ctrl+a"
+				],
+				[
+					"cycleModelBackward",
+					"ctrl+a"
+				],
+				[
+					"selectModel",
+					"ctrl+a"
+				],
+				[
+					"expandTools",
+					"ctrl+a"
+				],
+				[
+					"toggleThinking",
+					"ctrl+a"
+				],
+				[
+					"toggleSessionNamedFilter",
+					"ctrl+a"
+				],
+				[
+					"externalEditor",
+					"ctrl+a"
+				],
+				[
+					"followUp",
+					"ctrl+a"
+				],
+				[
+					"dequeue",
+					"ctrl+a"
+				],
+				[
+					"pasteImage",
+					"ctrl+a"
+				],
+				[
+					"newSession",
+					"ctrl+a"
+				],
+				[
+					"tree",
+					"ctrl+a"
+				],
+				[
+					"fork",
+					"ctrl+a"
+				],
+				[
+					"resume",
+					"ctrl+a"
+				],
+				[
+					"treeFoldOrUp",
+					"ctrl+a"
+				],
+				[
+					"treeUnfoldOrDown",
+					"ctrl+a"
+				],
+				[
+					"treeEditLabel",
+					"ctrl+a"
+				],
+				[
+					"treeToggleLabelTimestamp",
+					"ctrl+a"
+				],
+				[
+					"toggleSessionPath",
+					"ctrl+a"
+				],
+				[
+					"toggleSessionSort",
+					"ctrl+a"
+				],
+				[
+					"renameSession",
+					"ctrl+a"
+				],
+				[
+					"deleteSession",
+					"ctrl+a"
+				],
+				[
+					"deleteSessionNoninvasive",
+					"ctrl+a"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.cursorUp",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorDown",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorLeft",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorRight",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorWordLeft",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorWordRight",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorLineStart",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.cursorLineEnd",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.jumpForward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.jumpBackward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.pageUp",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.pageDown",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteCharBackward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteCharForward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteWordBackward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteWordForward",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteToLineStart",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.deleteToLineEnd",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.yank",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.yankPop",
+					"ctrl+a"
+				],
+				[
+					"tui.editor.undo",
+					"ctrl+a"
+				],
+				[
+					"tui.input.newLine",
+					"ctrl+a"
+				],
+				[
+					"tui.input.submit",
+					"ctrl+a"
+				],
+				[
+					"tui.input.tab",
+					"ctrl+a"
+				],
+				[
+					"tui.input.copy",
+					"ctrl+a"
+				],
+				[
+					"tui.select.up",
+					"ctrl+a"
+				],
+				[
+					"tui.select.down",
+					"ctrl+a"
+				],
+				[
+					"tui.select.pageUp",
+					"ctrl+a"
+				],
+				[
+					"tui.select.pageDown",
+					"ctrl+a"
+				],
+				[
+					"tui.select.confirm",
+					"ctrl+a"
+				],
+				[
+					"tui.select.cancel",
+					"ctrl+a"
+				],
+				[
+					"app.interrupt",
+					"ctrl+a"
+				],
+				[
+					"app.clear",
+					"ctrl+a"
+				],
+				[
+					"app.exit",
+					"ctrl+a"
+				],
+				[
+					"app.suspend",
+					"ctrl+a"
+				],
+				[
+					"app.thinking.cycle",
+					"ctrl+a"
+				],
+				[
+					"app.model.cycleForward",
+					"ctrl+a"
+				],
+				[
+					"app.model.cycleBackward",
+					"ctrl+a"
+				],
+				[
+					"app.model.select",
+					"ctrl+a"
+				],
+				[
+					"app.tools.expand",
+					"ctrl+a"
+				],
+				[
+					"app.thinking.toggle",
+					"ctrl+a"
+				],
+				[
+					"app.session.toggleNamedFilter",
+					"ctrl+a"
+				],
+				[
+					"app.editor.external",
+					"ctrl+a"
+				],
+				[
+					"app.message.followUp",
+					"ctrl+a"
+				],
+				[
+					"app.message.dequeue",
+					"ctrl+a"
+				],
+				[
+					"app.clipboard.pasteImage",
+					"ctrl+a"
+				],
+				[
+					"app.session.new",
+					"ctrl+a"
+				],
+				[
+					"app.session.tree",
+					"ctrl+a"
+				],
+				[
+					"app.session.fork",
+					"ctrl+a"
+				],
+				[
+					"app.session.resume",
+					"ctrl+a"
+				],
+				[
+					"app.tree.foldOrUp",
+					"ctrl+a"
+				],
+				[
+					"app.tree.unfoldOrDown",
+					"ctrl+a"
+				],
+				[
+					"app.tree.editLabel",
+					"ctrl+a"
+				],
+				[
+					"app.tree.toggleLabelTimestamp",
+					"ctrl+a"
+				],
+				[
+					"app.session.togglePath",
+					"ctrl+a"
+				],
+				[
+					"app.session.toggleSort",
+					"ctrl+a"
+				],
+				[
+					"app.session.rename",
+					"ctrl+a"
+				],
+				[
+					"app.session.delete",
+					"ctrl+a"
+				],
+				[
+					"app.session.deleteNoninvasive",
+					"ctrl+a"
+				]
+			],
+			"migrated": true
+		},
+		{
+			"name": "legacy and current",
+			"raw": [
+				[
+					"undo",
+					"ctrl+u"
+				],
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"migrated": true
+		},
+		{
+			"name": "current only",
+			"raw": [
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "unknown extra",
+			"raw": [
+				[
+					"zzz.custom",
+					"alt+z"
+				],
+				[
+					"app.interrupt",
+					"ctrl+k"
+				]
+			],
+			"config": [
+				[
+					"app.interrupt",
+					"ctrl+k"
+				],
+				[
+					"zzz.custom",
+					"alt+z"
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "extras sorted",
+			"raw": [
+				[
+					"beta",
+					"alt+b"
+				],
+				[
+					"alpha",
+					"alt+a"
+				],
+				[
+					"gamma",
+					"alt+g"
+				]
+			],
+			"config": [
+				[
+					"alpha",
+					"alt+a"
+				],
+				[
+					"beta",
+					"alt+b"
+				],
+				[
+					"gamma",
+					"alt+g"
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "integer-like keys",
+			"raw": [
+				[
+					"1",
+					"alt+b"
+				],
+				[
+					"2",
+					"alt+c"
+				],
+				[
+					"x",
+					"alt+x"
+				]
+			],
+			"config": [
+				[
+					"1",
+					"alt+b"
+				],
+				[
+					"2",
+					"alt+c"
+				],
+				[
+					"x",
+					"alt+x"
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "duplicate legacy entries",
+			"raw": [
+				[
+					"undo",
+					"ctrl+u"
+				],
+				[
+					"yank",
+					"ctrl+y"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.yank",
+					"ctrl+y"
+				],
+				[
+					"tui.editor.undo",
+					"ctrl+u"
+				]
+			],
+			"migrated": true
+		},
+		{
+			"name": "invalid value kept",
+			"raw": [
+				[
+					"tui.editor.undo",
+					"bad key"
+				],
+				[
+					"app.clear",
+					"ctrl+c"
+				]
+			],
+			"config": [
+				[
+					"tui.editor.undo",
+					"bad key"
+				],
+				[
+					"app.clear",
+					"ctrl+c"
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "non-string values",
+			"raw": [
+				[
+					"app.clear",
+					5
+				],
+				[
+					"app.exit",
+					true
+				],
+				[
+					"app.interrupt",
+					null
+				]
+			],
+			"config": [
+				[
+					"app.interrupt",
+					null
+				],
+				[
+					"app.clear",
+					5
+				],
+				[
+					"app.exit",
+					true
+				]
+			],
+			"migrated": false
+		},
+		{
+			"name": "schema member",
+			"raw": [
+				[
+					"$schema",
+					"https://pi.dev/keybindings.json"
+				],
+				[
+					"app.clear",
+					"ctrl+c"
+				]
+			],
+			"config": [
+				[
+					"app.clear",
+					"ctrl+c"
+				],
+				[
+					"$schema",
+					"https://pi.dev/keybindings.json"
+				]
+			],
+			"migrated": false
+		}
+	],
+	"files": [
+		{
+			"name": "absent",
+			"text": null,
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "empty object",
+			"text": "{}",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "schema only",
+			"text": "{\"$schema\":\"https://pi.dev/keybindings.json\"}",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "single key",
+			"text": "{\"tui.editor.cursorUp\":\"ctrl+k\"}",
+			"user": [
+				[
+					"tui.editor.cursorUp",
+					"ctrl+k"
+				]
+			],
+			"reloaded": [
+				[
+					"tui.editor.cursorUp",
+					"ctrl+k"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "ctrl+k",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "list of keys",
+			"text": "{\"tui.editor.cursorUp\":[\"ctrl+k\",\"alt+k\"]}",
+			"user": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"ctrl+k",
+						"alt+k"
+					]
+				]
+			],
+			"reloaded": [
+				[
+					"tui.editor.cursorUp",
+					[
+						"ctrl+k",
+						"alt+k"
+					]
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": [
+					"ctrl+k",
+					"alt+k"
+				],
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "unbind",
+			"text": "{\"tui.editor.cursorUp\":[]}",
+			"user": [
+				[
+					"tui.editor.cursorUp",
+					[]
+				]
+			],
+			"reloaded": [
+				[
+					"tui.editor.cursorUp",
+					[]
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": [],
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "invalid value",
+			"text": "{\"tui.editor.cursorUp\":\"bad key\"}",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "repeated modifier",
+			"text": "{\"tui.editor.cursorUp\":\"ctrl+ctrl+k\"}",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "unknown binding",
+			"text": "{\"unknown.binding\":\"ctrl+k\"}",
+			"user": [
+				[
+					"unknown.binding",
+					"ctrl+k"
+				]
+			],
+			"reloaded": [
+				[
+					"unknown.binding",
+					"ctrl+k"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "legacy name",
+			"text": "{\"undo\":\"ctrl+u\"}",
+			"user": [
+				[
+					"tui.editor.undo",
+					"ctrl+u"
+				]
+			],
+			"reloaded": [
+				[
+					"tui.editor.undo",
+					"ctrl+u"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+u",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "legacy and current",
+			"text": "{\"undo\":\"ctrl+u\",\"tui.editor.undo\":\"ctrl+z\"}",
+			"user": [
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"reloaded": [
+				[
+					"tui.editor.undo",
+					"ctrl+z"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+z",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "not json",
+			"text": "{oops",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "json array",
+			"text": "[\"ctrl+a\"]",
+			"user": [
+				[
+					"0",
+					"ctrl+a"
+				]
+			],
+			"reloaded": [
+				[
+					"0",
+					"ctrl+a"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "json number",
+			"text": "42",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "json null",
+			"text": "null",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "bom",
+			"text": "﻿{\"app.clear\":\"ctrl+k\"}",
+			"user": [
+				[
+					"app.clear",
+					"ctrl+k"
+				]
+			],
+			"reloaded": [
+				[
+					"app.clear",
+					"ctrl+k"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+k",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "empty file",
+			"text": "",
+			"user": [],
+			"reloaded": [],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+c",
+				"app.exit": "ctrl+d",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		},
+		{
+			"name": "conflict",
+			"text": "{\"app.clear\":\"ctrl+k\",\"app.exit\":\"ctrl+k\"}",
+			"user": [
+				[
+					"app.clear",
+					"ctrl+k"
+				],
+				[
+					"app.exit",
+					"ctrl+k"
+				]
+			],
+			"reloaded": [
+				[
+					"app.clear",
+					"ctrl+k"
+				],
+				[
+					"app.exit",
+					"ctrl+k"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+k",
+				"app.exit": "ctrl+k",
+				"app.suspend": "ctrl+z",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": [
+				[
+					"ctrl+k",
+					[
+						"app.clear",
+						"app.exit"
+					]
+				]
+			]
+		},
+		{
+			"name": "app keys",
+			"text": "{\"app.clear\":\"ctrl+k\",\"app.suspend\":\"alt+s\"}",
+			"user": [
+				[
+					"app.clear",
+					"ctrl+k"
+				],
+				[
+					"app.suspend",
+					"alt+s"
+				]
+			],
+			"reloaded": [
+				[
+					"app.clear",
+					"ctrl+k"
+				],
+				[
+					"app.suspend",
+					"alt+s"
+				]
+			],
+			"effective": {
+				"tui.editor.cursorUp": "up",
+				"tui.editor.cursorDown": "down",
+				"tui.editor.historyPrevious": [],
+				"tui.editor.historyNext": [],
+				"tui.editor.cursorLeft": [
+					"left",
+					"ctrl+b"
+				],
+				"tui.editor.cursorRight": [
+					"right",
+					"ctrl+f"
+				],
+				"tui.editor.cursorWordLeft": [
+					"alt+left",
+					"ctrl+left",
+					"alt+b"
+				],
+				"tui.editor.cursorWordRight": [
+					"alt+right",
+					"ctrl+right",
+					"alt+f"
+				],
+				"tui.editor.cursorLineStart": [
+					"home",
+					"ctrl+a"
+				],
+				"tui.editor.cursorLineEnd": [
+					"end",
+					"ctrl+e"
+				],
+				"tui.editor.jumpForward": "ctrl+]",
+				"tui.editor.jumpBackward": "ctrl+alt+]",
+				"tui.editor.pageUp": [
+					"pageUp",
+					"ctrl+pageUp"
+				],
+				"tui.editor.pageDown": [
+					"pageDown",
+					"ctrl+pageDown"
+				],
+				"tui.editor.deleteCharBackward": "backspace",
+				"tui.editor.deleteCharForward": [
+					"delete",
+					"ctrl+d"
+				],
+				"tui.editor.deleteWordBackward": [
+					"ctrl+w",
+					"alt+backspace"
+				],
+				"tui.editor.deleteWordForward": [
+					"alt+d",
+					"alt+delete"
+				],
+				"tui.editor.deleteToLineStart": "ctrl+u",
+				"tui.editor.deleteToLineEnd": "ctrl+k",
+				"tui.editor.yank": "ctrl+y",
+				"tui.editor.yankPop": "alt+y",
+				"tui.editor.undo": "ctrl+-",
+				"tui.input.newLine": [
+					"shift+enter",
+					"ctrl+j"
+				],
+				"tui.input.submit": "enter",
+				"tui.input.tab": "tab",
+				"tui.input.copy": "ctrl+c",
+				"tui.select.up": "up",
+				"tui.select.down": "down",
+				"tui.select.pageUp": "pageUp",
+				"tui.select.pageDown": "pageDown",
+				"tui.select.confirm": "enter",
+				"tui.select.cancel": [
+					"escape",
+					"ctrl+c"
+				],
+				"tui.altScreen.pageUp": "pageUp",
+				"tui.altScreen.pageDown": "pageDown",
+				"tui.altScreen.halfPageUp": [],
+				"tui.altScreen.halfPageDown": [],
+				"tui.altScreen.lineUp": [],
+				"tui.altScreen.lineDown": [],
+				"tui.altScreen.previousPrompt": [
+					"ctrl+shift+up",
+					"ctrl+up"
+				],
+				"tui.altScreen.nextPrompt": [
+					"ctrl+shift+down",
+					"ctrl+down"
+				],
+				"tui.altScreen.search": "ctrl+shift+f",
+				"tui.altScreen.searchNext": [
+					"enter",
+					"ctrl+g"
+				],
+				"tui.altScreen.searchPrevious": [
+					"shift+enter",
+					"ctrl+shift+g"
+				],
+				"tui.altScreen.searchClose": "escape",
+				"tui.altScreen.top": "ctrl+home",
+				"tui.altScreen.bottom": "ctrl+end",
+				"app.interrupt": "escape",
+				"app.clear": "ctrl+k",
+				"app.exit": "ctrl+d",
+				"app.suspend": "alt+s",
+				"app.thinking.cycle": "shift+tab",
+				"app.thinking.save": "ctrl+s",
+				"app.model.cycleForward": "ctrl+p",
+				"app.model.cycleBackward": "shift+ctrl+p",
+				"app.model.select": "ctrl+l",
+				"app.tools.expand": "ctrl+o",
+				"app.thinking.toggle": "ctrl+t",
+				"app.session.toggleNamedFilter": "ctrl+n",
+				"app.editor.external": "ctrl+g",
+				"app.message.copy": "ctrl+x",
+				"app.message.followUp": "alt+enter",
+				"app.message.dequeue": "alt+up",
+				"app.clipboard.pasteImage": "ctrl+v",
+				"app.session.new": [],
+				"app.session.tree": [],
+				"app.session.fork": [],
+				"app.session.resume": [],
+				"app.tree.foldOrUp": [
+					"ctrl+left",
+					"alt+left"
+				],
+				"app.tree.unfoldOrDown": [
+					"ctrl+right",
+					"alt+right"
+				],
+				"app.tree.editLabel": "shift+l",
+				"app.tree.toggleLabelTimestamp": "shift+t",
+				"app.session.togglePath": "ctrl+p",
+				"app.session.toggleSort": "ctrl+s",
+				"app.session.rename": "ctrl+r",
+				"app.session.delete": "ctrl+d",
+				"app.session.deleteNoninvasive": "ctrl+backspace",
+				"app.models.save": "ctrl+s",
+				"app.models.enableAll": "ctrl+a",
+				"app.models.clearAll": "ctrl+x",
+				"app.models.toggleProvider": "ctrl+p",
+				"app.models.reorderUp": "alt+up",
+				"app.models.reorderDown": "alt+down",
+				"app.tree.filter.default": "ctrl+d",
+				"app.tree.filter.noTools": "ctrl+t",
+				"app.tree.filter.userOnly": "ctrl+u",
+				"app.tree.filter.labeledOnly": "ctrl+l",
+				"app.tree.filter.all": "ctrl+a",
+				"app.tree.filter.cycleForward": "ctrl+o",
+				"app.tree.filter.cycleBackward": "shift+ctrl+o"
+			},
+			"conflicts": []
+		}
+	]
+}

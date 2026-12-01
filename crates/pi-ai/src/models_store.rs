@@ -70,7 +70,7 @@ impl StoreError {
 }
 
 /// `ModelsStore`: a cache of catalogs keyed by provider id.
-pub trait ModelsStore {
+pub trait ModelsStore: Send + Sync {
     /// The cached entry, or `None` when nothing is stored.
     fn read(&self, provider_id: &str) -> Result<Option<ModelsStoreEntry>, StoreError>;
 

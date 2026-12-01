@@ -139,10 +139,13 @@ pub fn now() -> JsNumber {
 }
 
 fn host_epoch_ms() -> f64 {
+    // `Date.now()` is an integer count of milliseconds since the epoch, never a fraction:
+    // `uuidv7()` validates its timestamp with `Number.isInteger`, so a fractional reading here would
+    // make every host-generated id fail.
     let since_epoch = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default();
-    since_epoch.as_secs_f64() * 1000.0
+    since_epoch.as_millis() as f64
 }
 
 fn host_monotonic_ms() -> f64 {

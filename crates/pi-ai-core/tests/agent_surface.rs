@@ -194,6 +194,59 @@ fn events_and_streams_are_reachable_the_way_the_agent_loop_uses_them() {
     );
 }
 
+#[test]
+fn latest_usage_is_the_producer_state_a_behind_consumer_sees() {
+    // The original pushes one mutable `output` object into every event. A consumer that reads an
+    // event after the producer has advanced sees the advanced state, which is what the agent loop
+    // copies into `message_update` and what `--mode json` reports as `usage`. The port's events are
+    // snapshots, so the stream keeps the live value separately for that projection.
+    let (sender, stream) = AssistantMessageEventStream::new(pi_ai_core::StreamTiming::frozen());
+    let early = pending_message();
+    let mut late = early.clone();
+    late.usage = serde_json::from_str(
+        r#"{"input":12,"output":5,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":17,
+            "cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,
+                    "totalFromProvider":false}}"#,
+    )
+    .expect("a provider usage");
+
+    sender.push(AssistantMessageEvent::Start {
+        partial: early.clone(),
+        extra: pi_ai_core::Extra::new(),
+    });
+    sender.push(AssistantMessageEvent::TextStart {
+        content_index: pi_ai_core::JsNumber::new(0.0),
+        partial: early.clone(),
+        extra: pi_ai_core::Extra::new(),
+    });
+    sender.push(AssistantMessageEvent::TextEnd {
+        content_index: pi_ai_core::JsNumber::new(0.0),
+        content: "hi".to_string(),
+        partial: late.clone(),
+        extra: pi_ai_core::Extra::new(),
+    });
+    sender.push(AssistantMessageEvent::Done {
+        reason: pi_ai_core::DoneReason::Stop,
+        message: AssistantMessage {
+            stop_reason: StopReason::Stop,
+            ..late.clone()
+        },
+        extra: pi_ai_core::Extra::new(),
+    });
+    sender.end(None);
+
+    // The producer advanced to the final usage before the consumer read the first event.
+    assert_eq!(stream.latest_usage(), Some(late.usage.clone()));
+    // The event itself still carries the state at push time: the snapshot is not rewritten.
+    let first = stream.next().expect("the start event");
+    assert_eq!(
+        first.partial().map(|message| &message.usage),
+        Some(&Usage::zero())
+    );
+    // A consumer that drains the queue after the terminal event keeps seeing the live value.
+    assert_eq!(stream.latest_usage(), Some(late.usage));
+}
+
 /// `agent.ts` builds the leading system message, reads the replayed prompt and re-declares tools.
 #[test]
 fn the_transcript_helpers_are_reachable_the_way_agent_ts_uses_them() {

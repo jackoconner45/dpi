@@ -1,0 +1,961 @@
+{
+	"urls": [
+		{
+			"value": "radius.pi.dev",
+			"normalized": "https://radius.pi.dev"
+		},
+		{
+			"value": "radius.pi.dev///",
+			"normalized": "https://radius.pi.dev"
+		},
+		{
+			"value": "http://radius.pi.dev/",
+			"normalized": "http://radius.pi.dev"
+		},
+		{
+			"value": "HTTP://RADIUS.PI.DEV/",
+			"normalized": "HTTP://RADIUS.PI.DEV"
+		},
+		{
+			"value": "https://radius.pi.dev",
+			"normalized": "https://radius.pi.dev"
+		},
+		{
+			"value": "https://radius.pi.dev/v1/",
+			"normalized": "https://radius.pi.dev/v1"
+		},
+		{
+			"value": "https://",
+			"normalized": "https:"
+		},
+		{
+			"value": "",
+			"normalized": "https:"
+		},
+		{
+			"value": "ftp://radius.pi.dev",
+			"normalized": "https://ftp://radius.pi.dev"
+		}
+	],
+	"credentials": [
+		{
+			"name": "valid",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test",
+					"models": [
+						{
+							"id": "radius/chat",
+							"name": "Radius Chat",
+							"reasoning": true,
+							"thinkingLevelMap": {
+								"off": null,
+								"minimal": "low",
+								"low": "low",
+								"medium": "medium",
+								"high": "high"
+							},
+							"input": [
+								"text",
+								"image"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 128000,
+							"maxTokens": 8192
+						}
+					],
+					"classifiers": [
+						{
+							"id": "radius/classify",
+							"name": "Radius Classify",
+							"input": [
+								"text"
+							],
+							"cost": {
+								"input": 0.1,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0
+							},
+							"contextWindow": 32000
+						}
+					]
+				}
+			},
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				],
+				"classifiers": [
+					{
+						"id": "radius/classify",
+						"name": "Radius Classify",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0.1,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 32000
+					}
+				]
+			},
+			"models": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"allModels": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				},
+				{
+					"id": "radius/classify",
+					"name": "Radius Classify",
+					"input": [
+						"text"
+					],
+					"cost": {
+						"input": 0.1,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0
+					},
+					"contextWindow": 32000,
+					"type": "classifier",
+					"api": "pi-decision",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"fromCredential": 1
+		},
+		{
+			"name": "invalid-entry-dropped",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test",
+					"models": [
+						{
+							"id": "radius/chat",
+							"name": "Radius Chat",
+							"reasoning": true,
+							"thinkingLevelMap": {
+								"off": null,
+								"minimal": "low",
+								"low": "low",
+								"medium": "medium",
+								"high": "high"
+							},
+							"input": [
+								"text",
+								"image"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 128000,
+							"maxTokens": 8192
+						},
+						{
+							"id": "bad",
+							"name": "Bad",
+							"input": [
+								"text"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 1
+						}
+					],
+					"classifiers": [
+						{
+							"id": "radius/classify",
+							"name": "Radius Classify",
+							"input": [
+								"text"
+							],
+							"cost": {
+								"input": 0.1,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0
+							},
+							"contextWindow": 32000
+						},
+						{
+							"id": "bad"
+						},
+						"nope"
+					]
+				}
+			},
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				],
+				"classifiers": [
+					{
+						"id": "radius/classify",
+						"name": "Radius Classify",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0.1,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 32000
+					}
+				]
+			},
+			"models": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"allModels": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				},
+				{
+					"id": "radius/classify",
+					"name": "Radius Classify",
+					"input": [
+						"text"
+					],
+					"cost": {
+						"input": 0.1,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0
+					},
+					"contextWindow": 32000,
+					"type": "classifier",
+					"api": "pi-decision",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"fromCredential": 1
+		},
+		{
+			"name": "no-classifiers-member",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test",
+					"models": [
+						{
+							"id": "radius/chat",
+							"name": "Radius Chat",
+							"reasoning": true,
+							"thinkingLevelMap": {
+								"off": null,
+								"minimal": "low",
+								"low": "low",
+								"medium": "medium",
+								"high": "high"
+							},
+							"input": [
+								"text",
+								"image"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 128000,
+							"maxTokens": 8192
+						}
+					]
+				}
+			},
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				]
+			},
+			"models": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"allModels": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"fromCredential": 1
+		},
+		{
+			"name": "classifiers-not-an-array",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test",
+					"models": [
+						{
+							"id": "radius/chat",
+							"name": "Radius Chat",
+							"reasoning": true,
+							"thinkingLevelMap": {
+								"off": null,
+								"minimal": "low",
+								"low": "low",
+								"medium": "medium",
+								"high": "high"
+							},
+							"input": [
+								"text",
+								"image"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 128000,
+							"maxTokens": 8192
+						}
+					],
+					"classifiers": "nope"
+				}
+			},
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				]
+			},
+			"models": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"allModels": [
+				{
+					"id": "radius/chat",
+					"name": "Radius Chat",
+					"reasoning": true,
+					"thinkingLevelMap": {
+						"off": null,
+						"minimal": "low",
+						"low": "low",
+						"medium": "medium",
+						"high": "high"
+					},
+					"input": [
+						"text",
+						"image"
+					],
+					"cost": {
+						"input": 1,
+						"output": 2,
+						"cacheRead": 0.5,
+						"cacheWrite": 0.75
+					},
+					"contextWindow": 128000,
+					"maxTokens": 8192,
+					"api": "pi-messages",
+					"provider": "radius",
+					"baseUrl": "https://radius.test"
+				}
+			],
+			"fromCredential": 1
+		},
+		{
+			"name": "no-base-url",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"models": [
+						{
+							"id": "radius/chat",
+							"name": "Radius Chat",
+							"reasoning": true,
+							"thinkingLevelMap": {
+								"off": null,
+								"minimal": "low",
+								"low": "low",
+								"medium": "medium",
+								"high": "high"
+							},
+							"input": [
+								"text",
+								"image"
+							],
+							"cost": {
+								"input": 1,
+								"output": 2,
+								"cacheRead": 0.5,
+								"cacheWrite": 0.75
+							},
+							"contextWindow": 128000,
+							"maxTokens": 8192
+						}
+					]
+				}
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		},
+		{
+			"name": "no-models",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test"
+				}
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		},
+		{
+			"name": "models-not-an-array",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": {
+					"baseUrl": "https://radius.test",
+					"models": {}
+				}
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		},
+		{
+			"name": "not-an-object",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": "nope"
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		},
+		{
+			"name": "array",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000,
+				"gatewayConfig": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				]
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		},
+		{
+			"name": "missing-config",
+			"credential": {
+				"type": "oauth",
+				"refresh": "r",
+				"access": "a",
+				"expires": 1731000000000
+			},
+			"config": null,
+			"models": null,
+			"allModels": null,
+			"fromCredential": 0
+		}
+	],
+	"loads": {
+		"ok": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 200,
+			"replyText": "{\"baseUrl\":\"https://radius.test\",\"models\":[{\"id\":\"radius/chat\",\"name\":\"Radius Chat\",\"reasoning\":true,\"thinkingLevelMap\":{\"off\":null,\"minimal\":\"low\",\"low\":\"low\",\"medium\":\"medium\",\"high\":\"high\"},\"input\":[\"text\",\"image\"],\"cost\":{\"input\":1,\"output\":2,\"cacheRead\":0.5,\"cacheWrite\":0.75},\"contextWindow\":128000,\"maxTokens\":8192}]}",
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": [
+					{
+						"id": "radius/chat",
+						"name": "Radius Chat",
+						"reasoning": true,
+						"thinkingLevelMap": {
+							"off": null,
+							"minimal": "low",
+							"low": "low",
+							"medium": "medium",
+							"high": "high"
+						},
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.5,
+							"cacheWrite": 0.75
+						},
+						"contextWindow": 128000,
+						"maxTokens": 8192
+					}
+				]
+			},
+			"error": null
+		},
+		"no_key": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 200,
+			"replyText": "{\"baseUrl\":\"https://radius.test\",\"models\":[]}",
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": []
+			},
+			"error": null
+		},
+		"error_status": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 500,
+			"replyText": "{\"error\":{\"message\":\"nope\"}}",
+			"config": null,
+			"error": "Could not load Radius config from https://radius.test: 500: {\"error\":{\"message\":\"nope\"}}"
+		},
+		"long_error_body": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 502,
+			"replyText": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+			"config": null,
+			"error": "Could not load Radius config from https://radius.test: 502: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+		},
+		"whitespace_error_body": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 503,
+			"replyText": "  spaced out  \n",
+			"config": null,
+			"error": "Could not load Radius config from https://radius.test: 503: spaced out"
+		},
+		"not_a_config": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 200,
+			"replyText": "{\"baseUrl\":1}",
+			"config": null,
+			"error": "Invalid Radius config from https://radius.test"
+		},
+		"garbage_body": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test",
+			"responseStatus": 200,
+			"replyText": "not json",
+			"config": null,
+			"error": "Unexpected token 'o', \"not json\" is not valid JSON"
+		},
+		"trailing_slash_gateway": {
+			"request": {
+				"url": "https://radius.test/v1/config",
+				"method": "GET",
+				"headers": {
+					"accept": "application/json",
+					"authorization": "Bearer k"
+				}
+			},
+			"gateway": "https://radius.test/",
+			"responseStatus": 200,
+			"replyText": "{\"baseUrl\":\"https://radius.test\",\"models\":[]}",
+			"config": {
+				"baseUrl": "https://radius.test",
+				"models": []
+			},
+			"error": null
+		}
+	}
+}

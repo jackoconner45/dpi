@@ -14,8 +14,8 @@ use pi_ai_core::{AnyModel, Model, TranscriptContext};
 use pi_ai::apply_auth::ComposedRequest;
 use pi_ai::auth::ProviderAuth;
 use pi_ai::provider_registry::{
-    ApiImplementations, CreateProviderOptions, Provider, no_api_implementation_message,
-    no_implementations_message,
+    ApiImplementations, ClassifierImplementations, CreateProviderOptions, Provider,
+    no_api_implementation_message, no_implementations_message,
 };
 
 fn chat_model(id: &str, api: &str) -> AnyModel {
@@ -112,6 +112,7 @@ fn a_provider_with_nothing_to_serve_is_refused() {
         models: vec![chat_model("m", "openai-completions")],
         auth: auth(),
         api: ApiImplementations::ByApi(pi_ai_core::json::OrderedMap::new()),
+        classifiers: pi_ai::provider_registry::ClassifierImplementations::empty(),
     })
     .expect_err("refused");
     assert_eq!(refused, no_implementations_message("p"));
@@ -127,6 +128,7 @@ fn the_name_defaults_to_the_id() {
         models: vec![chat_model("m", "openai-completions")],
         auth: auth(),
         api: ApiImplementations::Single(streams(calls, "single")),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("creates");
     assert_eq!(provider.name, "p");
@@ -137,6 +139,7 @@ fn the_name_defaults_to_the_id() {
         models: vec![],
         auth: auth(),
         api: ApiImplementations::Single(streams(Arc::new(Mutex::new(Vec::new())), "single")),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("creates");
     assert_eq!(named.name, "Pretty");
@@ -152,6 +155,7 @@ fn a_single_api_serves_every_model_api() {
         models: vec![chat_model("m", "anthropic")],
         auth: auth(),
         api: ApiImplementations::Single(streams(Arc::clone(&calls), "single")),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("creates");
     let model = chat_typed(&chat_model("m", "anthropic"));
@@ -185,6 +189,7 @@ fn a_map_is_picked_by_the_model_api() {
         ],
         auth: auth(),
         api: ApiImplementations::ByApi(map),
+        classifiers: pi_ai::provider_registry::ClassifierImplementations::empty(),
     })
     .expect("creates");
 
@@ -212,6 +217,7 @@ async fn a_missing_implementation_is_a_terminal_error_event() {
         models: vec![chat_model("m", "unknown-api")],
         auth: auth(),
         api: ApiImplementations::ByApi(map),
+        classifiers: pi_ai::provider_registry::ClassifierImplementations::empty(),
     })
     .expect("creates");
 
@@ -239,6 +245,7 @@ fn the_catalogs_split_by_type() {
         models: vec![chat_model("c", "openai-completions"), image_model("i")],
         auth: auth(),
         api: ApiImplementations::Single(streams(calls, "single")),
+        classifiers: ClassifierImplementations::empty(),
     })
     .expect("creates");
 

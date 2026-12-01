@@ -41,15 +41,20 @@ impl Headers {
     }
 
     /// Sets a header, replacing every value of that name in place (`Headers.set`).
+    ///
+    /// The value is normalised by stripping leading and trailing HTTP whitespace, which the Fetch
+    /// spec's `Headers.set` does: the Codex adapter's oracle caught `"  "` reaching the wire as `""`.
+    /// A recorded value therefore never carries the spaces a caller wrote around it.
     pub fn set(&mut self, name: &str, value: &str) {
         let lowercased = name.to_ascii_lowercase();
+        let value = normalize_header_value(value);
         match self
             .entries
             .iter_mut()
             .find(|(existing, _)| *existing == lowercased)
         {
-            Some((_, existing)) => *existing = value.to_string(),
-            None => self.entries.push((lowercased, value.to_string())),
+            Some((_, existing)) => *existing = value,
+            None => self.entries.push((lowercased, value)),
         }
     }
 
@@ -117,6 +122,13 @@ impl Headers {
         }
         record
     }
+}
+
+/// The Fetch spec's "normalize a header value": leading and trailing HTTP whitespace is stripped.
+fn normalize_header_value(value: &str) -> String {
+    value
+        .trim_matches(|character| matches!(character, ' ' | '\t' | '\n' | '\r'))
+        .to_string()
 }
 
 /// `providerHeadersToRecord` over any mix of full records and override maps, in source order.
@@ -262,6 +274,13 @@ mod tests {
         assert_eq!(provider_headers_to_record(&[None, None]), None);
         let all_null = overrides(&[("x", None)]);
         assert_eq!(provider_headers_to_record(&[Some(&all_null)]), None);
+    }
+
+    #[test]
+    fn a_value_loses_its_surrounding_whitespace() {
+        let headers = Headers::from_pairs([("x-extra", "  "), ("x-padded", " v ")]);
+        assert_eq!(headers.get("x-extra"), Some(""));
+        assert_eq!(headers.get("x-padded"), Some("v"));
     }
 
     #[test]

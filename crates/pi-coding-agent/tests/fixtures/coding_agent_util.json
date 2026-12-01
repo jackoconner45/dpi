@@ -1,0 +1,662 @@
+{
+	"comparison": [
+		{
+			"left": "/a/b/./c/../d",
+			"right": "/a/b/d",
+			"posixKey": "/a/b/d",
+			"posixEqual": true,
+			"windowsKey": "\\a\\b\\d",
+			"windowsEqual": true
+		},
+		{
+			"left": "/a/b",
+			"right": "/a/./b",
+			"posixKey": "/a/b",
+			"posixEqual": true,
+			"windowsKey": "\\a\\b",
+			"windowsEqual": true
+		},
+		{
+			"left": "/a/B",
+			"right": "/a/b",
+			"posixKey": "/a/B",
+			"posixEqual": false,
+			"windowsKey": "\\a\\b",
+			"windowsEqual": true
+		},
+		{
+			"left": "/a/b",
+			"right": "/a/bc",
+			"posixKey": "/a/b",
+			"posixEqual": false,
+			"windowsKey": "\\a\\b",
+			"windowsEqual": false
+		},
+		{
+			"left": "/",
+			"right": "/etc",
+			"posixKey": "/",
+			"posixEqual": false,
+			"windowsKey": "\\",
+			"windowsEqual": false
+		}
+	],
+	"within": [
+		{
+			"parent": "/a/b",
+			"child": "/a/b",
+			"posix": true,
+			"windows": true
+		},
+		{
+			"parent": "/a/b",
+			"child": "/a/b/c",
+			"posix": true,
+			"windows": true
+		},
+		{
+			"parent": "/a/b",
+			"child": "/a/bc",
+			"posix": false,
+			"windows": false
+		},
+		{
+			"parent": "/a/b",
+			"child": "/a",
+			"posix": false,
+			"windows": false
+		},
+		{
+			"parent": "/",
+			"child": "/etc/hosts",
+			"posix": true,
+			"windows": true
+		}
+	],
+	"shorten": [
+		{
+			"home": "/home/u",
+			"path": "/home/u/x",
+			"result": "~/x"
+		},
+		{
+			"home": "/home/u",
+			"path": "/home/u",
+			"result": "~"
+		},
+		{
+			"home": "/home/u",
+			"path": "/elsewhere",
+			"result": "/elsewhere"
+		},
+		{
+			"home": "/home/u",
+			"path": "relative/x",
+			"result": "relative/x"
+		},
+		{
+			"home": "",
+			"path": "/home/u/x",
+			"result": "/home/u/x"
+		}
+	],
+	"localPaths": [
+		{
+			"value": "npm:@x/y",
+			"result": false
+		},
+		{
+			"value": "git:github.com/a/b",
+			"result": false
+		},
+		{
+			"value": "github:a/b",
+			"result": false
+		},
+		{
+			"value": "http://x",
+			"result": false
+		},
+		{
+			"value": "https://x",
+			"result": false
+		},
+		{
+			"value": "ssh://host/x",
+			"result": false
+		},
+		{
+			"value": "builtin:bash",
+			"result": false
+		},
+		{
+			"value": "./x",
+			"result": true
+		},
+		{
+			"value": "~/x",
+			"result": true
+		},
+		{
+			"value": "file:///tmp/x",
+			"result": true
+		},
+		{
+			"value": "x.ts",
+			"result": true
+		},
+		{
+			"value": "@file",
+			"result": true
+		},
+		{
+			"value": "  https://x  ",
+			"result": false
+		}
+	],
+	"windowsShellPaths": [
+		{
+			"value": "/mnt/c/Users/x",
+			"result": "C:\\Users\\x"
+		},
+		{
+			"value": "/cygdrive/c/x",
+			"result": "C:\\x"
+		},
+		{
+			"value": "/c/x",
+			"result": "C:\\x"
+		},
+		{
+			"value": "/c",
+			"result": "C:\\"
+		},
+		{
+			"value": "//server/x",
+			"result": "//server/x"
+		},
+		{
+			"value": "C:\\x",
+			"result": "C:\\x"
+		},
+		{
+			"value": "/home/u",
+			"result": "/home/u"
+		},
+		{
+			"value": "/mnt/cd/x",
+			"result": "/mnt/cd/x"
+		}
+	],
+	"normalize": [
+		{
+			"input": "  @/a b  ",
+			"options": {
+				"trim": true,
+				"stripAtPrefix": true,
+				"normalizeUnicodeSpaces": true
+			},
+			"result": "/a b"
+		},
+		{
+			"input": "~/x",
+			"options": {
+				"homeDir": "/home/u"
+			},
+			"result": "/home/u/x"
+		},
+		{
+			"input": "~",
+			"options": {
+				"homeDir": "/home/u"
+			},
+			"result": "/home/u"
+		},
+		{
+			"input": "~/x",
+			"options": {
+				"homeDir": "/home/u",
+				"expandTilde": false
+			},
+			"result": "~/x"
+		},
+		{
+			"input": "file:///tmp/x",
+			"options": {},
+			"result": "/tmp/x"
+		},
+		{
+			"input": "plain",
+			"options": {},
+			"result": "plain"
+		}
+	],
+	"resolve": [
+		{
+			"input": "x",
+			"base": "/base",
+			"result": "/base/x"
+		},
+		{
+			"input": "/x",
+			"base": "/base",
+			"result": "/x"
+		},
+		{
+			"input": "../x",
+			"base": "/base/dir",
+			"result": "/base/x"
+		},
+		{
+			"input": "./x",
+			"base": "/base",
+			"result": "/base/x"
+		}
+	],
+	"cwdRelative": [
+		{
+			"file": "/base/x",
+			"cwd": "/base",
+			"relative": "x",
+			"display": "x"
+		},
+		{
+			"file": "/base",
+			"cwd": "/base",
+			"relative": ".",
+			"display": "."
+		},
+		{
+			"file": "/other/x",
+			"cwd": "/base",
+			"relative": null,
+			"display": "/other/x"
+		},
+		{
+			"file": "/base/../other/x",
+			"cwd": "/base",
+			"relative": null,
+			"display": "/other/x"
+		},
+		{
+			"file": "/base/a/b",
+			"cwd": "/base",
+			"relative": "a/b",
+			"display": "a/b"
+		}
+	],
+	"frontmatter": [
+		{
+			"path": "skills/valid-skill/SKILL.md",
+			"text": "---\nname: valid-skill\ndescription: A valid skill for testing purposes.\n---\n\n# Valid Skill\n\nThis is a valid skill that follows the Agent Skills standard.\n",
+			"frontmatter": {
+				"name": "valid-skill",
+				"description": "A valid skill for testing purposes."
+			},
+			"body": "# Valid Skill\n\nThis is a valid skill that follows the Agent Skills standard.",
+			"threw": null
+		},
+		{
+			"path": "skills/multiline-description/SKILL.md",
+			"text": "---\nname: multiline-description\ndescription: |\n  This is a multiline description.\n  It spans multiple lines.\n  And should be normalized.\n---\n\n# Multiline Description Skill\n\nThis skill tests that multiline YAML descriptions are normalized to single lines.\n",
+			"frontmatter": {
+				"name": "multiline-description",
+				"description": "This is a multiline description.\nIt spans multiple lines.\nAnd should be normalized.\n"
+			},
+			"body": "# Multiline Description Skill\n\nThis skill tests that multiline YAML descriptions are normalized to single lines.",
+			"threw": null
+		},
+		{
+			"path": "skills/invalid-yaml/SKILL.md",
+			"text": "---\nname: invalid-yaml\ndescription: [unclosed bracket\n---\n\n# Invalid YAML Skill\n\nThis skill has invalid YAML in the frontmatter.\n",
+			"frontmatter": null,
+			"body": null,
+			"threw": "Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 31:\n\ndescription: [unclosed bracket\n                              ^\n"
+		},
+		{
+			"path": "skills/no-frontmatter/SKILL.md",
+			"text": "# No Frontmatter\n\nThis skill has no YAML frontmatter at all.\n",
+			"frontmatter": {},
+			"body": "# No Frontmatter\n\nThis skill has no YAML frontmatter at all.\n",
+			"threw": null
+		},
+		{
+			"path": "skills/disable-model-invocation/SKILL.md",
+			"text": "---\nname: disable-model-invocation\ndescription: A skill that cannot be invoked by the model.\ndisable-model-invocation: true\n---\n\n# Manual Only Skill\n\nThis skill can only be invoked via /skill:disable-model-invocation.\n",
+			"frontmatter": {
+				"name": "disable-model-invocation",
+				"description": "A skill that cannot be invoked by the model.",
+				"disable-model-invocation": true
+			},
+			"body": "# Manual Only Skill\n\nThis skill can only be invoked via /skill:disable-model-invocation.",
+			"threw": null
+		},
+		{
+			"path": "skills/unknown-field/SKILL.md",
+			"text": "---\nname: unknown-field\ndescription: A skill with an unknown frontmatter field.\nauthor: someone\nversion: 1.0\n---\n\n# Unknown Field\n\nThis skill has non-standard frontmatter fields.\n",
+			"frontmatter": {
+				"name": "unknown-field",
+				"description": "A skill with an unknown frontmatter field.",
+				"author": "someone",
+				"version": 1
+			},
+			"body": "# Unknown Field\n\nThis skill has non-standard frontmatter fields.",
+			"threw": null
+		},
+		{
+			"path": "skills/missing-description/SKILL.md",
+			"text": "---\nname: missing-description\n---\n\n# Missing Description\n\nThis skill has no description field.\n",
+			"frontmatter": {
+				"name": "missing-description"
+			},
+			"body": "# Missing Description\n\nThis skill has no description field.",
+			"threw": null
+		},
+		{
+			"path": "skills/long-name/SKILL.md",
+			"text": "---\nname: this-is-a-very-long-skill-name-that-exceeds-the-sixty-four-character-limit-set-by-the-standard\ndescription: A skill with a name that exceeds 64 characters.\n---\n\n# Long Name\n\nThis skill's name is too long.\n",
+			"frontmatter": {
+				"name": "this-is-a-very-long-skill-name-that-exceeds-the-sixty-four-character-limit-set-by-the-standard",
+				"description": "A skill with a name that exceeds 64 characters."
+			},
+			"body": "# Long Name\n\nThis skill's name is too long.",
+			"threw": null
+		},
+		{
+			"path": "skills/invalid-name-chars/SKILL.md",
+			"text": "---\nname: Invalid_Name\ndescription: A skill with invalid characters in the name.\n---\n\n# Invalid Name\n\nThis skill has uppercase and underscore in the name.\n",
+			"frontmatter": {
+				"name": "Invalid_Name",
+				"description": "A skill with invalid characters in the name."
+			},
+			"body": "# Invalid Name\n\nThis skill has uppercase and underscore in the name.",
+			"threw": null
+		},
+		{
+			"path": "skills/name-mismatch/SKILL.md",
+			"text": "---\nname: different-name\ndescription: A skill with a name that doesn't match the directory.\n---\n\n# Name Mismatch\n\nThis skill's name doesn't match its parent directory.\n",
+			"frontmatter": {
+				"name": "different-name",
+				"description": "A skill with a name that doesn't match the directory."
+			},
+			"body": "# Name Mismatch\n\nThis skill's name doesn't match its parent directory.",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "---\nname: x\n---\n",
+			"frontmatter": {
+				"name": "x"
+			},
+			"body": "",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "---\nname: open\n\nbody\n",
+			"frontmatter": {},
+			"body": "---\nname: open\n\nbody\n",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "---\r\nname: x\r\n---\r\n\r\nbody\r\n",
+			"frontmatter": {
+				"name": "x"
+			},
+			"body": "body",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "﻿---\nname: x\n---\n\nbody\n",
+			"frontmatter": {
+				"name": "x"
+			},
+			"body": "body",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "---\nname: x\ndescription: |\n  One line.\n  Two lines.\n---\n\nbody\n",
+			"frontmatter": {
+				"name": "x",
+				"description": "One line.\nTwo lines.\n"
+			},
+			"body": "body",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "---\n# only a comment\n---\n\nbody\n",
+			"frontmatter": {},
+			"body": "body",
+			"threw": null
+		},
+		{
+			"path": null,
+			"text": "# no block\n\nbody\n",
+			"frontmatter": {},
+			"body": "# no block\n\nbody\n",
+			"threw": null
+		}
+	],
+	"stripped": [
+		{
+			"text": "---\nname: x\n---\n\nbody\n",
+			"result": "body"
+		},
+		{
+			"text": "# no block\n\nbody\n",
+			"result": "# no block\n\nbody\n"
+		}
+	],
+	"records": [
+		{
+			"value": "x",
+			"line": "\"x\"\n"
+		},
+		{
+			"value": "a b c",
+			"line": "\"a b c\"\n"
+		},
+		{
+			"value": {
+				"a": 1,
+				"b": [
+					true,
+					null
+				]
+			},
+			"line": "{\"a\":1,\"b\":[true,null]}\n"
+		}
+	],
+	"readers": [
+		{
+			"name": "two records",
+			"chunks": [
+				"{\"a\":1}\n{\"b\":2}\n"
+			],
+			"lines": [
+				"{\"a\":1}",
+				"{\"b\":2}"
+			]
+		},
+		{
+			"name": "split record",
+			"chunks": [
+				"{\"a\":",
+				"1}",
+				"\n"
+			],
+			"lines": [
+				"{\"a\":1}"
+			]
+		},
+		{
+			"name": "utf8 boundary",
+			"chunks": [
+				"é",
+				"\n"
+			],
+			"lines": [
+				"é"
+			]
+		},
+		{
+			"name": "crlf",
+			"chunks": [
+				"x\r\n"
+			],
+			"lines": [
+				"x"
+			]
+		},
+		{
+			"name": "unescaped separator",
+			"chunks": [
+				"{\"a\":\"x y\"}\n{\"b\":1}\n"
+			],
+			"lines": [
+				"{\"a\":\"x y\"}",
+				"{\"b\":1}"
+			]
+		},
+		{
+			"name": "no trailing newline",
+			"chunks": [
+				"last"
+			],
+			"lines": [
+				"last"
+			]
+		},
+		{
+			"name": "empty",
+			"chunks": [
+				""
+			],
+			"lines": []
+		}
+	],
+	"search": [
+		{
+			"id": "m/x",
+			"provider": "p",
+			"text": "m/x p p/m/x p m/x",
+			"selectorText": "p p/m/x p m/x",
+			"distinct": null
+		},
+		{
+			"id": "m/x",
+			"provider": "p",
+			"name": "X Model",
+			"text": "m/x p p/m/x p m/x X Model",
+			"selectorText": "p p/m/x p m/x X Model",
+			"distinct": "X Model"
+		},
+		{
+			"id": "minimax/minimax-m3",
+			"provider": "openrouter",
+			"name": "MiniMax M3",
+			"text": "minimax/minimax-m3 openrouter openrouter/minimax/minimax-m3 openrouter minimax/minimax-m3 MiniMax M3",
+			"selectorText": "openrouter openrouter/minimax/minimax-m3 openrouter minimax/minimax-m3 MiniMax M3",
+			"distinct": null
+		},
+		{
+			"id": "eu.anthropic.claude-sonnet-4-5-v1:0",
+			"provider": "aws",
+			"name": "Claude Sonnet 4.5 (EU)",
+			"text": "eu.anthropic.claude-sonnet-4-5-v1:0 aws aws/eu.anthropic.claude-sonnet-4-5-v1:0 aws eu.anthropic.claude-sonnet-4-5-v1:0 Claude Sonnet 4.5 (EU)",
+			"selectorText": "aws aws/eu.anthropic.claude-sonnet-4-5-v1:0 aws eu.anthropic.claude-sonnet-4-5-v1:0 Claude Sonnet 4.5 (EU)",
+			"distinct": null
+		},
+		{
+			"id": "minimax/minimax-m3",
+			"provider": "openrouter",
+			"name": "MiniMax M3 [rasmus@openrouter, parasail]",
+			"text": "minimax/minimax-m3 openrouter openrouter/minimax/minimax-m3 openrouter minimax/minimax-m3 MiniMax M3 [rasmus@openrouter, parasail]",
+			"selectorText": "openrouter openrouter/minimax/minimax-m3 openrouter minimax/minimax-m3 MiniMax M3 [rasmus@openrouter, parasail]",
+			"distinct": "MiniMax M3 [rasmus@openrouter, parasail]"
+		},
+		{
+			"id": "mistral-small-2603",
+			"provider": "mistral",
+			"name": "Small 4",
+			"text": "mistral-small-2603 mistral mistral/mistral-small-2603 mistral mistral-small-2603 Small 4",
+			"selectorText": "mistral mistral/mistral-small-2603 mistral mistral-small-2603 Small 4",
+			"distinct": "Small 4"
+		}
+	],
+	"messages": {
+		"loginHelp": "Use /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md",
+		"noModels": "No models available. Use /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md",
+		"noSelection": "No model selected.\n\nUse /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md\n\nThen use /model to select a model.",
+		"noKeyUnknown": "No API key found for the selected model.\n\nUse /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md",
+		"noKeyNamed": "No API key found for openrouter.\n\nUse /login to log into a provider via OAuth or API key. See:\n  /home/malachi/pi/packages/coding-agent/docs/providers.md\n  /home/malachi/pi/packages/coding-agent/docs/models.md"
+	},
+	"userAgents": [
+		{
+			"version": "1.2.3",
+			"value": "pi/1.2.3 (linux; node/v26.7.0; x64)"
+		},
+		{
+			"version": "0.0.0",
+			"value": "pi/0.0.0 (linux; node/v26.7.0; x64)"
+		}
+	],
+	"versions": [
+		{
+			"repo": "sharkdp/fd",
+			"status": 302,
+			"location": "https://github.com/sharkdp/fd/releases/tag/v10.3.0",
+			"version": "10.3.0",
+			"threw": null
+		},
+		{
+			"repo": "BurntSushi/ripgrep",
+			"status": 302,
+			"location": "https://github.com/BurntSushi/ripgrep/releases/tag/14.1.0",
+			"version": "14.1.0",
+			"threw": null
+		},
+		{
+			"repo": "sharkdp/fd",
+			"status": 200,
+			"location": null,
+			"version": null,
+			"threw": "Failed to resolve latest sharkdp/fd release: HTTP 200 without redirect"
+		},
+		{
+			"repo": "a/b",
+			"status": 302,
+			"location": "https://github.com/a/b/releases",
+			"version": null,
+			"threw": "Failed to resolve latest a/b release: unexpected redirect to https://github.com/a/b/releases"
+		}
+	],
+	"wsl": [
+		{
+			"env": {
+				"WSL_DISTRO_NAME": "Ubuntu"
+			},
+			"result": true
+		},
+		{
+			"env": {
+				"WSLENV": "PATH/l"
+			},
+			"result": true
+		},
+		{
+			"env": {
+				"WSL_DISTRO_NAME": ""
+			},
+			"result": false
+		},
+		{
+			"env": {},
+			"result": false
+		}
+	]
+}

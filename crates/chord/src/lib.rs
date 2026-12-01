@@ -48,6 +48,8 @@ pub mod documents;
 
 pub mod json;
 pub mod metrics;
+/// State: `src/state`. Dependents, sources, the batch, framed sources and derives.
+pub mod state;
 pub mod watch;
 
 pub use context::{

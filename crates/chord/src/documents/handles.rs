@@ -16,10 +16,10 @@ use pi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::delta::Draft;
-use crate::documents::address_source::WatchHandle;
 use crate::documents::documents::{Core, Documents};
 use crate::documents::error::DocumentError;
 use crate::documents::fence::SealToken;
+use crate::state::watchable::WatchHandle;
 
 /// A singleton document's handle: a document that always has a value (`initial()` until written, and
 /// after a retire).

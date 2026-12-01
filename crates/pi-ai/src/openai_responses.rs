@@ -63,9 +63,10 @@
 //     [`pi_ai_core::RequestHooks`].
 //   * **The stainless platform headers read a [`pi_ai_core::Runtime`].** `docs/PLAN.md` forbids a
 //     library from reading `process.platform`/`arch`/`version`.
-//   * **`effortBaseline: "initial"` is not implemented.** No caller of this adapter passes it
-//     (`buildParams` never sets it), so `configuration_update` items are always emitted for each
-//     recorded thinking level.
+//   * **`effortBaseline: "initial"` is implemented but unused here.** `buildParams` never sets it, so
+//     this adapter's `configuration_update` items are emitted for each recorded thinking level. The
+//     Codex adapter does set it, and the baseline branch lives in `render_responses_transcript` so a
+//     second copy cannot drift.
 //
 // ## `partial` in a streaming event
 //
@@ -110,6 +111,7 @@ use crate::identity::{get_identity_headers, target_of};
 use crate::js;
 use crate::models::{calculate_cost, clamp_thinking_level, resolve_sampling_params};
 use crate::openai_completions::sanitize_surrogates;
+use crate::openai_prompt_cache::clamp_openai_prompt_cache_key;
 use crate::openai_sdk;
 use crate::retry::{Jitter, ProviderRetryOptions, TokioSleeper, retry_provider_request};
 use crate::sse::SseDecoder;
@@ -437,15 +439,6 @@ fn off_level_is_null(model: &Model) -> bool {
         .is_some_and(Option::is_none)
 }
 
-/// `clampOpenAIPromptCacheKey`: OpenAI rejects a key longer than 64 code points.
-fn clamp_prompt_cache_key(key: Option<&str>) -> Option<String> {
-    let key = key?;
-    if key.chars().count() <= 64 {
-        return Some(key.to_string());
-    }
-    Some(key.chars().take(64).collect())
-}
-
 /// `encodeTextSignatureV1`: the JSON text a text block's `textSignature` carries.
 fn encode_text_signature_v1(id: Option<&str>, phase: Option<&str>) -> String {
     let mut payload = JsonObject::new();
@@ -647,22 +640,30 @@ fn tool_support(compat: &Compat) -> pi_ai_core::TranscriptToolSupport {
 }
 
 /// `ConvertResponsesToolsOptions`: how a tool declaration is rendered.
+///
+/// Public because the Codex adapter renders the same declarations with its own `strict` default.
 #[derive(Clone, Copy, Debug, Default)]
-pub(crate) struct ToolOptions {
+pub struct ToolOptions {
     /// `strict` for a tool whose own config says nothing: `None` is the original's `undefined`, and
     /// `Some(None)` is an explicit `null`, which the Codex adapter passes so the wire carries
     /// `"strict":null` until a tool's own constrained-sampling config decides.
-    pub(crate) strict: Option<Option<bool>>,
+    pub strict: Option<Option<bool>>,
     /// Whether the API accepts `strict`.
-    pub(crate) supports_strict_mode: bool,
+    pub supports_strict_mode: bool,
     /// Whether a grammar tool becomes a `custom` tool.
-    pub(crate) supports_open_ai_grammar_tools: bool,
+    pub supports_open_ai_grammar_tools: bool,
     /// Whether the declaration is part of a `tool_search_output` item.
-    pub(crate) tool_search_result: bool,
+    pub tool_search_result: bool,
 }
 
 /// `convertResponsesTools`: the top-level `tools` declarations and in-place tools items.
-pub(crate) fn convert_responses_tools(
+///
+/// Public for the Codex adapter, which converts the declarations `prepareResponsesPrompt` returns.
+///
+/// # Errors
+///
+/// The strict-mode error when a tool requires strict mode and its schema cannot be made strict.
+pub fn convert_responses_tools(
     tools: &[Tool],
     options: ToolOptions,
 ) -> Result<Vec<JsonValue>, String> {
@@ -723,29 +724,63 @@ pub(crate) fn convert_responses_tools(
 }
 
 /// `ConvertResponsesMessagesOptions`: everything `renderResponsesTranscript` reads.
-struct PromptOptions<'a> {
-    grammar_tool_input_properties: &'a HashMap<String, String>,
-    supports_mid_convo_system_messages: bool,
-    supports_additional_tools: bool,
-    supports_tool_search: bool,
-    tool_options: ToolOptions,
-    configuration_update_effort: Option<&'a str>,
+///
+/// Public because the Codex adapter builds its own body from the same item list: it is the second
+/// caller of [`prepare_responses_prompt`], with Codex's own tool options.
+pub struct PromptOptions<'a> {
+    /// The grammar property each grammar tool's input lands in, by tool name.
+    pub grammar_tool_input_properties: &'a HashMap<String, String>,
+    /// Whether later system messages are sent in place instead of folded into the leading prompt.
+    pub supports_mid_convo_system_messages: bool,
+    /// Whether `additional_tools` items are understood.
+    pub supports_additional_tools: bool,
+    /// Whether synthetic tool search items are understood.
+    pub supports_tool_search: bool,
+    /// How a tool declaration is rendered.
+    pub tool_options: ToolOptions,
+    /// The effort `configuration_update` items carry, when they are used at all.
+    pub configuration_update_effort: Option<&'a str>,
+    /// `effortBaseline: "initial"`: the first item pins the request's own effort instead of being
+    /// sent, so earlier input keeps the effort its reply was generated with. The plain adapter never
+    /// sets it (its header records that as a difference); the Codex adapter always does.
+    pub effort_baseline_initial: bool,
 }
 
 /// `prepareResponsesPrompt`'s result: the `input` items and the transcript tools for `tools`.
-struct PreparedPrompt {
-    input: Vec<JsonValue>,
-    request_tools: Vec<Tool>,
+pub struct PreparedPrompt {
+    /// The `input` items, in order.
+    pub input: Vec<JsonValue>,
+    /// The tools the transcript declared, before conversion to wire declarations.
+    pub request_tools: Vec<Tool>,
+    /// The effort `reasoning.effort` must carry, when the baseline pinned one instead of sending it.
+    pub request_effort_baseline: Option<String>,
 }
 
 /// `prepareResponsesPrompt`: the item list plus the tool declarations the request carries.
-fn prepare_responses_prompt(
+///
+/// The plain Responses adapter and the Codex adapter both call it: the two build different request
+/// bodies, but the transcript rendering is one implementation, so a replay item cannot drift between
+/// them.
+pub fn prepare_responses_prompt(
     model: &Model,
     context: &TranscriptContext,
     options: &PromptOptions<'_>,
     clock: Clock,
 ) -> Result<PreparedPrompt, String> {
     render_responses_transcript(model, context, options, clock)
+}
+
+/// `convertResponsesMessages`: only the `input` items, for replay outside a request.
+///
+/// The Codex adapter's WebSocket continuation sends a later request's input as a delta, and needs the
+/// items one assistant message replays as.
+pub fn convert_responses_messages(
+    model: &Model,
+    context: &TranscriptContext,
+    options: &PromptOptions<'_>,
+    clock: Clock,
+) -> Result<Vec<JsonValue>, String> {
+    Ok(render_responses_transcript(model, context, options, clock)?.input)
 }
 
 /// `renderResponsesTranscript`: transcript messages as Responses input items.
@@ -789,15 +824,7 @@ fn render_responses_transcript(
     let mut declared_additional_tools = false;
     let mut unavailable_tools: Vec<String> = Vec::new();
     let instruction_role = instruction_role(model);
-
-    let push_configuration_update = |messages: &mut Vec<JsonValue>, effort: &str| {
-        let mut reasoning = JsonObject::new();
-        reasoning.insert("effort", JsonValue::from(effort));
-        let mut item = JsonObject::new();
-        item.insert("type", JsonValue::from("configuration_update"));
-        item.insert("reasoning", JsonValue::Object(reasoning));
-        messages.push(JsonValue::Object(item));
-    };
+    let mut updates = ConfigurationUpdates::new(options.effort_baseline_initial);
 
     let append_system_tool_additions = |messages: &mut Vec<JsonValue>,
                                         message: &pi_ai_core::SystemMessage,
@@ -1075,7 +1102,7 @@ fn render_responses_transcript(
                     && same_model
                     && let Some(level) = &assistant.provider_thinking_level
                 {
-                    push_configuration_update(&mut messages, level);
+                    updates.push(&mut messages, level);
                 }
                 messages.extend(output);
             }
@@ -1106,13 +1133,60 @@ fn render_responses_transcript(
         }
     }
     if let Some(effort) = options.configuration_update_effort {
-        push_configuration_update(&mut messages, effort);
+        updates.push(&mut messages, effort);
     }
 
     Ok(PreparedPrompt {
         input: messages,
         request_tools: transcript_tools.request_tools,
+        request_effort_baseline: updates.request_effort_baseline,
     })
+}
+
+/// The `configuration_update` items one request carries, and the effort it pins.
+///
+/// `prepareResponsesPrompt`'s `effortBaseline: "initial"` branch, which is stateful: the first item
+/// is not sent but becomes the request's `reasoning.effort`, and a repeat of the last effort is
+/// dropped. Sending the item instead would let a request-level effort differ from the one the first
+/// reply saw, which is what the Codex backend caches on.
+struct ConfigurationUpdates {
+    /// Whether the first item pins the request's effort instead of being sent.
+    effort_baseline_initial: bool,
+    /// The last effort an item carried, so a repeat can be skipped.
+    previous: Option<String>,
+    /// The effort the request pins, once the baseline recorded one.
+    request_effort_baseline: Option<String>,
+}
+
+impl ConfigurationUpdates {
+    /// The state for one transcript render.
+    fn new(effort_baseline_initial: bool) -> Self {
+        Self {
+            effort_baseline_initial,
+            previous: None,
+            request_effort_baseline: None,
+        }
+    }
+
+    /// `pushConfigurationUpdate`: record an effort change, or pin it as the request's own effort.
+    fn push(&mut self, messages: &mut Vec<JsonValue>, effort: &str) {
+        if self.effort_baseline_initial {
+            if self.previous.as_deref() == Some(effort) {
+                return;
+            }
+            self.previous = Some(effort.to_string());
+            if self.request_effort_baseline.is_none() {
+                self.request_effort_baseline = Some(effort.to_string());
+                return;
+            }
+        }
+        let mut reasoning = JsonObject::new();
+        reasoning.insert("effort", JsonValue::from(effort));
+        let mut item = JsonObject::new();
+        item.insert("type", JsonValue::from("configuration_update"));
+        item.insert("reasoning", JsonValue::Object(reasoning));
+        messages.push(JsonValue::Object(item));
+    }
 }
 
 /// The role an instruction message carries: `developer` only for a reasoning model that takes it.
@@ -1247,6 +1321,7 @@ fn build_params(
                 tool_search_result: false,
             },
             configuration_update_effort,
+            effort_baseline_initial: false,
         },
         clock,
     )?;
@@ -1272,7 +1347,7 @@ fn build_params(
     params.insert("stream", JsonValue::from(true));
     if send_prompt_cache_key
         && let Some(key) =
-            clamp_prompt_cache_key(options.and_then(|options| options.session_id.as_deref()))
+            clamp_openai_prompt_cache_key(options.and_then(|options| options.session_id.as_deref()))
     {
         params.insert("prompt_cache_key", JsonValue::from(key));
     }
@@ -1397,7 +1472,12 @@ fn build_params(
 }
 
 /// `service_tier`'s wire name.
-fn service_tier_name(tier: ServiceTier) -> &'static str {
+/// `serviceTier`'s wire name.
+///
+/// Public for the second caller: the Codex adapter resolves a response's tier against the one its
+/// own request asked for, and both halves of that comparison are this spelling.
+#[must_use]
+pub fn service_tier_name(tier: ServiceTier) -> &'static str {
     match tier {
         ServiceTier::Auto => "auto",
         ServiceTier::Default => "default",
@@ -1410,7 +1490,10 @@ fn service_tier_name(tier: ServiceTier) -> &'static str {
 }
 
 /// `reasoning.summary`'s wire name.
-fn reasoning_summary_name(summary: ReasoningSummarySetting) -> &'static str {
+///
+/// Public for the Codex adapter, which sends the same member from its own summary union.
+#[must_use]
+pub fn reasoning_summary_name(summary: ReasoningSummarySetting) -> &'static str {
     match summary {
         ReasoningSummarySetting::Auto => "auto",
         ReasoningSummarySetting::Detailed => "detailed",
@@ -1570,7 +1653,11 @@ fn build_request_with_tools(
 }
 
 /// What went wrong, in the shape the adapter reports it.
-enum StreamFailure {
+///
+/// Public because the Codex adapter drives [`StreamState`] itself and reports these failures its own
+/// way: it classifies them as transport or protocol failures, which decides whether a WebSocket
+/// failure may fall back to SSE.
+pub enum StreamFailure {
     /// A non-2xx response: the status and the body the SDK would have folded into its message.
     Status {
         /// The HTTP status.
@@ -1584,7 +1671,8 @@ enum StreamFailure {
 
 impl StreamFailure {
     /// The message a caller reads: `formatProviderError(normalizeProviderError(error), prefix)`.
-    fn message(&self, model: &Model) -> String {
+    #[must_use]
+    pub fn message(&self, model: &Model) -> String {
         let prefix = format!(
             "{} API error",
             if model.provider.as_str() == "openai" {
@@ -1787,7 +1875,12 @@ enum SlotKind {
 
 /// The live state of one response: the message being built, its open slots and the tool calls whose
 /// `output_item.done` has not arrived.
-struct StreamState {
+///
+/// Public for two callers: this adapter's own [`stream`], and the Codex adapter, which decodes a
+/// WebSocket or an SSE body itself and then hands the events over one at a time. Everything that
+/// turns events into [`AssistantMessageEvent`]s lives here so the two adapters cannot disagree about
+/// it.
+pub struct StreamState {
     model: Model,
     output: AssistantMessage,
     slots: HashMap<Option<i64>, Slot>,
@@ -1800,23 +1893,70 @@ struct StreamState {
     saw_terminal_response_event: bool,
     /// Whether the turn already pushed its terminal event.
     finished: bool,
+    /// The caller's `service_tier`, used to price a response that names none.
+    request_service_tier: Option<ServiceTier>,
+}
+
+/// What [`StreamState`] needs from the caller's request, when the caller builds its own body.
+///
+/// The plain adapter derives all of it from its options; the Codex adapter passes the API name its
+/// messages carry, the effort it computed for `configuration_update` items and the tier its request
+/// carried.
+#[derive(Clone, Debug)]
+pub struct StreamSettings {
+    /// The API name the message carries, which differs per adapter.
+    pub api: Api,
+    /// The effort recorded on the message and sent in `configuration_update` items.
+    pub configuration_update_effort: Option<String>,
+    /// The `service_tier` the request asked for, `null` included.
+    pub service_tier: Option<ServiceTier>,
+}
+
+impl Default for StreamSettings {
+    /// The plain Responses adapter's settings: its own API name and nothing set.
+    fn default() -> Self {
+        Self {
+            api: Api::from(API),
+            configuration_update_effort: None,
+            service_tier: None,
+        }
+    }
 }
 
 impl StreamState {
-    fn new(
+    /// The state for one response, with the plain adapter's settings from its options.
+    fn from_options(
         model: &Model,
         context: &Context,
         options: Option<&OpenAIResponsesOptions>,
         timestamp: JsNumber,
     ) -> Self {
         let compat = get_compat(model);
+        let effort = configuration_update_effort(model, options, &compat);
+        let settings = StreamSettings {
+            api: Api::from(API),
+            configuration_update_effort: effort,
+            service_tier: options.and_then(|options| options.service_tier).flatten(),
+        };
+        Self::new(model, context, settings, timestamp)
+    }
+
+    /// The state for one response built from explicit settings.
+    #[must_use]
+    pub fn new(
+        model: &Model,
+        context: &Context,
+        settings: StreamSettings,
+        timestamp: JsNumber,
+    ) -> Self {
+        let compat = get_compat(model);
         let mut output = AssistantMessage::pending(
-            Api::from(API),
+            settings.api.clone(),
             ProviderId::from(model.provider.as_str().to_string()),
             model.id.clone(),
             timestamp,
         );
-        if let Some(effort) = configuration_update_effort(model, options, &compat) {
+        if let Some(effort) = settings.configuration_update_effort {
             output.provider_thinking_level = Some(effort);
         }
         let normalized = pi_ai_core::transcript::resolve_transcript(
@@ -1836,7 +1976,52 @@ impl StreamState {
             grammar_tool_input_properties,
             saw_terminal_response_event: false,
             finished: false,
+            request_service_tier: settings.service_tier,
         }
+    }
+
+    /// The message as it stands: what a `start` event's `partial` holds, and what a terminal event
+    /// carries.
+    #[must_use]
+    pub fn output(&self) -> &AssistantMessage {
+        &self.output
+    }
+
+    /// The message as it is being built, for a caller that records something on it (the Codex
+    /// adapter appends its transport diagnostic here).
+    pub fn output_mut(&mut self) -> &mut AssistantMessage {
+        &mut self.output
+    }
+
+    /// The `service_tier` the request carried, which prices a response that names none.
+    #[must_use]
+    pub fn request_service_tier(&self) -> Option<ServiceTier> {
+        self.request_service_tier
+    }
+
+    /// The finished message, for a caller that pushes the terminal event itself.
+    #[must_use]
+    pub fn into_output(self) -> AssistantMessage {
+        self.output
+    }
+
+    /// One already-decoded event (`processResponsesStream`'s loop body).
+    ///
+    /// The Codex adapter maps its own event types first, then calls this: an `error` event or a
+    /// `response.failed` is Codex's to classify, everything else is the shared machine's.
+    pub fn consume_event(
+        &mut self,
+        event: &JsonValue,
+        clock: &Clock,
+        sender: &StreamSender,
+    ) -> Result<(), StreamFailure> {
+        self.event(event, clock, sender)
+    }
+
+    /// `processResponsesStream`'s epilogue: the two failures a stream can end with.
+    #[must_use]
+    pub fn epilogue_failure(&self) -> Option<StreamFailure> {
+        stream_epilogue_failure(self)
     }
 
     /// The content index of a slot of `kind` at `output_index`.
@@ -2004,7 +2189,6 @@ impl StreamState {
     fn consume(
         &mut self,
         events: Vec<crate::sse::ServerSentEvent>,
-        options: Option<&OpenAIResponsesOptions>,
         request: &OpenAIResponsesRequest,
         sender: &StreamSender,
     ) -> Result<(), StreamFailure> {
@@ -2030,7 +2214,7 @@ impl StreamState {
                 }
                 observe(&object);
             }
-            self.event(&parsed, options, request, sender)?;
+            self.event(&parsed, &request.clock, sender)?;
         }
         Ok(())
     }
@@ -2039,8 +2223,7 @@ impl StreamState {
     fn event(
         &mut self,
         event: &JsonValue,
-        options: Option<&OpenAIResponsesOptions>,
-        request: &OpenAIResponsesRequest,
+        clock: &Clock,
         sender: &StreamSender,
     ) -> Result<(), StreamFailure> {
         let event_type = event
@@ -2156,7 +2339,7 @@ impl StreamState {
                 }
             }
             "response.completed" | "response.incomplete" => {
-                self.finalize_response(event.get("response"), options, &request.clock)?;
+                self.finalize_response(event.get("response"), clock)?;
             }
             "error" => {
                 let code = event
@@ -2560,7 +2743,6 @@ impl StreamState {
     fn finalize_response(
         &mut self,
         response: Option<&JsonValue>,
-        options: Option<&OpenAIResponsesOptions>,
         clock: &Clock,
     ) -> Result<(), StreamFailure> {
         self.saw_terminal_response_event = true;
@@ -2600,10 +2782,8 @@ impl StreamState {
         let service_tier = string_at(&response, "service_tier")
             .map(str::to_string)
             .or_else(|| {
-                options
-                    .and_then(|options| options.service_tier.as_ref())
-                    .and_then(|tier| tier.as_ref())
-                    .map(|tier| service_tier_name(*tier).to_string())
+                self.request_service_tier
+                    .map(|tier| service_tier_name(tier).to_string())
             });
         apply_service_tier_pricing(&mut self.output.usage, service_tier.as_deref(), &self.model);
 
@@ -2729,7 +2909,7 @@ pub fn stream(
     let task_options = options.cloned();
     let task_request = request.clone();
     let body = async move {
-        let mut state = StreamState::new(
+        let mut state = StreamState::from_options(
             &task_model,
             &task_context,
             task_options.as_ref(),
@@ -2828,13 +3008,17 @@ async fn execute(
     sender: &StreamSender,
     state: &mut StreamState,
 ) -> Result<(), StreamFailure> {
-    let http_request = build_request(
+    // The caller's wire profile, not the plain default: Azure's bridge computes its own (the
+    // deployment as the `model` member, the api-version query, the `api-key` header), and building
+    // with the default silently sent a plain OpenAI request to the Azure endpoint.
+    let http_request = build_request_with_wire(
         model,
         context,
         options,
         request.clock.clone(),
         request.runtime.as_ref(),
         &request.hooks,
+        &request.wire,
     )
     .map_err(StreamFailure::Message)?;
 
@@ -2926,9 +3110,9 @@ async fn execute(
             Some(Ok(chunk)) => chunk,
             Some(Err(error)) => return Err(StreamFailure::Message(error.message())),
         };
-        state.consume(decoder.push(&chunk), options, request, sender)?;
+        state.consume(decoder.push(&chunk), request, sender)?;
     }
-    state.consume(decoder.end(), options, request, sender)?;
+    state.consume(decoder.end(), request, sender)?;
     if let Some(failure) = stream_epilogue_failure(state) {
         return Err(failure);
     }

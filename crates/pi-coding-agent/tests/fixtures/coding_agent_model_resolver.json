@@ -1,0 +1,2200 @@
+{
+	"catalog": [
+		{
+			"provider": "anthropic",
+			"id": "claude-opus-5-5",
+			"name": "Claude Opus 5.5"
+		},
+		{
+			"provider": "anthropic",
+			"id": "claude-sonnet-4-5",
+			"name": "Claude Sonnet 4.5"
+		},
+		{
+			"provider": "anthropic",
+			"id": "claude-sonnet-4-5-20250929",
+			"name": "Claude Sonnet 4.5 (20250929)"
+		},
+		{
+			"provider": "anthropic",
+			"id": "claude-haiku-4-latest",
+			"name": "Claude Haiku 4 latest"
+		},
+		{
+			"provider": "openai",
+			"id": "gpt-6.2-sol",
+			"name": "GPT 6.2 Sol"
+		},
+		{
+			"provider": "openai",
+			"id": "gpt-6.1-mini",
+			"name": "GPT 6.1 mini"
+		},
+		{
+			"provider": "openai-codex",
+			"id": "gpt-6.2-sol",
+			"name": "GPT 6.2 Sol (Codex)"
+		},
+		{
+			"provider": "zai",
+			"id": "glm-5",
+			"name": "GLM 5"
+		},
+		{
+			"provider": "openrouter",
+			"id": "glm-5",
+			"name": "GLM 5 (OpenRouter)"
+		},
+		{
+			"provider": "openrouter",
+			"id": "zai/glm-5",
+			"name": "GLM 5 via gateway"
+		},
+		{
+			"provider": "openrouter",
+			"id": "qwen/qwen3-coder:exacto",
+			"name": "Qwen3 Coder Exacto"
+		},
+		{
+			"provider": "openrouter",
+			"id": "bracketed-model[1m]",
+			"name": "Bracketed"
+		},
+		{
+			"provider": "google",
+			"id": "gemini-4-argon",
+			"name": "Gemini 4 Argon"
+		},
+		{
+			"provider": "deepseek",
+			"id": "deepseek-v4-pro",
+			"name": "DeepSeek V4 Pro"
+		},
+		{
+			"provider": "groq",
+			"id": "llama-3-70b",
+			"name": "Llama 3 70B"
+		},
+		{
+			"provider": "cerebras",
+			"id": "llama-3-70b",
+			"name": "Llama 3 70B (Cerebras)"
+		},
+		{
+			"provider": "xiaomi",
+			"id": "mimo-v2.6-pro",
+			"name": "MiMo V2.6 Pro"
+		},
+		{
+			"provider": "moonshotai",
+			"id": "kimi-k2.7-code",
+			"name": "Kimi K2.7 Code"
+		},
+		{
+			"provider": "radius",
+			"id": "balanced",
+			"name": "Balanced"
+		},
+		{
+			"provider": "custom",
+			"id": "whatever",
+			"name": "Whatever"
+		}
+	],
+	"references": [
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter",
+					"zai"
+				]
+			},
+			"result": {
+				"status": "ambiguous",
+				"candidates": [
+					"zai/glm-5",
+					"openrouter/glm-5"
+				],
+				"usableCount": 2,
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "ambiguous",
+				"candidates": [
+					"zai/glm-5",
+					"openrouter/glm-5"
+				],
+				"usableCount": 0,
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "zai/glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter",
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "zai/glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "zai/glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "openrouter/zai/glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5:high",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": "high",
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5:off",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": "off",
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5:nonsense",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5:nonsense",
+				"provider": null,
+				"thinkingSuffix": "lenient",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": null,
+				"warning": "Invalid thinking level \"nonsense\" in pattern \"claude-opus-5-5:nonsense\". Using default instead."
+			}
+		},
+		{
+			"input": {
+				"text": "claude-opus-5-5:nonsense",
+				"provider": null,
+				"thinkingSuffix": "none",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "qwen/qwen3-coder:exacto",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/qwen/qwen3-coder:exacto",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "qwen/qwen3-coder:exacto",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": false,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/qwen/qwen3-coder:exacto",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "sonnet",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-sonnet-4-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "sonnet",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": false,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "sonnet:high",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-sonnet-4-5",
+				"thinkingLevel": "high",
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "haiku",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-haiku-4-latest",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "Claude Opus",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "CLAUDE-OPUS-5-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "anthropic/claude-opus-5-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "llama",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"cerebras",
+					"groq"
+				]
+			},
+			"result": {
+				"status": "ambiguous",
+				"candidates": [
+					"groq/llama-3-70b",
+					"cerebras/llama-3-70b"
+				],
+				"usableCount": 2,
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "llama",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"groq"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "groq/llama-3-70b",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "llama",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "ambiguous",
+				"candidates": [
+					"groq/llama-3-70b",
+					"cerebras/llama-3-70b"
+				],
+				"usableCount": 0,
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "llama:low",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"groq"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "groq/llama-3-70b",
+				"thinkingLevel": "low",
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "gpt-6.2-sol",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openai/gpt-6.2-sol",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "gpt-6.2-sol",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openai-codex"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openai-codex/gpt-6.2-sol",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "gpt-6.2-sol",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openai",
+					"openai-codex"
+				]
+			},
+			"result": {
+				"status": "ambiguous",
+				"candidates": [
+					"openai/gpt-6.2-sol",
+					"openai-codex/gpt-6.2-sol"
+				],
+				"usableCount": 2,
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "openai/gpt-6.2-sol",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openai/gpt-6.2-sol",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "bracketed-model[1m]",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/bracketed-model[1m]",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "nonexistent-model",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "nonexistent-model",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": false,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "zai/nonexistent",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "not-found",
+				"target": {
+					"provider": "zai",
+					"providerModels": [
+						"zai/glm-5"
+					],
+					"modelText": "nonexistent",
+					"modelId": "nonexistent",
+					"thinkingLevel": null
+				}
+			}
+		},
+		{
+			"input": {
+				"text": "zai/nonexistent:high",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "not-found",
+				"target": {
+					"provider": "zai",
+					"providerModels": [
+						"zai/glm-5"
+					],
+					"modelText": "nonexistent:high",
+					"modelId": "nonexistent",
+					"thinkingLevel": "high"
+				}
+			}
+		},
+		{
+			"input": {
+				"text": "zai/nonexistent:high",
+				"provider": null,
+				"thinkingSuffix": "none",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "not-found",
+				"target": {
+					"provider": "zai",
+					"providerModels": [
+						"zai/glm-5"
+					],
+					"modelText": "nonexistent:high",
+					"modelId": "nonexistent:high",
+					"thinkingLevel": null
+				}
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5:high",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": "high",
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "  glm-5  ",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "GLM-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": [
+					"openrouter",
+					"zai"
+				]
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "provider/glm-5",
+				"provider": null,
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": "zai",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": "openrouter",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": "ZAI",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "glm-5",
+				"provider": "unknown",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": null
+			}
+		},
+		{
+			"input": {
+				"text": "zai/glm-5",
+				"provider": "openrouter",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "resolved",
+				"model": "openrouter/zai/glm-5",
+				"thinkingLevel": null,
+				"warning": null
+			}
+		},
+		{
+			"input": {
+				"text": "nonexistent",
+				"provider": "zai",
+				"thinkingSuffix": "strict",
+				"fuzzy": true,
+				"usable": []
+			},
+			"result": {
+				"status": "not-found",
+				"target": {
+					"provider": "zai",
+					"providerModels": [
+						"zai/glm-5"
+					],
+					"modelText": "nonexistent",
+					"modelId": "nonexistent",
+					"thinkingLevel": null
+				}
+			}
+		}
+	],
+	"exact": [
+		{
+			"text": "claude-opus-5-5",
+			"model": "anthropic/claude-opus-5-5"
+		},
+		{
+			"text": "glm-5",
+			"model": null
+		},
+		{
+			"text": "openrouter/glm-5",
+			"model": "openrouter/glm-5"
+		},
+		{
+			"text": "CLAUDE-OPUS-5-5",
+			"model": "anthropic/claude-opus-5-5"
+		},
+		{
+			"text": "claude-opus-5-5:high",
+			"model": null
+		},
+		{
+			"text": "bracketed-model[1m]",
+			"model": "openrouter/bracketed-model[1m]"
+		},
+		{
+			"text": "nonexistent",
+			"model": null
+		},
+		{
+			"text": "",
+			"model": null
+		}
+	],
+	"scopes": [
+		{
+			"patterns": [],
+			"scopedModels": [],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"glm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"zai/glm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"xai/*"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"xai/*\"",
+					"pattern": "xai/*"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"anthropic/*"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5-20250929",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-haiku-4-latest",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"anthropic/claude-*"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5-20250929",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-haiku-4-latest",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"*sonnet*"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5-20250929",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"*opus*"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"*nonexistent*"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"*nonexistent*\"",
+					"pattern": "*nonexistent*"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"sonnet:high"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": "high"
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"anthropic/*:high"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": "high"
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": "high"
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5-20250929",
+					"thinkingLevel": "high"
+				},
+				{
+					"model": "anthropic/claude-haiku-4-latest",
+					"thinkingLevel": "high"
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"glm-5:high"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": "high"
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": "high"
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5:high\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5:high"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"glm-5:nonsense"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "invalid-thinking-level",
+					"message": "Invalid thinking level \"nonsense\" in pattern \"glm-5:nonsense\". Using default instead.",
+					"pattern": "glm-5:nonsense"
+				},
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5:nonsense\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5:nonsense"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"claude-opus-5-5,glm-5"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"claude-opus-5-5,glm-5\"",
+					"pattern": "claude-opus-5-5,glm-5"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"glm-5",
+				"glm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5"
+				},
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"claude-opus-5-5",
+				"claude-opus-5-5"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"bracketed-model[1m]"
+			],
+			"scopedModels": [
+				{
+					"model": "openrouter/bracketed-model[1m]",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"bracketed-model*"
+			],
+			"scopedModels": [
+				{
+					"model": "openrouter/bracketed-model[1m]",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"llama"
+			],
+			"scopedModels": [
+				{
+					"model": "groq/llama-3-70b",
+					"thinkingLevel": null
+				},
+				{
+					"model": "cerebras/llama-3-70b",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"llama\" matches several providers: cerebras, groq. Use provider/id to choose one.",
+					"pattern": "llama"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"llama-3-70b"
+			],
+			"scopedModels": [
+				{
+					"model": "groq/llama-3-70b",
+					"thinkingLevel": null
+				},
+				{
+					"model": "cerebras/llama-3-70b",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"llama-3-70b\" matches several providers: cerebras, groq. Use provider/id to choose one.",
+					"pattern": "llama-3-70b"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"gpt-6.2-sol"
+			],
+			"scopedModels": [
+				{
+					"model": "openai/gpt-6.2-sol",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openai-codex/gpt-6.2-sol",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"gpt-6.2-sol\" matches several providers: openai, openai-codex. Use provider/id to choose one.",
+					"pattern": "gpt-6.2-sol"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"gpt-6.2-sol*"
+			],
+			"scopedModels": [
+				{
+					"model": "openai/gpt-6.2-sol",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openai-codex/gpt-6.2-sol",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"zai/glm?"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"zai/glm?\"",
+					"pattern": "zai/glm?"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"?lm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"[gz]lm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"{zai,openrouter}/glm-5"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"{zai,openrouter}/glm-5\"",
+					"pattern": "{zai,openrouter}/glm-5"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"**/glm-5"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/zai/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"zai/**"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/zai/glm-5",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				"*"
+			],
+			"scopedModels": [
+				{
+					"model": "anthropic/claude-opus-5-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-sonnet-4-5-20250929",
+					"thinkingLevel": null
+				},
+				{
+					"model": "anthropic/claude-haiku-4-latest",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openai/gpt-6.2-sol",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openai/gpt-6.1-mini",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openai-codex/gpt-6.2-sol",
+					"thinkingLevel": null
+				},
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": null
+				},
+				{
+					"model": "openrouter/bracketed-model[1m]",
+					"thinkingLevel": null
+				},
+				{
+					"model": "google/gemini-4-argon",
+					"thinkingLevel": null
+				},
+				{
+					"model": "deepseek/deepseek-v4-pro",
+					"thinkingLevel": null
+				},
+				{
+					"model": "groq/llama-3-70b",
+					"thinkingLevel": null
+				},
+				{
+					"model": "cerebras/llama-3-70b",
+					"thinkingLevel": null
+				},
+				{
+					"model": "xiaomi/mimo-v2.6-pro",
+					"thinkingLevel": null
+				},
+				{
+					"model": "moonshotai/kimi-k2.7-code",
+					"thinkingLevel": null
+				},
+				{
+					"model": "radius/balanced",
+					"thinkingLevel": null
+				},
+				{
+					"model": "custom/whatever",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": []
+		},
+		{
+			"patterns": [
+				""
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"\"",
+					"pattern": ""
+				}
+			]
+		},
+		{
+			"patterns": [
+				"anthropic/"
+			],
+			"scopedModels": [],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "no-match",
+					"message": "No models match pattern \"anthropic/\"",
+					"pattern": "anthropic/"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"::"
+			],
+			"scopedModels": [
+				{
+					"model": "openrouter/qwen/qwen3-coder:exacto",
+					"thinkingLevel": null
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "invalid-thinking-level",
+					"message": "Invalid thinking level \"\" in pattern \"::\". Using default instead.",
+					"pattern": "::"
+				}
+			]
+		},
+		{
+			"patterns": [
+				"glm-5:off"
+			],
+			"scopedModels": [
+				{
+					"model": "zai/glm-5",
+					"thinkingLevel": "off"
+				},
+				{
+					"model": "openrouter/glm-5",
+					"thinkingLevel": "off"
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"code": "ambiguous",
+					"message": "Pattern \"glm-5:off\" matches several providers: openrouter, zai. Use provider/id to choose one.",
+					"pattern": "glm-5:off"
+				}
+			]
+		}
+	],
+	"cli": [
+		{
+			"label": "no model asked for",
+			"input": {
+				"cliProvider": null,
+				"cliModel": null,
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "explicit provider and model",
+			"input": {
+				"cliProvider": "openai",
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [
+					"openai"
+				],
+				"emptyCatalog": false
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "provider spelled differently",
+			"input": {
+				"cliProvider": "OpenAI",
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [
+					"openai"
+				],
+				"emptyCatalog": false
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "unknown provider",
+			"input": {
+				"cliProvider": "nope",
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "Unknown provider \"nope\". Use --list-models to see available providers/models."
+		},
+		{
+			"label": "ambiguous across two providers",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [
+					"openai",
+					"openai-codex"
+				],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "Model \"gpt-6.2-sol\" is ambiguous across providers: openai-codex/gpt-6.2-sol, openai/gpt-6.2-sol. More than one matching provider is authenticated. Use --provider or provider/model."
+		},
+		{
+			"label": "ambiguous with one authenticated",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [
+					"openai"
+				],
+				"emptyCatalog": false
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "ambiguous with none authenticated",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "Model \"gpt-6.2-sol\" is ambiguous across providers: openai-codex/gpt-6.2-sol, openai/gpt-6.2-sol. No matching provider is authenticated. Use --provider or provider/model."
+		},
+		{
+			"label": "inline key does not choose",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": true,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "Model \"gpt-6.2-sol\" is ambiguous across providers: openai-codex/gpt-6.2-sol, openai/gpt-6.2-sol. --api-key does not choose a provider. Use --provider or provider/model."
+		},
+		{
+			"label": "inline key with an explicit provider",
+			"input": {
+				"cliProvider": "openai",
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": true,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "thinking suffix",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "claude-opus-5-5:high",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "anthropic/claude-opus-5-5",
+			"thinkingLevel": "high",
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "thinking flag suppresses the suffix",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "claude-opus-5-5:high",
+				"cliThinking": "low",
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "anthropic/claude-opus-5-5",
+			"thinkingLevel": "high",
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "custom id under a provider",
+			"input": {
+				"cliProvider": "zai",
+				"cliModel": "glm-6-ultra",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-6-ultra",
+			"thinkingLevel": null,
+			"warning": "Model \"glm-6-ultra\" not found for provider \"zai\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "custom id with a suffix",
+			"input": {
+				"cliProvider": "zai",
+				"cliModel": "glm-6-ultra:high",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-6-ultra",
+			"thinkingLevel": "high",
+			"warning": "Model \"glm-6-ultra\" not found for provider \"zai\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "custom id with a suffix and a flag",
+			"input": {
+				"cliProvider": "zai",
+				"cliModel": "glm-6-ultra:high",
+				"cliThinking": "low",
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-6-ultra:high",
+			"thinkingLevel": null,
+			"warning": "Model \"glm-6-ultra:high\" not found for provider \"zai\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "custom id with the off level",
+			"input": {
+				"cliProvider": "zai",
+				"cliModel": "glm-6-ultra:off",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-6-ultra",
+			"thinkingLevel": "off",
+			"warning": "Model \"glm-6-ultra\" not found for provider \"zai\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "provider prefix builds a custom id",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "zai/glm-6-ultra",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-6-ultra",
+			"thinkingLevel": null,
+			"warning": "Model \"glm-6-ultra\" not found for provider \"zai\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "unknown provider prefix",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "nope/whatever",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "Model \"nope/whatever\" not found. Use --list-models to see available models."
+		},
+		{
+			"label": "no provider at all",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "whatever",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "custom/whatever",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "provider with a path id",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "openrouter/zai/glm-6-ultra",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "openrouter/zai/glm-6-ultra",
+			"thinkingLevel": null,
+			"warning": "Model \"zai/glm-6-ultra\" not found for provider \"openrouter\". Using custom model id.",
+			"error": null
+		},
+		{
+			"label": "exact match wins over the fallback",
+			"input": {
+				"cliProvider": "zai",
+				"cliModel": "glm-5",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "zai/glm-5",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "fuzzy match wins over the fallback",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "sonnet",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "anthropic/claude-sonnet-4-5",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "glob-free bracket id",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "bracketed-model[1m]",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "openrouter/bracketed-model[1m]",
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "thinking suffix on an unknown model",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "whatever:high",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": "custom/whatever",
+			"thinkingLevel": "high",
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "empty model string",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": false
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": null
+		},
+		{
+			"label": "empty catalog",
+			"input": {
+				"cliProvider": null,
+				"cliModel": "gpt-6.2-sol",
+				"cliThinking": null,
+				"inlineApiKey": false,
+				"auth": [],
+				"emptyCatalog": true
+			},
+			"model": null,
+			"thinkingLevel": null,
+			"warning": null,
+			"error": "No models available. Check your installation or add models to models.json."
+		}
+	],
+	"initial": [
+		{
+			"label": "nothing configured",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [],
+				"auth": []
+			},
+			"model": null,
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a scoped model wins",
+			"input": {
+				"scoped": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"anthropic/claude-sonnet-4-5",
+					"openai/gpt-6.2-sol"
+				],
+				"auth": []
+			},
+			"model": "anthropic/claude-sonnet-4-5",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a scoped model carries its level",
+			"input": {
+				"scoped": [
+					"anthropic/claude-sonnet-4-5:high"
+				],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"auth": []
+			},
+			"model": "anthropic/claude-sonnet-4-5",
+			"thinkingLevel": "high",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a resume skips the scoped model",
+			"input": {
+				"scoped": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"isContinuing": true,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"auth": []
+			},
+			"model": "anthropic/claude-sonnet-4-5",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a saved default with credentials",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": "openai",
+				"defaultModelId": "gpt-6.2-sol",
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"openai/gpt-6.2-sol"
+				],
+				"auth": [
+					"openai"
+				]
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a saved default without credentials",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": "openai",
+				"defaultModelId": "gpt-6.2-sol",
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"openai/gpt-6.2-sol"
+				],
+				"auth": []
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a saved default with a per-model level",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": "openai",
+				"defaultModelId": "gpt-6.2-sol",
+				"defaultThinkingLevel": "high",
+				"modelThinkingLevels": {
+					"openai/gpt-6.2-sol": "low"
+				},
+				"available": [
+					"openai/gpt-6.2-sol"
+				],
+				"auth": [
+					"openai"
+				]
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": "low",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a saved default with a global level",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": "openai",
+				"defaultModelId": "gpt-6.2-sol",
+				"defaultThinkingLevel": "xhigh",
+				"modelThinkingLevels": {},
+				"available": [
+					"openai/gpt-6.2-sol"
+				],
+				"auth": [
+					"openai"
+				]
+			},
+			"model": "openai/gpt-6.2-sol",
+			"thinkingLevel": "xhigh",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a per-model level on a scoped model beats the global",
+			"input": {
+				"scoped": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": "high",
+				"modelThinkingLevels": {
+					"anthropic/claude-sonnet-4-5": "minimal"
+				},
+				"available": [
+					"anthropic/claude-sonnet-4-5"
+				],
+				"auth": []
+			},
+			"model": "anthropic/claude-sonnet-4-5",
+			"thinkingLevel": "minimal",
+			"fallbackMessage": null
+		},
+		{
+			"label": "the table preference beats catalog order",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"groq/llama-3-70b",
+					"anthropic/claude-opus-5-5"
+				],
+				"auth": []
+			},
+			"model": "anthropic/claude-opus-5-5",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "a known provider without its default falls back to the first",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"groq/llama-3-70b",
+					"openai/gpt-6.1-mini"
+				],
+				"auth": []
+			},
+			"model": "groq/llama-3-70b",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		},
+		{
+			"label": "the first available when nothing is preferred",
+			"input": {
+				"scoped": [],
+				"isContinuing": false,
+				"defaultProvider": null,
+				"defaultModelId": null,
+				"defaultThinkingLevel": null,
+				"modelThinkingLevels": {},
+				"available": [
+					"custom/whatever"
+				],
+				"auth": []
+			},
+			"model": "custom/whatever",
+			"thinkingLevel": "medium",
+			"fallbackMessage": null
+		}
+	]
+}

@@ -1,0 +1,514 @@
+{
+	"at": "2026-01-02T03:04:05.678Z",
+	"atMs": 1767323045678,
+	"prefixes": {
+		"compaction": [
+			"The conversation history before this point was compacted into the following summary:\n\n<summary>\n",
+			"\n</summary>"
+		],
+		"branch": [
+			"The following is a summary of a branch that this conversation came back from:\n\n<summary>\n",
+			"</summary>"
+		]
+	},
+	"bash": [
+		{
+			"name": "output",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "no_output",
+			"message": {
+				"role": "bashExecution",
+				"command": "true",
+				"output": "",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `true`\n(no output)",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "cancelled",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": "<undefined>",
+				"cancelled": true,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```\n\n(command cancelled)",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "nonzero_exit",
+			"message": {
+				"role": "bashExecution",
+				"command": "false",
+				"output": "",
+				"exitCode": 1,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `false`\n(no output)\n\nCommand exited with code 1",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "no_exit_code_is_not_an_error",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": "<undefined>",
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "truncated_with_path",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": true,
+				"timestamp": 1767323045678,
+				"fullOutputPath": "/tmp/out.txt"
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```\n\n[Output truncated. Full output: /tmp/out.txt]",
+			"truncationNote": "Output truncated. Full output: /tmp/out.txt"
+		},
+		{
+			"name": "truncated_with_error",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": true,
+				"timestamp": 1767323045678,
+				"fullOutputError": "disk full"
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```\n\n[Output truncated. Could not save the full output: disk full]",
+			"truncationNote": "Output truncated. Could not save the full output: disk full"
+		},
+		{
+			"name": "truncated_bare",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": true,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```\n\n[Output truncated]",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "cancelled_wins_over_exit",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 7,
+				"cancelled": true,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```\n\n(command cancelled)",
+			"truncationNote": "Output truncated"
+		},
+		{
+			"name": "explicit_null_exit",
+			"message": {
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": null,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			"text": "Ran `echo hello`\n```\nhello\n\n```",
+			"truncationNote": "Output truncated"
+		}
+	],
+	"custom": [
+		{
+			"name": "text",
+			"args": [
+				"my-ext",
+				"plain text",
+				true,
+				"<undefined>",
+				"2026-01-02T03:04:05.678Z"
+			],
+			"message": {
+				"role": "custom",
+				"customType": "my-ext",
+				"content": "plain text",
+				"display": true,
+				"details": "<undefined>",
+				"timestamp": 1767323045678
+			}
+		},
+		{
+			"name": "blocks",
+			"args": [
+				"my-ext",
+				[
+					{
+						"type": "text",
+						"text": "look"
+					},
+					{
+						"type": "image",
+						"data": "aGVsbG8=",
+						"mimeType": "image/png"
+					}
+				],
+				true,
+				{
+					"nested": [
+						1,
+						2
+					]
+				},
+				"2026-01-02T03:04:05.678Z"
+			],
+			"message": {
+				"role": "custom",
+				"customType": "my-ext",
+				"content": [
+					{
+						"type": "text",
+						"text": "look"
+					},
+					{
+						"type": "image",
+						"data": "aGVsbG8=",
+						"mimeType": "image/png"
+					}
+				],
+				"display": true,
+				"details": {
+					"nested": [
+						1,
+						2
+					]
+				},
+				"timestamp": 1767323045678
+			}
+		},
+		{
+			"name": "hidden",
+			"args": [
+				"my-ext",
+				"quiet",
+				false,
+				"<undefined>",
+				"2026-01-02T03:04:05.678Z"
+			],
+			"message": {
+				"role": "custom",
+				"customType": "my-ext",
+				"content": "quiet",
+				"display": false,
+				"details": "<undefined>",
+				"timestamp": 1767323045678
+			}
+		}
+	],
+	"branch": {
+		"role": "branchSummary",
+		"summary": "a branch summary",
+		"fromId": "entry-3",
+		"timestamp": 1767323045678
+	},
+	"compaction": {
+		"role": "compactionSummary",
+		"summary": "a compaction summary",
+		"tokensBefore": 4242,
+		"timestamp": 1767323045678
+	},
+	"convert": {
+		"transcript": [
+			{
+				"role": "system",
+				"content": [
+					{
+						"type": "text",
+						"text": "system prompt"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "hi"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "branchSummary",
+				"summary": "branch was about X",
+				"fromId": "entry-7",
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "compactionSummary",
+				"summary": "history was about Y",
+				"tokensBefore": 1234,
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "custom",
+				"customType": "ext",
+				"content": "injected",
+				"display": false,
+				"details": "<undefined>",
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			}
+		],
+		"converted": [
+			{
+				"role": "system",
+				"content": [
+					{
+						"type": "text",
+						"text": "system prompt"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "hi"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following is a summary of a branch that this conversation came back from:\n\n<summary>\nbranch was about X</summary>"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "The conversation history before this point was compacted into the following summary:\n\n<summary>\nhistory was about Y\n</summary>"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "injected"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ran `echo hello`\n```\nhello\n\n```"
+					}
+				],
+				"timestamp": 1767323045678
+			}
+		],
+		"withDrops": [
+			{
+				"role": "system",
+				"content": [
+					{
+						"type": "text",
+						"text": "system prompt"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "hi"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "branchSummary",
+				"summary": "branch was about X",
+				"fromId": "entry-7",
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "compactionSummary",
+				"summary": "history was about Y",
+				"tokensBefore": 1234,
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "custom",
+				"customType": "ext",
+				"content": "injected",
+				"display": false,
+				"details": "<undefined>",
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "bashExecution",
+				"command": "echo hello",
+				"output": "hello\n",
+				"exitCode": 0,
+				"cancelled": false,
+				"truncated": false,
+				"timestamp": 1767323045678,
+				"excludeFromContext": true
+			},
+			{
+				"role": "somethingElse",
+				"payload": 1,
+				"timestamp": 1767323045678
+			}
+		],
+		"convertedWithDrops": [
+			{
+				"role": "system",
+				"content": [
+					{
+						"type": "text",
+						"text": "system prompt"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "hi"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following is a summary of a branch that this conversation came back from:\n\n<summary>\nbranch was about X</summary>"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "The conversation history before this point was compacted into the following summary:\n\n<summary>\nhistory was about Y\n</summary>"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "injected"
+					}
+				],
+				"timestamp": 1767323045678
+			},
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Ran `echo hello`\n```\nhello\n\n```"
+					}
+				],
+				"timestamp": 1767323045678
+			}
+		],
+		"excludedEntry": {
+			"role": "bashExecution",
+			"command": "echo hello",
+			"output": "hello\n",
+			"exitCode": 0,
+			"cancelled": false,
+			"truncated": false,
+			"timestamp": 1767323045678,
+			"excludeFromContext": true
+		},
+		"unknownRoleEntry": {
+			"role": "somethingElse",
+			"payload": 1,
+			"timestamp": 1767323045678
+		}
+	}
+}

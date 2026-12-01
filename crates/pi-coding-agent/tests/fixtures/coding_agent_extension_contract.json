@@ -1,0 +1,925 @@
+{
+	"source": "/home/malachi/pi/packages/coding-agent/src/core/extensions/types.ts",
+	"typeExports": [
+		{
+			"name": "AfterProviderResponseEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "AgentActivityOutcome",
+			"kind": "type"
+		},
+		{
+			"name": "AgentBeforeSettleEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "AgentBeforeSettleEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "AgentEndEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "AgentSettledEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "AgentStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "AgentToolResult",
+			"kind": "type"
+		},
+		{
+			"name": "AgentToolUpdateCallback",
+			"kind": "type"
+		},
+		{
+			"name": "AppKeybinding",
+			"kind": "type"
+		},
+		{
+			"name": "AppendEntryHandler",
+			"kind": "type"
+		},
+		{
+			"name": "AutocompleteProviderFactory",
+			"kind": "type"
+		},
+		{
+			"name": "BashToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BashToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeAgentStartCustomEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeAgentStartEvent",
+			"kind": "type"
+		},
+		{
+			"name": "BeforeAgentStartEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeAgentStartUserEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeProviderHeadersEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeProviderRequestEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "BeforeProviderRequestEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "BoundaryContextPreview",
+			"kind": "interface"
+		},
+		{
+			"name": "BoundaryResult",
+			"kind": "interface"
+		},
+		{
+			"name": "BoundaryState",
+			"kind": "interface"
+		},
+		{
+			"name": "BuildSystemPromptOptions",
+			"kind": "type"
+		},
+		{
+			"name": "CacheWarmingDecisionEvent",
+			"kind": "type"
+		},
+		{
+			"name": "CacheWarmingDecisionEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "CompactOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "CompactionEntryDraft",
+			"kind": "interface"
+		},
+		{
+			"name": "ContextEditEntryDraft",
+			"kind": "interface"
+		},
+		{
+			"name": "ContextEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ContextEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "ContextUsage",
+			"kind": "interface"
+		},
+		{
+			"name": "ContextWithSystemEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "CustomEntryDraft",
+			"kind": "interface"
+		},
+		{
+			"name": "CustomMessageEntryDraft",
+			"kind": "interface"
+		},
+		{
+			"name": "CustomToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "CustomToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "EditToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "EditToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "EditorFactory",
+			"kind": "type"
+		},
+		{
+			"name": "EntryRenderOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "ExecOptions",
+			"kind": "type"
+		},
+		{
+			"name": "ExecResult",
+			"kind": "type"
+		},
+		{
+			"name": "ExecuteToolOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "Extension",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionAPI",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionActions",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionCommandContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionCommandContextActions",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionContextActions",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionError",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionEvent",
+			"kind": "type"
+		},
+		{
+			"name": "ExtensionFactory",
+			"kind": "type"
+		},
+		{
+			"name": "ExtensionFlag",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionMode",
+			"kind": "type"
+		},
+		{
+			"name": "ExtensionRuntime",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionRuntimeState",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionShortcut",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionToolContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionUIContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionUIDialogOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionVirtualModel",
+			"kind": "interface"
+		},
+		{
+			"name": "ExtensionWidgetOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "FindToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "FindToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "GetActiveToolsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GetAllToolsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GetCommandsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GetSessionNameHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GetSettingsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GetThinkingLevelHandler",
+			"kind": "type"
+		},
+		{
+			"name": "GrepToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "GrepToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "InlineExtension",
+			"kind": "type"
+		},
+		{
+			"name": "InputEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "InputEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "InputSource",
+			"kind": "type"
+		},
+		{
+			"name": "KeybindingHints",
+			"kind": "interface"
+		},
+		{
+			"name": "KeybindingsManager",
+			"kind": "type"
+		},
+		{
+			"name": "LoadExtensionsResult",
+			"kind": "interface"
+		},
+		{
+			"name": "LsToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "LsToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "MarkdownMessageType",
+			"kind": "type"
+		},
+		{
+			"name": "MarkdownTransformContext",
+			"kind": "interface"
+		},
+		{
+			"name": "MarkdownTransformer",
+			"kind": "type"
+		},
+		{
+			"name": "MarkdownTransformerOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "MarkdownTransformerRegistration",
+			"kind": "interface"
+		},
+		{
+			"name": "McpServersChangeEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "MessageEndEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "MessageEndEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "MessageRenderOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "MessageStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "MessageUpdateEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ModelSelectEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ModelSelectSource",
+			"kind": "type"
+		},
+		{
+			"name": "NormalizedBuildSystemPromptOptions",
+			"kind": "type"
+		},
+		{
+			"name": "PowerShellToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "PowerShellToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ProjectTrustContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ProjectTrustEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ProjectTrustEventDecision",
+			"kind": "type"
+		},
+		{
+			"name": "ProjectTrustEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "ProjectTrustHandler",
+			"kind": "type"
+		},
+		{
+			"name": "ProviderChatModelConfig",
+			"kind": "interface"
+		},
+		{
+			"name": "ProviderClassifierModelConfig",
+			"kind": "interface"
+		},
+		{
+			"name": "ProviderConfig",
+			"kind": "interface"
+		},
+		{
+			"name": "ProviderImageModelConfig",
+			"kind": "interface"
+		},
+		{
+			"name": "ProviderModelConfig",
+			"kind": "type"
+		},
+		{
+			"name": "ProviderStreamEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ReadToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ReadToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "RefreshToolsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "RegisteredCommand",
+			"kind": "interface"
+		},
+		{
+			"name": "RegisteredTool",
+			"kind": "interface"
+		},
+		{
+			"name": "ReplacedSessionContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ResolvedCommand",
+			"kind": "interface"
+		},
+		{
+			"name": "ResourcesDiscoverEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ResourcesDiscoverResult",
+			"kind": "interface"
+		},
+		{
+			"name": "SendMessageHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SendUserMessageHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SessionBeforeCompactEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeCompactResult",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeForkEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeForkResult",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeSwitchEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeSwitchResult",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeTreeEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBeforeTreeResult",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionBoundaryDraft",
+			"kind": "type"
+		},
+		{
+			"name": "SessionCompactEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionCompactFailedEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionEvent",
+			"kind": "type"
+		},
+		{
+			"name": "SessionInfoChangedEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionShutdownEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SessionTreeEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "SetActiveToolsHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SetLabelHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SetModelHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SetSessionNameHandler",
+			"kind": "type"
+		},
+		{
+			"name": "SetThinkingLevelHandler",
+			"kind": "type"
+		},
+		{
+			"name": "TerminalInputHandler",
+			"kind": "type"
+		},
+		{
+			"name": "ThinkingLevelSelectEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolAnnotations",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolCallEvent",
+			"kind": "type"
+		},
+		{
+			"name": "ToolCallEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolDefinition",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolExecutionEndEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolExecutionMode",
+			"kind": "type"
+		},
+		{
+			"name": "ToolExecutionStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolExecutionUpdateEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolExposure",
+			"kind": "type"
+		},
+		{
+			"name": "ToolInfo",
+			"kind": "type"
+		},
+		{
+			"name": "ToolLoadout",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolLoadoutChanges",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolNamespace",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolRenderContext",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolRenderResultOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "ToolRendererResolver",
+			"kind": "type"
+		},
+		{
+			"name": "ToolRenderers",
+			"kind": "type"
+		},
+		{
+			"name": "ToolResultEvent",
+			"kind": "type"
+		},
+		{
+			"name": "ToolResultEventResult",
+			"kind": "interface"
+		},
+		{
+			"name": "TreePreparation",
+			"kind": "interface"
+		},
+		{
+			"name": "TurnEndEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "TurnEndEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "TurnStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "UIPromptEndEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "UIPromptKind",
+			"kind": "type"
+		},
+		{
+			"name": "UIPromptStartEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "UserBashEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "UserBashEventResult",
+			"kind": "type"
+		},
+		{
+			"name": "WidgetPlacement",
+			"kind": "type"
+		},
+		{
+			"name": "WorkingIndicatorOptions",
+			"kind": "interface"
+		},
+		{
+			"name": "WriteToolCallEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "WriteToolResultEvent",
+			"kind": "interface"
+		},
+		{
+			"name": "defineTool",
+			"kind": "function"
+		},
+		{
+			"name": "isBashToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isEditToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isFindToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isGrepToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isLsToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isPowerShellToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isReadToolResult",
+			"kind": "function"
+		},
+		{
+			"name": "isToolCallEventType",
+			"kind": "function"
+		},
+		{
+			"name": "isWriteToolResult",
+			"kind": "function"
+		}
+	],
+	"runtimeExports": [
+		"defineTool",
+		"isBashToolResult",
+		"isEditToolResult",
+		"isFindToolResult",
+		"isGrepToolResult",
+		"isLsToolResult",
+		"isPowerShellToolResult",
+		"isReadToolResult",
+		"isToolCallEventType",
+		"isWriteToolResult"
+	],
+	"unionMembers": [
+		"ProjectTrustEvent",
+		"ResourcesDiscoverEvent",
+		"McpServersChangeEvent",
+		"SessionEvent",
+		"ContextEvent",
+		"ContextWithSystemEvent",
+		"CacheWarmingDecisionEvent",
+		"BeforeProviderRequestEvent",
+		"BeforeProviderHeadersEvent",
+		"AfterProviderResponseEvent",
+		"ProviderStreamEvent",
+		"BeforeAgentStartEvent",
+		"AgentStartEvent",
+		"AgentEndEvent",
+		"AgentBeforeSettleEvent",
+		"AgentSettledEvent",
+		"UIPromptStartEvent",
+		"UIPromptEndEvent",
+		"TurnStartEvent",
+		"TurnEndEvent",
+		"MessageStartEvent",
+		"MessageUpdateEvent",
+		"MessageEndEvent",
+		"ToolExecutionStartEvent",
+		"ToolExecutionUpdateEvent",
+		"ToolExecutionEndEvent",
+		"ModelSelectEvent",
+		"ThinkingLevelSelectEvent",
+		"UserBashEvent",
+		"InputEvent",
+		"ToolCallEvent",
+		"ToolResultEvent"
+	],
+	"allDeclaredTags": [
+		"after_provider_response",
+		"agent_before_settle",
+		"agent_end",
+		"agent_settled",
+		"agent_start",
+		"before_agent_start",
+		"before_provider_headers",
+		"before_provider_request",
+		"cache_warming_decision",
+		"context",
+		"context_with_system",
+		"input",
+		"mcp_servers_change",
+		"message_end",
+		"message_start",
+		"message_update",
+		"model_select",
+		"project_trust",
+		"provider_stream_event",
+		"resources_discover",
+		"session_before_compact",
+		"session_before_fork",
+		"session_before_switch",
+		"session_before_tree",
+		"session_compact",
+		"session_compact_failed",
+		"session_info_changed",
+		"session_shutdown",
+		"session_start",
+		"session_tree",
+		"thinking_level_select",
+		"tool_call",
+		"tool_execution_end",
+		"tool_execution_start",
+		"tool_execution_update",
+		"tool_result",
+		"turn_end",
+		"turn_start",
+		"ui_prompt_end",
+		"ui_prompt_start",
+		"user_bash"
+	],
+	"memberTags": {
+		"ProjectTrustEvent": "project_trust",
+		"ResourcesDiscoverEvent": "resources_discover",
+		"McpServersChangeEvent": "mcp_servers_change",
+		"ContextEvent": "context",
+		"ContextWithSystemEvent": "context_with_system",
+		"BeforeProviderRequestEvent": "before_provider_request",
+		"BeforeProviderHeadersEvent": "before_provider_headers",
+		"AfterProviderResponseEvent": "after_provider_response",
+		"ProviderStreamEvent": "provider_stream_event",
+		"AgentStartEvent": "agent_start",
+		"AgentEndEvent": "agent_end",
+		"AgentBeforeSettleEvent": "agent_before_settle",
+		"AgentSettledEvent": "agent_settled",
+		"UIPromptStartEvent": "ui_prompt_start",
+		"UIPromptEndEvent": "ui_prompt_end",
+		"TurnStartEvent": "turn_start",
+		"TurnEndEvent": "turn_end",
+		"MessageStartEvent": "message_start",
+		"MessageUpdateEvent": "message_update",
+		"MessageEndEvent": "message_end",
+		"ToolExecutionStartEvent": "tool_execution_start",
+		"ToolExecutionUpdateEvent": "tool_execution_update",
+		"ToolExecutionEndEvent": "tool_execution_end",
+		"ModelSelectEvent": "model_select",
+		"ThinkingLevelSelectEvent": "thinking_level_select",
+		"UserBashEvent": "user_bash",
+		"InputEvent": "input"
+	},
+	"eventTags": [
+		"after_provider_response",
+		"agent_before_settle",
+		"agent_end",
+		"agent_settled",
+		"agent_start",
+		"before_agent_start",
+		"before_provider_headers",
+		"before_provider_request",
+		"cache_warming_decision",
+		"context",
+		"context_with_system",
+		"input",
+		"mcp_servers_change",
+		"message_end",
+		"message_start",
+		"message_update",
+		"model_select",
+		"project_trust",
+		"provider_stream_event",
+		"resources_discover",
+		"session_before_compact",
+		"session_before_fork",
+		"session_before_switch",
+		"session_before_tree",
+		"session_compact",
+		"session_compact_failed",
+		"session_info_changed",
+		"session_shutdown",
+		"session_start",
+		"session_tree",
+		"thinking_level_select",
+		"tool_call",
+		"tool_execution_end",
+		"tool_execution_start",
+		"tool_execution_update",
+		"tool_result",
+		"turn_end",
+		"turn_start",
+		"user_bash"
+	],
+	"uiTags": [
+		"ui_prompt_end",
+		"ui_prompt_start"
+	],
+	"uiContextMembers": [
+		"ui",
+		"hasUI",
+		"setEditorComponent",
+		"setHeader",
+		"setFooter",
+		"setWidget",
+		"theme"
+	]
+}

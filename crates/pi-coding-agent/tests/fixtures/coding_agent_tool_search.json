@@ -1,0 +1,1415 @@
+{
+	"grepTool": [
+		{
+			"name": "plain",
+			"input": {
+				"params": {
+					"pattern": "foo"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"b.ts:1: foo at the root\\nsrc/a.ts:2: foo bar\\nsrc/a.ts:3: foo baz\\nsrc/a.ts:4: foo qux\",\"details\":null}}"
+		},
+		{
+			"name": "context",
+			"input": {
+				"params": {
+					"pattern": "needle",
+					"path": "context.txt",
+					"context": 1
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"context.txt-2- two\\ncontext.txt-4- three\\ncontext.txt:3: needle\",\"details\":null}}"
+		},
+		{
+			"name": "limit",
+			"input": {
+				"params": {
+					"pattern": "needle",
+					"path": "many.txt",
+					"limit": 3
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"many.txt:1: needle 0\\nmany.txt:2: needle 1\\nmany.txt:3: needle 2\\n\\n[3 matches limit reached. Use limit=6 for more, or refine pattern]\",\"details\":{\"matchLimitReached\":3}}}"
+		},
+		{
+			"name": "limit-with-context",
+			"input": {
+				"params": {
+					"pattern": "needle",
+					"path": "many.txt",
+					"limit": 2,
+					"context": 1
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"many.txt-3- needle 2\\nmany.txt:1: needle 0\\nmany.txt:2: needle 1\\n\\n[2 matches limit reached. Use limit=4 for more, or refine pattern]\",\"details\":{\"matchLimitReached\":2}}}"
+		},
+		{
+			"name": "long-line",
+			"input": {
+				"params": {
+					"pattern": "zzz",
+					"path": "src/long.txt"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"long.txt:1: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz... [truncated]\\n\\n[Some lines truncated to 500 chars. Use read tool to see full lines]\",\"details\":{\"linesTruncated\":true}}}"
+		},
+		{
+			"name": "glob",
+			"input": {
+				"params": {
+					"pattern": "foo",
+					"glob": "src/*.ts"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"src/a.ts:2: foo bar\\nsrc/a.ts:3: foo baz\\nsrc/a.ts:4: foo qux\",\"details\":null}}"
+		},
+		{
+			"name": "glob-unanchored",
+			"input": {
+				"params": {
+					"pattern": "foo",
+					"glob": "*.ts"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"b.ts:1: foo at the root\\nsrc/a.ts:2: foo bar\\nsrc/a.ts:3: foo baz\\nsrc/a.ts:4: foo qux\",\"details\":null}}"
+		},
+		{
+			"name": "literal",
+			"input": {
+				"params": {
+					"pattern": "foo b",
+					"literal": true
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"src/a.ts:2: foo bar\\nsrc/a.ts:3: foo baz\",\"details\":null}}"
+		},
+		{
+			"name": "ignore-case",
+			"input": {
+				"params": {
+					"pattern": "FOO",
+					"ignoreCase": true,
+					"path": "Case.txt"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"Case.txt:1: FOO upper\",\"details\":null}}"
+		},
+		{
+			"name": "no-match",
+			"input": {
+				"params": {
+					"pattern": "nothinghere"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"No matches found\",\"details\":null}}"
+		},
+		{
+			"name": "missing-path",
+			"input": {
+				"params": {
+					"pattern": "foo",
+					"path": "nowhere"
+				}
+			},
+			"expected": "{\"ok\":false,\"error\":\"Path not found: <cwd>/nowhere\"}"
+		},
+		{
+			"name": "single-file",
+			"input": {
+				"params": {
+					"pattern": "foo",
+					"path": "b.ts"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\"b.ts:1: foo at the root\",\"details\":null}}"
+		}
+	],
+	"relativize": [
+		{
+			"name": "inside",
+			"input": {
+				"resultPath": "/work/src/a.ts",
+				"searchPath": "/work"
+			},
+			"expected": "\"src/a.ts\""
+		},
+		{
+			"name": "trailing-slash",
+			"input": {
+				"resultPath": "/work/src/dir/",
+				"searchPath": "/work"
+			},
+			"expected": "\"src/dir/\""
+		},
+		{
+			"name": "outside",
+			"input": {
+				"resultPath": "/other/a.ts",
+				"searchPath": "/work"
+			},
+			"expected": "\"../other/a.ts\""
+		},
+		{
+			"name": "already-relative",
+			"input": {
+				"resultPath": "src/a.ts",
+				"searchPath": "/work"
+			},
+			"expected": "\"src/a.ts\""
+		},
+		{
+			"name": "root-itself",
+			"input": {
+				"resultPath": "/work",
+				"searchPath": "/work"
+			},
+			"expected": "\"\""
+		}
+	],
+	"glob": [
+		{
+			"name": "*.ts :: a.ts",
+			"input": {
+				"pattern": "*.ts",
+				"path": "a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "*.ts :: src/a.ts",
+			"input": {
+				"pattern": "*.ts",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: src/deep/a.ts",
+			"input": {
+				"pattern": "*.ts",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: src",
+			"input": {
+				"pattern": "*.ts",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: abc",
+			"input": {
+				"pattern": "*.ts",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: file7.txt",
+			"input": {
+				"pattern": "*.ts",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: filex.txt",
+			"input": {
+				"pattern": "*.ts",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: a.tsx",
+			"input": {
+				"pattern": "*.ts",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: test/b.ts",
+			"input": {
+				"pattern": "*.ts",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.ts :: /work/src/a.ts",
+			"input": {
+				"pattern": "*.ts",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: a.ts",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: src/a.ts",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "src/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "src/**/*.ts :: src/deep/a.ts",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "src/**/*.ts :: src",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: abc",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: file7.txt",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: filex.txt",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: a.tsx",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: test/b.ts",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/**/*.ts :: /work/src/a.ts",
+			"input": {
+				"pattern": "src/**/*.ts",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: a.ts",
+			"input": {
+				"pattern": "src/**",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: src/a.ts",
+			"input": {
+				"pattern": "src/**",
+				"path": "src/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "src/** :: src/deep/a.ts",
+			"input": {
+				"pattern": "src/**",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "src/** :: src",
+			"input": {
+				"pattern": "src/**",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: abc",
+			"input": {
+				"pattern": "src/**",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: file7.txt",
+			"input": {
+				"pattern": "src/**",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: filex.txt",
+			"input": {
+				"pattern": "src/**",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: a.tsx",
+			"input": {
+				"pattern": "src/**",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: test/b.ts",
+			"input": {
+				"pattern": "src/**",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "src/** :: /work/src/a.ts",
+			"input": {
+				"pattern": "src/**",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: a.ts",
+			"input": {
+				"pattern": "a?c",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: src/a.ts",
+			"input": {
+				"pattern": "a?c",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: src/deep/a.ts",
+			"input": {
+				"pattern": "a?c",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: src",
+			"input": {
+				"pattern": "a?c",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: abc",
+			"input": {
+				"pattern": "a?c",
+				"path": "abc"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "a?c :: file7.txt",
+			"input": {
+				"pattern": "a?c",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: filex.txt",
+			"input": {
+				"pattern": "a?c",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: a.tsx",
+			"input": {
+				"pattern": "a?c",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: test/b.ts",
+			"input": {
+				"pattern": "a?c",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "a?c :: /work/src/a.ts",
+			"input": {
+				"pattern": "a?c",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: a.ts",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: src/a.ts",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: src/deep/a.ts",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: src",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: abc",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: file7.txt",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "file7.txt"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "file[0-9].txt :: filex.txt",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: a.tsx",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: test/b.ts",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[0-9].txt :: /work/src/a.ts",
+			"input": {
+				"pattern": "file[0-9].txt",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: a.ts",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: src/a.ts",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: src/deep/a.ts",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: src",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: abc",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: file7.txt",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: filex.txt",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "filex.txt"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "file[!0-9].txt :: a.tsx",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: test/b.ts",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "file[!0-9].txt :: /work/src/a.ts",
+			"input": {
+				"pattern": "file[!0-9].txt",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: a.ts",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "*.{ts,tsx} :: src/a.ts",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: src/deep/a.ts",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: src",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: abc",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: file7.txt",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: filex.txt",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: a.tsx",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "a.tsx"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "*.{ts,tsx} :: test/b.ts",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "*.{ts,tsx} :: /work/src/a.ts",
+			"input": {
+				"pattern": "*.{ts,tsx}",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: a.ts",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: src/a.ts",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "src/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: src/deep/a.ts",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: src",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: abc",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: file7.txt",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: filex.txt",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: a.tsx",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: test/b.ts",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "test/b.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "{src,test}/{a,b}.ts :: /work/src/a.ts",
+			"input": {
+				"pattern": "{src,test}/{a,b}.ts",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: a.ts",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: src/a.ts",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: src/deep/a.ts",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "src/deep/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: src",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "src"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: abc",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "abc"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: file7.txt",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "file7.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: filex.txt",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "filex.txt"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: a.tsx",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "a.tsx"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: test/b.ts",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "test/b.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "/work/src/*.ts :: /work/src/a.ts",
+			"input": {
+				"pattern": "/work/src/*.ts",
+				"path": "/work/src/a.ts"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "case-sensitive",
+			"input": {
+				"pattern": "Src/*.TS",
+				"path": "Src/a.TS"
+			},
+			"expected": "true"
+		},
+		{
+			"name": "case-sensitive-miss",
+			"input": {
+				"pattern": "Src/*.TS",
+				"path": "src/a.ts"
+			},
+			"expected": "false"
+		},
+		{
+			"name": "nocase",
+			"input": {
+				"pattern": "src/*.ts",
+				"path": "SRC/A.TS"
+			},
+			"expected": "true"
+		}
+	],
+	"lsTool": [
+		{
+			"name": "sorted",
+			"input": {
+				"params": {
+					"path": "listing"
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\".hidden\\nA.txt\\nB.txt\\nb.txt\\nc.txt\\nsub/\",\"details\":null}}"
+		},
+		{
+			"name": "limited",
+			"input": {
+				"params": {
+					"path": "listing",
+					"limit": 2
+				}
+			},
+			"expected": "{\"ok\":true,\"value\":{\"text\":\".hidden\\nA.txt\\n\\n[2 entries limit reached. Use limit=4 for more]\",\"details\":{\"entryLimitReached\":2}}}"
+		},
+		{
+			"name": "missing",
+			"input": {
+				"params": {
+					"path": "nowhere"
+				}
+			},
+			"expected": "{\"ok\":false,\"error\":\"Path not found: <cwd>/nowhere\"}"
+		},
+		{
+			"name": "a-file",
+			"input": {
+				"params": {
+					"path": "b.ts"
+				}
+			},
+			"expected": "{\"ok\":false,\"error\":\"Not a directory: <cwd>/b.ts\"}"
+		}
+	],
+	"powershell": [
+		{
+			"name": "definition",
+			"input": {},
+			"expected": "{\"name\":\"powershell\",\"label\":\"powershell\",\"description\":\"Execute a PowerShell command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"promptSnippet\":\"Execute PowerShell commands\",\"promptGuidelines\":[\"You can inspect PI_* environment variables for current model and session details.\"],\"parameters\":{\"type\":\"object\",\"required\":[\"command\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"}}},\"contribution\":{\"snippet\":\"Execute PowerShell commands\",\"guidelines\":[\"You can inspect PI_* environment variables for current model and session details.\"]}}"
+		}
+	],
+	"toolSearch": {
+		"tokenize": [
+			{
+				"text": "Reads the Thread_Reads of an app",
+				"tokens": [
+					"read",
+					"thread",
+					"read",
+					"app"
+				]
+			},
+			{
+				"text": "HTTPServer",
+				"tokens": [
+					"http",
+					"server"
+				]
+			},
+			{
+				"text": "readFileSync",
+				"tokens": [
+					"read",
+					"file",
+					"sync"
+				]
+			},
+			{
+				"text": "MCP tool: search the issues",
+				"tokens": [
+					"mcp",
+					"tool",
+					"search",
+					"issue"
+				]
+			},
+			{
+				"text": "keresés a fájlban",
+				"tokens": [
+					"keresés",
+					"fájlban"
+				]
+			}
+		],
+		"documents": [
+			{
+				"tool": {
+					"name": "read",
+					"description": "Read a file from disk",
+					"parameters": {
+						"__entries": [
+							[
+								"type",
+								"object"
+							],
+							[
+								"properties",
+								{
+									"__entries": [
+										[
+											"path",
+											{
+												"__entries": [
+													[
+														"type",
+														"string"
+													],
+													[
+														"description",
+														"File to read"
+													]
+												]
+											}
+										]
+									]
+								}
+							],
+							[
+								"required",
+								[
+									"path"
+								]
+							]
+						]
+					}
+				},
+				"document": {
+					"name": "read",
+					"text": "Read a file from disk path File to read",
+					"namespaceText": ""
+				}
+			},
+			{
+				"tool": {
+					"name": "mcp__docs__search",
+					"description": "Search the documentation",
+					"parameters": {
+						"__entries": [
+							[
+								"type",
+								"object"
+							],
+							[
+								"properties",
+								{
+									"__entries": [
+										[
+											"query",
+											{
+												"__entries": [
+													[
+														"type",
+														"string"
+													]
+												]
+											}
+										],
+										[
+											"limit",
+											{
+												"__entries": [
+													[
+														"type",
+														"number"
+													]
+												]
+											}
+										]
+									]
+								}
+							],
+							[
+								"required",
+								[
+									"query"
+								]
+							]
+						]
+					}
+				},
+				"namespace": {
+					"name": "mcp__docs",
+					"description": "Documentation tools",
+					"instructions": "Search before fetching."
+				},
+				"document": {
+					"name": "mcp__docs__search",
+					"text": "Search the documentation query limit",
+					"namespaceText": "mcp__docs Documentation tools Search before fetching."
+				}
+			},
+			{
+				"tool": {
+					"name": "mcp__issues__create",
+					"description": "Open an issue in the tracker",
+					"parameters": {
+						"__entries": [
+							[
+								"type",
+								"object"
+							],
+							[
+								"properties",
+								{
+									"__entries": [
+										[
+											"title",
+											{
+												"__entries": [
+													[
+														"type",
+														"string"
+													],
+													[
+														"description",
+														"Issue title"
+													]
+												]
+											}
+										],
+										[
+											"body",
+											{
+												"__entries": [
+													[
+														"$ref",
+														"#/$defs/body"
+													]
+												]
+											}
+										]
+									]
+								}
+							],
+							[
+								"$defs",
+								{
+									"__entries": [
+										[
+											"body",
+											{
+												"__entries": [
+													[
+														"type",
+														"object"
+													],
+													[
+														"properties",
+														{
+															"__entries": [
+																[
+																	"text",
+																	{
+																		"__entries": [
+																			[
+																				"type",
+																				"string"
+																			]
+																		]
+																	}
+																]
+															]
+														}
+													]
+												]
+											}
+										]
+									]
+								}
+							]
+						]
+					}
+				},
+				"namespace": {
+					"name": "mcp__docs",
+					"description": "Documentation tools",
+					"instructions": "Search before fetching."
+				},
+				"document": {
+					"name": "mcp__issues__create",
+					"text": "Open an issue in the tracker title Issue title body text",
+					"namespaceText": "mcp__docs Documentation tools Search before fetching."
+				}
+			},
+			{
+				"tool": {
+					"name": "screenshot",
+					"description": "Capture a window as an image",
+					"parameters": {
+						"__entries": [
+							[
+								"type",
+								"object"
+							],
+							[
+								"properties",
+								{
+									"__entries": [
+										[
+											"window",
+											{
+												"__entries": [
+													[
+														"type",
+														"string"
+													]
+												]
+											}
+										]
+									]
+								}
+							]
+						]
+					}
+				},
+				"document": {
+					"name": "screenshot",
+					"text": "Capture a window as an image window",
+					"namespaceText": ""
+				}
+			},
+			{
+				"tool": {
+					"name": "window",
+					"description": "List the open windows",
+					"parameters": {
+						"__entries": [
+							[
+								"type",
+								"object"
+							],
+							[
+								"properties",
+								{
+									"__entries": []
+								}
+							]
+						]
+					}
+				},
+				"document": {
+					"name": "window",
+					"text": "List the open windows",
+					"namespaceText": ""
+				}
+			}
+		],
+		"ranking": [
+			{
+				"query": "read",
+				"limit": 8,
+				"matches": [
+					{
+						"name": "read",
+						"score": 7.349820991
+					}
+				]
+			},
+			{
+				"query": "search the documentation",
+				"limit": 2,
+				"matches": [
+					{
+						"name": "mcp__docs__search",
+						"score": 7.15977403
+					},
+					{
+						"name": "mcp__issues__create",
+						"score": 0.875468737
+					}
+				]
+			},
+			{
+				"query": "issue title",
+				"limit": 8,
+				"matches": [
+					{
+						"name": "mcp__issues__create",
+						"score": 7.420752168
+					}
+				]
+			},
+			{
+				"query": "screenshot window",
+				"limit": 8,
+				"matches": [
+					{
+						"name": "screenshot",
+						"score": 7.696163548
+					},
+					{
+						"name": "window",
+						"score": 5.93492541
+					}
+				]
+			},
+			{
+				"query": "thread_read",
+				"limit": 8,
+				"matches": [
+					{
+						"name": "read",
+						"score": 9.834727641
+					}
+				]
+			},
+			{
+				"query": "the of and",
+				"limit": 8,
+				"matches": []
+			},
+			{
+				"query": "izzy",
+				"limit": 0,
+				"matches": []
+			},
+			{
+				"query": "mcp docs",
+				"limit": 1,
+				"matches": [
+					{
+						"name": "mcp__docs__search",
+						"score": 6.128281161
+					}
+				]
+			}
+		],
+		"definition": {
+			"name": "tool_search",
+			"label": "tool_search",
+			"description": "# Tool discovery\n\nSearches over deferred tool metadata with BM25 and exposes matching tools for the next model call.\n\nSome of the tools, such as tools of MCP servers, may not have been provided to you upfront, and you should use this tool (`tool_search`) to search for the required tools. For MCP tool discovery, always use `tool_search`.",
+			"promptSnippet": "Search for tools that are not loaded yet and load the matches",
+			"parameters": {
+				"type": "object",
+				"required": [
+					"query"
+				],
+				"properties": {
+					"query": {
+						"type": "string",
+						"description": "Search query for deferred tools."
+					},
+					"limit": {
+						"type": "number",
+						"description": "Maximum number of tools to return. Defaults to 8."
+					}
+				}
+			},
+			"exposure": "model-only",
+			"reachesTools": "all",
+			"defaultActive": null,
+			"constantDescription": "# Tool discovery\n\nSearches over deferred tool metadata with BM25 and exposes matching tools for the next model call.\n\nSome of the tools, such as tools of MCP servers, may not have been provided to you upfront, and you should use this tool (`tool_search`) to search for the required tools. For MCP tool discovery, always use `tool_search`.",
+			"defaultLimit": 8
+		},
+		"search": [
+			{
+				"name": "documentation",
+				"input": {
+					"params": {
+						"query": "documentation"
+					}
+				},
+				"expected": "{\"ok\":true,\"value\":{\"text\":\"Loaded 2 tools. They are available from your next call:\\n- mcp__docs__search: Search the documentation\\n- mcp__issues__create: Open an issue in the tracker\",\"details\":{\"loaded\":[\"mcp__docs__search\",\"mcp__issues__create\"]},\"activated\":[\"read\",\"mcp__docs__search\",\"mcp__issues__create\"]}}"
+			},
+			{
+				"name": "issue",
+				"input": {
+					"params": {
+						"query": "issue",
+						"limit": 1
+					}
+				},
+				"expected": "{\"ok\":true,\"value\":{\"text\":\"Loaded 1 tool. They are available from your next call:\\n- mcp__issues__create: Open an issue in the tracker\",\"details\":{\"loaded\":[\"mcp__issues__create\"]},\"activated\":[\"read\",\"mcp__issues__create\"]}}"
+			},
+			{
+				"name": "  ",
+				"input": {
+					"params": {
+						"query": "  "
+					}
+				},
+				"expected": "{\"ok\":false,\"error\":\"query must not be empty\"}"
+			},
+			{
+				"name": "x",
+				"input": {
+					"params": {
+						"query": "x",
+						"limit": 0
+					}
+				},
+				"expected": "{\"ok\":false,\"error\":\"limit must be a positive integer\"}"
+			}
+		]
+	}
+}

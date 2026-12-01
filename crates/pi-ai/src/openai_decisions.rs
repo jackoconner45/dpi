@@ -371,6 +371,31 @@ fn failure(model: &ClassifierModel, aborted: bool, message: String) -> Classifie
     }
 }
 
+/// A `classify` bound to one transport, as the provider registry holds it.
+///
+/// The request is stamped per call: the result carries the time the call started, not the time the
+/// provider was registered.
+#[must_use]
+pub fn classify_member(request: ClassifierRequest) -> crate::provider_registry::ClassifyMember {
+    std::sync::Arc::new(move |model, context, options| {
+        let mut request = request.clone();
+        request.timestamp = now_millis();
+        let model = model.clone();
+        let context = context.clone();
+        Box::pin(async move { classify(&model, &context, options.as_ref(), &request).await })
+            as std::pin::Pin<Box<dyn std::future::Future<Output = ClassifierResult> + Send>>
+    })
+}
+
+/// The wall clock in milliseconds, matching `Date.now()`.
+fn now_millis() -> f64 {
+    use std::time::{SystemTime, UNIX_EPOCH};
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_millis() as f64)
+        .unwrap_or(0.0)
+}
+
 /// `classify`: validate, send, parse, as one result.
 pub async fn classify(
     model: &ClassifierModel,

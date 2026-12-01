@@ -1,0 +1,2066 @@
+{
+	"generatedBy": "tools/suites/coding_agent_modes.mjs",
+	"sources": [
+		"packages/coding-agent/src/modes/json-event.ts",
+		"packages/coding-agent/src/modes/print-mode.ts",
+		"packages/coding-agent/src/modes/rpc/rpc-types.ts",
+		"packages/coding-agent/src/modes/rpc/rpc-mode.ts",
+		"packages/coding-agent/src/modes/rpc/rpc-client.ts"
+	],
+	"jsonEvents": [
+		{
+			"name": "agent_start",
+			"kind": "agent_start",
+			"event": {
+				"type": "agent_start"
+			},
+			"projected": "{\"type\":\"agent_start\"}"
+		},
+		{
+			"name": "agent_end",
+			"kind": "agent_end",
+			"event": {
+				"type": "agent_end",
+				"messages": [
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "done"
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1
+					}
+				],
+				"willRetry": false
+			},
+			"projected": "{\"type\":\"agent_end\",\"messages\":[{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"totalTokens\":0,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"stop\",\"timestamp\":1}],\"willRetry\":false}"
+		},
+		{
+			"name": "agent_end_will_retry",
+			"kind": "agent_end",
+			"event": {
+				"type": "agent_end",
+				"messages": [],
+				"willRetry": true
+			},
+			"projected": "{\"type\":\"agent_end\",\"messages\":[],\"willRetry\":true}"
+		},
+		{
+			"name": "turn_start",
+			"kind": "turn_start",
+			"event": {
+				"type": "turn_start"
+			},
+			"projected": "{\"type\":\"turn_start\"}"
+		},
+		{
+			"name": "turn_end",
+			"kind": "turn_end",
+			"event": {
+				"type": "turn_end",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "done"
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"totalTokens": 0,
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0
+						}
+					},
+					"stopReason": "stop",
+					"timestamp": 1
+				},
+				"toolResults": []
+			},
+			"projected": "{\"type\":\"turn_end\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"totalTokens\":0,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"stop\",\"timestamp\":1},\"toolResults\":[]}"
+		},
+		{
+			"name": "message_start",
+			"kind": "message_start",
+			"event": {
+				"type": "message_start",
+				"message": {
+					"role": "user",
+					"content": "hi",
+					"timestamp": 1
+				}
+			},
+			"projected": "{\"type\":\"message_start\",\"message\":{\"role\":\"user\",\"content\":\"hi\",\"timestamp\":1}}"
+		},
+		{
+			"name": "message_end",
+			"kind": "message_end",
+			"event": {
+				"type": "message_end",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "done"
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 0,
+						"output": 0,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"totalTokens": 0,
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0
+						}
+					},
+					"stopReason": "stop",
+					"timestamp": 1
+				}
+			},
+			"projected": "{\"type\":\"message_end\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"done\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"usage\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"totalTokens\":0,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0}},\"stopReason\":\"stop\",\"timestamp\":1}}"
+		},
+		{
+			"name": "tool_execution_start",
+			"kind": "tool_execution_start",
+			"event": {
+				"type": "tool_execution_start",
+				"toolCallId": "call-1",
+				"toolName": "echo_tool",
+				"args": {
+					"text": "hi"
+				}
+			},
+			"projected": "{\"type\":\"tool_execution_start\",\"toolCallId\":\"call-1\",\"toolName\":\"echo_tool\",\"args\":{\"text\":\"hi\"}}"
+		},
+		{
+			"name": "tool_execution_start_nested",
+			"kind": "tool_execution_start",
+			"event": {
+				"type": "tool_execution_start",
+				"toolCallId": "call-2",
+				"toolName": "echo_tool",
+				"args": {},
+				"parentToolCallId": "call-1"
+			},
+			"projected": "{\"type\":\"tool_execution_start\",\"toolCallId\":\"call-2\",\"toolName\":\"echo_tool\",\"args\":{},\"parentToolCallId\":\"call-1\"}"
+		},
+		{
+			"name": "tool_execution_update",
+			"kind": "tool_execution_update",
+			"event": {
+				"type": "tool_execution_update",
+				"toolCallId": "call-1",
+				"toolName": "echo_tool",
+				"args": {},
+				"partialResult": {
+					"content": [
+						{
+							"type": "text",
+							"text": "partial"
+						}
+					]
+				}
+			},
+			"projected": "{\"type\":\"tool_execution_update\",\"toolCallId\":\"call-1\",\"toolName\":\"echo_tool\",\"args\":{},\"partialResult\":{\"content\":[{\"type\":\"text\",\"text\":\"partial\"}]}}"
+		},
+		{
+			"name": "tool_execution_update_nested",
+			"kind": "tool_execution_update",
+			"event": {
+				"type": "tool_execution_update",
+				"toolCallId": "call-2",
+				"toolName": "echo_tool",
+				"args": {},
+				"partialResult": {
+					"content": []
+				},
+				"parentToolCallId": "call-1"
+			},
+			"projected": "{\"type\":\"tool_execution_update\",\"toolCallId\":\"call-2\",\"toolName\":\"echo_tool\",\"args\":{},\"partialResult\":{\"content\":[]},\"parentToolCallId\":\"call-1\"}"
+		},
+		{
+			"name": "tool_execution_end",
+			"kind": "tool_execution_end",
+			"event": {
+				"type": "tool_execution_end",
+				"toolCallId": "call-1",
+				"toolName": "echo_tool",
+				"result": {
+					"content": [
+						{
+							"type": "text",
+							"text": "echo:hi"
+						}
+					]
+				},
+				"isError": false,
+				"durationMs": 12
+			},
+			"projected": "{\"type\":\"tool_execution_end\",\"toolCallId\":\"call-1\",\"toolName\":\"echo_tool\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"echo:hi\"}]},\"isError\":false,\"durationMs\":12}"
+		},
+		{
+			"name": "tool_execution_end_without_duration",
+			"kind": "tool_execution_end",
+			"event": {
+				"type": "tool_execution_end",
+				"toolCallId": "call-1",
+				"toolName": "echo_tool",
+				"result": {
+					"content": []
+				},
+				"isError": true
+			},
+			"projected": "{\"type\":\"tool_execution_end\",\"toolCallId\":\"call-1\",\"toolName\":\"echo_tool\",\"result\":{\"content\":[]},\"isError\":true}"
+		},
+		{
+			"name": "tool_execution_end_nested",
+			"kind": "tool_execution_end",
+			"event": {
+				"type": "tool_execution_end",
+				"toolCallId": "call-2",
+				"toolName": "echo_tool",
+				"result": {
+					"content": []
+				},
+				"isError": false,
+				"durationMs": 0,
+				"parentToolCallId": "call-1"
+			},
+			"projected": "{\"type\":\"tool_execution_end\",\"toolCallId\":\"call-2\",\"toolName\":\"echo_tool\",\"result\":{\"content\":[]},\"isError\":false,\"durationMs\":0,\"parentToolCallId\":\"call-1\"}"
+		},
+		{
+			"name": "update_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"start\"}}"
+		},
+		{
+			"name": "update_text_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "text_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"text_start\",\"contentIndex\":0}}"
+		},
+		{
+			"name": "update_text_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"hi\"}}"
+		},
+		{
+			"name": "update_text_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "text_end",
+					"contentIndex": 0,
+					"content": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"text_end\",\"contentIndex\":0,\"content\":\"hi\"}}"
+		},
+		{
+			"name": "update_thinking_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"thinking_start\",\"contentIndex\":0}}"
+		},
+		{
+			"name": "update_thinking_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_delta",
+					"contentIndex": 0,
+					"delta": "hm",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"thinking_delta\",\"contentIndex\":0,\"delta\":\"hm\"}}"
+		},
+		{
+			"name": "update_thinking_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_end",
+					"contentIndex": 0,
+					"content": "hm",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"thinking_end\",\"contentIndex\":0,\"content\":\"hm\"}}"
+		},
+		{
+			"name": "update_toolcall_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call-1",
+							"name": "echo_tool",
+							"arguments": {}
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call-1",
+								"name": "echo_tool",
+								"arguments": {}
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"toolcall_start\",\"contentIndex\":0,\"id\":\"call-1\",\"toolName\":\"echo_tool\"}}"
+		},
+		{
+			"name": "update_toolcall_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call-1",
+							"name": "echo_tool",
+							"arguments": {}
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_delta",
+					"contentIndex": 0,
+					"delta": "{\"text\":",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call-1",
+								"name": "echo_tool",
+								"arguments": {}
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"toolcall_delta\",\"contentIndex\":0,\"delta\":\"{\\\"text\\\":\"}}"
+		},
+		{
+			"name": "update_toolcall_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call-1",
+							"name": "echo_tool",
+							"arguments": {}
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_end",
+					"contentIndex": 0,
+					"toolCall": {
+						"type": "toolCall",
+						"id": "call-1",
+						"name": "echo_tool",
+						"arguments": {}
+					},
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "toolCall",
+								"id": "call-1",
+								"name": "echo_tool",
+								"arguments": {}
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"toolcall_end\",\"contentIndex\":0,\"toolCall\":{\"type\":\"toolCall\",\"id\":\"call-1\",\"name\":\"echo_tool\",\"arguments\":{}}}}"
+		},
+		{
+			"name": "update_done",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "stop",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "done",
+					"reason": "stop",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"done\",\"reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"stopReason\":\"stop\",\"timestamp\":7}}}"
+		},
+		{
+			"name": "update_error",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "error",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 7
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[],\"api\":\"openai-responses\",\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"stopReason\":\"error\",\"timestamp\":7}}}"
+		},
+		{
+			"name": "update_with_a_user_message",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "user",
+					"content": "hi",
+					"timestamp": 1
+				},
+				"assistantMessageEvent": {
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"threw": "message_update message is not an assistant message"
+		},
+		{
+			"name": "toolcall_start_at_a_text_block",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "openai-responses",
+					"provider": "openai",
+					"model": "gpt-4o-mini",
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 7
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "openai-responses",
+						"provider": "openai",
+						"model": "gpt-4o-mini",
+						"usage": {
+							"input": 3,
+							"output": 4,
+							"cacheRead": 5,
+							"cacheWrite": 6,
+							"totalTokens": 18,
+							"cost": {
+								"input": 0.001,
+								"output": 0.002,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0.003
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 7
+					}
+				}
+			},
+			"threw": "toolcall_start content at index 0 is not a tool call"
+		},
+		{
+			"name": "agent_settled",
+			"kind": "agent_settled",
+			"event": {
+				"type": "agent_settled",
+				"aborted": false
+			},
+			"projected": "{\"type\":\"agent_settled\",\"aborted\":false}"
+		},
+		{
+			"name": "agent_settled_aborted",
+			"kind": "agent_settled",
+			"event": {
+				"type": "agent_settled",
+				"aborted": true
+			},
+			"projected": "{\"type\":\"agent_settled\",\"aborted\":true}"
+		},
+		{
+			"name": "queue_update",
+			"kind": "queue_update",
+			"event": {
+				"type": "queue_update",
+				"steering": [
+					"a"
+				],
+				"followUp": [
+					"b",
+					"c"
+				]
+			},
+			"projected": "{\"type\":\"queue_update\",\"steering\":[\"a\"],\"followUp\":[\"b\",\"c\"]}"
+		},
+		{
+			"name": "queue_update_empty",
+			"kind": "queue_update",
+			"event": {
+				"type": "queue_update",
+				"steering": [],
+				"followUp": []
+			},
+			"projected": "{\"type\":\"queue_update\",\"steering\":[],\"followUp\":[]}"
+		},
+		{
+			"name": "compaction_start",
+			"kind": "compaction_start",
+			"event": {
+				"type": "compaction_start",
+				"reason": "manual"
+			},
+			"projected": "{\"type\":\"compaction_start\",\"reason\":\"manual\"}"
+		},
+		{
+			"name": "compaction_start_threshold",
+			"kind": "compaction_start",
+			"event": {
+				"type": "compaction_start",
+				"reason": "threshold"
+			},
+			"projected": "{\"type\":\"compaction_start\",\"reason\":\"threshold\"}"
+		},
+		{
+			"name": "entry_appended",
+			"kind": "entry_appended",
+			"event": {
+				"type": "entry_appended",
+				"entry": {
+					"type": "custom",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "T",
+					"customType": "c",
+					"data": {
+						"a": 1
+					}
+				}
+			},
+			"projected": "{\"type\":\"entry_appended\",\"entry\":{\"type\":\"custom\",\"id\":\"e1\",\"parentId\":null,\"timestamp\":\"T\",\"customType\":\"c\",\"data\":{\"a\":1}}}"
+		},
+		{
+			"name": "session_info_changed",
+			"kind": "session_info_changed",
+			"event": {
+				"type": "session_info_changed",
+				"name": "name"
+			},
+			"projected": "{\"type\":\"session_info_changed\",\"name\":\"name\"}"
+		},
+		{
+			"name": "session_info_changed_cleared",
+			"kind": "session_info_changed",
+			"event": {
+				"type": "session_info_changed"
+			},
+			"projected": "{\"type\":\"session_info_changed\"}"
+		},
+		{
+			"name": "thinking_level_changed",
+			"kind": "thinking_level_changed",
+			"event": {
+				"type": "thinking_level_changed",
+				"level": "high"
+			},
+			"projected": "{\"type\":\"thinking_level_changed\",\"level\":\"high\"}"
+		},
+		{
+			"name": "compaction_end",
+			"kind": "compaction_end",
+			"event": {
+				"type": "compaction_end",
+				"reason": "threshold",
+				"result": {
+					"summary": "sum",
+					"firstKeptEntryId": "e2",
+					"tokensBefore": 100,
+					"estimatedTokensAfter": 40,
+					"usage": {
+						"input": 3,
+						"output": 4,
+						"cacheRead": 5,
+						"cacheWrite": 6,
+						"totalTokens": 18,
+						"cost": {
+							"input": 0.001,
+							"output": 0.002,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0.003
+						}
+					},
+					"details": {
+						"kind": "index"
+					}
+				},
+				"aborted": false,
+				"willRetry": false
+			},
+			"projected": "{\"type\":\"compaction_end\",\"reason\":\"threshold\",\"result\":{\"summary\":\"sum\",\"firstKeptEntryId\":\"e2\",\"tokensBefore\":100,\"estimatedTokensAfter\":40,\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"details\":{\"kind\":\"index\"}},\"aborted\":false,\"willRetry\":false}"
+		},
+		{
+			"name": "compaction_end_failed",
+			"kind": "compaction_end",
+			"event": {
+				"type": "compaction_end",
+				"reason": "overflow",
+				"aborted": false,
+				"willRetry": false,
+				"errorMessage": "Compaction failed: boom"
+			},
+			"projected": "{\"type\":\"compaction_end\",\"reason\":\"overflow\",\"aborted\":false,\"willRetry\":false,\"errorMessage\":\"Compaction failed: boom\"}"
+		},
+		{
+			"name": "compaction_end_aborted",
+			"kind": "compaction_end",
+			"event": {
+				"type": "compaction_end",
+				"reason": "manual",
+				"aborted": true,
+				"willRetry": true
+			},
+			"projected": "{\"type\":\"compaction_end\",\"reason\":\"manual\",\"aborted\":true,\"willRetry\":true}"
+		},
+		{
+			"name": "auto_retry_start",
+			"kind": "auto_retry_start",
+			"event": {
+				"type": "auto_retry_start",
+				"attempt": 1,
+				"maxAttempts": 3,
+				"delayMs": 500,
+				"errorMessage": "overloaded"
+			},
+			"projected": "{\"type\":\"auto_retry_start\",\"attempt\":1,\"maxAttempts\":3,\"delayMs\":500,\"errorMessage\":\"overloaded\"}"
+		},
+		{
+			"name": "auto_retry_end",
+			"kind": "auto_retry_end",
+			"event": {
+				"type": "auto_retry_end",
+				"success": true,
+				"attempt": 2
+			},
+			"projected": "{\"type\":\"auto_retry_end\",\"success\":true,\"attempt\":2}"
+		},
+		{
+			"name": "auto_retry_end_failed",
+			"kind": "auto_retry_end",
+			"event": {
+				"type": "auto_retry_end",
+				"success": false,
+				"attempt": 3,
+				"finalError": "gave up"
+			},
+			"projected": "{\"type\":\"auto_retry_end\",\"success\":false,\"attempt\":3,\"finalError\":\"gave up\"}"
+		},
+		{
+			"name": "summarization_retry_scheduled",
+			"kind": "summarization_retry_scheduled",
+			"event": {
+				"type": "summarization_retry_scheduled",
+				"attempt": 1,
+				"maxAttempts": 2,
+				"delayMs": 250,
+				"errorMessage": "e"
+			},
+			"projected": "{\"type\":\"summarization_retry_scheduled\",\"attempt\":1,\"maxAttempts\":2,\"delayMs\":250,\"errorMessage\":\"e\"}"
+		},
+		{
+			"name": "summarization_retry_attempt_start_branch",
+			"kind": "summarization_retry_attempt_start",
+			"event": {
+				"type": "summarization_retry_attempt_start",
+				"source": "branchSummary"
+			},
+			"projected": "{\"type\":\"summarization_retry_attempt_start\",\"source\":\"branchSummary\"}"
+		},
+		{
+			"name": "summarization_retry_attempt_start_compaction",
+			"kind": "summarization_retry_attempt_start",
+			"event": {
+				"type": "summarization_retry_attempt_start",
+				"source": "compaction",
+				"reason": "manual"
+			},
+			"projected": "{\"type\":\"summarization_retry_attempt_start\",\"source\":\"compaction\",\"reason\":\"manual\"}"
+		},
+		{
+			"name": "summarization_retry_finished",
+			"kind": "summarization_retry_finished",
+			"event": {
+				"type": "summarization_retry_finished"
+			},
+			"projected": "{\"type\":\"summarization_retry_finished\"}"
+		},
+		{
+			"name": "bash_execution_update",
+			"kind": "bash_execution_update",
+			"event": {
+				"type": "bash_execution_update",
+				"id": "b1",
+				"delta": "x"
+			},
+			"projected": "{\"type\":\"bash_execution_update\",\"id\":\"b1\",\"delta\":\"x\"}"
+		},
+		{
+			"name": "bash_execution_update_without_id",
+			"kind": "bash_execution_update",
+			"event": {
+				"type": "bash_execution_update",
+				"delta": "y"
+			},
+			"projected": "{\"type\":\"bash_execution_update\",\"delta\":\"y\"}"
+		}
+	],
+	"printMode": [
+		{
+			"name": "text_success",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": "Say done",
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "done\n",
+			"stderr": [],
+			"prompts": [
+				{
+					"text": "Say done",
+					"images": 0
+				}
+			],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_two_text_blocks",
+			"options": {
+				"mode": "text",
+				"messages": [
+					"b"
+				],
+				"initialMessage": "a",
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "two\n",
+			"stderr": [],
+			"prompts": [
+				{
+					"text": "a",
+					"images": 0
+				},
+				{
+					"text": "b",
+					"images": 0
+				}
+			],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_error",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 1,
+			"stdout": "",
+			"stderr": [
+				"provider failure"
+			],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_error_without_message",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 1,
+			"stdout": "",
+			"stderr": [
+				"Request error"
+			],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_aborted",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 1,
+			"stdout": "",
+			"stderr": [
+				"Request aborted"
+			],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_length",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 1,
+			"stdout": "cut\n",
+			"stderr": [
+				"Response was truncated: the model reached its output token limit."
+			],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_no_messages",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "",
+			"stderr": [],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "text_last_message_is_not_assistant",
+			"options": {
+				"mode": "text",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "",
+			"stderr": [],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "print",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "json_header_and_events",
+			"options": {
+				"mode": "json",
+				"messages": [
+					"hello"
+				],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "{\"type\":\"session\",\"version\":2,\"id\":\"s1\",\"timestamp\":\"T\",\"cwd\":\"/tmp\"}\n{\"type\":\"agent_start\"}\n{\"type\":\"message_start\",\"message\":{\"role\":\"user\",\"content\":\"hello\",\"timestamp\":1}}\n{\"type\":\"agent_settled\",\"aborted\":false}\n{\"type\":\"queue_update\",\"steering\":[],\"followUp\":[\"x\"]}\n{\"type\":\"thinking_level_changed\",\"level\":\"high\"}\n{\"type\":\"tool_execution_start\",\"toolCallId\":\"c1\",\"toolName\":\"echo\",\"args\":{\"text\":\"hi\"},\"parentToolCallId\":\"p0\"}\n{\"type\":\"bash_execution_update\",\"delta\":\"x\"}\n",
+			"stderr": [],
+			"prompts": [
+				{
+					"text": "hello",
+					"images": 0
+				}
+			],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "json",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "json_without_header",
+			"options": {
+				"mode": "json",
+				"messages": [],
+				"initialMessage": "hi",
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "",
+			"stderr": [],
+			"prompts": [
+				{
+					"text": "hi",
+					"images": 0
+				}
+			],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "json",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		},
+		{
+			"name": "json_with_an_update",
+			"options": {
+				"mode": "json",
+				"messages": [],
+				"initialMessage": null,
+				"initialImages": 0
+			},
+			"exitCode": 0,
+			"stdout": "{\"type\":\"message_update\",\"usage\":{\"input\":3,\"output\":4,\"cacheRead\":5,\"cacheWrite\":6,\"totalTokens\":18,\"cost\":{\"input\":0.001,\"output\":0.002,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.003}},\"assistantMessageEvent\":{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"hi\"}}\n",
+			"stderr": [],
+			"prompts": [],
+			"calls": [
+				"rebind:set",
+				{
+					"boundMode": "json",
+					"actions": [
+						"waitForIdle",
+						"newSession",
+						"fork",
+						"navigateTree",
+						"switchSession",
+						"reload"
+					]
+				},
+				"dispose"
+			]
+		}
+	],
+	"rpcCommands": [
+		{
+			"name": "prompt",
+			"sent": [
+				"{\"type\":\"prompt\",\"message\":\"hello\"}"
+			]
+		},
+		{
+			"name": "prompt_images_and_behavior",
+			"sent": [
+				"{\"type\":\"prompt\",\"message\":\"hello\",\"images\":[{\"type\":\"image\",\"mimeType\":\"image/png\",\"data\":\"abc\"}],\"streamingBehavior\":\"followUp\"}"
+			]
+		},
+		{
+			"name": "steer",
+			"sent": [
+				"{\"type\":\"steer\",\"message\":\"s\",\"images\":[{\"type\":\"image\",\"mimeType\":\"image/png\",\"data\":\"abc\"}]}"
+			]
+		},
+		{
+			"name": "follow_up",
+			"sent": [
+				"{\"type\":\"follow_up\",\"message\":\"f\"}"
+			]
+		},
+		{
+			"name": "abort",
+			"sent": [
+				"{\"type\":\"abort\"}"
+			]
+		},
+		{
+			"name": "clear_queue",
+			"sent": [
+				"{\"type\":\"clear_queue\"}"
+			]
+		},
+		{
+			"name": "new_session",
+			"sent": [
+				"{\"type\":\"new_session\"}"
+			]
+		},
+		{
+			"name": "new_session_with_parent",
+			"sent": [
+				"{\"type\":\"new_session\",\"parentSession\":\"parent.jsonl\"}"
+			]
+		},
+		{
+			"name": "get_state",
+			"sent": [
+				"{\"type\":\"get_state\"}"
+			]
+		},
+		{
+			"name": "set_model",
+			"sent": [
+				"{\"type\":\"set_model\",\"provider\":\"anthropic\",\"modelId\":\"m\"}"
+			]
+		},
+		{
+			"name": "cycle_model",
+			"sent": [
+				"{\"type\":\"cycle_model\"}"
+			]
+		},
+		{
+			"name": "get_available_models",
+			"sent": [
+				"{\"type\":\"get_available_models\"}"
+			]
+		},
+		{
+			"name": "set_thinking_level",
+			"sent": [
+				"{\"type\":\"set_thinking_level\",\"level\":\"high\"}"
+			]
+		},
+		{
+			"name": "cycle_thinking_level",
+			"sent": [
+				"{\"type\":\"cycle_thinking_level\"}"
+			]
+		},
+		{
+			"name": "get_available_thinking_levels",
+			"sent": [
+				"{\"type\":\"get_available_thinking_levels\"}"
+			]
+		},
+		{
+			"name": "set_steering_mode",
+			"sent": [
+				"{\"type\":\"set_steering_mode\",\"mode\":\"all\"}"
+			]
+		},
+		{
+			"name": "set_follow_up_mode",
+			"sent": [
+				"{\"type\":\"set_follow_up_mode\",\"mode\":\"all\"}"
+			]
+		},
+		{
+			"name": "compact",
+			"sent": [
+				"{\"type\":\"compact\"}"
+			]
+		},
+		{
+			"name": "compact_with_instructions",
+			"sent": [
+				"{\"type\":\"compact\",\"customInstructions\":\"focus\"}"
+			]
+		},
+		{
+			"name": "set_auto_compaction",
+			"sent": [
+				"{\"type\":\"set_auto_compaction\",\"enabled\":false}"
+			]
+		},
+		{
+			"name": "set_auto_retry",
+			"sent": [
+				"{\"type\":\"set_auto_retry\",\"enabled\":true}"
+			]
+		},
+		{
+			"name": "abort_retry",
+			"sent": [
+				"{\"type\":\"abort_retry\"}"
+			]
+		},
+		{
+			"name": "bash",
+			"sent": [
+				"{\"type\":\"bash\",\"command\":\"ls\"}"
+			]
+		},
+		{
+			"name": "abort_bash",
+			"sent": [
+				"{\"type\":\"abort_bash\"}"
+			]
+		},
+		{
+			"name": "get_session_stats",
+			"sent": [
+				"{\"type\":\"get_session_stats\"}"
+			]
+		},
+		{
+			"name": "export_html",
+			"sent": [
+				"{\"type\":\"export_html\"}"
+			]
+		},
+		{
+			"name": "export_html_with_path",
+			"sent": [
+				"{\"type\":\"export_html\",\"outputPath\":\"/tmp/x.html\"}"
+			]
+		},
+		{
+			"name": "switch_session",
+			"sent": [
+				"{\"type\":\"switch_session\",\"sessionPath\":\"/tmp/s.jsonl\"}"
+			]
+		},
+		{
+			"name": "fork",
+			"sent": [
+				"{\"type\":\"fork\",\"entryId\":\"e1\"}"
+			]
+		},
+		{
+			"name": "clone",
+			"sent": [
+				"{\"type\":\"clone\"}"
+			]
+		},
+		{
+			"name": "get_fork_messages",
+			"sent": [
+				"{\"type\":\"get_fork_messages\"}"
+			]
+		},
+		{
+			"name": "get_entries",
+			"sent": [
+				"{\"type\":\"get_entries\"}"
+			]
+		},
+		{
+			"name": "get_entries_since",
+			"sent": [
+				"{\"type\":\"get_entries\",\"since\":\"e1\"}"
+			]
+		},
+		{
+			"name": "get_tree",
+			"sent": [
+				"{\"type\":\"get_tree\"}"
+			]
+		},
+		{
+			"name": "get_last_assistant_text",
+			"sent": [
+				"{\"type\":\"get_last_assistant_text\"}"
+			]
+		},
+		{
+			"name": "set_session_name",
+			"sent": [
+				"{\"type\":\"set_session_name\",\"name\":\"name\"}"
+			]
+		},
+		{
+			"name": "get_messages",
+			"sent": [
+				"{\"type\":\"get_messages\"}"
+			]
+		},
+		{
+			"name": "get_commands",
+			"sent": [
+				"{\"type\":\"get_commands\"}"
+			]
+		}
+	],
+	"rpcResponses": [
+		"{\"id\":\"req_1\",\"type\":\"response\",\"command\":\"get_state\",\"success\":true,\"data\":{\"model\":null,\"thinkingLevel\":\"off\",\"isStreaming\":false,\"isCompacting\":false,\"steeringMode\":\"one-at-a-time\",\"followUpMode\":\"one-at-a-time\",\"sessionId\":\"s1\",\"autoCompactionEnabled\":true,\"messageCount\":0,\"pendingMessageCount\":0}}",
+		"{\"id\":\"req_2\",\"type\":\"response\",\"command\":\"abort\",\"success\":true}",
+		"{\"id\":\"req_3\",\"type\":\"response\",\"command\":\"set_thinking_level\",\"success\":true}",
+		"{\"id\":\"req_4\",\"type\":\"response\",\"command\":\"set_steering_mode\",\"success\":true}",
+		"{\"id\":\"req_5\",\"type\":\"response\",\"command\":\"set_follow_up_mode\",\"success\":true}",
+		"{\"id\":\"req_6\",\"type\":\"response\",\"command\":\"set_auto_compaction\",\"success\":true}",
+		"{\"id\":\"req_7\",\"type\":\"response\",\"command\":\"set_auto_retry\",\"success\":true}",
+		"{\"id\":\"req_8\",\"type\":\"response\",\"command\":\"abort_retry\",\"success\":true}",
+		"{\"id\":\"req_9\",\"type\":\"response\",\"command\":\"abort_bash\",\"success\":true}",
+		"{\"id\":\"req_10\",\"type\":\"response\",\"command\":\"get_available_thinking_levels\",\"success\":true,\"data\":{\"levels\":[\"off\"]}}",
+		"{\"id\":\"req_11\",\"type\":\"response\",\"command\":\"cycle_thinking_level\",\"success\":true,\"data\":{\"level\":\"high\"}}",
+		"{\"id\":\"req_12\",\"type\":\"response\",\"command\":\"get_available_models\",\"success\":true,\"data\":{\"models\":[{\"provider\":\"anthropic\",\"id\":\"m\",\"contextWindow\":200000,\"reasoning\":false,\"name\":\"M\"}]}}",
+		"{\"id\":\"req_13\",\"type\":\"response\",\"command\":\"cycle_model\",\"success\":true,\"data\":{\"model\":{\"provider\":\"anthropic\",\"id\":\"m\"},\"thinkingLevel\":\"off\",\"isScoped\":false}}",
+		"{\"id\":\"req_14\",\"type\":\"response\",\"command\":\"clear_queue\",\"success\":true,\"data\":{\"steering\":[],\"followUp\":[]}}",
+		"{\"id\":\"req_15\",\"type\":\"response\",\"command\":\"get_last_assistant_text\",\"success\":true,\"data\":{\"text\":\"done\"}}",
+		"{\"id\":\"req_16\",\"type\":\"response\",\"command\":\"get_fork_messages\",\"success\":true,\"data\":{\"messages\":[{\"entryId\":\"e1\",\"text\":\"hi\"}]}}",
+		"{\"id\":\"req_17\",\"type\":\"response\",\"command\":\"get_commands\",\"success\":true,\"data\":{\"commands\":[{\"name\":\"cmd\",\"description\":\"a command\",\"source\":\"extension\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}},{\"name\":\"bare\",\"source\":\"extension\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}},{\"name\":\"template-one\",\"description\":\"a template\",\"source\":\"prompt\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}},{\"name\":\"skill:skill-one\",\"description\":\"a skill\",\"source\":\"skill\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}}]}}",
+		"{\"id\":\"req_18\",\"type\":\"response\",\"command\":\"get_session_stats\",\"success\":true,\"data\":{\"sessionId\":\"s1\",\"userMessages\":1,\"assistantMessages\":1,\"toolCalls\":0,\"toolResults\":0,\"totalMessages\":2,\"tokens\":{\"input\":3,\"output\":4,\"cacheRead\":0,\"cacheWrite\":0,\"total\":7},\"cost\":0.001}}",
+		"{\"id\":\"req_19\",\"type\":\"response\",\"command\":\"get_messages\",\"success\":true,\"data\":{\"messages\":[]}}",
+		"{\"id\":\"req_20\",\"type\":\"response\",\"command\":\"get_entries\",\"success\":true,\"data\":{\"entries\":[],\"leafId\":null}}",
+		"{\"id\":\"req_21\",\"type\":\"response\",\"command\":\"get_entries\",\"success\":false,\"error\":\"Entry not found: missing\"}",
+		"{\"id\":\"req_22\",\"type\":\"response\",\"command\":\"get_tree\",\"success\":true,\"data\":{\"tree\":[],\"leafId\":null}}",
+		"{\"id\":\"req_23\",\"type\":\"response\",\"command\":\"set_session_name\",\"success\":false,\"error\":\"Session name cannot be empty\"}",
+		"{\"id\":\"req_24\",\"type\":\"response\",\"command\":\"clone\",\"success\":false,\"error\":\"Cannot clone session: no current entry selected\"}",
+		"{\"id\":\"req_25\",\"type\":\"response\",\"command\":\"unknown_command\",\"success\":false,\"error\":\"Unknown command: unknown_command\"}",
+		"{\"id\":\"req_26\",\"type\":\"response\",\"command\":\"set_model\",\"success\":true,\"data\":{\"provider\":\"anthropic\",\"id\":\"m\",\"contextWindow\":200000,\"reasoning\":false,\"name\":\"M\"}}",
+		"{\"id\":\"req_27\",\"type\":\"response\",\"command\":\"set_model\",\"success\":false,\"error\":\"Model not found: anthropic/missing\"}",
+		"{\"id\":\"req_28\",\"type\":\"response\",\"command\":\"compact\",\"success\":true,\"data\":{\"summary\":\"sum\",\"firstKeptEntryId\":\"e1\",\"tokensBefore\":10}}",
+		"{\"id\":\"req_29\",\"type\":\"response\",\"command\":\"bash\",\"success\":true,\"data\":{\"output\":\"out\",\"exitCode\":0,\"cancelled\":false,\"truncated\":false}}",
+		"{\"id\":\"req_30\",\"type\":\"response\",\"command\":\"export_html\",\"success\":true,\"data\":{\"path\":\"/tmp/e.html\"}}",
+		"{\"id\":\"req_31\",\"type\":\"response\",\"command\":\"switch_session\",\"success\":true,\"data\":{\"cancelled\":false}}",
+		"{\"id\":\"req_32\",\"type\":\"response\",\"command\":\"fork\",\"success\":true,\"data\":{\"text\":\"text\",\"cancelled\":false}}",
+		"{\"id\":\"req_33\",\"type\":\"response\",\"command\":\"new_session\",\"success\":true,\"data\":{\"cancelled\":false}}",
+		"{\"id\":\"req_34\",\"type\":\"response\",\"command\":\"new_session\",\"success\":true,\"data\":{\"cancelled\":false}}",
+		"{\"id\":\"req_35\",\"type\":\"response\",\"command\":\"set_session_name\",\"success\":true}",
+		"{\"id\":\"req_36\",\"type\":\"response\",\"command\":\"steer\",\"success\":false,\"error\":\"session.steer is not a function\"}",
+		"{\"id\":\"req_37\",\"type\":\"response\",\"command\":\"follow_up\",\"success\":false,\"error\":\"session.followUp is not a function\"}",
+		"{\"id\":\"req_38\",\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"started\"}}",
+		"{\"type\":\"response\",\"command\":\"abort\",\"success\":true}",
+		"{\"type\":\"response\",\"command\":\"parse\",\"success\":false,\"error\":\"Failed to parse command: Unexpected token 'o', \\\"not json\\\" is not valid JSON\"}"
+	],
+	"rpcUiRequests": [
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"notify\",\"message\":\"hello\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"notify\",\"message\":\"warn\",\"notifyType\":\"warning\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setStatus\",\"statusKey\":\"k\",\"statusText\":\"text\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setStatus\",\"statusKey\":\"k\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setWidget\",\"widgetKey\":\"w\",\"widgetLines\":[\"a\",\"b\"]}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setWidget\",\"widgetKey\":\"w\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setWidget\",\"widgetKey\":\"w\",\"widgetLines\":[\"a\"],\"widgetPlacement\":\"belowEditor\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"setTitle\",\"title\":\"t\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"set_editor_text\",\"text\":\"body\"}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"select\",\"title\":\"pick\",\"options\":[\"a\",\"b\"],\"timeout\":1}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"confirm\",\"title\":\"sure\",\"message\":\"msg\",\"timeout\":1}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"input\",\"title\":\"name\",\"placeholder\":\"placeholder\",\"timeout\":1}",
+		"{\"type\":\"extension_ui_request\",\"id\":\"<id>\",\"method\":\"editor\",\"title\":\"edit\",\"prefill\":\"prefill\"}"
+	],
+	"rpcExtensionUiResponses": [
+		"{\"type\":\"extension_ui_response\",\"id\":\"x\",\"value\":\"v\"}",
+		"{\"type\":\"extension_ui_response\",\"id\":\"x\",\"confirmed\":true}",
+		"{\"type\":\"extension_ui_response\",\"id\":\"x\",\"cancelled\":true}"
+	],
+	"rpcCommandTypes": [
+		"prompt",
+		"steer",
+		"follow_up",
+		"abort",
+		"clear_queue",
+		"new_session",
+		"get_state",
+		"set_model",
+		"cycle_model",
+		"get_available_models",
+		"set_thinking_level",
+		"cycle_thinking_level",
+		"get_available_thinking_levels",
+		"set_steering_mode",
+		"set_follow_up_mode",
+		"compact",
+		"set_auto_compaction",
+		"set_auto_retry",
+		"abort_retry",
+		"bash",
+		"abort_bash",
+		"get_session_stats",
+		"export_html",
+		"switch_session",
+		"fork",
+		"clone",
+		"get_fork_messages",
+		"get_entries",
+		"get_tree",
+		"get_last_assistant_text",
+		"set_session_name",
+		"get_messages",
+		"get_commands"
+	],
+	"rpcSessionState": "{\"model\":null,\"thinkingLevel\":\"off\",\"isStreaming\":false,\"isCompacting\":false,\"steeringMode\":\"one-at-a-time\",\"followUpMode\":\"one-at-a-time\",\"sessionId\":\"s1\",\"autoCompactionEnabled\":true,\"messageCount\":0,\"pendingMessageCount\":0}",
+	"rpcSlashCommand": "{\"name\":\"cmd\",\"description\":\"a command\",\"source\":\"extension\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}}",
+	"rpcSlashCommandWithoutDescription": "{\"name\":\"bare\",\"source\":\"prompt\",\"sourceInfo\":{\"path\":\"/p/x.ts\",\"source\":\"local\",\"scope\":\"user\",\"origin\":\"top-level\"}}"
+}

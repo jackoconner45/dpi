@@ -7,8 +7,11 @@
 //   * A stream may terminate directly with `error` when setup fails before generation starts; after
 //     `start`, failures also terminate with `error`.
 //   * Updates and `done` never appear before `start`.
-//   * `partial` is the shared live response-so-far, not a snapshot: text and thinking blocks are
-//     empty at their `*_start` and grow through their `*_delta` events.
+//   * `partial` is the shared live response-so-far: the original pushes one mutable `output` object
+//     into every event, so a consumer that has fallen behind the producer sees the later state. The
+//     port's events carry snapshots; [`AssistantMessageEventStream::latest_usage`] exposes the
+//     live usage for consumers that need the original's aliasing (the agent loop's
+//     `message_update.usage`).
 //   * Failures are events. There is no error channel: a failed response is an `error` event whose
 //     `error` field is the terminal `AssistantMessage` with `stop_reason` `Error` or `Aborted`.
 //
@@ -52,6 +55,7 @@ use crate::content::ToolCall;
 use crate::extra::Extra;
 use crate::js_number::JsNumber;
 use crate::message::AssistantMessage;
+use crate::usage::Usage;
 
 // The message model owns `StopReason`; the stream's `reason` members narrow it. Re-exported so a
 // consumer of the stream does not have to import from `message`.
@@ -469,6 +473,9 @@ impl StreamSender {
         if let Some(message) = event.terminal_message() {
             state.result = Some(message.clone());
         }
+        if let Some(partial) = event.partial().or_else(|| event.terminal_message()) {
+            state.latest_usage = Some(partial.usage.clone());
+        }
         state.events.push_back(event);
     }
 
@@ -488,11 +495,14 @@ impl StreamSender {
             Some(message) if !state.finished => {
                 let message = self.shared.time_message(message);
                 state.finished = true;
+                state.latest_usage = Some(message.usage.clone());
                 state.result = Some(message);
             }
             Some(message) => {
                 if state.result.is_none() {
-                    state.result = Some(self.shared.time_message(message));
+                    let message = self.shared.time_message(message);
+                    state.latest_usage = Some(message.usage.clone());
+                    state.result = Some(message);
                 }
             }
             None => {
@@ -530,6 +540,7 @@ impl AssistantMessageEventStream {
                 events: VecDeque::new(),
                 finished: false,
                 result: None,
+                latest_usage: None,
             }),
             started_at_ms: timing.now_epoch(),
             started_at_monotonic_ms: timing.now_monotonic(),
@@ -561,6 +572,24 @@ impl AssistantMessageEventStream {
             .lock()
             .expect("stream state is never poisoned");
         state.events.pop_front()
+    }
+
+    /// The provider's latest usage, as of its last push.
+    ///
+    /// The original pushes one mutable `output` object into every event, so a consumer that reads an
+    /// event after the producer has advanced sees the advanced usage (the producer replaces it when a
+    /// chunk reports one). The port's events carry snapshots, so this keeps the live value separately:
+    /// `message_update`'s wire `usage` is the only member the JSON and RPC protocols keep, and a
+    /// consumer that has fallen behind saw the final usage on every delta. A consumer that keeps up
+    /// gets the same value as the event's own `partial`.
+    #[must_use]
+    pub fn latest_usage(&self) -> Option<Usage> {
+        self.shared
+            .state
+            .lock()
+            .expect("stream state is never poisoned")
+            .latest_usage
+            .clone()
     }
 
     /// The terminal message, once one has been produced.
@@ -701,4 +730,7 @@ struct StreamState {
     events: VecDeque<AssistantMessageEvent>,
     finished: bool,
     result: Option<AssistantMessage>,
+    /// The provider's latest usage: what the original's aliased `output` shows a consumer that has
+    /// fallen behind the producer.
+    latest_usage: Option<Usage>,
 }

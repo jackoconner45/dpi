@@ -200,22 +200,28 @@ impl<'a> Transaction<'a> {
             self.counts = CommitCounts::default();
             return Ok(());
         }
+        // The adoptions run inside one commit, which then delivers one frame per source they changed:
+        // the original's `batch.commit(() => ..., context)`.
         let batch = Rc::clone(self.documents.batch());
+        let context = self.context.clone();
         let target = &mut *self.documents;
-        batch.run(|| -> Result<(), DocumentError> {
-            for adoption in adoptions.iter_mut() {
-                if adoption.retires {
-                    target.need_mut(&adoption.name)?.retire(&adoption.key);
+        let mut outcome = Ok(());
+        batch.commit(&context, || {
+            outcome = (|| -> Result<(), DocumentError> {
+                for adoption in adoptions.iter_mut() {
+                    if adoption.retires {
+                        target.need_mut(&adoption.name)?.retire(&adoption.key);
+                    }
+                    let Some(prepared) = adoption.prepared.as_ref() else {
+                        continue;
+                    };
+                    let slot = target.need_mut(&adoption.name)?;
+                    slot.adopt(&adoption.key, adoption.fresh.take(), prepared)?;
                 }
-                let Some(prepared) = adoption.prepared.as_ref() else {
-                    continue;
-                };
-                let slot = target.need_mut(&adoption.name)?;
-                slot.adopt(&adoption.key, adoption.fresh.take(), prepared)?;
-            }
-            Ok(())
-        })?;
-        self.documents.deliver_changes(&self.context);
+                Ok(())
+            })();
+        });
+        outcome?;
         self.state = TxState::Committed;
         self.counts = CommitCounts { documents, ops };
         Ok(())

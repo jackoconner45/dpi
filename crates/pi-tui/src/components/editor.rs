@@ -424,11 +424,14 @@ enum JumpDirection {
 
 /// What confirming an autocomplete menu did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ConfirmResult {
+pub enum ConfirmResult {
     None,
     Applied,
     Submit,
 }
+
+/// Optional custom renderer for the editor's top border (`(width, hidden_line_count, border_color)`).
+pub type TopBorderRenderer = Rc<dyn Fn(usize, usize, &dyn Fn(&str) -> String) -> String>;
 
 /// The completion types are defined by [`crate::autocomplete`] and re-exported here, where the editor
 /// uses them: the combined provider and the editor's dropdown must agree on the type.
@@ -500,6 +503,7 @@ pub struct Editor {
     render_handle: Option<RenderHandle>,
     theme: EditorTheme,
     border_color: Rc<dyn Fn(&str) -> String>,
+    top_border_renderer: Option<TopBorderRenderer>,
     padding_x: usize,
     /// Rows the host reports for the terminal; the original reads `tui.terminal.rows`.
     terminal_rows: usize,
@@ -548,6 +552,7 @@ impl Editor {
             focused: false,
             render_handle: None,
             border_color: Rc::clone(&theme.border_color),
+            top_border_renderer: None,
             theme,
             padding_x,
             terminal_rows: DEFAULT_TERMINAL_ROWS,
@@ -625,6 +630,12 @@ impl Editor {
     /// Replace the border painter.
     pub fn set_border_color(&mut self, color: Option<StringPainter>) {
         self.border_color = color.unwrap_or_else(|| Rc::clone(&self.theme.border_color));
+        self.request_render();
+    }
+
+    /// Install an optional custom renderer for the top border rule.
+    pub fn set_top_border_renderer(&mut self, renderer: Option<TopBorderRenderer>) {
+        self.top_border_renderer = renderer;
         self.request_render();
     }
 
@@ -826,6 +837,9 @@ impl Editor {
     }
 
     fn render_top_border(&self, width: usize, hidden_line_count: usize) -> String {
+        if let Some(renderer) = &self.top_border_renderer {
+            return renderer(width, hidden_line_count, &*self.border_color);
+        }
         let border = if hidden_line_count > 0 {
             create_scroll_border('↑', hidden_line_count, width)
         } else {
@@ -1799,7 +1813,7 @@ impl Editor {
     }
 
     /// Enter inside the menu: insert, apply, or ask the caller to submit.
-    fn confirm_autocomplete(&mut self) -> ConfirmResult {
+    pub fn confirm_autocomplete(&mut self) -> ConfirmResult {
         let before = self.current_line()[..self.cursor_col].to_string();
         let submits_command = self.autocomplete_prefix.starts_with('/')
             && self.is_in_slash_command_name_context(&before);
@@ -2428,8 +2442,6 @@ impl Component for Editor {
                 height: self.rendered_autocomplete_height.get(),
                 ..event
             };
-            // The original also reports `focus: true` here; [`MouseResult`] has no focus flag, and
-            // the renderer focuses a component that reports the event as handled.
             let result = self
                 .autocomplete_list
                 .as_mut()
@@ -2441,7 +2453,16 @@ impl Component for Editor {
             {
                 self.notify_change();
             }
-            return result;
+            // The original wraps the list's answer as `{ ...result, focus: true }`: a click in the
+            // dropdown focuses the editor that hosts it.
+            return if result.handled {
+                MouseResult {
+                    focus: true,
+                    ..result
+                }
+            } else {
+                MouseResult::ignored()
+            };
         }
 
         // Press/drag/release stay unhandled so the renderer's text selection can run over the rows;
@@ -2450,13 +2471,13 @@ impl Component for Editor {
             return MouseResult::ignored();
         }
         if event.y <= 0 || event.y > self.rendered_visible_line_count.get() as isize {
-            return MouseResult::handled();
+            return MouseResult::handled_with_focus();
         }
 
         let visual_lines = self.build_visual_line_map(self.last_width.get());
         let visual_index = (self.scroll_offset.get() as isize + event.y - 1) as usize;
         let Some(visual) = visual_lines.get(visual_index).copied() else {
-            return MouseResult::handled();
+            return MouseResult::handled_with_focus();
         };
 
         let logical_line = self.lines[visual.logical_line].clone();
@@ -2494,7 +2515,7 @@ impl Component for Editor {
         if self.autocomplete_state.is_some() {
             self.update_autocomplete();
         }
-        MouseResult::handled()
+        MouseResult::handled_with_focus()
     }
 
     fn captures_viewport_input(&self) -> bool {
@@ -2996,5 +3017,76 @@ mod tests {
         assert_eq!(editor.text(), "abc");
         editor.handle_input("\x1f");
         assert_eq!(editor.text(), "ac");
+    }
+
+    /// The menu resolves a typed command name to the command, never to a skill that merely contains it.
+    ///
+    /// The list is the host's shape - commands first, then the skills - and `help` is offered next to
+    /// `skill:ponytail-help`. Enter inside that menu applies the highlighted row and submits it, so a
+    /// menu that lacked the command would turn `/help` into `/skill:ponytail-help`: this is what the
+    /// pre-fix host showed, because its provider offered the skills and no builtin commands.
+    #[test]
+    fn confirming_slash_help_runs_the_command_not_a_skill_that_contains_the_word() {
+        use crate::autocomplete::{CombinedAutocompleteProvider, CommandEntry, SlashCommand};
+
+        let mut editor = editor();
+        editor.set_autocomplete_provider(Box::new(CombinedAutocompleteProvider::new(
+            vec![
+                CommandEntry::Command(SlashCommand::new("help").with_description("Show help")),
+                CommandEntry::Command(
+                    SlashCommand::new("skill:ponytail-help").with_description("Ponytail's help"),
+                ),
+            ],
+            "/tmp".to_owned(),
+        )));
+        let submitted = Rc::new(std::cell::RefCell::new(Vec::new()));
+        let sink = Rc::clone(&submitted);
+        editor.on_submit = Some(Box::new(move |text| {
+            sink.borrow_mut().push(text.to_string())
+        }));
+
+        type_text(&mut editor, "/help");
+        assert!(
+            editor.is_showing_autocomplete(),
+            "the menu offers both `help` and the skill"
+        );
+        editor.handle_input("\r");
+        assert_eq!(
+            *submitted.borrow(),
+            ["/help"],
+            "Enter runs the typed command, not the skill the menu also lists"
+        );
+    }
+
+    /// The exact typed name wins the highlighted row even when another row is listed first.
+    ///
+    /// A provider may answer unfiltered and unsorted (an extension's argument completer does), so the
+    /// selection cannot rely on the provider's order: `get_best_autocomplete_match_index` is what makes
+    /// Enter keep `help` instead of the skill row that precedes it.
+    #[test]
+    fn confirming_an_exact_typed_name_ignores_a_skill_row_listed_first() {
+        use crate::autocomplete::{CombinedAutocompleteProvider, CommandEntry, SlashCommand};
+
+        let mut command = SlashCommand::new("run");
+        command.get_argument_completions = Some(Box::new(|_prefix| {
+            Some(vec![
+                AutocompleteItem::new("skill:ponytail-help", "skill:ponytail-help"),
+                AutocompleteItem::new("help", "help"),
+            ])
+        }));
+        let mut editor = editor();
+        editor.set_autocomplete_provider(Box::new(CombinedAutocompleteProvider::new(
+            vec![CommandEntry::Command(command)],
+            "/tmp".to_owned(),
+        )));
+
+        type_text(&mut editor, "/run help");
+        assert!(editor.is_showing_autocomplete());
+        editor.handle_input("\r");
+        assert_eq!(
+            editor.text(),
+            "/run help",
+            "the exact typed name is kept, not the skill row listed above it"
+        );
     }
 }

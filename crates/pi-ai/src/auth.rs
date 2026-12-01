@@ -290,11 +290,12 @@ impl Credential {
                 refresh,
                 access,
                 expires,
-                ..
+                extra,
             } => Some(OAuthToken {
                 refresh: refresh.clone(),
                 access: access.clone(),
                 expires: *expires,
+                extra: extra.clone(),
             }),
         }
     }
@@ -327,12 +328,19 @@ impl From<OAuthToken> for Credential {
             refresh: value.refresh,
             access: value.access,
             expires: value.expires,
-            extra: Extra::new(),
+            extra: value.extra,
         }
     }
 }
 
 /// The part of an [`OAuthCredential`] the refresh path reads and writes.
+///
+/// The original's credential is open-ended (`{refresh, access, expires, [key: string]: unknown}`) and
+/// three flows need their own fields to survive a refresh: `openai-chatgpt` refuses to refresh
+/// without the issued `clientId`, `github-copilot` derives its endpoint from `enterpriseUrl`, and
+/// `openai-codex` stores the `accountId` it validates the token for. [`OAuthCredential::extra`] holds
+/// exactly those fields, so this type carries it: a refresh that dropped them would leave a stored
+/// credential the next refresh cannot use.
 #[derive(Clone, Debug, PartialEq)]
 pub struct OAuthToken {
     /// The refresh token.
@@ -341,6 +349,8 @@ pub struct OAuthToken {
     pub access: String,
     /// Expiry in epoch milliseconds.
     pub expires: JsNumber,
+    /// Provider-specific credential fields, retained across a refresh.
+    pub extra: Extra,
 }
 
 /// `CredentialInfo`: non-secret metadata for account and status lists.
@@ -1329,6 +1339,7 @@ mod tests {
             refresh: "r".to_string(),
             access: "a".to_string(),
             expires: JsNumber::new(expires),
+            extra: Extra::new(),
         }
     }
 
@@ -1356,6 +1367,92 @@ mod tests {
                 ..AuthResult::default()
             }))
         }
+    }
+
+    /// `openai-chatgpt` cannot refresh without its issued `clientId`, `github-copilot` derives its
+    /// endpoint from `enterpriseUrl`, and `openai-codex` stores the `accountId` it validated: a
+    /// refresh that dropped those fields would leave a credential the next refresh cannot use.
+    #[tokio::test]
+    async fn a_refresh_keeps_every_extra_credential_field() {
+        struct KeepingRefresh;
+
+        #[async_trait]
+        impl OAuthAuth for KeepingRefresh {
+            fn name(&self) -> &str {
+                "keeping"
+            }
+
+            async fn login(
+                &self,
+                _interaction: &dyn AuthInteraction,
+                _options: Option<&LoginOptions>,
+            ) -> Result<OAuthToken, ModelsError> {
+                unreachable!("the test starts from a stored credential")
+            }
+
+            async fn refresh(
+                &self,
+                token: &OAuthToken,
+                _signal: &Signal,
+            ) -> Result<OAuthToken, ModelsError> {
+                Ok(OAuthToken {
+                    access: "new-access".to_string(),
+                    refresh: "new-refresh".to_string(),
+                    expires: JsNumber::new(token.expires.get() + 1000.0),
+                    extra: token.extra.clone(),
+                })
+            }
+
+            async fn to_auth(&self, token: &OAuthToken) -> Result<ModelAuth, ModelsError> {
+                Ok(ModelAuth {
+                    api_key: Some(token.access.clone()),
+                    ..ModelAuth::default()
+                })
+            }
+        }
+
+        let store = InMemoryCredentialStore::new();
+        let mut extra = Extra::new();
+        extra.insert("clientId", "oaiapp_issued");
+        extra.insert("enterpriseUrl", "company.ghe.com");
+        extra.insert("accountId", "account-123");
+        store
+            .modify(
+                "p",
+                &SetCredential {
+                    credential: Credential::OAuth {
+                        refresh: "old-refresh".to_string(),
+                        access: "old-access".to_string(),
+                        expires: JsNumber::new(0.0),
+                        extra: extra.clone(),
+                    },
+                },
+            )
+            .await
+            .unwrap();
+
+        let refreshed = refresh_stored_oauth_credential(
+            &store,
+            "p",
+            &KeepingRefresh,
+            &|_token| true,
+            &Signal::default(),
+        )
+        .await
+        .expect("the refresh succeeds")
+        .expect("a credential is stored");
+        assert_eq!(refreshed.access, "new-access");
+        assert_eq!(refreshed.extra, extra);
+        // And the store kept them, which is what the next refresh reads.
+        let stored = store.read("p").await.unwrap().expect("a credential");
+        let Credential::OAuth {
+            extra: stored_extra,
+            ..
+        } = stored
+        else {
+            panic!("an OAuth credential")
+        };
+        assert_eq!(stored_extra, extra);
     }
 
     #[tokio::test]

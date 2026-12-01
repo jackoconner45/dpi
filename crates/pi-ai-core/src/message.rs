@@ -43,6 +43,11 @@ pub struct SystemMessage {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sections: Option<OrderedMap<Option<String>>>,
     /// Complete definitions of tools that become available at this point.
+    ///
+    /// Declared before `timestamp` because `serde` serialises in declaration order and the recorded
+    /// oracle (`tests/ai_types_oracle.rs`) fixes that order for the type: `toolsAdded` then
+    /// `timestamp`. A system message replayed on the RPC wire carries the two the other way round,
+    /// which comes from the event path's own object, not from this type.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tools_added: Option<Vec<Tool>>,
     /// Tools that stop being available at this point.

@@ -19,6 +19,7 @@ const { CancellableLoader } = await import(`${ROOT}/cancellable-loader.ts`);
 const { ScrollView } = await import(`${ROOT}/scroll-view.ts`);
 const { AltScreenFlashContainer } = await import(`${ROOT}/alt-screen-flash.ts`);
 const { Text } = await import(`${ROOT}/text.ts`);
+const { Box } = await import(`${ROOT}/box.ts`);
 
 /** `\x1b[<open>m<text>\x1b[<close>m`; the Rust test builds the same painter. */
 const paint = (open, close) => (text) => `\x1b[${open}m${text}\x1b[${close}m`;
@@ -397,6 +398,78 @@ function flashCases() {
 	return cases;
 }
 
+function boxCases() {
+	const cases = [];
+	const record = (label, build) => {
+		const box = build();
+		cases.push({ label, width: box.width, renders: box.renders });
+	};
+
+	// A childless box paints nothing: no padding rows, no background.
+	record("empty with padding", () => {
+		const box = new Box(1, 2);
+		return { width: 10, renders: [box.render(10)] };
+	});
+
+	// A child that changes between frames must repaint: the cache is keyed on the child lines.
+	record("child text change repaints", () => {
+		const box = new Box(1, 1);
+		const text = new Text("hello");
+		box.addChild(text);
+		const first = box.render(10);
+		text.setText("bye");
+		return { width: 10, renders: [first, box.render(10)] };
+	});
+
+	// Swapping the painter after construction must repaint: `setBgFn` does not invalidate, so the
+	// sample comparison is the only thing that catches it.
+	record("background painter swap repaints", () => {
+		const box = new Box(0, 0, red);
+		box.addChild(new Text("x"));
+		const first = box.render(4);
+		box.setBgFn(green);
+		return { width: 4, renders: [first, box.render(4)] };
+	});
+
+	// Same painter, same content: the second frame must be byte-identical.
+	record("stable frame with background", () => {
+		const box = new Box(1, 1, cyan);
+		box.addChild(new Text("stable"));
+		const first = box.render(12);
+		return { width: 12, renders: [first, box.render(12)] };
+	});
+
+	// Padding at 0, 1 and 2 columns, and a width narrower than the padding.
+	for (const padding of [0, 1, 2]) {
+		record(`padding ${padding}`, () => {
+			const box = new Box(padding, padding);
+			box.addChild(new Text("ab"));
+			return { width: 8, renders: [box.render(8)] };
+		});
+	}
+
+	// A width smaller than the horizontal padding: `Math.max(1, ...)` keeps at least one column.
+	record("width below padding", () => {
+		const box = new Box(3, 0);
+		box.addChild(new Text("abcdef"));
+		return { width: 4, renders: [box.render(4)] };
+	});
+
+	// Two children stack in order, and a removed child disappears.
+	record("two children then a removal", () => {
+		const box = new Box(1, 0);
+		const first = new Text("one");
+		const second = new Text("two");
+		box.addChild(first);
+		box.addChild(second);
+		const withBoth = box.render(8);
+		box.removeChild(first);
+		return { width: 8, renders: [withBoth, box.render(8)] };
+	});
+
+	return cases;
+}
+
 export async function generate() {
 	return {
 		styles: { red: 31, green: 32, cyan: 36, grey: 90, bold: 1 },
@@ -406,5 +479,6 @@ export async function generate() {
 		loader: loaderCases(),
 		scrollView: scrollCases(),
 		altScreenFlash: flashCases(),
+		box: boxCases(),
 	};
 }

@@ -25,7 +25,6 @@ use std::rc::Rc;
 
 use crate::context::Context;
 use crate::data::{ChordError, ChordErrorKind, ReleasedReason};
-use crate::documents::batch::Batch;
 use crate::documents::definition::StateDefinition;
 use crate::documents::error::DocumentError;
 use crate::documents::fence::SealToken;
@@ -33,6 +32,7 @@ use crate::documents::handles::{Handle, KeyedHandle, SingletonHandle};
 use crate::documents::keyed_slot::KeyedSlot;
 use crate::documents::slot::{SingletonSlot, Slot};
 use crate::documents::transaction::Transaction;
+use crate::state::batch::Batch;
 
 /// Where an object's documents are in their life: open, ending (`sealed`: readable, no new work) and
 /// gone (`ended`).
@@ -299,13 +299,21 @@ impl Documents {
                 self.dropped.push(dropped);
             }
         }
-        for definition in declared {
-            let slot = self.need_mut(definition.name())?;
-            slot.hydrate(Rc::clone(definition), context)?;
-        }
-        // A migration replaced a value: its frame is a root replacement, delivered like a commit's.
-        self.deliver_changes(context);
-        Ok(())
+        // A migration replaces a value outside any transaction: its frames are one commit's, as the
+        // original's `batch.commit(() => this.replaced())` does.
+        let batch = Rc::clone(&self.batch);
+        let mut outcome = Ok(());
+        let target = &mut *self;
+        batch.commit(context, || {
+            outcome = (|| -> Result<(), DocumentError> {
+                for definition in declared {
+                    let slot = target.need_mut(definition.name())?;
+                    slot.hydrate(Rc::clone(definition), context)?;
+                }
+                Ok(())
+            })();
+        });
+        outcome
     }
 
     /// Runs `run` as one transaction under `token` and commits what it drafted: a throw, an abort of
@@ -412,22 +420,6 @@ impl Documents {
     /// The `released/ended` error of this object's documents.
     pub fn released(&self) -> ChordError {
         self.core.released()
-    }
-
-    /// Delivers one frame per address the last commit changed, in the order they first changed.
-    ///
-    /// The original's `Batch.commit` does this right after the adoptions; the transaction calls it
-    /// before it returns.
-    pub(crate) fn deliver_changes(&mut self, context: &Context) {
-        for address in self.batch.take_changed() {
-            if let Some(slot) = self
-                .slots
-                .iter_mut()
-                .find(|slot| slot.name() == address.name)
-            {
-                slot.deliver(&address.key, context);
-            }
-        }
     }
 
     fn unknown(&self, name: &str) -> DocumentError {

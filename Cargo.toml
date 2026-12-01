@@ -12,6 +12,8 @@ members = [
     "crates/pi-agent",
     "crates/chord",
     "crates/pi-coding-agent",
+    "crates/pi-env",
+    "crates/pi-evals",
 ]
 
 [workspace.package]
@@ -42,6 +44,9 @@ tokio = { version = "1", features = [
     "sync",
     "time",
     "macros",
+    # The OAuth callback server binds a loopback listener and accepts one request, so `net` is a
+    # provider dependency rather than an application one.
+    "net",
 ] }
 
 # Async traits for the transport and auth-provider contracts, which are dyn-dispatched: a caller
@@ -61,6 +66,24 @@ libc = "0.2"
 # tool-name hashes and the PKCE verifier digest. Both are pure Rust, no C.
 base64 = "0.23"
 sha2 = "0.11"
+
+# HMAC-SHA256 for AWS SigV4 request signatures (`bedrock-converse-stream.ts` signs through the AWS
+# SDK; the port computes the same signature itself) and for nothing else.
+hmac = "0.13"
+# CRC32C and the framed `application/vnd.amazon.eventstream` decoder Bedrock's ConverseStream replies
+# in: every frame carries a CRC of its headers and one of its body.
+crc32fast = "1"
+# `zstd`, which the Codex backend accepts a compressed request body in
+# (`api/openai-codex-responses.ts` calls `zlib.zstdCompressSync`).
+zstd = "0.13"
+# The Codex Responses transport upgrades to a WebSocket; `ws` in the original, this here. rustls to
+# match `reqwest`'s TLS, and the same webpki root store so the two cannot disagree about a host.
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+# `StreamExt` over the WebSocket stream and `SinkExt` to send a frame. One trait import per call site,
+# no runtime of its own.
+futures-util = "0.3"
+# OS entropy for the PKCE verifier and state that `auth/oauth/*.ts` draws from `crypto.randomBytes`.
+rand = "0.10"
 
 # HTTP/1.1 and HTTP/2 with rustls, behind the `http` feature of `pi-mcp` only. TLS roots come from
 # the platform store, so no CA bundle is compiled in.

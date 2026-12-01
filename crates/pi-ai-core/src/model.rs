@@ -309,7 +309,12 @@ pub struct BaseModel {
 }
 
 /// A chat model: usable with `stream()` and friends.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+///
+/// `Default` exists for tests and fixture builders: a caller sets the two or three fields it cares
+/// about and takes the rest, which is what the original's `{ ...baseModel, contextWindow }` spread
+/// does. It is not a valid model - every identifying field is empty - so a caller that ships one is
+/// wrong, and no production path constructs it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Model {
     /// Chat is the default model type, so this is present only when a catalog states it.
@@ -529,6 +534,33 @@ impl AnyModel {
             Self::Chat(model) => &model.provider,
             Self::Image(model) => &model.provider,
             Self::Classifier(model) => &model.provider,
+        }
+    }
+
+    /// `{...model, provider}`: the same model under another provider id.
+    ///
+    /// A provider built by a factory for a configured id (`radiusProvider({ id })`) serves models
+    /// whose `provider` field must name that id, not the built-in's. Everything else about the model -
+    /// its api, URL, limits and cost - is unchanged, which is what spreading the model keeps.
+    #[must_use]
+    pub fn rebound(&self, provider_id: &str) -> Self {
+        let id = ProviderId::from(provider_id);
+        match self {
+            Self::Chat(model) => {
+                let mut model = model.clone();
+                model.provider = id;
+                Self::Chat(model)
+            }
+            Self::Image(model) => {
+                let mut model = model.clone();
+                model.provider = id;
+                Self::Image(model)
+            }
+            Self::Classifier(model) => {
+                let mut model = model.clone();
+                model.provider = id;
+                Self::Classifier(model)
+            }
         }
     }
 }

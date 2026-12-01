@@ -1,0 +1,705 @@
+{
+	"cases": [
+		{
+			"group": "message_end",
+			"name": "roleChange",
+			"expected": {
+				"returned": null
+			},
+			"errors": [
+				"message_end handlers must return a message with the same role"
+			]
+		},
+		{
+			"group": "message_end",
+			"name": "rewrite",
+			"expected": {
+				"returned": [
+					{
+						"role": "assistant",
+						"text": "HI"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "message_end",
+			"name": "observe",
+			"expected": {
+				"returned": null
+			},
+			"errors": []
+		},
+		{
+			"group": "message_end",
+			"name": "thrower",
+			"expected": {
+				"returned": null
+			},
+			"errors": [
+				"handler exploded"
+			]
+		},
+		{
+			"group": "message_end",
+			"name": "second",
+			"expected": {
+				"returned": [
+					{
+						"role": "assistant",
+						"text": "hiadded"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "message_end",
+			"name": "two_extensions_thread_the_message",
+			"expected": {
+				"returned": [
+					{
+						"role": "assistant",
+						"text": "HIadded"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "contentOnly",
+			"expected": {
+				"returned": {
+					"content": [
+						"redacted"
+					],
+					"hasStructuredContent": false,
+					"structuredContent": null,
+					"details": {
+						"kind": "read"
+					},
+					"isError": false,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "contentWithStructured",
+			"expected": {
+				"returned": {
+					"content": [
+						"redacted"
+					],
+					"hasStructuredContent": true,
+					"structuredContent": {
+						"lines": 0
+					},
+					"details": {
+						"kind": "read"
+					},
+					"isError": false,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "detailsOnly",
+			"expected": {
+				"returned": {
+					"content": [
+						"raw"
+					],
+					"hasStructuredContent": true,
+					"structuredContent": {
+						"lines": 1
+					},
+					"details": {
+						"kind": "redacted"
+					},
+					"isError": false,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "isErrorOnly",
+			"expected": {
+				"returned": {
+					"content": [
+						"raw"
+					],
+					"hasStructuredContent": true,
+					"structuredContent": {
+						"lines": 1
+					},
+					"details": {
+						"kind": "read"
+					},
+					"isError": true,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "usageOnly",
+			"expected": {
+				"returned": {
+					"content": [
+						"raw"
+					],
+					"hasStructuredContent": true,
+					"structuredContent": {
+						"lines": 1
+					},
+					"details": {
+						"kind": "read"
+					},
+					"isError": false,
+					"usageTotal": 18
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "observe",
+			"expected": {
+				"returned": null
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "thrower",
+			"expected": {
+				"returned": null
+			},
+			"errors": [
+				"tool_result exploded"
+			]
+		},
+		{
+			"group": "tool_result",
+			"name": "second",
+			"expected": {
+				"returned": {
+					"content": [
+						"raw"
+					],
+					"hasStructuredContent": true,
+					"structuredContent": {
+						"lines": 1
+					},
+					"details": {
+						"kind": "second"
+					},
+					"isError": false,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "tool_result",
+			"name": "two_extensions_merge_member_by_member",
+			"expected": {
+				"returned": {
+					"content": [
+						"redacted"
+					],
+					"hasStructuredContent": false,
+					"structuredContent": null,
+					"details": {
+						"kind": "second"
+					},
+					"isError": false,
+					"usageTotal": 3
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "context",
+			"name": "observe",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context",
+			"name": "echoReturned",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context",
+			"name": "dropFirst",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt\n\nsecond prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context",
+			"name": "editInPlace",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt\n\nsecond prompt"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					},
+					{
+						"role": "user",
+						"text": "pushed"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context",
+			"name": "thrower",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": [
+				"context exploded"
+			]
+		},
+		{
+			"group": "context",
+			"name": "two_extensions_chain",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt\n\nsecond prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					},
+					{
+						"role": "user",
+						"text": "pushed"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context_with_system",
+			"name": "observe",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "base prompt"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "context_with_system",
+			"name": "dropLeadingSystem",
+			"expected": {
+				"messages": [
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": [
+				"Handler removed the leading system message; the request has no prompt or initial tool declarations. Keep it at index 0 or replace a dropped prefix with getCurrentSystemMessage()."
+			]
+		},
+		{
+			"group": "context_with_system",
+			"name": "replaceHead",
+			"expected": {
+				"messages": [
+					{
+						"role": "system",
+						"text": "replaced"
+					},
+					{
+						"role": "user",
+						"text": "one"
+					},
+					{
+						"role": "system",
+						"text": "second prompt"
+					},
+					{
+						"role": "assistant",
+						"text": "two"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "input",
+			"name": "observe",
+			"expected": {
+				"action": "continue",
+				"text": null,
+				"images": 0
+			},
+			"errors": []
+		},
+		{
+			"group": "input",
+			"name": "transform",
+			"expected": {
+				"action": "transform",
+				"text": "HELLO",
+				"images": 0
+			},
+			"errors": []
+		},
+		{
+			"group": "input",
+			"name": "handled",
+			"expected": {
+				"action": "handled",
+				"text": null,
+				"images": 0
+			},
+			"errors": []
+		},
+		{
+			"group": "input",
+			"name": "thrower",
+			"expected": {
+				"action": "continue",
+				"text": null,
+				"images": 0
+			},
+			"errors": [
+				"input exploded"
+			]
+		},
+		{
+			"group": "input",
+			"name": "transform_then_handled",
+			"expected": {
+				"action": "handled",
+				"text": null,
+				"images": 0
+			},
+			"errors": []
+		},
+		{
+			"group": "before_provider_request",
+			"name": "observe",
+			"expected": {
+				"payload": {
+					"original": true
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "before_provider_request",
+			"name": "replace",
+			"expected": {
+				"payload": {
+					"replaced": true
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "before_provider_request",
+			"name": "thrower",
+			"expected": {
+				"payload": {
+					"original": true
+				}
+			},
+			"errors": [
+				"payload exploded"
+			]
+		},
+		{
+			"group": "before_provider_request",
+			"name": "last_replacement_wins",
+			"expected": {
+				"payload": {
+					"order": 2
+				}
+			},
+			"errors": []
+		},
+		{
+			"group": "resources_discover",
+			"name": "two_extensions_accumulate",
+			"expected": {
+				"skillPaths": [
+					{
+						"path": "/a/skills",
+						"extensionPath": "/ext/a.ts"
+					},
+					{
+						"path": "/b/skills",
+						"extensionPath": "/ext/b.ts"
+					}
+				],
+				"promptPaths": [
+					{
+						"path": "/b/prompts",
+						"extensionPath": "/ext/b.ts"
+					}
+				],
+				"themePaths": [
+					{
+						"path": "/a/themes",
+						"extensionPath": "/ext/a.ts"
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "session_before_switch",
+			"name": "first_cancellation_wins",
+			"expected": {
+				"cancel": true,
+				"reason": "busy"
+			},
+			"errors": []
+		},
+		{
+			"group": "cache_warming_decision",
+			"name": "last_override_wins",
+			"expected": {
+				"action": "stop"
+			},
+			"errors": []
+		},
+		{
+			"group": "before_agent_start",
+			"name": "prompt_chains_and_messages_accumulate",
+			"expected": {
+				"forcedSystemPrompt": "FORCED-PROMPT+second",
+				"messageCount": 2,
+				"messages": [
+					{
+						"customType": "note",
+						"content": "second saw: FORCED-PROMPT",
+						"display": true
+					},
+					{
+						"customType": "third",
+						"content": "third saw: FORCED-PROMPT+second",
+						"display": false
+					}
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "before_agent_start",
+			"name": "an_observing_handler_contributes_nothing",
+			"expected": {
+				"forcedSystemPrompt": null,
+				"messageCount": 0,
+				"selectedTools": [
+					"read",
+					"bash",
+					"edit",
+					"write"
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "boundary",
+			"name": "drafts_and_continue_thread_through_handlers",
+			"expected": {
+				"drafts": [
+					{
+						"type": "custom",
+						"customType": "note",
+						"data": {
+							"sawEntries": 0,
+							"sawContinue": false,
+							"canContinue": true
+						}
+					},
+					{
+						"type": "custom",
+						"customType": "second",
+						"data": {
+							"sawEntries": 1,
+							"sawContinue": true,
+							"canContinue": false
+						}
+					}
+				],
+				"continue": true,
+				"valid": true,
+				"previewCalls": [
+					0,
+					1,
+					2
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "boundary",
+			"name": "an_invalid_preview_discards_the_drafts",
+			"expected": {
+				"draftCount": 0,
+				"continue": false,
+				"valid": false
+			},
+			"errors": [
+				"Invalid boundary entries: the preview could not be built"
+			]
+		},
+		{
+			"group": "project_trust",
+			"name": "undecided_falls_through_and_the_first_decision_wins",
+			"expected": {
+				"trusted": "no",
+				"remember": true,
+				"errors": [
+					"trust exploded"
+				]
+			},
+			"errors": []
+		},
+		{
+			"group": "session_shutdown",
+			"name": "reports_whether_any_handler_ran",
+			"expected": {
+				"withHandler": true,
+				"withoutHandler": false
+			},
+			"errors": []
+		},
+		{
+			"group": "registered_commands",
+			"name": "duplicate_names_are_suffixed",
+			"expected": {
+				"invocationNames": [
+					"shared:1",
+					"shared:2",
+					"alone"
+				],
+				"names": [
+					"shared",
+					"shared",
+					"alone"
+				]
+			},
+			"errors": []
+		}
+	]
+}

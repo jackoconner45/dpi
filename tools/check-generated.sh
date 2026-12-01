@@ -40,6 +40,16 @@ check "schema/unicode/tables.rs" crates/pi-schema/src/unicode/tables.rs \
 	node tools/gen-schema-unicode-tables.mjs || status=1
 check "schema/unicode/nfc_tables.rs" crates/pi-schema/src/unicode/nfc_tables.rs \
 	node tools/gen-schema-nfc-tables.mjs || status=1
+# The built-in provider catalog: the table plus one JSON file per provider. The generator emits the
+# table through rustfmt, so a clean regeneration is a byte-for-byte no-op, and it rewrites the data
+# files only when the original's generated catalog changed.
+if node tools/gen-provider-catalog.mjs --check; then
+	printf 'ok    providers/all_generated.rs + providers_data/*.json\n'
+else
+	printf 'DRIFT providers/all_generated.rs - regenerate with: node tools/gen-provider-catalog.mjs\n'
+	status=1
+fi
+
 for fixture in builders coerce errors; do
 	path="crates/pi-schema/tests/fixtures/$fixture.json"
 	before=$(sha256sum "$path" | cut -d' ' -f1)

@@ -22,6 +22,7 @@
 
 use std::sync::Arc;
 
+use pi_ai_core::stream::AssistantMessageEventStream;
 use pi_ai_core::{Model, TranscriptContext};
 
 use crate::apply_auth::{ComposedRequest, compose_request};
@@ -118,7 +119,124 @@ pub fn openai_completions_streams(context: Arc<AdapterContext>) -> Arc<ProviderS
     })
 }
 
-/// The adapter takes a `Context`; the facade hands a normalised `TranscriptContext`.
+/// `ProviderStreams` for Azure's `openai-completions` path: the plain completions bridge with
+/// the endpoint and deployment resolved first.
+///
+/// The original wraps the completions api in `azureStreams`: the endpoint comes from the caller's
+/// Azure fields (falling back to the model's own base URL) and the payload's `model` member is the
+/// deployment name while the catalog id stays on the model. The port does the same rewrite on its
+/// own model copy, so the request URL and the `"model"` member both carry Azure coordinates.
+/// An unresolvable endpoint errors on the stream, like the original's in-`lazyStream` refusal,
+/// rather than throwing out of `stream()`.
+#[must_use]
+pub fn azure_openai_completions_streams(context: Arc<AdapterContext>) -> Arc<ProviderStreams> {
+    let simple_context = Arc::clone(&context);
+    let stream: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let resolved = match azure_completions_model(model, &composed) {
+                Ok(resolved) => resolved,
+                Err(message) => return azure_completions_failure(model, message),
+            };
+            let options = composed.completions_options();
+            openai_completions::stream(
+                &resolved,
+                &context_transcript(transcript),
+                options.as_ref(),
+                &context.request(),
+            )
+        },
+    );
+    let stream_simple: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let resolved = match azure_completions_model(model, &composed) {
+                Ok(resolved) => resolved,
+                Err(message) => return azure_completions_failure(model, message),
+            };
+            let estimated = crate::estimate::estimate_context_tokens(&transcript.messages).tokens;
+            let simple = composed.simple_options();
+            let mut options = openai_completions::simple_options(
+                &resolved,
+                &simple,
+                composed.api_key.clone(),
+                estimated,
+            );
+            options.headers = composed.headers.clone();
+            options.env = composed.env.clone();
+            options.identity = composed.identity.clone();
+            openai_completions::stream(
+                &resolved,
+                &context_transcript(transcript),
+                Some(&options),
+                &simple_context.request(),
+            )
+        },
+    );
+    Arc::new(ProviderStreams {
+        stream,
+        stream_simple,
+    })
+}
+
+/// A terminal-error stream for an Azure setup failure, mirroring `provider_bridges::failing`.
+///
+/// The endpoint cannot resolve without a base URL, resource name or caller field; the original
+/// reports that inside `lazyStream`, so this reports it the same way rather than throwing.
+fn azure_completions_failure(model: &Model, message: String) -> AssistantMessageEventStream {
+    crate::lazy_stream::lazy_stream(
+        model,
+        move || async move { Err(crate::lazy::ThrownValue::Message(message)) },
+        None,
+        None,
+        || {
+            use std::time::{SystemTime, UNIX_EPOCH};
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|duration| duration.as_millis() as f64)
+                .unwrap_or(0.0)
+        },
+    )
+}
+
+/// The Azure coordinates for a completions request: the endpoint resolved from the caller's
+/// fields and the deployment name as the payload's model.
+///
+/// Reads the same fields the responses path reads (`azure-openai-config.ts`'s endpoint options,
+/// deserialised from the composed provider options), so both Azure apis answer one option set.
+fn azure_completions_model(model: &Model, composed: &ComposedRequest) -> Result<Model, String> {
+    let endpoint: pi_ai_core::AzureEndpointOptions = composed
+        .provider_options
+        .as_ref()
+        .map(|object| {
+            let text = pi_ai_core::json::JsonValue::Object(object.clone()).to_json_text();
+            serde_json::from_str(&text)
+        })
+        .transpose()
+        .map_err(|error: serde_json::Error| {
+            format!("provider options do not fit this api: {error}")
+        })?
+        .unwrap_or_default();
+    let base_url = crate::azure_openai_config::resolve_azure_base_url(
+        Some(model.base_url.as_str()),
+        &crate::azure_openai_config::AzureEndpointOptions {
+            azure_api_version: endpoint.azure_api_version.as_deref(),
+            azure_resource_name: endpoint.azure_resource_name.as_deref(),
+            azure_base_url: endpoint.azure_base_url.as_deref(),
+            azure_deployment_name: endpoint.azure_deployment_name.as_deref(),
+            ..Default::default()
+        },
+    )?;
+    let deployment = crate::azure_openai_config::resolve_deployment_name(
+        model.id.as_str(),
+        &crate::azure_openai_config::AzureEndpointOptions {
+            azure_deployment_name: endpoint.azure_deployment_name.as_deref(),
+            ..Default::default()
+        },
+    );
+    let mut resolved = model.clone();
+    resolved.base_url = base_url;
+    resolved.id = deployment;
+    Ok(resolved)
+}
 ///
 /// The transcript is already resolved, so this only restates it in the shape the adapter's builder
 /// reads. Converting rather than re-normalising keeps the mid-conversation system-message handling

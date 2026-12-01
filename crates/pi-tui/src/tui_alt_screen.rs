@@ -103,6 +103,40 @@ pub type OpenUrl = Rc<dyn Fn(&str)>;
 /// Produces the clickable jump-to-end label for the current frame.
 pub type ScrollToEndIndicator = Rc<dyn Fn() -> String>;
 
+/// Handles an unmodified secondary-button press as a clipboard paste request.
+pub type RightClickPaste = Rc<dyn Fn()>;
+
+/// Terminals that forward a right click to the application *and* paste the clipboard themselves.
+///
+/// Pasting synthetically on top of theirs would duplicate the paste, so the original skips these.
+/// Matched lowercased against `TERM_PROGRAM`, like `RIGHT_CLICK_PASTING_TERMINALS` in
+/// `tui-alt-screen.ts`.
+const RIGHT_CLICK_PASTING_TERMINALS: [&str; 2] = ["vscode", "tabby"];
+
+/// Whether the terminal pastes the clipboard on a right click by itself.
+///
+/// The original reads `process.env.TERM_PROGRAM` through `?.toLowerCase()`; an unset variable is
+/// `undefined`, which is *not* in the set, so it answers `false` rather than treating "unknown" as
+/// a match.
+pub fn terminal_pastes_on_right_click(term_program: Option<&str>) -> bool {
+    term_program.is_some_and(|program| {
+        let lowered = program.to_lowercase();
+        RIGHT_CLICK_PASTING_TERMINALS.contains(&lowered.as_str())
+    })
+}
+
+/// This build's platform under Node's spelling, which is what the original compares against.
+///
+/// `std::env::consts::OS` says `windows`; `process.platform` says `win32`, and the original tests
+/// for `win32`. The mapping is explicit so the comparison above reads the same in both languages.
+fn process_platform() -> &'static str {
+    match std::env::consts::OS {
+        "windows" => "win32",
+        "macos" => "darwin",
+        other => other,
+    }
+}
+
 /// Everything the renderer's behaviour can be configured with.
 ///
 /// Each field mirrors a `TuiAltScreenOptions` entry; `None` means the original's default.
@@ -126,6 +160,22 @@ pub struct AltScreenOptions {
     pub search_current_match_style: Option<Painter>,
     /// Style a transcript search navigation button.
     pub search_navigation_button_style: Option<NavigationButtonStyle>,
+    /// Handle an unmodified secondary-button press as a clipboard paste.
+    ///
+    /// Only consulted on Windows, and only for terminals that do not paste themselves; see
+    /// [`terminal_pastes_on_right_click`]. The original's comment says it is currently enabled on
+    /// Windows only, which is why the platform is a field below rather than a compile-time test.
+    pub on_right_click_paste: Option<RightClickPaste>,
+    /// The platform to test against `win32`, defaulting to this build's platform.
+    ///
+    /// A field because the original reads `process.platform` directly and a unit test cannot set
+    /// it without mutating process-wide state other tests observe.
+    pub platform: Option<String>,
+    /// `TERM_PROGRAM` as the right-click check sees it, defaulting to the process environment.
+    ///
+    /// Injectable for the same reason as `platform`: the original reads `process.env` directly, and
+    /// a test needs to exercise the terminals that paste on their own.
+    pub term_program: Option<String>,
 }
 
 /// A Kitty image this renderer has uploaded, and what it costs to keep.
@@ -333,6 +383,12 @@ pub struct AltScreen {
     open_url: Option<OpenUrl>,
     copy_on_select: bool,
     copy_selection: Option<CopySelection>,
+    /// The host's secondary-button paste handler, if it registered one.
+    on_right_click_paste: Option<RightClickPaste>,
+    /// The platform string to compare against `win32`.
+    platform: String,
+    /// `TERM_PROGRAM`, for the terminals that paste on their own.
+    term_program: Option<String>,
     /// Last clock value the host reported; every deadline and click interval uses it.
     now_ms: u64,
     /// The terminal size the last frame or input saw, for selection arithmetic outside a frame.
@@ -410,6 +466,20 @@ impl TuiBase<AltScreen> {
     /// Enable or disable mouse reporting for the next frame.
     pub fn set_mouse_enabled(&self, enabled: bool) {
         self.with_screen(|screen| screen.set_mouse_enabled(enabled));
+    }
+
+    /// Copy a finished text selection automatically, or leave it to the copy key.
+    pub fn set_copy_on_select(&self, enabled: bool) {
+        self.with_screen(|screen| screen.copy_on_select = enabled);
+    }
+
+    /// The document the frame is built from: the layout root when one is set, the mounted children
+    /// otherwise. This is the original's `render(width)` override on `TuiAltScreen`.
+    pub fn alt_screen_render(&self, width: usize) -> Vec<String> {
+        match self.with_screen(|screen| screen.layout_root.clone()) {
+            Some(root) => root.borrow().render(width),
+            None => self.render(width),
+        }
     }
 
     /// Replace the layout root, or clear it to go back to the implicit document.
@@ -572,6 +642,13 @@ impl AltScreen {
             open_url: options.open_url,
             copy_on_select: options.copy_on_select.unwrap_or(true),
             copy_selection: options.copy_selection,
+            on_right_click_paste: options.on_right_click_paste,
+            platform: options
+                .platform
+                .unwrap_or_else(|| process_platform().to_string()),
+            term_program: options
+                .term_program
+                .or_else(|| std::env::var("TERM_PROGRAM").ok()),
             now_ms: 0,
             columns: 1,
             rows: 1,
@@ -1972,6 +2049,7 @@ impl AltScreen {
                     let click_result = target.component.borrow_mut().handle_mouse(click_event);
                     render =
                         mouse_result_needs_render(MouseEventType::Click, click_result) || render;
+                    self.apply_mouse_result(&target, click_result);
                 }
                 self.clear_component_mouse_gesture();
             }
@@ -2011,11 +2089,12 @@ impl AltScreen {
         } else {
             self.dispatch_mouse_to_layout(event)
         };
-        if let Some((result, component)) = result {
+        if let Some((result, target)) = result {
             let render = mouse_result_needs_render(event_type, result);
+            self.apply_mouse_result(&target, result);
             if event_type == MouseEventType::Press {
                 self.clear_text_selection();
-                self.mouse_press_target = Some(component);
+                self.mouse_press_target = Some(target);
                 self.mouse_press_point = Some((raw.x, raw.y));
                 self.mouse_press_moved = false;
             }
@@ -2026,7 +2105,37 @@ impl AltScreen {
             }
             return;
         }
+        // A right click with nothing under it asks the host to paste, before selection runs.
+        if self.handle_right_click_paste(raw) {
+            return;
+        }
         self.handle_selection_mouse_event(raw);
+    }
+
+    /// Forward an unmodified secondary-button press to the host's paste handler.
+    ///
+    /// Ported from `handleRightClickPaste`. Four conditions must all hold: a handler is
+    /// registered, the platform is Windows, the terminal does not paste on its own, and this is an
+    /// unmodified (`button & 3 == 2` is the secondary button) press rather than a release.
+    /// Returns whether the event was consumed, which is what the original's call site tests.
+    fn handle_right_click_paste(&self, event: SgrMouseEvent) -> bool {
+        let Some(handler) = self.on_right_click_paste.as_ref() else {
+            return false;
+        };
+        if self.platform != "win32" {
+            return false;
+        }
+        if terminal_pastes_on_right_click(self.term_program.as_deref()) {
+            return false;
+        }
+        // `event.button !== 2`: the secondary button with no modifier bits, and not a release.
+        // The parse already strips the motion bit into `release`, so the plain comparison here is
+        // the original's `event.button !== 2`.
+        if event.release || event.button != 2 {
+            return false;
+        }
+        handler();
+        true
     }
 
     fn clear_component_mouse_gesture(&mut self) {
@@ -2034,6 +2143,26 @@ impl AltScreen {
         self.mouse_press_target = None;
         self.mouse_press_point = None;
         self.mouse_press_moved = false;
+    }
+
+    /// Apply the focus and capture a component asked for, mirroring `applyMouseDispatchResult`.
+    ///
+    /// The original stores the whole dispatch target on `capture`, so every later drag and release
+    /// addresses the component that asked to own the gesture. The port keeps the same target but
+    /// builds it from the component's rendered bounds, which is what `handle_mouse` was retargeted
+    /// with, so a drag keeps landing in the same coordinates.
+    fn apply_mouse_result(&mut self, target: &MouseTarget, result: MouseResult) {
+        if result.focus {
+            if let Some(base) = self.self_ref.upgrade() {
+                base.borrow().set_focus(Some(Rc::clone(&target.component)));
+            }
+        }
+        if result.capture {
+            self.mouse_capture = Some(MouseTarget {
+                component: Rc::clone(&target.component),
+                bounds: target.bounds,
+            });
+        }
     }
 
     fn get_component_click_count(&mut self, target: &SharedComponent, x: isize, y: isize) -> usize {
@@ -2773,7 +2902,6 @@ fn mouse_result_needs_render(event_type: MouseEventType, result: MouseResult) ->
                 | MouseEventType::Wheel
         )
 }
-
 /// Whether a line starts with an OSC 133 prompt marker.
 fn is_prompt_start(line: &str) -> bool {
     line.starts_with("\x1b]133;A\x07") || line.starts_with("\x1b]133;A\x1b\\")
@@ -3227,6 +3355,7 @@ fn cursor_sequence(
 mod tests {
     use super::*;
     use crate::components::basic::Text;
+
     use crate::components::scroll_view::ScrollViewScrollbar;
     use std::cell::Cell;
 
@@ -3682,5 +3811,111 @@ mod tests {
                 "rows past the selection are untouched: {line:?}"
             );
         }
+    }
+
+    /// The right-click paste guard, ported from `handleRightClickPaste`.
+    ///
+    /// The original's `terminalPastesOnRightClick` is module-private, so no fixture can be
+    /// generated from it: these assertions are written from `tui-alt-screen.ts:206-209` and the
+    /// call site at 1043-1058. The set membership and the "unset is not a match" rule are the two
+    /// things a straightforward port gets wrong.
+    #[test]
+    fn terminal_pastes_on_right_click_matches_the_allow_list() {
+        // The two terminals the original names, in the original's lowercase form.
+        assert!(terminal_pastes_on_right_click(Some("vscode")));
+        assert!(terminal_pastes_on_right_click(Some("tabby")));
+        // Case-insensitive: the original lowercases TERM_PROGRAM before the set lookup.
+        assert!(terminal_pastes_on_right_click(Some("VSCode")));
+        assert!(terminal_pastes_on_right_click(Some("Tabby")));
+        // An unrelated terminal pastes synthetically, so the handler must run.
+        assert!(!terminal_pastes_on_right_click(Some("iTerm.app")));
+        assert!(!terminal_pastes_on_right_click(Some("Apple_Terminal")));
+        // Unset is `undefined`, which is not in the set: the original's `!== undefined` guard
+        // short-circuits to false rather than treating "unknown" as a match.
+        assert!(!terminal_pastes_on_right_click(None));
+    }
+
+    /// A secondary-button press reaches the host only on Windows.
+    #[test]
+    fn right_click_paste_is_windows_only() {
+        let fired = Rc::new(Cell::new(0usize));
+        let handler = Rc::clone(&fired);
+        let options = AltScreenOptions {
+            on_right_click_paste: Some(Rc::new(move || {
+                handler.set(handler.get() + 1);
+            })),
+            platform: Some("linux".to_string()),
+            term_program: Some("iTerm.app".to_string()),
+            ..AltScreenOptions::default()
+        };
+        let screen = AltScreen::new(options);
+        let press = SgrMouseEvent {
+            button: 2,
+            x: 0,
+            y: 0,
+            release: false,
+        };
+        assert!(!screen.handle_right_click_paste(press));
+        assert_eq!(fired.get(), 0, "a non-Windows platform must not paste");
+
+        // The same press on Windows, in a terminal that does not paste itself, is forwarded.
+        let screen = AltScreen::new(AltScreenOptions {
+            on_right_click_paste: Some(Rc::new({
+                let fired = Rc::clone(&fired);
+                move || fired.set(fired.get() + 1)
+            })),
+            platform: Some("win32".to_string()),
+            term_program: Some("iTerm.app".to_string()),
+            ..AltScreenOptions::default()
+        });
+        assert!(screen.handle_right_click_paste(press));
+        assert_eq!(fired.get(), 1);
+    }
+
+    /// On Windows the press is still skipped where the terminal pastes on its own, and for a
+    /// release rather than a press, and for any button other than the secondary one.
+    #[test]
+    fn right_click_paste_skips_unhandled_gestures() {
+        let fired = Rc::new(Cell::new(0usize));
+        let make = |term_program: &str| {
+            let fired = Rc::clone(&fired);
+            AltScreen::new(AltScreenOptions {
+                on_right_click_paste: Some(Rc::new(move || {
+                    fired.set(fired.get() + 1);
+                })),
+                platform: Some("win32".to_string()),
+                term_program: Some(term_program.to_string()),
+                ..AltScreenOptions::default()
+            })
+        };
+
+        // The terminal already pastes on a right click; a synthetic paste would duplicate it.
+        let pasting = make("vscode");
+        let press = SgrMouseEvent {
+            button: 2,
+            x: 0,
+            y: 0,
+            release: false,
+        };
+        assert!(!pasting.handle_right_click_paste(press));
+
+        // A release is not a paste gesture.
+        let screen = make("iTerm.app");
+        assert!(!screen.handle_right_click_paste(SgrMouseEvent {
+            button: 2,
+            release: true,
+            ..press
+        }));
+        // Neither is the primary button.
+        assert!(!screen.handle_right_click_paste(SgrMouseEvent { button: 0, ..press }));
+        assert_eq!(fired.get(), 0);
+
+        // With no handler registered nothing happens even for a valid press.
+        let bare = AltScreen::new(AltScreenOptions {
+            platform: Some("win32".to_string()),
+            term_program: Some("iTerm.app".to_string()),
+            ..AltScreenOptions::default()
+        });
+        assert!(!bare.handle_right_click_paste(press));
     }
 }

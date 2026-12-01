@@ -11,7 +11,6 @@
 // (the frames a watch sees) and [`handles`] (what the app calls).
 
 pub mod address_source;
-pub mod batch;
 pub mod definition;
 // The name is the original's (`src/documents/documents.ts`): this module is an object's documents,
 // and `documents` keeps that file's name rather than inventing a synonym for it.
@@ -26,8 +25,9 @@ pub mod residency;
 pub mod slot;
 pub mod transaction;
 
-pub use address_source::{AddressSource, Source, WatchHandle};
-pub use batch::{AddressId, Batch};
+pub use crate::state::batch::Batch;
+pub use crate::state::watchable::{Source, Subscriber, WatchHandle, WatchStart};
+pub use address_source::AddressSource;
 pub use definition::{
     CheckpointInfo, CheckpointWhen, CommitPersistence, KeyedBy, StateDefinition, StateOptions,
     define_state,

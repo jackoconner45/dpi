@@ -469,6 +469,19 @@ impl StdinBuffer {
         events.push(StdinEvent::Data(sequence));
     }
 
+    /// The configured escape window, for the deadline a lone ESC is released on.
+    ///
+    /// Distinct from [`Self::timeout_ms`], which answers "how long until whatever is pending is
+    /// released" and is `None` when nothing is pending.
+    pub fn escape_timeout(&self) -> u64 {
+        self.escape_timeout_ms
+    }
+
+    /// The configured sequence window, for every other partial sequence.
+    pub fn sequence_timeout(&self) -> u64 {
+        self.sequence_timeout_ms
+    }
+
     /// How long the caller should wait before calling [`Self::flush`].
     ///
     /// `None` means the buffer is empty or holds a recognised terminal reply header; the latter must

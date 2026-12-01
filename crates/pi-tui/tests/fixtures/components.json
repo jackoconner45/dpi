@@ -2261,5 +2261,144 @@
 				]
 			]
 		}
+	],
+	"box": [
+		{
+			"label": "empty with padding",
+			"width": 10,
+			"renders": [
+				[]
+			]
+		},
+		{
+			"label": "child text change repaints",
+			"width": 10,
+			"renders": [
+				[
+					"          ",
+					"          ",
+					"  hello   ",
+					"          ",
+					"          "
+				],
+				[
+					"          ",
+					"          ",
+					"  bye     ",
+					"          ",
+					"          "
+				]
+			]
+		},
+		{
+			"label": "background painter swap repaints",
+			"width": 4,
+			"renders": [
+				[
+					"\u001b[31m    \u001b[39m",
+					"\u001b[31m x  \u001b[39m",
+					"\u001b[31m    \u001b[39m"
+				],
+				[
+					"\u001b[32m    \u001b[39m",
+					"\u001b[32m x  \u001b[39m",
+					"\u001b[32m    \u001b[39m"
+				]
+			]
+		},
+		{
+			"label": "stable frame with background",
+			"width": 12,
+			"renders": [
+				[
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m  stable    \u001b[39m",
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m            \u001b[39m"
+				],
+				[
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m  stable    \u001b[39m",
+					"\u001b[36m            \u001b[39m",
+					"\u001b[36m            \u001b[39m"
+				]
+			]
+		},
+		{
+			"label": "padding 0",
+			"width": 8,
+			"renders": [
+				[
+					"        ",
+					" ab     ",
+					"        "
+				]
+			]
+		},
+		{
+			"label": "padding 1",
+			"width": 8,
+			"renders": [
+				[
+					"        ",
+					"        ",
+					"  ab    ",
+					"        ",
+					"        "
+				]
+			]
+		},
+		{
+			"label": "padding 2",
+			"width": 8,
+			"renders": [
+				[
+					"        ",
+					"        ",
+					"        ",
+					"   ab   ",
+					"        ",
+					"        ",
+					"        "
+				]
+			]
+		},
+		{
+			"label": "width below padding",
+			"width": 4,
+			"renders": [
+				[
+					"    ",
+					"   a",
+					"   b",
+					"   c",
+					"   d",
+					"   e",
+					"   f",
+					"    "
+				]
+			]
+		},
+		{
+			"label": "two children then a removal",
+			"width": 8,
+			"renders": [
+				[
+					"        ",
+					"  one   ",
+					"        ",
+					"        ",
+					"  two   ",
+					"        "
+				],
+				[
+					"        ",
+					"  two   ",
+					"        "
+				]
+			]
+		}
 	]
 }

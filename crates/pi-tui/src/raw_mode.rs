@@ -106,10 +106,158 @@ pub fn disable() {
     }
 }
 
-/// Raw mode is a Linux-only refinement; elsewhere this is a no-op.
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
+mod macos_termios {
+    /// macOS `struct termios` from `<sys/termios.h>`.
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    pub struct Termios {
+        pub c_iflag: u64,
+        pub c_oflag: u64,
+        pub c_cflag: u64,
+        pub c_lflag: u64,
+        pub c_cc: [u8; 20],
+        pub c_ispeed: u64,
+        pub c_ospeed: u64,
+    }
+
+    unsafe extern "C" {
+        pub fn tcgetattr(fd: i32, termios: *mut Termios) -> i32;
+        pub fn tcsetattr(fd: i32, action: i32, termios: *const Termios) -> i32;
+    }
+
+    pub const TCSANOW: i32 = 0;
+    pub const STDIN_FD: i32 = 0;
+
+    pub const IGNBRK: u64 = 0x0001;
+    pub const BRKINT: u64 = 0x0002;
+    pub const PARMRK: u64 = 0x0008;
+    pub const ISTRIP: u64 = 0x0020;
+    pub const INLCR: u64 = 0x0040;
+    pub const IGNCR: u64 = 0x0080;
+    pub const ICRNL: u64 = 0x0100;
+    pub const IXON: u64 = 0x0200;
+    pub const OPOST: u64 = 0x0001;
+    pub const ECHO: u64 = 0x0008;
+    pub const ECHONL: u64 = 0x0010;
+    pub const ICANON: u64 = 0x0100;
+    pub const ISIG: u64 = 0x0080;
+    pub const IEXTEN: u64 = 0x0400;
+    pub const VMIN: usize = 16;
+    pub const VTIME: usize = 17;
+}
+
+#[cfg(target_os = "macos")]
+static SAVED_TERMIOS: std::sync::Mutex<Option<macos_termios::Termios>> =
+    std::sync::Mutex::new(None);
+
+/// Put stdin into raw mode on macOS, remembering the previous settings.
+#[cfg(target_os = "macos")]
+pub fn enable() {
+    use macos_termios::*;
+    let mut termios = Termios {
+        c_iflag: 0,
+        c_oflag: 0,
+        c_cflag: 0,
+        c_lflag: 0,
+        c_cc: [0; 20],
+        c_ispeed: 0,
+        c_ospeed: 0,
+    };
+    // SAFETY: `tcgetattr` populates the Darwin `Termios` struct on stdin.
+    if unsafe { tcgetattr(STDIN_FD, &mut termios) } != 0 {
+        return;
+    }
+    let mut raw = termios;
+    raw.c_iflag &= !(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
+    raw.c_oflag &= !OPOST;
+    raw.c_lflag &= !(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+    raw.c_cc[VMIN] = 1;
+    raw.c_cc[VTIME] = 0;
+    // SAFETY: `tcsetattr` applies the modified Darwin `Termios` immediately.
+    if unsafe { tcsetattr(STDIN_FD, TCSANOW, &raw) } == 0 {
+        if let Ok(mut saved) = SAVED_TERMIOS.lock() {
+            *saved = Some(termios);
+        }
+    }
+}
+
+/// Restore the macOS terminal mode saved by `enable`.
+#[cfg(target_os = "macos")]
+pub fn disable() {
+    use macos_termios::*;
+    let saved = SAVED_TERMIOS.lock().ok().and_then(|mut guard| guard.take());
+    if let Some(termios) = saved {
+        // SAFETY: `termios` came from `tcgetattr` on stdin.
+        unsafe { tcsetattr(STDIN_FD, TCSANOW, &termios) };
+    }
+}
+
+#[cfg(target_os = "windows")]
+mod win32_console {
+    pub const STD_INPUT_HANDLE: u32 = (-10i32) as u32;
+    pub const ENABLE_PROCESSED_INPUT: u32 = 0x0001;
+    pub const ENABLE_LINE_INPUT: u32 = 0x0002;
+    pub const ENABLE_ECHO_INPUT: u32 = 0x0004;
+    pub const ENABLE_VIRTUAL_TERMINAL_INPUT: u32 = 0x0200;
+
+    unsafe extern "system" {
+        pub fn GetStdHandle(n_std_handle: u32) -> isize;
+        pub fn GetConsoleMode(h_console_handle: isize, lp_mode: *mut u32) -> i32;
+        pub fn SetConsoleMode(h_console_handle: isize, dw_mode: u32) -> i32;
+    }
+}
+
+#[cfg(target_os = "windows")]
+static SAVED_CONSOLE_MODE: std::sync::Mutex<Option<u32>> = std::sync::Mutex::new(None);
+
+/// Put the Windows console input handle into raw VT mode, saving the previous mode.
+#[cfg(target_os = "windows")]
+pub fn enable() {
+    use win32_console::*;
+    // SAFETY: standard Win32 console mode calls on `STD_INPUT_HANDLE`.
+    unsafe {
+        let handle = GetStdHandle(STD_INPUT_HANDLE);
+        if handle == 0 || handle == -1 {
+            return;
+        }
+        let mut mode: u32 = 0;
+        if GetConsoleMode(handle, &mut mode) == 0 {
+            return;
+        }
+        let raw = (mode & !(ENABLE_PROCESSED_INPUT | ENABLE_LINE_INPUT | ENABLE_ECHO_INPUT))
+            | ENABLE_VIRTUAL_TERMINAL_INPUT;
+        if SetConsoleMode(handle, raw) != 0 {
+            if let Ok(mut saved) = SAVED_CONSOLE_MODE.lock() {
+                *saved = Some(mode);
+            }
+        }
+    }
+}
+
+/// Restore the Windows console input mode saved by `enable`.
+#[cfg(target_os = "windows")]
+pub fn disable() {
+    use win32_console::*;
+    let saved = SAVED_CONSOLE_MODE
+        .lock()
+        .ok()
+        .and_then(|mut guard| guard.take());
+    if let Some(mode) = saved {
+        // SAFETY: `mode` was retrieved from `GetConsoleMode` on `STD_INPUT_HANDLE`.
+        unsafe {
+            let handle = GetStdHandle(STD_INPUT_HANDLE);
+            if handle != 0 && handle != -1 {
+                SetConsoleMode(handle, mode);
+            }
+        }
+    }
+}
+
+/// Raw mode fallback for platforms without termios or Win32 console APIs.
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 pub fn enable() {}
 
-/// Raw mode is a Linux-only refinement; elsewhere this is a no-op.
-#[cfg(not(target_os = "linux"))]
+/// Raw mode fallback for platforms without termios or Win32 console APIs.
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 pub fn disable() {}

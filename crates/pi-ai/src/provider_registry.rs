@@ -28,7 +28,10 @@
 use std::sync::Arc;
 
 use pi_ai_core::stream::AssistantMessageEventStream;
-use pi_ai_core::{AnyModel, Model, ModelType, TranscriptContext};
+use pi_ai_core::{
+    AnyModel, ClassifierContext, ClassifierModel, ClassifierResult, Model, ModelType,
+    PiDecisionOptions, TranscriptContext,
+};
 
 use crate::apply_auth::ComposedRequest;
 use crate::auth::ProviderAuth;
@@ -86,6 +89,24 @@ impl std::fmt::Debug for ApiImplementations {
     }
 }
 
+impl Clone for ApiImplementations {
+    /// Shares the stream members instead of copying them: they are `Arc`s, and a caller that
+    /// re-wraps a provider (the remote-catalog decoration) must not end up with a second
+    /// implementation that can drift from the first.
+    fn clone(&self) -> Self {
+        match self {
+            Self::Single(streams) => Self::Single(Arc::clone(streams)),
+            Self::ByApi(by_api) => {
+                let mut copied = pi_ai_core::json::OrderedMap::new();
+                for (api, streams) in by_api.iter() {
+                    copied.insert(api, Arc::clone(streams));
+                }
+                Self::ByApi(copied)
+            }
+        }
+    }
+}
+
 impl ApiImplementations {
     /// `apiFor`: the implementation for a model, honouring the single-api case.
     #[must_use]
@@ -106,6 +127,80 @@ impl ApiImplementations {
     }
 }
 
+/// One classifier call: the model, the judged context, and the shared options.
+///
+/// The member closes over its transport (the client, hooks, runtime and clock) at registration, so
+/// every adapter's `classify` - despite taking a different request struct - presents this one shape.
+/// The future is boxed because `classify` is async and a `dyn Fn` cannot return `impl Future`.
+pub type ClassifyMember = Arc<
+    dyn Fn(
+            &ClassifierModel,
+            &ClassifierContext,
+            Option<PiDecisionOptions>,
+        ) -> std::pin::Pin<Box<dyn std::future::Future<Output = ClassifierResult> + Send>>
+        + Send
+        + Sync,
+>;
+
+/// Which classifier implementations a provider has, keyed by classifier api id.
+///
+/// The original's `classifiers` is always a record (never the single-implementation case `api`
+/// allows), so this is only the map. An empty map is a provider without classification, which the
+/// facade reports as `Provider <id> does not support classification`.
+#[derive(Clone)]
+pub struct ClassifierImplementations {
+    by_api: pi_ai_core::json::OrderedMap<ClassifyMember>,
+}
+
+impl Default for ClassifierImplementations {
+    fn default() -> Self {
+        Self {
+            by_api: pi_ai_core::json::OrderedMap::new(),
+        }
+    }
+}
+
+impl std::fmt::Debug for ClassifierImplementations {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_tuple("ClassifierImplementations")
+            .field(&self.by_api.keys().collect::<Vec<_>>())
+            .finish()
+    }
+}
+
+impl ClassifierImplementations {
+    /// An empty map: no classifier implementations.
+    #[must_use]
+    pub fn empty() -> Self {
+        Self::default()
+    }
+
+    /// One implementation per classifier api id.
+    #[must_use]
+    pub fn by_api(map: pi_ai_core::json::OrderedMap<ClassifyMember>) -> Self {
+        Self { by_api: map }
+    }
+
+    /// The implementation for a model, by its classifier api.
+    #[must_use]
+    pub fn for_model(&self, model: &ClassifierModel) -> Option<&ClassifyMember> {
+        self.by_api.get(model.api.as_str())
+    }
+
+    /// Whether the provider classifies at all.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.by_api.is_empty()
+    }
+
+    /// The number of classifier implementations.
+    #[must_use]
+    pub fn len(&self) -> usize {
+        self.by_api.len()
+    }
+}
+
 /// `CreateProviderOptions`, as the registry needs it.
 pub struct CreateProviderOptions {
     /// The provider id models are keyed by.
@@ -118,6 +213,8 @@ pub struct CreateProviderOptions {
     pub auth: ProviderAuth,
     /// The api implementations.
     pub api: ApiImplementations,
+    /// The classifier implementations, keyed by classifier api id.
+    pub classifiers: ClassifierImplementations,
 }
 
 /// The refusal a provider with nothing to serve reports.
@@ -134,7 +231,23 @@ pub fn no_api_implementation_message(id: &str, api: &str) -> String {
     format!("Provider {id} has no API implementation for \"{api}\"")
 }
 
+/// The refusal for a classifier model whose api has no implementation.
+///
+/// The failure arrives as an error `ClassifierResult`, never a throw, because `Models.classify`
+/// never rejects: the original catches into `classifierErrorResult`.
+#[must_use]
+pub fn no_classifier_implementation_message(id: &str, api: &str) -> String {
+    format!("Provider {id} has no classifier implementation for \"{api}\"")
+}
+
+/// A provider without `classify` at all, as `Models.classify` reports it.
+#[must_use]
+pub fn no_classification_support_message(id: &str) -> String {
+    format!("Provider {id} does not support classification")
+}
+
 /// A provider, as `createProvider` builds it.
+#[derive(Clone)]
 pub struct Provider {
     /// The id.
     pub id: String,
@@ -148,6 +261,8 @@ pub struct Provider {
     chat_models: Vec<AnyModel>,
     /// The api implementations.
     pub api: ApiImplementations,
+    /// The classifier implementations, keyed by classifier api id.
+    pub classifiers: ClassifierImplementations,
 }
 
 impl std::fmt::Debug for Provider {
@@ -159,6 +274,7 @@ impl std::fmt::Debug for Provider {
             .field("all_models", &self.all_models.len())
             .field("chat_models", &self.chat_models.len())
             .field("api", &self.api)
+            .field("classifiers", &self.classifiers)
             .finish()
     }
 }
@@ -170,7 +286,7 @@ impl Provider {
     /// construction, and a caller building a registry from configuration needs to report which
     /// provider was malformed rather than unwind the process.
     pub fn create(options: CreateProviderOptions) -> Result<Self, String> {
-        if options.api.all().is_empty() {
+        if options.api.all().is_empty() && options.classifiers.is_empty() {
             return Err(no_implementations_message(&options.id));
         }
         let chat_models = options
@@ -186,13 +302,55 @@ impl Provider {
             all_models: options.models,
             chat_models,
             api: options.api,
+            classifiers: options.classifiers,
         })
+    }
+
+    /// `{...provider, id, name}`: the same provider under another id and display name.
+    ///
+    /// `radiusProvider({ id, name, gateway })` is a provider *factory*, so a `models.json` radius entry
+    /// with its own id gets its own provider object rather than a renamed built-in. The auth, the api
+    /// implementations and the classifiers are the built-in ones, which is what the original's spread
+    /// keeps; only the identity differs. The models carry the provider id in each model's `provider`
+    /// field, so a caller renaming a catalog must supply [`Self::with_models`] models built for the
+    /// new id - this member does not rewrite them, exactly as the original's spread does not.
+    #[must_use]
+    pub fn with_identity(&self, id: &str, name: &str) -> Self {
+        Self {
+            id: id.to_string(),
+            name: name.to_string(),
+            ..self.clone()
+        }
     }
 
     /// `getModels`: the chat catalog.
     #[must_use]
     pub fn models(&self) -> &[AnyModel] {
         &self.chat_models
+    }
+
+    /// `{...provider, models}`: the same provider with a different catalog.
+    ///
+    /// `withRemoteCatalog` spreads the provider and overrides its two model getters, so everything
+    /// else about it - the id, the auth, the api implementations - is the original's. This is that
+    /// spread for a decoration that computes the merged catalog up front: the chat list is rebuilt
+    /// from `models` by the same `createProvider` rule, and the api implementations are shared.
+    #[must_use]
+    pub fn with_models(&self, models: Vec<AnyModel>) -> Self {
+        let chat_models = models
+            .iter()
+            .filter(|model| model.model_type() == ModelType::Chat)
+            .cloned()
+            .collect();
+        Self {
+            id: self.id.clone(),
+            name: self.name.clone(),
+            auth: self.auth.clone(),
+            all_models: models,
+            chat_models,
+            api: self.api.clone(),
+            classifiers: self.classifiers.clone(),
+        }
     }
 
     /// `getAllModels`: every model type.
@@ -224,6 +382,38 @@ impl Provider {
             options,
             cancelled,
         )
+    }
+
+    /// `classify`'s dispatch: route by classifier api, or report an error result.
+    ///
+    /// A model whose api has no implementation gets an error result, not a thrown error, because
+    /// `Models.classify` never rejects: the original catches into `classifierErrorResult`.
+    pub async fn classify(
+        &self,
+        model: &ClassifierModel,
+        context: &ClassifierContext,
+        options: Option<PiDecisionOptions>,
+    ) -> ClassifierResult {
+        let Some(member) = self.classifiers.for_model(model) else {
+            return crate::dispatch::classifier_error_result(
+                model,
+                &no_classifier_implementation_message(&self.id, model.api.as_str()),
+                false,
+            );
+        };
+        member(model, context, options).await
+    }
+}
+
+#[async_trait::async_trait]
+impl crate::models_facade::ClassifyDispatch for Provider {
+    async fn classify(
+        &self,
+        model: &ClassifierModel,
+        context: &ClassifierContext,
+        options: Option<PiDecisionOptions>,
+    ) -> ClassifierResult {
+        Provider::classify(self, model, context, options).await
     }
 }
 

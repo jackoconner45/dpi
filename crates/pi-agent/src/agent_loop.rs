@@ -605,10 +605,21 @@ async fn consume_assistant_events(
                 // emits a delta first is out of contract, and the original ignores it for the same
                 // reason (`if (partialMessage)`).
                 if partial_started {
-                    if let Some(partial) = event.partial() {
-                        replace_last_assistant(context, partial);
+                    // The original's `event.partial` is the provider's live `output` object, so a
+                    // consumer that has fallen behind the producer copies the state the producer has
+                    // reached by the time it reads the event, not the state when the event was
+                    // pushed. The wire only keeps the message's `usage`, so that is the member this
+                    // takes from the live value: in a fast stream every delta carries the final
+                    // usage, while a slow stream's early deltas carry zeros. The rest stays the
+                    // event's snapshot, the port's documented deviation for `partial` contents.
+                    if let Some(snapshot) = event.partial() {
+                        let mut message = snapshot.clone();
+                        if let Some(usage) = response.latest_usage() {
+                            message.usage = usage;
+                        }
+                        replace_last_assistant(context, &message);
                         emit.send(AgentEvent::MessageUpdate {
-                            message: AgentMessage::assistant(partial.clone()),
+                            message: AgentMessage::assistant(message),
                             assistant_message_event: event.clone(),
                         })
                         .await;

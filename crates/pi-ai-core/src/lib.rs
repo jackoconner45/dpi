@@ -107,10 +107,10 @@ pub mod validation;
 pub mod version;
 
 pub use classifier::{
-    ClassifierAnswer, ClassifierBoolAnswer, ClassifierBoolCriteria,
-    ClassifierBoolQuestion, ClassifierChoiceAnswer, ClassifierChoiceQuestion, ClassifierContext,
-    ClassifierImage, ClassifierQuestion, ClassifierResult, ClassifierScoreAnswer,
-    ClassifierScoreQuestion, ClassifierStopReason, PiDecisionOptions,
+    ClassifierAnswer, ClassifierBoolAnswer, ClassifierBoolCriteria, ClassifierBoolQuestion,
+    ClassifierChoiceAnswer, ClassifierChoiceQuestion, ClassifierContext, ClassifierImage,
+    ClassifierQuestion, ClassifierResult, ClassifierScoreAnswer, ClassifierScoreQuestion,
+    ClassifierStopReason, PiDecisionOptions,
 };
 pub use content::{ImageContent, TextContent, TextSignature, ThinkingContent, ToolCall};
 pub use context::{Context, TranscriptContext};
@@ -132,8 +132,8 @@ pub use image::{AssistantImages, ImagesContent, ImagesContext, ImagesStopReason}
 pub use js_number::JsNumber;
 pub use json::{JsonObject, JsonValue, OrderedMap};
 pub use message::{
-    AssistantMessage, Message, NestedToolCallRecord, NestedToolCalls, StopReason, SystemMessage,
-    ToolResultMessage, UserMessage,
+    AssistantMessage, Message, NestedToolCallRecord, NestedToolCallStatus, NestedToolCalls,
+    StopReason, SystemMessage, ToolResultMessage, UserMessage,
 };
 pub use model::{
     AnyModel, CacheRetention, ClassifierModel, ImageModel, Model, ModelCost, ModelCostRates,

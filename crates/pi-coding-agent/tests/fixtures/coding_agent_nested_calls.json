@@ -1,0 +1,2658 @@
+{
+	"generatedBy": "tools/suites/coding_agent_nested_calls.mjs",
+	"sources": [
+		"packages/coding-agent/src/core/nested-tool-calls.ts",
+		"packages/coding-agent/src/core/session-export.ts"
+	],
+	"at": "2026-01-02T03:04:05.678Z",
+	"atMs": 1767323045678,
+	"limits": {
+		"maxCalls": 256,
+		"maxArgumentBytesPerCall": 8192,
+		"maxArgumentBytesTotal": 32768,
+		"maxErrorChars": 500
+	},
+	"cases": [
+		{
+			"name": "none",
+			"snapshot": null,
+			"totalUsage": null
+		},
+		{
+			"name": "one-ok",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a.txt"
+						},
+						"durationMs": 0
+					}
+				],
+				"complete": true
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "one-error",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "bash",
+						"status": "error",
+						"arguments": {
+							"command": "false"
+						},
+						"durationMs": 0,
+						"error": "exit code 1: not found"
+					}
+				],
+				"complete": true
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "error-truncated",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "bash",
+						"status": "error",
+						"arguments": {
+							"command": "x"
+						},
+						"durationMs": 0,
+						"error": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+					}
+				],
+				"complete": true
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "unfinished",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "read",
+						"status": "unfinished",
+						"arguments": {
+							"path": "a.txt"
+						}
+					}
+				],
+				"complete": false
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "per-call-limit",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "write",
+						"status": "ok",
+						"argumentsBytes": 8306,
+						"durationMs": 0
+					}
+				],
+				"complete": false
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "total-limit",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "write",
+						"status": "ok",
+						"argumentsBytes": 12302,
+						"durationMs": 0
+					},
+					{
+						"id": "c1/2",
+						"name": "write",
+						"status": "ok",
+						"argumentsBytes": 12302,
+						"durationMs": 0
+					},
+					{
+						"id": "c1/3",
+						"name": "write",
+						"status": "ok",
+						"argumentsBytes": 12302,
+						"durationMs": 0
+					},
+					{
+						"id": "c1/4",
+						"name": "write",
+						"status": "ok",
+						"argumentsBytes": 12302,
+						"durationMs": 0
+					}
+				],
+				"complete": false
+			},
+			"totalUsage": null
+		},
+		{
+			"name": "count-limit",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/2",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/3",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/4",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/5",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/6",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/7",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/8",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/9",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/10",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/11",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/12",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/13",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/14",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/15",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/16",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/17",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/18",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/19",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/20",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/21",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/22",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/23",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/24",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/25",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/26",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/27",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/28",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/29",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/30",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/31",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/32",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/33",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/34",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/35",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/36",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/37",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/38",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/39",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/40",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/41",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/42",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/43",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/44",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/45",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/46",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/47",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/48",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/49",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/50",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/51",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/52",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/53",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/54",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/55",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/56",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/57",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/58",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/59",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/60",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/61",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/62",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/63",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/64",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/65",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/66",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/67",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/68",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/69",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/70",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/71",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/72",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/73",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/74",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/75",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/76",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/77",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/78",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/79",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/80",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/81",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/82",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/83",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/84",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/85",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/86",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/87",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/88",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/89",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/90",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/91",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/92",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/93",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/94",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/95",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/96",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/97",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/98",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/99",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/100",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/101",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/102",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/103",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/104",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/105",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/106",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/107",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/108",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/109",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/110",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/111",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/112",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/113",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/114",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/115",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/116",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/117",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/118",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/119",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/120",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/121",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/122",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/123",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/124",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/125",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/126",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/127",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/128",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/129",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/130",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/131",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/132",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/133",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/134",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/135",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/136",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/137",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/138",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/139",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/140",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/141",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/142",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/143",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/144",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/145",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/146",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/147",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/148",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/149",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/150",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/151",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/152",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/153",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/154",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/155",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/156",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/157",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/158",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/159",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/160",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/161",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/162",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/163",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/164",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/165",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/166",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/167",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/168",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/169",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/170",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/171",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/172",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/173",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/174",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/175",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/176",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/177",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/178",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/179",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/180",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/181",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/182",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/183",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/184",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/185",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/186",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/187",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/188",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/189",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/190",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/191",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/192",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/193",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/194",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/195",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/196",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/197",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/198",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/199",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/200",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/201",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/202",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/203",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/204",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/205",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/206",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/207",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/208",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/209",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/210",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/211",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/212",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/213",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/214",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/215",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/216",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/217",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/218",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/219",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/220",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/221",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/222",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/223",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/224",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/225",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/226",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/227",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/228",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/229",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/230",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/231",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/232",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/233",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/234",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/235",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/236",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/237",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/238",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/239",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/240",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/241",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/242",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/243",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/244",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/245",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/246",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/247",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/248",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/249",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/250",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/251",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/252",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/253",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/254",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/255",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/256",
+						"name": "read",
+						"status": "ok",
+						"arguments": {
+							"path": "a"
+						},
+						"durationMs": 0
+					}
+				],
+				"complete": false
+			},
+			"totalUsage": null,
+			"recordedCalls": 256
+		},
+		{
+			"name": "usage",
+			"snapshot": {
+				"calls": [
+					{
+						"id": "c1/1",
+						"name": "read",
+						"status": "ok",
+						"arguments": {},
+						"durationMs": 0
+					},
+					{
+						"id": "c1/2",
+						"name": "read",
+						"status": "ok",
+						"arguments": {},
+						"durationMs": 0
+					}
+				],
+				"complete": true
+			},
+			"totalUsage": {
+				"input": 30,
+				"output": 4,
+				"cacheRead": 6,
+				"cacheWrite": 8,
+				"totalTokens": 48,
+				"cost": {
+					"input": 0,
+					"output": 0,
+					"cacheRead": 0,
+					"cacheWrite": 0,
+					"total": 0,
+					"totalFromProvider": false
+				}
+			}
+		}
+	],
+	"exports": [
+		{
+			"name": "empty",
+			"text": "{\"type\":\"session\",\"version\":3,\"id\":\"<session>\",\"timestamp\":\"<ts>\",\"cwd\":\"/tmp/pi-oracle-project\"}\n",
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts>",
+					"cwd": "/tmp/pi-oracle-project"
+				}
+			]
+		},
+		{
+			"name": "conversation",
+			"text": "{\"type\":\"session\",\"version\":3,\"id\":\"<session>\",\"timestamp\":\"<ts>\",\"cwd\":\"/tmp/pi-oracle-project\"}\n{\"type\":\"message\",\"id\":\"<id0>\",\"parentId\":null,\"timestamp\":\"<ts>\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"timestamp\":1767323045678}}\n{\"type\":\"model_change\",\"id\":\"<id1>\",\"parentId\":\"<id0>\",\"timestamp\":\"<ts>\",\"provider\":\"anthropic\",\"modelId\":\"claude-opus-4-7\"}\n{\"type\":\"message\",\"id\":\"<id2>\",\"parentId\":\"<id1>\",\"timestamp\":\"<ts>\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hello\"}],\"provider\":\"anthropic\",\"model\":\"claude-opus-4-7\",\"timestamp\":1767323045678}}\n",
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "model_change",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts>",
+					"provider": "anthropic",
+					"modelId": "claude-opus-4-7"
+				},
+				{
+					"type": "message",
+					"id": "<id2>",
+					"parentId": "<id1>",
+					"timestamp": "<ts>",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hello"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				}
+			]
+		},
+		{
+			"name": "branch",
+			"text": "{\"type\":\"session\",\"version\":3,\"id\":\"<session>\",\"timestamp\":\"<ts>\",\"cwd\":\"/tmp/pi-oracle-project\"}\n{\"type\":\"message\",\"id\":\"<id0>\",\"parentId\":null,\"timestamp\":\"<ts>\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"first\"}],\"timestamp\":1767323045678}}\n{\"type\":\"message\",\"id\":\"<id1>\",\"parentId\":\"<id0>\",\"timestamp\":\"<ts>\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"second branch\"}],\"timestamp\":1767323045678}}\n",
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second branch"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			]
+		},
+		{
+			"name": "trailing",
+			"text": "{\"type\":\"session\",\"version\":3,\"id\":\"<session>\",\"timestamp\":\"<ts>\",\"cwd\":\"/tmp/pi-oracle-project\"}\n{\"type\":\"message\",\"id\":\"<id0>\",\"parentId\":null,\"timestamp\":\"<ts>\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"timestamp\":1767323045678}}\n{\"type\":\"custom\",\"id\":\"<id1>\",\"parentId\":\"<id0>\",\"timestamp\":\"<ts>\",\"customType\":\"export\",\"data\":{\"n\":1}}\n",
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "custom",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts>",
+					"customType": "export",
+					"data": {
+						"n": 1
+					}
+				}
+			]
+		}
+	],
+	"written": {
+		"endsWithJsonl": true,
+		"isCallerChosen": true,
+		"text": "{\"type\":\"session\",\"version\":3,\"id\":\"<session>\",\"timestamp\":\"<ts>\",\"cwd\":\"/tmp/pi-oracle-project\"}\n{\"type\":\"message\",\"id\":\"<id0>\",\"parentId\":null,\"timestamp\":\"<ts>\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"timestamp\":1767323045678}}\n"
+	}
+}

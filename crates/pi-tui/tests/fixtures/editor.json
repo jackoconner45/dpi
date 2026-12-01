@@ -22081,6 +22081,7 @@
 				"y": 1
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "hello world",
 				"lines": [
@@ -22125,6 +22126,7 @@
 				"y": 1
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "hello world",
 				"lines": [
@@ -22169,6 +22171,7 @@
 				"y": 1
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "hello world",
 				"lines": [
@@ -22213,6 +22216,7 @@
 				"y": 2
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "first\nsecond line",
 				"lines": [
@@ -22261,6 +22265,7 @@
 				"y": 2
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "aaa bbb ccc ddd",
 				"lines": [
@@ -22307,6 +22312,7 @@
 				"y": 5
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "hi",
 				"lines": [
@@ -22353,6 +22359,7 @@
 				"y": 3
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "/",
 				"lines": [
@@ -22404,6 +22411,7 @@
 				"y": 4
 			},
 			"handled": true,
+			"focus": true,
 			"before": {
 				"text": "/",
 				"lines": [

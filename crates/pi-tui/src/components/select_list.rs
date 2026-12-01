@@ -139,6 +139,15 @@ impl SelectList {
     }
 
     /// The selected index.
+    /// The layout options this list was built with.
+    ///
+    /// Exposed because the column bounds are a visible contract: a caller that sets them needs to confirm
+    /// they reached the list rather than being silently dropped.
+    #[must_use]
+    pub fn layout(&self) -> &SelectListLayoutOptions {
+        &self.layout
+    }
+
     pub fn selected_index(&self) -> usize {
         self.selected_index
     }
@@ -377,6 +386,7 @@ impl Component for SelectList {
                 return MouseResult {
                     handled: true,
                     changed: self.selected_index != previous,
+                    ..MouseResult::default()
                 };
             }
         }
@@ -401,7 +411,7 @@ impl Component for SelectList {
                 self.selected_index = item_index;
                 self.notify_selection_change();
             }
-            return MouseResult::handled();
+            return MouseResult::handled_with_focus();
         }
 
         let clicked_index = self.mouse_pressed_index.unwrap_or(item_index);
@@ -416,9 +426,12 @@ impl Component for SelectList {
                 on_select(&item);
             }
         }
+        // The original returns bare `{ handled: true }`: a click activates but does not ask for a
+        // repaint, because the selection handler did.
         MouseResult {
             handled: true,
             changed: false,
+            ..MouseResult::default()
         }
     }
 

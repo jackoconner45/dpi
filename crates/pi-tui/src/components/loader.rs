@@ -172,7 +172,11 @@ impl Loader {
         self.next_advance_at = Some(now_ms.saturating_add(self.interval_ms));
     }
 
-    fn rendered_indicator(&self) -> String {
+    /// The current spinner frame, styled, without the message.
+    ///
+    /// Public because the coding agent's status indicator draws the spinner and the message in different
+    /// places: the message goes in a box's border while the spinner stays inside it.
+    pub fn rendered_indicator(&self) -> String {
         let frame = self
             .frames
             .get(self.current_frame)

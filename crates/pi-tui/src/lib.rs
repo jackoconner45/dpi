@@ -125,6 +125,9 @@ pub use fuzzy::{FuzzyMatch, fuzzy_filter, fuzzy_match};
 // `Keybindings` is the original's closed set of action ids, which it extends by declaration merging
 // from downstream packages. Rust has no declaration merging, so the ids stay plain strings and
 // [`KeybindingsConfig`] carries a caller's bindings for them.
+//
+// `TUI_KEYBINDINGS` is [`tui_keybindings`], a function rather than a constant because a Rust `const`
+// cannot hold the parsed [`KeyId`]s; it returns the original's 47 entries in order.
 pub use keybindings::{
     Keybinding, KeybindingConflict, KeybindingDefinition, KeybindingDefinitions, KeybindingsConfig,
     KeybindingsManager, get_keybindings, get_select_page_index, set_keybindings, tui_keybindings,
@@ -144,11 +147,14 @@ pub use latex::{RenderLatexOptions, render_latex, render_latex_with_options};
 //
 // The original resolves a compiled N-API addon (`native-platform.ts`, `native-modifiers.ts`,
 // `native-module-path.ts`) for the system clipboard and the platform's modifier-key state. A
-// pure-Rust crate has no addon to load, so the clipboard is a trait with a command-backed
-// implementation for Linux, macOS and Windows ([`clipboard::native_clipboard`]) and a headless
-// fallback; a caller with a better source implements the trait. Modifier state is not a library
-// concern here: it travels with each input event, so `isNativeModifierPressed` has no equivalent to
-// port. `oklabToOkhslLightness` is exported from `crate::oklab`.
+// pure-Rust crate has no addon to load, so `getNativeClipboard` is [`native_clipboard`]: it answers
+// with the command-backed implementation for Linux, macOS and Windows as a [`NativeClipboard`]
+// trait object, and `None` where the module implements no platform, which is the original's
+// `undefined`. Its three-way read result is preserved exactly ([`ClipboardContent`]), and a caller
+// with a better source implements the trait; the headless [`NoClipboard`] reports everything as
+// unavailable. Modifier state is not a library concern here: it travels with each input event, so
+// `isNativeModifierPressed` has no equivalent to port. `oklabToOkhslLightness` is exported from
+// `crate::oklab`.
 pub use clipboard::{
     ClipboardContent, ClipboardError, NativeClipboard, NoClipboard, native_clipboard,
 };
@@ -185,7 +191,7 @@ pub use stdin_buffer::{StdinBuffer, StdinEvent};
 pub use terminal::{
     NATIVE_SHIFT_ENTER_SEQUENCE, ProcessTerminal, Terminal, VirtualTerminal,
     is_apple_terminal_session, normalize_apple_terminal_input, normalize_native_shift_enter_input,
-    terminal_size,
+    refresh_terminal_dimensions, terminal_size,
 };
 
 // Terminal colors
@@ -232,6 +238,16 @@ pub use terminal_image::{
 // [`tui::TuiMode::Fullscreen`]) rather than a brand property, because the two renderer types are
 // distinct in Rust. `OverlayBounds` and `OverlayOptions` are [`component::Bounds`] and
 // [`overlay::OverlayGeometry`].
+//
+// The rest of the mouse and input shapes map one to one and keep the original's fields:
+// `TuiMouseButton` is [`component::MouseButton`], `TuiMouseEventType` is
+// [`component::MouseEventType`], `TuiMouseEventResult` is [`component::MouseResult`] (its `render`
+// flag is called `changed`), `TuiInputListener`/`TuiInputListenerResult` are
+// [`tui::InputListener`]/[`tui::InputListenerResult`], and `TuiMainScreenRenderState` is
+// [`tui_main_screen::MainScreenRenderState`]. `TuiAltScreenOptions` is
+// [`tui_alt_screen::AltScreenOptions`], one field per original entry. `ViewportTUI` is the concrete
+// [`tui_alt_screen::TuiAltScreen`]: in the original it is an interface the fullscreen class
+// implements, and here the fullscreen type is the only implementor, so the type is the capability.
 pub use component::{
     Bounds, CURSOR_MARKER, Component, FAKE_CURSOR_END, FAKE_CURSOR_START, MouseButton, MouseEvent,
     MouseEventType, MouseResult, SharedComponent, render_fake_cursor,
@@ -243,7 +259,7 @@ pub use tui::{
     OverlayHandle, OverlayOps, OverlayUnfocusOptions, Screen, StopOptions, TuiBase, TuiMode, Waker,
     Wakeup,
 };
-pub use tui_alt_screen::{AltScreen, TuiAltScreen};
+pub use tui_alt_screen::{AltScreen, AltScreenOptions, TuiAltScreen};
 pub use tui_main_screen::{MainScreen, MainScreenRenderState, TuiMainScreen};
 
 // Transcript search (alternate screen)

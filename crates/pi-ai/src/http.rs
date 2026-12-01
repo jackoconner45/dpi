@@ -121,7 +121,18 @@ pub struct HttpRequest {
     /// The request headers, merged, in wire order.
     pub headers: OrderedMap<String>,
     /// The request body, already serialised.
+    ///
+    /// Exactly one of `body` and `body_bytes` is set; `body` stays empty when a provider sends
+    /// bytes. Every adapter but the Codex Responses one sends text, so the text field is the one a
+    /// caller reads, and `body_bytes` exists for the zstd-compressed body that adapter sends.
     pub body: String,
+    /// A body that is not text, already encoded.
+    ///
+    /// `api/openai-codex-responses.ts` compresses its request body with `zlib.zstdCompressSync` and
+    /// sends the resulting bytes under `content-encoding: zstd`. Those bytes are not UTF-8, so they
+    /// cannot travel in [`HttpRequest::body`]; a client must send these bytes verbatim when they are
+    /// present, and never re-encode them.
+    pub body_bytes: Option<Vec<u8>>,
     /// A deadline covering the wait for response headers, when the caller set one.
     pub timeout: Option<Duration>,
     /// The caller's cancellation flag.
@@ -141,8 +152,18 @@ impl HttpRequest {
             method: "POST".to_string(),
             headers,
             body: body.into(),
+            body_bytes: None,
             timeout: None,
             cancel: None,
+        }
+    }
+
+    /// The bytes a client must send: `body_bytes` when the provider supplied them, else the text.
+    #[must_use]
+    pub fn payload(&self) -> &[u8] {
+        match &self.body_bytes {
+            Some(bytes) => bytes,
+            None => self.body.as_bytes(),
         }
     }
 }
@@ -264,7 +285,11 @@ mod reference {
                     .map_err(|error| HttpError::Transport(error.to_string()))?;
                 headers.append(name, value);
             }
-            builder = builder.headers(headers).body(request.body);
+            builder = builder.headers(headers);
+            builder = match request.body_bytes.clone() {
+                Some(bytes) => builder.body(bytes),
+                None => builder.body(request.body),
+            };
             if let Some(timeout) = request.timeout {
                 builder = builder.timeout(timeout);
             }

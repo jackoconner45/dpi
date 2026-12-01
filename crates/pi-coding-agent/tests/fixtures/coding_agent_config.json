@@ -1,0 +1,3833 @@
+{
+	"settingsSchema": "{\"type\":\"object\",\"properties\":{\"$schema\":{\"type\":\"string\",\"description\":\"JSON Schema reference.\"},\"lastChangelogVersion\":{\"type\":\"string\"},\"extensionChangelogVersions\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"string\"}},\"description\":\"Last seen changelog version per extension package.\"},\"defaultProvider\":{\"type\":\"string\"},\"defaultModel\":{\"type\":\"string\"},\"defaultThinkingLevel\":{\"enum\":[\"off\",\"minimal\",\"low\",\"medium\",\"high\",\"xhigh\",\"max\"]},\"modelThinkingLevels\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"enum\":[\"off\",\"minimal\",\"low\",\"medium\",\"high\",\"xhigh\",\"max\"]}},\"description\":\"Per-model default thinking level overrides keyed by \\\"provider/modelId\\\".\"},\"transport\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"auto\"},{\"type\":\"string\",\"const\":\"sse\"},{\"type\":\"string\",\"const\":\"websocket\"},{\"type\":\"string\",\"const\":\"websocket-cached\"}],\"default\":\"auto\"},\"sessionShareDestination\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"auto\"},{\"type\":\"string\",\"const\":\"gist\"},{\"type\":\"string\",\"const\":\"radius\"}],\"description\":\"Destination used by /share. \\\"auto\\\" uses Radius when authenticated and otherwise creates a GitHub gist.\",\"default\":\"auto\"},\"steeringMode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"all\"},{\"type\":\"string\",\"const\":\"one-at-a-time\"}],\"default\":\"one-at-a-time\"},\"followUpMode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"all\"},{\"type\":\"string\",\"const\":\"one-at-a-time\"}],\"default\":\"one-at-a-time\"},\"theme\":{\"type\":\"string\"},\"compaction\":{\"type\":\"object\",\"properties\":{\"enabled\":{\"type\":\"boolean\",\"default\":true},\"reserveTokens\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991,\"default\":16384},\"keepRecentTokens\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991,\"default\":20000},\"modelOverrides\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"object\",\"properties\":{\"reserveTokens\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991},\"keepRecentTokens\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":9007199254740991}}}},\"description\":\"Per-model overrides keyed by exact \\\"provider/modelId\\\" strings.\"}}},\"branchSummary\":{\"type\":\"object\",\"properties\":{\"reserveTokens\":{\"type\":\"number\",\"description\":\"Tokens reserved for the prompt and LLM response.\",\"default\":16384},\"skipPrompt\":{\"type\":\"boolean\",\"description\":\"When true, skips the \\\"Summarize branch?\\\" prompt and defaults to no summary.\",\"default\":false}}},\"retry\":{\"type\":\"object\",\"properties\":{\"enabled\":{\"type\":\"boolean\",\"default\":true},\"maxRetries\":{\"type\":\"number\",\"default\":3},\"baseDelayMs\":{\"type\":\"number\",\"description\":\"Exponential backoff base delay in milliseconds: 2s, 4s, 8s.\",\"default\":2000},\"maxAgentDelayMs\":{\"type\":\"number\",\"default\":60000},\"provider\":{\"type\":\"object\",\"properties\":{\"timeoutMs\":{\"type\":\"number\",\"description\":\"SDK or provider request timeout in milliseconds.\"},\"maxRetries\":{\"type\":\"number\",\"description\":\"SDK or provider retry attempts.\"},\"maxRetryDelayMs\":{\"type\":\"number\",\"description\":\"Maximum server-requested delay before failing.\",\"default\":60000}}},\"maxDelayMs\":{\"type\":\"number\",\"description\":\"Legacy retry delay setting. Use provider.maxRetryDelayMs instead.\",\"deprecated\":true}}},\"hideThinkingBlock\":{\"type\":\"boolean\",\"default\":false},\"externalEditor\":{\"type\":\"string\",\"description\":\"Command for Ctrl+G external editor; takes precedence over VISUAL and EDITOR.\"},\"shellPath\":{\"type\":\"string\",\"description\":\"Custom shell path, for example for Cygwin on Windows, with support for leading ~ expansion.\"},\"quietStartup\":{\"anyOf\":[{\"type\":\"boolean\"},{\"type\":\"string\",\"const\":\"header\"}],\"description\":\"When true, hide all startup output. When \\\"header\\\", keep only the startup header.\",\"default\":false},\"defaultProjectTrust\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"ask\"},{\"type\":\"string\",\"const\":\"always\"},{\"type\":\"string\",\"const\":\"never\"}],\"description\":\"Global setting only.\",\"default\":\"ask\"},\"shellCommandPrefix\":{\"type\":\"string\",\"description\":\"Prefix prepended to every bash command, for example to enable shell aliases.\"},\"npmCommand\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Command used for npm package lookup and installation, in argv form such as [\\\"mise\\\", \\\"exec\\\", \\\"node@20\\\", \\\"--\\\", \\\"npm\\\"].\"},\"selfUpdateCommand\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"description\":\"Command `pi update` runs to update Pi itself, in argv form such as [\\\"mise\\\", \\\"use\\\", \\\"-g\\\", \\\"npm:{packageName}@{version}\\\"]. Placeholders: {packageName}, {version}, {installSpec}. PI_SELF_UPDATE_COMMAND takes precedence. Global setting only.\"},\"collapseChangelog\":{\"type\":\"boolean\",\"description\":\"Show the condensed changelog after update; use /changelog for the full changelog.\",\"default\":false},\"enableAnalytics\":{\"type\":\"boolean\",\"description\":\"Opt in to analytics data sharing.\",\"default\":false},\"trackingId\":{\"type\":\"string\",\"description\":\"Analytics tracking identifier, generated when analytics is enabled.\"},\"packages\":{\"type\":\"array\",\"items\":{\"anyOf\":[{\"type\":\"string\",\"description\":\"Load all resources from the package.\"},{\"type\":\"object\",\"required\":[\"source\"],\"properties\":{\"source\":{\"type\":\"string\"},\"autoload\":{\"type\":\"boolean\",\"description\":\"When false, start empty and only apply explicit resource patterns.\"},\"extensions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"skills\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"prompts\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"themes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}],\"description\":\"Package source for npm or git packages. Use the string form to load all resources or the object form to filter resources.\"},\"description\":\"npm or git package sources, as strings or objects with resource filtering.\"},\"extensions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Local extension file paths or directories.\"},\"deviceId\":{\"type\":\"string\",\"description\":\"Stable installation UUID, generated when authentication first needs it. Global only.\"},\"skills\":{\"anyOf\":[{\"type\":\"array\",\"items\":{\"type\":\"string\"}},{\"type\":\"object\",\"properties\":{\"enableSkillCommands\":{\"type\":\"boolean\"},\"customDirectories\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"deprecated\":true}],\"description\":\"Local skill file paths or directories.\"},\"prompts\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Local prompt template file paths or directories.\"},\"themes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Local theme file paths or directories.\"},\"enableSkillCommands\":{\"type\":\"boolean\",\"description\":\"Register skills as /skill:name commands.\",\"default\":true},\"terminal\":{\"type\":\"object\",\"properties\":{\"showImages\":{\"type\":\"boolean\",\"description\":\"Show images when the terminal supports them.\",\"default\":true},\"imageWidthCells\":{\"type\":\"number\",\"description\":\"Preferred inline image width in terminal cells.\",\"default\":60},\"clearOnShrink\":{\"type\":\"boolean\",\"description\":\"Clear empty rows when content shrinks.\",\"default\":false},\"showTerminalProgress\":{\"type\":\"boolean\",\"description\":\"Show OSC 9;4 terminal progress indicators.\",\"default\":false},\"hyperlinks\":{\"anyOf\":[{\"type\":\"boolean\"},{\"type\":\"string\",\"const\":\"auto\"}]},\"images\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"kitty\"},{\"type\":\"string\",\"const\":\"iterm2\"},{\"type\":\"string\",\"const\":\"auto\"},{\"type\":\"boolean\",\"const\":false}]},\"trueColor\":{\"anyOf\":[{\"type\":\"boolean\"},{\"type\":\"string\",\"const\":\"auto\"}]}}},\"images\":{\"type\":\"object\",\"properties\":{\"autoResize\":{\"type\":\"boolean\",\"description\":\"Resize images to 2000x2000 maximum for better model compatibility.\",\"default\":true},\"blockImages\":{\"type\":\"boolean\",\"description\":\"When true, prevents all images from being sent to LLM providers.\",\"default\":false}}},\"enabledModels\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Model patterns for cycling, in the same format as the --models CLI flag.\"},\"defaultTools\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Initial tool selection. Plain names replace the inherited selection; +name and -name entries add or remove tools.\"},\"doubleEscapeAction\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"fork\"},{\"type\":\"string\",\"const\":\"tree\"},{\"type\":\"string\",\"const\":\"none\"}],\"description\":\"Action for double-escape with an empty editor.\",\"default\":\"tree\"},\"treeFilterMode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"default\"},{\"type\":\"string\",\"const\":\"no-tools\"},{\"type\":\"string\",\"const\":\"user-only\"},{\"type\":\"string\",\"const\":\"labeled-only\"},{\"type\":\"string\",\"const\":\"all\"}],\"description\":\"Default filter when opening /tree.\",\"default\":\"default\"},\"thinkingBudgets\":{\"type\":\"object\",\"properties\":{\"minimal\":{\"type\":\"number\"},\"low\":{\"type\":\"number\"},\"medium\":{\"type\":\"number\"},\"high\":{\"type\":\"number\"}},\"description\":\"Custom token budgets for thinking levels.\"},\"editorPaddingX\":{\"type\":\"number\",\"description\":\"Horizontal padding for the input editor.\",\"default\":0},\"outputPad\":{\"anyOf\":[{\"type\":\"number\",\"const\":0},{\"type\":\"number\",\"const\":1}],\"description\":\"Horizontal padding for transcript content.\",\"default\":1},\"autocompleteMaxVisible\":{\"type\":\"number\",\"description\":\"Maximum visible items in the autocomplete dropdown.\",\"default\":5},\"showHardwareCursor\":{\"type\":\"boolean\",\"description\":\"Show the terminal cursor while still positioning it for IME.\"},\"markdown\":{\"type\":\"object\",\"properties\":{\"codeBlockIndent\":{\"type\":\"string\",\"default\":\"  \"},\"mermaid\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"off\"},{\"type\":\"string\",\"const\":\"final\"},{\"type\":\"string\",\"const\":\"streaming\"}],\"default\":\"streaming\"}}},\"warnings\":{\"type\":\"object\",\"properties\":{\"anthropicExtraUsage\":{\"type\":\"boolean\",\"default\":true}}},\"notices\":{\"type\":\"object\",\"properties\":{\"cacheMisses\":{\"type\":\"boolean\",\"description\":\"Show a notice when a response re-bills a significant part of the prompt cache.\",\"default\":false},\"cacheWarming\":{\"type\":\"boolean\",\"description\":\"Show the cost of cache warming requests.\",\"default\":false},\"compactionCosts\":{\"type\":\"boolean\",\"description\":\"Show the cost of compactions and branch summaries.\",\"default\":false},\"reasoningDrops\":{\"type\":\"boolean\",\"description\":\"Show a notice when a provider drops reasoning items from a request.\",\"default\":false}}},\"codemode\":{\"type\":\"object\",\"properties\":{\"mode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"on\"},{\"type\":\"string\",\"const\":\"only\"}],\"description\":\"How codemode presents tools. \\\"on\\\" keeps direct tools declared and annotates tools callable from scripts; codemode lists only tools without direct exposure. \\\"only\\\" lists every script-callable tool in codemode and does not declare active direct tools.\",\"default\":\"on\"},\"inlineBudget\":{\"type\":\"number\",\"minimum\":0,\"description\":\"Estimated tokens available for inline codemode tool declarations.\",\"default\":3000}}},\"sessionDir\":{\"type\":\"string\",\"description\":\"Custom session storage directory, in the same format as the --session-dir CLI flag.\"},\"httpProxy\":{\"type\":\"string\",\"description\":\"Proxy URL applied as HTTP_PROXY and HTTPS_PROXY for Pi-managed HTTP clients.\"},\"httpIdleTimeoutMs\":{\"anyOf\":[{\"type\":\"number\",\"minimum\":0},{\"type\":\"string\",\"const\":\"disabled\"}],\"description\":\"HTTP header or body idle timeout in milliseconds; 0 or \\\"disabled\\\" disables it.\"},\"cacheWarming\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"off\"},{\"type\":\"string\",\"const\":\"streaming\"},{\"type\":\"string\",\"const\":\"idle\"}],\"description\":\"Cache-warming profile. \\\"idle\\\" also warms between agent runs. Global only because each refresh costs money.\",\"default\":\"idle\"},\"websocketConnectTimeoutMs\":{\"anyOf\":[{\"type\":\"number\",\"minimum\":0},{\"type\":\"string\",\"const\":\"disabled\"}],\"description\":\"WebSocket connect or open handshake timeout in milliseconds; 0 or \\\"disabled\\\" disables it.\"},\"tuiMode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"regular\"},{\"type\":\"string\",\"const\":\"fullscreen\"}],\"default\":\"fullscreen\"},\"fullscreenExitOutput\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"transcript\"},{\"type\":\"string\",\"const\":\"resume-hint\"}],\"description\":\"No effect in regular TUI mode.\",\"default\":\"transcript\"},\"fullscreenScrollbar\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"auto\"},{\"type\":\"string\",\"const\":\"always\"},{\"type\":\"string\",\"const\":\"hidden\"}],\"description\":\"No effect in regular TUI mode.\",\"default\":\"auto\"},\"fullscreenCopyOnSelect\":{\"type\":\"boolean\",\"description\":\"No effect in regular TUI mode.\",\"default\":true},\"fullscreenWheelScrollLines\":{\"anyOf\":[{\"type\":\"number\"},{\"type\":\"string\",\"const\":\"auto\"}],\"description\":\"Lines scrolled per wheel event in fullscreen mode; numeric values are clamped from 1 to 100.\",\"default\":\"auto\"},\"queueMode\":{\"anyOf\":[{\"type\":\"string\",\"const\":\"all\"},{\"type\":\"string\",\"const\":\"one-at-a-time\"}],\"description\":\"Legacy setting migrated to steeringMode.\",\"deprecated\":true},\"websockets\":{\"type\":\"boolean\",\"description\":\"Legacy setting migrated to transport.\",\"deprecated\":true},\"showCacheMissNotices\":{\"type\":\"boolean\",\"description\":\"Legacy setting migrated to notices.\",\"deprecated\":true}},\"additionalProperties\":true}",
+	"settingsCases": [
+		{
+			"json": "{}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"$schema\":\"https://pi.dev/schemas/settings.schema.json\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"$schema\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/$schema",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"lastChangelogVersion\":\"1.2.3\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"extensionChangelogVersions\":{\"@scope/pkg\":\"1.0.0\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"extensionChangelogVersions\":{\"@scope/pkg\":1}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/extensionChangelogVersions/@scope/pkg",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"extensionChangelogVersions\":[]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/extensionChangelogVersions",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"defaultProvider\":\"anthropic\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultModel\":\"claude-sonnet-4\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultThinkingLevel\":\"medium\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultThinkingLevel\":\"ultra\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/defaultThinkingLevel",
+					"keyword": "enum",
+					"message": "must be equal to one of the allowed values",
+					"params": {
+						"allowedValues": [
+							"off",
+							"minimal",
+							"low",
+							"medium",
+							"high",
+							"xhigh",
+							"max"
+						]
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"modelThinkingLevels\":{\"anthropic/claude\":\"max\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"modelThinkingLevels\":{\"anthropic/claude\":5}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/modelThinkingLevels/anthropic/claude",
+					"keyword": "enum",
+					"message": "must be equal to one of the allowed values",
+					"params": {
+						"allowedValues": [
+							"off",
+							"minimal",
+							"low",
+							"medium",
+							"high",
+							"xhigh",
+							"max"
+						]
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"modelThinkingLevels\":[]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/modelThinkingLevels",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"transport\":\"auto\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"transport\":\"websocket-cached\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"transport\":\"websocket-cached2\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/transport",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/transport",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "sse"
+					}
+				},
+				{
+					"path": "/transport",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "websocket"
+					}
+				},
+				{
+					"path": "/transport",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "websocket-cached"
+					}
+				},
+				{
+					"path": "/transport",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"sessionShareDestination\":\"radius\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"sessionShareDestination\":\"gist\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"sessionShareDestination\":\"github\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/sessionShareDestination",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/sessionShareDestination",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "gist"
+					}
+				},
+				{
+					"path": "/sessionShareDestination",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "radius"
+					}
+				},
+				{
+					"path": "/sessionShareDestination",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"steeringMode\":\"all\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"steeringMode\":\"one-at-a-time\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"steeringMode\":\"two\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/steeringMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "all"
+					}
+				},
+				{
+					"path": "/steeringMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "one-at-a-time"
+					}
+				},
+				{
+					"path": "/steeringMode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"followUpMode\":\"all\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"followUpMode\":true}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/followUpMode",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/followUpMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "all"
+					}
+				},
+				{
+					"path": "/followUpMode",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/followUpMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "one-at-a-time"
+					}
+				},
+				{
+					"path": "/followUpMode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"theme\":\"dark\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"theme\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/theme",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"theme\":null}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/theme",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"compaction\":{\"enabled\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"compaction\":{\"enabled\":1}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/enabled",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"reserveTokens\":0}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"compaction\":{\"reserveTokens\":-1}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/reserveTokens",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"reserveTokens\":1.5}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/reserveTokens",
+					"keyword": "type",
+					"message": "must be integer",
+					"params": {
+						"type": "integer"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"reserveTokens\":9007199254740991}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"compaction\":{\"reserveTokens\":9007199254740992}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/reserveTokens",
+					"keyword": "maximum",
+					"message": "must be <= 9007199254740991",
+					"params": {
+						"comparison": "<=",
+						"limit": 9007199254740991
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"keepRecentTokens\":-5}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/keepRecentTokens",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"modelOverrides\":{\"provider/model\":{\"reserveTokens\":5}}}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"compaction\":{\"modelOverrides\":{\"provider/model\":{\"reserveTokens\":-5}}}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/modelOverrides/provider/model/reserveTokens",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"modelOverrides\":{\"provider/model\":5}}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/modelOverrides/provider/model",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"modelOverrides\":[]}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction/modelOverrides",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":\"x\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":null}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/compaction",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"compaction\":{\"unknownMember\":1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"branchSummary\":{\"reserveTokens\":1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"branchSummary\":{\"reserveTokens\":\"1\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/branchSummary/reserveTokens",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"branchSummary\":{\"skipPrompt\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"branchSummary\":{\"skipPrompt\":0}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/branchSummary/skipPrompt",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"retry\":{\"enabled\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"maxRetries\":-1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"maxRetries\":1.5}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"baseDelayMs\":1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"maxAgentDelayMs\":1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"provider\":{\"timeoutMs\":5}}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"provider\":{\"maxRetries\":2}}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"provider\":{\"maxRetryDelayMs\":\"x\"}}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/retry/provider/maxRetryDelayMs",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"retry\":{\"provider\":{\"maxRetryDelayMs\":0}}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"maxDelayMs\":5}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"retry\":{\"maxDelayMs\":\"5\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/retry/maxDelayMs",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"hideThinkingBlock\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"hideThinkingBlock\":0}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/hideThinkingBlock",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"externalEditor\":\"vim\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"externalEditor\":false}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/externalEditor",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"shellPath\":\"/bin/bash\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"shellPath\":[]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/shellPath",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"quietStartup\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"quietStartup\":\"header\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"quietStartup\":\"headerx\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/quietStartup",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				},
+				{
+					"path": "/quietStartup",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "header"
+					}
+				},
+				{
+					"path": "/quietStartup",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"defaultProjectTrust\":\"always\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultProjectTrust\":\"never\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultProjectTrust\":\"sometimes\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/defaultProjectTrust",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "ask"
+					}
+				},
+				{
+					"path": "/defaultProjectTrust",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "always"
+					}
+				},
+				{
+					"path": "/defaultProjectTrust",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "never"
+					}
+				},
+				{
+					"path": "/defaultProjectTrust",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"shellCommandPrefix\":\"source ~/.aliases\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"shellCommandPrefix\":null}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/shellCommandPrefix",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"npmCommand\":[]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"npmCommand\":[\"mise\",\"exec\",\"node@20\",\"--\",\"npm\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"npmCommand\":[1]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/npmCommand/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"npmCommand\":\"npm\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/npmCommand",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"selfUpdateCommand\":[\"mise\",\"use\",\"-g\",\"npm:{packageName}@{version}\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"selfUpdateCommand\":[]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/selfUpdateCommand",
+					"keyword": "minItems",
+					"message": "must not have fewer than 1 items",
+					"params": {
+						"limit": 1
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"selfUpdateCommand\":\"mise\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/selfUpdateCommand",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"collapseChangelog\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"collapseChangelog\":\"true\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/collapseChangelog",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"enableAnalytics\":false}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"trackingId\":\"abc\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[\"npm:@scope/pkg\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[{\"source\":\"git:github.com/x/y\"}]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[{\"source\":\"x\",\"autoload\":false}]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[{\"source\":\"x\",\"autoload\":\"no\"}]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/packages/0/autoload",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"packages\":[{\"source\":\"x\",\"extensions\":[\"a\"],\"skills\":[\"b\"],\"prompts\":[\"c\"],\"themes\":[\"d\"]}]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"packages\":[{\"source\":\"x\",\"extensions\":\"a\"}]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/packages/0/extensions",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"packages\":[{}]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "required",
+					"message": "must have required properties source",
+					"params": {
+						"requiredProperties": [
+							"source"
+						]
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"packages\":[5]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"packages\":\"x\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"packages\":[null]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				},
+				{
+					"path": "/packages/0",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"extensions\":[\"a\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"extensions\":[\"a\",2]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/extensions/1",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"extensions\":{}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/extensions",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"deviceId\":\"d\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"deviceId\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/deviceId",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"skills\":[]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"skills\":[\"a\",\"b\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"skills\":[1]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/skills/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"skills\":{}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"skills\":{\"enableSkillCommands\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"skills\":{\"enableSkillCommands\":\"yes\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/skills",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				},
+				{
+					"path": "/skills/enableSkillCommands",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"skills\":{\"customDirectories\":[\"a\"]}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"skills\":{\"customDirectories\":[1]}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/skills",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				},
+				{
+					"path": "/skills/customDirectories/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"skills\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/skills",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				},
+				{
+					"path": "/skills",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"prompts\":[\"a\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"themes\":[\"t\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"enableSkillCommands\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"enableSkillCommands\":null}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/enableSkillCommands",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"terminal\":{}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"showImages\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"imageWidthCells\":60}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"imageWidthCells\":\"60\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/terminal/imageWidthCells",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"terminal\":{\"clearOnShrink\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"showTerminalProgress\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"hyperlinks\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"hyperlinks\":\"auto\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"hyperlinks\":\"no\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/terminal/hyperlinks",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				},
+				{
+					"path": "/terminal/hyperlinks",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/terminal/hyperlinks",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"terminal\":{\"images\":\"kitty\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"images\":\"iterm2\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"images\":\"auto\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"images\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"images\":true}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/terminal/images",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "kitty"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "iterm2"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": false
+					}
+				},
+				{
+					"path": "/terminal/images",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"terminal\":{\"trueColor\":\"auto\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"trueColor\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"terminal\":{\"trueColor\":\"no\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/terminal/trueColor",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				},
+				{
+					"path": "/terminal/trueColor",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/terminal/trueColor",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"terminal\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/terminal",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"images\":{\"autoResize\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"images\":{\"blockImages\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"images\":{\"blockImages\":\"true\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/images/blockImages",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"enabledModels\":[\"anthropic/*\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"enabledModels\":[1]}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/enabledModels/0",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"defaultTools\":[\"read\",\"+bash\",\"-ls\"]}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"defaultTools\":\"read\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/defaultTools",
+					"keyword": "type",
+					"message": "must be array",
+					"params": {
+						"type": "array"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"doubleEscapeAction\":\"fork\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"doubleEscapeAction\":\"tree\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"doubleEscapeAction\":\"none\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"doubleEscapeAction\":\"exit\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/doubleEscapeAction",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "fork"
+					}
+				},
+				{
+					"path": "/doubleEscapeAction",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "tree"
+					}
+				},
+				{
+					"path": "/doubleEscapeAction",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "none"
+					}
+				},
+				{
+					"path": "/doubleEscapeAction",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"treeFilterMode\":\"no-tools\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"treeFilterMode\":\"user-only\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"treeFilterMode\":\"labeled-only\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"treeFilterMode\":\"all\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"treeFilterMode\":\"some\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/treeFilterMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "default"
+					}
+				},
+				{
+					"path": "/treeFilterMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "no-tools"
+					}
+				},
+				{
+					"path": "/treeFilterMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "user-only"
+					}
+				},
+				{
+					"path": "/treeFilterMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "labeled-only"
+					}
+				},
+				{
+					"path": "/treeFilterMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "all"
+					}
+				},
+				{
+					"path": "/treeFilterMode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"thinkingBudgets\":{\"minimal\":1,\"low\":2,\"medium\":3,\"high\":4}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"thinkingBudgets\":{\"minimal\":\"1\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/thinkingBudgets/minimal",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"thinkingBudgets\":{\"xhigh\":1}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"editorPaddingX\":0}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"editorPaddingX\":-1}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"editorPaddingX\":2.5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"outputPad\":0}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"outputPad\":1}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"outputPad\":2}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/outputPad",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": 0
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": 1
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"outputPad\":\"1\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/outputPad",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": 0
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": 1
+					}
+				},
+				{
+					"path": "/outputPad",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"autocompleteMaxVisible\":5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"autocompleteMaxVisible\":5.5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"showHardwareCursor\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"showHardwareCursor\":\"yes\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/showHardwareCursor",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"markdown\":{\"codeBlockIndent\":\"    \"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"markdown\":{\"codeBlockIndent\":2}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/markdown/codeBlockIndent",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"markdown\":{\"mermaid\":\"off\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"markdown\":{\"mermaid\":\"final\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"markdown\":{\"mermaid\":\"streaming\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"markdown\":{\"mermaid\":\"never\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/markdown/mermaid",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "off"
+					}
+				},
+				{
+					"path": "/markdown/mermaid",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "final"
+					}
+				},
+				{
+					"path": "/markdown/mermaid",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "streaming"
+					}
+				},
+				{
+					"path": "/markdown/mermaid",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"warnings\":{\"anthropicExtraUsage\":false}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"warnings\":{\"anthropicExtraUsage\":\"no\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/warnings/anthropicExtraUsage",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"notices\":{\"cacheMisses\":true,\"cacheWarming\":true,\"compactionCosts\":true,\"reasoningDrops\":true}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"notices\":{\"cacheMisses\":1}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/notices/cacheMisses",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"codemode\":{\"mode\":\"on\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"codemode\":{\"mode\":\"only\"}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"codemode\":{\"mode\":\"off\"}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/codemode/mode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "on"
+					}
+				},
+				{
+					"path": "/codemode/mode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "only"
+					}
+				},
+				{
+					"path": "/codemode/mode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"codemode\":{\"inlineBudget\":0}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"codemode\":{\"inlineBudget\":-1}}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/codemode/inlineBudget",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"codemode\":{\"inlineBudget\":1.5}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"sessionDir\":\"/tmp/sessions\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"sessionDir\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/sessionDir",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"httpProxy\":\"http://proxy.local:3128\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"httpProxy\":5}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/httpProxy",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":0}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":0.5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":-1}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "disabled"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":\"disabled\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":\"off\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "disabled"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"httpIdleTimeoutMs\":true}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "disabled"
+					}
+				},
+				{
+					"path": "/httpIdleTimeoutMs",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"cacheWarming\":\"off\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"cacheWarming\":\"streaming\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"cacheWarming\":\"idle\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"cacheWarming\":\"always\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/cacheWarming",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "off"
+					}
+				},
+				{
+					"path": "/cacheWarming",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "streaming"
+					}
+				},
+				{
+					"path": "/cacheWarming",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "idle"
+					}
+				},
+				{
+					"path": "/cacheWarming",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"websocketConnectTimeoutMs\":1000}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"websocketConnectTimeoutMs\":\"disabled\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"websocketConnectTimeoutMs\":-2}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/websocketConnectTimeoutMs",
+					"keyword": "minimum",
+					"message": "must be >= 0",
+					"params": {
+						"comparison": ">=",
+						"limit": 0
+					}
+				},
+				{
+					"path": "/websocketConnectTimeoutMs",
+					"keyword": "type",
+					"message": "must be string",
+					"params": {
+						"type": "string"
+					}
+				},
+				{
+					"path": "/websocketConnectTimeoutMs",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "disabled"
+					}
+				},
+				{
+					"path": "/websocketConnectTimeoutMs",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"tuiMode\":\"regular\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"tuiMode\":\"fullscreen\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"tuiMode\":\"plain\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/tuiMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "regular"
+					}
+				},
+				{
+					"path": "/tuiMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "fullscreen"
+					}
+				},
+				{
+					"path": "/tuiMode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"fullscreenExitOutput\":\"transcript\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenExitOutput\":\"resume-hint\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenExitOutput\":\"other\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/fullscreenExitOutput",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "transcript"
+					}
+				},
+				{
+					"path": "/fullscreenExitOutput",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "resume-hint"
+					}
+				},
+				{
+					"path": "/fullscreenExitOutput",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"fullscreenScrollbar\":\"auto\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenScrollbar\":\"always\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenScrollbar\":\"hidden\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenScrollbar\":\"never\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/fullscreenScrollbar",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/fullscreenScrollbar",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "always"
+					}
+				},
+				{
+					"path": "/fullscreenScrollbar",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "hidden"
+					}
+				},
+				{
+					"path": "/fullscreenScrollbar",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"fullscreenCopyOnSelect\":false}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenCopyOnSelect\":1}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/fullscreenCopyOnSelect",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"fullscreenWheelScrollLines\":5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenWheelScrollLines\":1.5}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenWheelScrollLines\":\"auto\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"fullscreenWheelScrollLines\":\"off\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/fullscreenWheelScrollLines",
+					"keyword": "type",
+					"message": "must be number",
+					"params": {
+						"type": "number"
+					}
+				},
+				{
+					"path": "/fullscreenWheelScrollLines",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "auto"
+					}
+				},
+				{
+					"path": "/fullscreenWheelScrollLines",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"queueMode\":\"all\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"queueMode\":\"one-at-a-time\"}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"queueMode\":\"x\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/queueMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "all"
+					}
+				},
+				{
+					"path": "/queueMode",
+					"keyword": "const",
+					"message": "must be equal to constant",
+					"params": {
+						"allowedValue": "one-at-a-time"
+					}
+				},
+				{
+					"path": "/queueMode",
+					"keyword": "anyOf",
+					"message": "must match a schema in anyOf",
+					"params": {}
+				}
+			]
+		},
+		{
+			"json": "{\"websockets\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"websockets\":\"true\"}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/websockets",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"showCacheMissNotices\":true}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"showCacheMissNotices\":0}",
+			"valid": false,
+			"errors": [
+				{
+					"path": "/showCacheMissNotices",
+					"keyword": "type",
+					"message": "must be boolean",
+					"params": {
+						"type": "boolean"
+					}
+				}
+			]
+		},
+		{
+			"json": "{\"\":1}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "{\"unknownMember\":{\"deep\":[1,2]}}",
+			"valid": true,
+			"errors": []
+		},
+		{
+			"json": "[]",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "\"str\"",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "5",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "true",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		},
+		{
+			"json": "null",
+			"valid": false,
+			"errors": [
+				{
+					"path": "",
+					"keyword": "type",
+					"message": "must be object",
+					"params": {
+						"type": "object"
+					}
+				}
+			]
+		}
+	],
+	"modelSchema": "{\"type\":\"object\",\"required\":[\"providers\"],\"properties\":{\"$schema\":{\"type\":\"string\"},\"providers\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Display name.\"},\"baseUrl\":{\"type\":\"string\",\"minLength\":1,\"description\":\"API base URL. Also applies to the provider's built-in models.\"},\"apiKey\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Literal key, \\\"$NAME\\\" environment interpolation, or \\\"!command\\\" output.\"},\"api\":{\"type\":\"string\",\"minLength\":1,\"description\":\"API for the provider's models, such as \\\"openai-completions\\\", \\\"openai-responses\\\", \\\"anthropic-messages\\\", or \\\"google-generative-ai\\\".\"},\"oauth\":{\"type\":\"string\",\"const\":\"radius\",\"description\":\"OAuth login flow. Requires baseUrl.\"},\"headers\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"string\"}},\"description\":\"Request headers. Values resolve like apiKey.\"},\"compat\":{\"compatOmitted\":true},\"authHeader\":{\"type\":\"boolean\",\"default\":false,\"description\":\"Whether to send the resolved API key as Authorization: Bearer.\"},\"models\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\"],\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Model ID sent to the API.\"},\"name\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Display name, also matched by --model patterns.\"},\"api\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Overrides the provider api.\"},\"baseUrl\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Overrides the provider baseUrl.\"},\"reasoning\":{\"type\":\"boolean\",\"default\":false,\"description\":\"Whether the model supports thinking.\"},\"thinkingLevelMap\":{\"type\":\"object\",\"properties\":{\"off\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"minimal\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"low\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"medium\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"high\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"xhigh\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"max\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]}},\"description\":\"Provider value sent for each thinking level. A string is sent to the provider; null hides the level. Levels left out use the provider's default value for off through high; xhigh and max are opt-in and only offered when mapped to a string.\"},\"input\":{\"type\":\"array\",\"items\":{\"enum\":[\"text\",\"image\"]},\"default\":[\"text\"]},\"inputLimits\":{\"type\":\"object\",\"properties\":{\"maxRequestBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum serialized provider request size in bytes.\"},\"images\":{\"type\":\"object\",\"properties\":{\"resize\":{\"type\":\"object\",\"properties\":{\"maxWidth\":{\"type\":\"integer\",\"minimum\":1},\"maxHeight\":{\"type\":\"integer\",\"minimum\":1},\"maxBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum base64-encoded payload size in bytes.\"},\"jpegQuality\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}},\"description\":\"Cache-safe resize profile applied before a new image enters conversation history.\"},\"maxPerMessage\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted in one provider message.\"},\"maxPerRequest\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted across one provider request.\"}}}}},\"cost\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"},\"tiers\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"inputTokensAbove\":{\"type\":\"number\",\"description\":\"Use this tier when total request input exceeds this token count.\"},\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"}},\"required\":[\"inputTokensAbove\",\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]},\"description\":\"Request-wide pricing tiers. The highest matching input threshold applies to the full request.\"}},\"required\":[\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]},\"promptCache\":{\"type\":\"object\",\"properties\":{\"short\":{\"type\":\"number\",\"exclusiveMinimum\":0},\"long\":{\"type\":\"number\",\"exclusiveMinimum\":0}},\"description\":\"Best-effort prompt cache lifetime in seconds for the short and long retention tiers. Pi warms only tiers with a known lifetime.\"},\"contextWindow\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"default\":128000,\"description\":\"Context window in tokens.\"},\"maxTokens\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"default\":16384,\"description\":\"Maximum output tokens.\"},\"samplingParams\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}},\"description\":\"Fields merged into every request body. Applies only to OpenAI-compatible APIs.\"},\"samplingParamsByThinkingLevel\":{\"type\":\"object\",\"properties\":{\"off\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"minimal\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"low\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"medium\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"high\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"xhigh\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"max\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}}},\"description\":\"samplingParams per thinking level, merged over samplingParams.\"},\"headers\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"string\"}},\"description\":\"Request headers. Values resolve like apiKey.\"},\"compat\":{\"compatOmitted\":true}}}},\"modelOverrides\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":1,\"description\":\"Display name, also matched by --model patterns.\"},\"reasoning\":{\"type\":\"boolean\",\"description\":\"Whether the model supports thinking.\"},\"thinkingLevelMap\":{\"type\":\"object\",\"properties\":{\"off\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"minimal\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"low\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"medium\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"high\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"xhigh\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"max\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]}},\"description\":\"Provider value sent for each thinking level. A string is sent to the provider; null hides the level. Levels left out use the provider's default value for off through high; xhigh and max are opt-in and only offered when mapped to a string.\"},\"input\":{\"type\":\"array\",\"items\":{\"enum\":[\"text\",\"image\"]}},\"inputLimits\":{\"type\":\"object\",\"properties\":{\"maxRequestBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum serialized provider request size in bytes.\"},\"images\":{\"type\":\"object\",\"properties\":{\"resize\":{\"type\":\"object\",\"properties\":{\"maxWidth\":{\"type\":\"integer\",\"minimum\":1},\"maxHeight\":{\"type\":\"integer\",\"minimum\":1},\"maxBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum base64-encoded payload size in bytes.\"},\"jpegQuality\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}},\"description\":\"Cache-safe resize profile applied before a new image enters conversation history.\"},\"maxPerMessage\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted in one provider message.\"},\"maxPerRequest\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted across one provider request.\"}}}}},\"cost\":{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"},\"tiers\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"inputTokensAbove\":{\"type\":\"number\",\"description\":\"Use this tier when total request input exceeds this token count.\"},\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"}},\"required\":[\"inputTokensAbove\",\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]},\"description\":\"Request-wide pricing tiers. The highest matching input threshold applies to the full request.\"}}},\"promptCache\":{\"type\":\"object\",\"properties\":{\"short\":{\"type\":\"number\",\"exclusiveMinimum\":0},\"long\":{\"type\":\"number\",\"exclusiveMinimum\":0}},\"description\":\"Best-effort prompt cache lifetime in seconds for the short and long retention tiers. Pi warms only tiers with a known lifetime.\"},\"contextWindow\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"description\":\"Context window in tokens.\"},\"maxTokens\":{\"type\":\"number\",\"exclusiveMinimum\":0,\"description\":\"Maximum output tokens.\"},\"samplingParams\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}},\"description\":\"Fields merged into every request body. Applies only to OpenAI-compatible APIs.\"},\"samplingParamsByThinkingLevel\":{\"type\":\"object\",\"properties\":{\"off\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"minimal\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"low\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"medium\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"high\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"xhigh\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}},\"max\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{}}}},\"description\":\"samplingParams per thinking level, merged over samplingParams.\"},\"headers\":{\"type\":\"object\",\"patternProperties\":{\"^.*$\":{\"type\":\"string\"}},\"description\":\"Request headers. Values resolve like apiKey.\"},\"compat\":{\"compatOmitted\":true}}}}}}}}}}}",
+	"modelCases": [
+		{
+			"name": "empty",
+			"content": "{\"providers\":{}}",
+			"providers": [],
+			"error": null
+		},
+		{
+			"name": "noProviders",
+			"content": "{}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers: must have required properties providers\n\nFile: {file}"
+		},
+		{
+			"name": "providersArray",
+			"content": "{\"providers\":[]}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "schemaKey",
+			"content": "{\"$schema\":\"https://pi.dev/schemas/models.schema.json\",\"providers\":{}}",
+			"providers": [],
+			"error": null
+		},
+		{
+			"name": "schemaBad",
+			"content": "{\"$schema\":5,\"providers\":{}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - $schema: must be string\n\nFile: {file}"
+		},
+		{
+			"name": "valid",
+			"content": "{\"providers\":{\"local\":{\"name\":\"Local\",\"baseUrl\":\"http://localhost:8080/v1\",\"apiKey\":\"$LOCAL_KEY\",\"api\":\"openai-completions\",\"headers\":{\"x-extra\":\"1\"},\"authHeader\":true,\"models\":[{\"id\":\"model\",\"name\":\"Model\",\"api\":\"openai-completions\",\"baseUrl\":\"http://localhost:8080/v1\",\"reasoning\":true,\"thinkingLevelMap\":{\"off\":null,\"low\":\"low\",\"high\":\"high\"},\"input\":[\"text\",\"image\"],\"inputLimits\":{\"maxRequestBytes\":1024,\"images\":{\"resize\":{\"maxWidth\":100,\"maxHeight\":100,\"maxBytes\":5,\"jpegQuality\":80},\"maxPerMessage\":2,\"maxPerRequest\":3}},\"cost\":{\"input\":1,\"output\":2,\"cacheRead\":0.5,\"cacheWrite\":0,\"tiers\":[{\"inputTokensAbove\":1000,\"input\":1,\"output\":2,\"cacheRead\":0.5,\"cacheWrite\":0}]},\"promptCache\":{\"short\":300,\"long\":3600},\"contextWindow\":128000,\"maxTokens\":16384,\"samplingParams\":{\"temperature\":0.2},\"samplingParamsByThinkingLevel\":{\"low\":{\"temperature\":0.1}},\"headers\":{\"x-model\":\"v\"}}],\"modelOverrides\":{\"model\":{\"name\":\"Model 2\",\"reasoning\":false,\"cost\":{\"input\":1}}}},\"radius\":{\"oauth\":\"radius\",\"baseUrl\":\"https://radius.pi.dev\"}}}",
+			"providers": [
+				"local",
+				"radius"
+			],
+			"error": null
+		},
+		{
+			"name": "pythonComments",
+			"content": "{\n  // a comment\n  \"providers\": { \"a\": { \"apiKey\": \"k\" } },\n}",
+			"providers": [
+				"a"
+			],
+			"error": null
+		},
+		{
+			"name": "unknownMembers",
+			"content": "{\"providers\":{\"local\":{\"zzz\":1,\"models\":[{\"id\":\"m\",\"zzz\":2}]}},\"other\":1}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "compatOpen",
+			"content": "{\"providers\":{\"local\":{\"compat\":{\"anything\":[1,2,{\"a\":3}]}}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "compatNotObject",
+			"content": "{\"providers\":{\"local\":{\"compat\":5}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.compat: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "oauthBad",
+			"content": "{\"providers\":{\"local\":{\"oauth\":\"github\"}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.oauth: must be equal to constant\n\nFile: {file}"
+		},
+		{
+			"name": "apiKeyEmpty",
+			"content": "{\"providers\":{\"local\":{\"apiKey\":\"\"}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.apiKey: must not have fewer than 1 characters\n\nFile: {file}"
+		},
+		{
+			"name": "apiKeyNumber",
+			"content": "{\"providers\":{\"local\":{\"apiKey\":5}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.apiKey: must be string\n\nFile: {file}"
+		},
+		{
+			"name": "headersNumber",
+			"content": "{\"providers\":{\"local\":{\"headers\":{\"a\":1}}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.headers.a: must be string\n\nFile: {file}"
+		},
+		{
+			"name": "authHeaderBad",
+			"content": "{\"providers\":{\"local\":{\"authHeader\":\"yes\"}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.authHeader: must be boolean\n\nFile: {file}"
+		},
+		{
+			"name": "nameEmpty",
+			"content": "{\"providers\":{\"local\":{\"name\":\"\"}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.name: must not have fewer than 1 characters\n\nFile: {file}"
+		},
+		{
+			"name": "modelNoId",
+			"content": "{\"providers\":{\"local\":{\"models\":[{}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.id: must have required properties id\n\nFile: {file}"
+		},
+		{
+			"name": "modelIdEmpty",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"\"}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.id: must not have fewer than 1 characters\n\nFile: {file}"
+		},
+		{
+			"name": "modelIdNumber",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":5}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.id: must be string\n\nFile: {file}"
+		},
+		{
+			"name": "reasoningString",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"reasoning\":\"yes\"}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.reasoning: must be boolean\n\nFile: {file}"
+		},
+		{
+			"name": "thinkingMapNull",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"thinkingLevelMap\":{\"off\":null}}]}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "thinkingMapBad",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"thinkingLevelMap\":{\"off\":5}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.thinkingLevelMap.off: must be string\n  - providers.local.models.0.thinkingLevelMap.off: must be null\n  - providers.local.models.0.thinkingLevelMap.off: must match a schema in anyOf\n\nFile: {file}"
+		},
+		{
+			"name": "thinkingMapUnknownLevel",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"thinkingLevelMap\":{\"zzz\":1}}]}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "inputBad",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"input\":[\"audio\"]}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.input.0: must be equal to one of the allowed values\n\nFile: {file}"
+		},
+		{
+			"name": "inputNotArray",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"input\":\"text\"}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.input: must be array\n\nFile: {file}"
+		},
+		{
+			"name": "contextZero",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"contextWindow\":0}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.contextWindow: must be > 0\n\nFile: {file}"
+		},
+		{
+			"name": "maxTokensNegative",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"maxTokens\":-1}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.maxTokens: must be > 0\n\nFile: {file}"
+		},
+		{
+			"name": "costPartial",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"cost\":{\"input\":1}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.cost.output: must have required properties output, cacheRead, cacheWrite\n\nFile: {file}"
+		},
+		{
+			"name": "costComplete",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"cost\":{\"input\":1,\"output\":2,\"cacheRead\":3,\"cacheWrite\":4}}]}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "costTierPartial",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"cost\":{\"input\":1,\"output\":2,\"cacheRead\":3,\"cacheWrite\":4,\"tiers\":[{\"input\":1}]}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.cost.tiers.0.inputTokensAbove: must have required properties inputTokensAbove, output, cacheRead, cacheWrite\n\nFile: {file}"
+		},
+		{
+			"name": "promptCacheZero",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"promptCache\":{\"short\":0}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.promptCache.short: must be > 0\n\nFile: {file}"
+		},
+		{
+			"name": "maxRequestBytesFraction",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"inputLimits\":{\"maxRequestBytes\":1.5}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.inputLimits.maxRequestBytes: must be integer\n\nFile: {file}"
+		},
+		{
+			"name": "maxRequestBytesZero",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"inputLimits\":{\"maxRequestBytes\":0}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.inputLimits.maxRequestBytes: must be >= 1\n\nFile: {file}"
+		},
+		{
+			"name": "jpegQualityHigh",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"inputLimits\":{\"images\":{\"resize\":{\"jpegQuality\":101}}}}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.inputLimits.images.resize.jpegQuality: must be <= 100\n\nFile: {file}"
+		},
+		{
+			"name": "samplingNotObject",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"samplingParams\":[]}]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models.0.samplingParams: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "samplingValues",
+			"content": "{\"providers\":{\"local\":{\"models\":[{\"id\":\"m\",\"samplingParams\":{\"a\":[1],\"b\":null}}]}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "overridesNotObject",
+			"content": "{\"providers\":{\"local\":{\"modelOverrides\":[]}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.modelOverrides: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "modelsNotArray",
+			"content": "{\"providers\":{\"local\":{\"models\":{}}}}",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - providers.local.models: must be array\n\nFile: {file}"
+		},
+		{
+			"name": "overridePartialCost",
+			"content": "{\"providers\":{\"local\":{\"modelOverrides\":{\"m\":{\"cost\":{\"input\":1}}}}}}",
+			"providers": [
+				"local"
+			],
+			"error": null
+		},
+		{
+			"name": "topLevelNull",
+			"content": "null",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - root: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "topLevelArray",
+			"content": "[]",
+			"providers": [],
+			"error": "Invalid models.json schema:\n  - root: must be object\n\nFile: {file}"
+		},
+		{
+			"name": "parseError",
+			"content": "{",
+			"providers": [],
+			"error": "Failed to parse models.json: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n\nFile: {file}"
+		}
+	],
+	"configValueCases": [
+		{
+			"config": "sk-literal",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "sk-literal",
+			"resolvedUncached": "sk-literal",
+			"resolvedOrThrow": "sk-literal",
+			"thrown": null
+		},
+		{
+			"config": "",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "",
+			"resolvedUncached": "",
+			"resolvedOrThrow": "",
+			"thrown": null
+		},
+		{
+			"config": "$",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "$",
+			"resolvedUncached": "$",
+			"resolvedOrThrow": "$",
+			"thrown": null
+		},
+		{
+			"config": "$$",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "$",
+			"resolvedUncached": "$",
+			"resolvedOrThrow": "$",
+			"thrown": null
+		},
+		{
+			"config": "$!",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "!",
+			"resolvedUncached": "!",
+			"resolvedOrThrow": "!",
+			"thrown": null
+		},
+		{
+			"config": "$!cmd",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "!cmd",
+			"resolvedUncached": "!cmd",
+			"resolvedOrThrow": "!cmd",
+			"thrown": null
+		},
+		{
+			"config": "$$HOME",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "$HOME",
+			"resolvedUncached": "$HOME",
+			"resolvedOrThrow": "$HOME",
+			"thrown": null
+		},
+		{
+			"config": "$PI_ORACLE_SET",
+			"envVarName": "PI_ORACLE_SET",
+			"envVarNames": [
+				"PI_ORACLE_SET"
+			],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "set-value",
+			"resolvedUncached": "set-value",
+			"resolvedOrThrow": "set-value",
+			"thrown": null
+		},
+		{
+			"config": "${PI_ORACLE_SET}",
+			"envVarName": "PI_ORACLE_SET",
+			"envVarNames": [
+				"PI_ORACLE_SET"
+			],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "set-value",
+			"resolvedUncached": "set-value",
+			"resolvedOrThrow": "set-value",
+			"thrown": null
+		},
+		{
+			"config": "prefix-$PI_ORACLE_SET-suffix",
+			"envVarName": null,
+			"envVarNames": [
+				"PI_ORACLE_SET"
+			],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "prefix-set-value-suffix",
+			"resolvedUncached": "prefix-set-value-suffix",
+			"resolvedOrThrow": "prefix-set-value-suffix",
+			"thrown": null
+		},
+		{
+			"config": "$PI_ORACLE_MISSING",
+			"envVarName": "PI_ORACLE_MISSING",
+			"envVarNames": [
+				"PI_ORACLE_MISSING"
+			],
+			"missing": [
+				"PI_ORACLE_MISSING"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: PI_ORACLE_MISSING"
+		},
+		{
+			"config": "${PI_ORACLE_MISSING}",
+			"envVarName": "PI_ORACLE_MISSING",
+			"envVarNames": [
+				"PI_ORACLE_MISSING"
+			],
+			"missing": [
+				"PI_ORACLE_MISSING"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: PI_ORACLE_MISSING"
+		},
+		{
+			"config": "${}",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "${}",
+			"resolvedUncached": "${}",
+			"resolvedOrThrow": "${}",
+			"thrown": null
+		},
+		{
+			"config": "${PI_ORACLE-SET}",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "${PI_ORACLE-SET}",
+			"resolvedUncached": "${PI_ORACLE-SET}",
+			"resolvedOrThrow": "${PI_ORACLE-SET}",
+			"thrown": null
+		},
+		{
+			"config": "${",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "${",
+			"resolvedUncached": "${",
+			"resolvedOrThrow": "${",
+			"thrown": null
+		},
+		{
+			"config": "${PI_ORACLE_SET",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "${PI_ORACLE_SET",
+			"resolvedUncached": "${PI_ORACLE_SET",
+			"resolvedOrThrow": "${PI_ORACLE_SET",
+			"thrown": null
+		},
+		{
+			"config": "$1",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "$1",
+			"resolvedUncached": "$1",
+			"resolvedOrThrow": "$1",
+			"thrown": null
+		},
+		{
+			"config": "$-x",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "$-x",
+			"resolvedUncached": "$-x",
+			"resolvedOrThrow": "$-x",
+			"thrown": null
+		},
+		{
+			"config": "$A1_",
+			"envVarName": "A1_",
+			"envVarNames": [
+				"A1_"
+			],
+			"missing": [
+				"A1_"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: A1_"
+		},
+		{
+			"config": "$PI_ORACLE_SET-$PI_ORACLE_SET",
+			"envVarName": null,
+			"envVarNames": [
+				"PI_ORACLE_SET"
+			],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "set-value-set-value",
+			"resolvedUncached": "set-value-set-value",
+			"resolvedOrThrow": "set-value-set-value",
+			"thrown": null
+		},
+		{
+			"config": "$PI_ORACLE_SET-${PI_ORACLE_MISSING}-$PI_ORACLE_SET",
+			"envVarName": null,
+			"envVarNames": [
+				"PI_ORACLE_SET",
+				"PI_ORACLE_MISSING"
+			],
+			"missing": [
+				"PI_ORACLE_MISSING"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: PI_ORACLE_MISSING"
+		},
+		{
+			"config": "$PI_ORACLE_BLANK",
+			"envVarName": "PI_ORACLE_BLANK",
+			"envVarNames": [
+				"PI_ORACLE_BLANK"
+			],
+			"missing": [
+				"PI_ORACLE_BLANK"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: PI_ORACLE_BLANK"
+		},
+		{
+			"config": "!echo hello",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": true,
+			"configured": true,
+			"resolved": "hello",
+			"resolvedUncached": "hello",
+			"resolvedOrThrow": "hello",
+			"thrown": null
+		},
+		{
+			"config": "!echo $PI_ORACLE_SET",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": true,
+			"configured": true,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from shell command: echo $PI_ORACLE_SET"
+		},
+		{
+			"config": "!exit 1",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": true,
+			"configured": true,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from shell command: exit 1"
+		},
+		{
+			"config": "a$",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": false,
+			"configured": true,
+			"resolved": "a$",
+			"resolvedUncached": "a$",
+			"resolvedOrThrow": "a$",
+			"thrown": null
+		},
+		{
+			"config": "${PI_ORACLE_SET}${PI_ORACLE_MISSING}",
+			"envVarName": null,
+			"envVarNames": [
+				"PI_ORACLE_SET",
+				"PI_ORACLE_MISSING"
+			],
+			"missing": [
+				"PI_ORACLE_MISSING"
+			],
+			"isCommand": false,
+			"configured": false,
+			"resolved": null,
+			"resolvedUncached": null,
+			"resolvedOrThrow": null,
+			"thrown": "Failed to resolve API key from environment variable: PI_ORACLE_MISSING"
+		},
+		{
+			"config": "!echo resolved",
+			"envVarName": null,
+			"envVarNames": [],
+			"missing": [],
+			"isCommand": true,
+			"configured": true,
+			"resolved": "resolved",
+			"resolvedUncached": "resolved",
+			"resolvedOrThrow": "resolved",
+			"thrown": null
+		}
+	],
+	"headerCases": [
+		{
+			"headers": null,
+			"resolved": null,
+			"resolvedOrThrow": null,
+			"thrown": null
+		},
+		{
+			"headers": {},
+			"resolved": null,
+			"resolvedOrThrow": null,
+			"thrown": null
+		},
+		{
+			"headers": {
+				"x-set": "$PI_ORACLE_SET",
+				"x-literal": "literal"
+			},
+			"resolved": {
+				"x-set": "set-value",
+				"x-literal": "literal"
+			},
+			"resolvedOrThrow": {
+				"x-set": "set-value",
+				"x-literal": "literal"
+			},
+			"thrown": null
+		},
+		{
+			"headers": {
+				"x-missing": "$PI_ORACLE_MISSING"
+			},
+			"resolved": null,
+			"thrown": "Failed to resolve Provider header \"x-missing\" from environment variable: PI_ORACLE_MISSING"
+		},
+		{
+			"headers": {
+				"x-blank": "$PI_ORACLE_BLANK",
+				"x-literal": "literal"
+			},
+			"resolved": {
+				"x-literal": "literal"
+			},
+			"thrown": "Failed to resolve Provider header \"x-blank\" from environment variable: PI_ORACLE_BLANK"
+		},
+		{
+			"headers": {
+				"x-a": "$PI_ORACLE_SET",
+				"x-missing": "$PI_ORACLE_MISSING"
+			},
+			"resolved": {
+				"x-a": "set-value"
+			},
+			"thrown": "Failed to resolve Provider header \"x-missing\" from environment variable: PI_ORACLE_MISSING"
+		}
+	],
+	"providerCases": {
+		"preferred": [
+			"radius",
+			"openrouter"
+		],
+		"preferredFlags": [
+			{
+				"id": "radius",
+				"preferred": true
+			},
+			{
+				"id": "openrouter",
+				"preferred": true
+			},
+			{
+				"id": "anthropic",
+				"preferred": false
+			},
+			{
+				"id": "Radius",
+				"preferred": false
+			}
+		],
+		"matchCases": [
+			{
+				"reference": "anthropic",
+				"matched": [
+					"anthropic"
+				]
+			},
+			{
+				"reference": "ANTHROPIC",
+				"matched": [
+					"anthropic"
+				]
+			},
+			{
+				"reference": "  Anthropic  ",
+				"matched": [
+					"anthropic"
+				]
+			},
+			{
+				"reference": "openai",
+				"matched": [
+					"openai"
+				]
+			},
+			{
+				"reference": "open router",
+				"matched": []
+			},
+			{
+				"reference": "radius",
+				"matched": [
+					"radius"
+				]
+			},
+			{
+				"reference": "RADIUS",
+				"matched": [
+					"radius"
+				]
+			},
+			{
+				"reference": "z.ai",
+				"matched": [
+					"Z.AI"
+				]
+			},
+			{
+				"reference": " Z.AI ",
+				"matched": [
+					"Z.AI"
+				]
+			},
+			{
+				"reference": "xai",
+				"matched": [
+					"xai"
+				]
+			},
+			{
+				"reference": "",
+				"matched": []
+			},
+			{
+				"reference": "   ",
+				"matched": []
+			},
+			{
+				"reference": "nope",
+				"matched": []
+			}
+		],
+		"sortCases": [
+			{
+				"names": [
+					"Radius",
+					"OpenRouter",
+					"Anthropic",
+					"OpenAI",
+					"Google",
+					"xAI",
+					"Z.AI"
+				],
+				"sorted": [
+					"Radius",
+					"OpenRouter",
+					"Anthropic",
+					"Google",
+					"OpenAI",
+					"xAI",
+					"Z.AI"
+				]
+			},
+			{
+				"names": [
+					"AI21",
+					"AI 21",
+					"A",
+					"a",
+					"Z",
+					"z"
+				],
+				"sorted": [
+					"a",
+					"A",
+					"AI 21",
+					"AI21",
+					"z",
+					"Z"
+				]
+			},
+			{
+				"names": [
+					"_x",
+					"9x",
+					"-y",
+					" y",
+					"Ab",
+					"aB",
+					"AB",
+					"ab"
+				],
+				"sorted": [
+					" y",
+					"_x",
+					"-y",
+					"9x",
+					"ab",
+					"aB",
+					"Ab",
+					"AB"
+				]
+			},
+			{
+				"names": [
+					"Mistral",
+					"Moonshot AI",
+					"amazon",
+					"Azure",
+					"baseten"
+				],
+				"sorted": [
+					"amazon",
+					"Azure",
+					"baseten",
+					"Mistral",
+					"Moonshot AI"
+				]
+			},
+			{
+				"names": [
+					"OpenRouter",
+					"radius",
+					"OpenRouter2",
+					"Radius"
+				],
+				"sorted": [
+					"radius",
+					"Radius",
+					"OpenRouter",
+					"OpenRouter2"
+				]
+			}
+		]
+	},
+	"radiusCases": [
+		{
+			"value": "radius.pi.dev",
+			"normalized": "https://radius.pi.dev"
+		},
+		{
+			"value": "https://radius.pi.dev/",
+			"normalized": "https://radius.pi.dev"
+		},
+		{
+			"value": "http://x//",
+			"normalized": "http://x"
+		},
+		{
+			"value": "HTTPS://X/",
+			"normalized": "HTTPS://X"
+		},
+		{
+			"value": "ftp://y",
+			"normalized": "https://ftp://y"
+		},
+		{
+			"value": "x/y/",
+			"normalized": "https://x/y"
+		},
+		{
+			"value": "",
+			"normalized": "https:"
+		},
+		{
+			"value": "https://a.b/c/d",
+			"normalized": "https://a.b/c/d"
+		}
+	],
+	"radiusGatewayCases": [
+		{
+			"value": null,
+			"resolved": "https://radius.pi.dev"
+		},
+		{
+			"value": "",
+			"resolved": "https:"
+		},
+		{
+			"value": "gateway.example",
+			"resolved": "https://gateway.example"
+		},
+		{
+			"value": "https://gw.example/",
+			"resolved": "https://gw.example"
+		}
+	],
+	"radiusMcpUrl": "https://radius.pi.dev/mcp",
+	"defaults": {
+		"settings": {
+			"transport": "auto",
+			"sessionShareDestination": "auto",
+			"steeringMode": "one-at-a-time",
+			"followUpMode": "one-at-a-time",
+			"compaction": {
+				"enabled": true,
+				"reserveTokens": 16384,
+				"keepRecentTokens": 20000
+			},
+			"branchSummary": {
+				"reserveTokens": 16384,
+				"skipPrompt": false
+			},
+			"retry": {
+				"enabled": true,
+				"maxRetries": 3,
+				"baseDelayMs": 2000,
+				"maxAgentDelayMs": 60000,
+				"provider": {
+					"maxRetryDelayMs": 60000
+				}
+			},
+			"hideThinkingBlock": false,
+			"quietStartup": false,
+			"defaultProjectTrust": "ask",
+			"collapseChangelog": false,
+			"enableAnalytics": false,
+			"enableSkillCommands": true,
+			"terminal": {
+				"showImages": true,
+				"imageWidthCells": 60,
+				"clearOnShrink": false,
+				"showTerminalProgress": false
+			},
+			"images": {
+				"autoResize": true,
+				"blockImages": false
+			},
+			"doubleEscapeAction": "tree",
+			"treeFilterMode": "default",
+			"editorPaddingX": 0,
+			"outputPad": 1,
+			"autocompleteMaxVisible": 5,
+			"markdown": {
+				"codeBlockIndent": "  ",
+				"mermaid": "streaming"
+			},
+			"warnings": {
+				"anthropicExtraUsage": true
+			},
+			"notices": {
+				"cacheMisses": false,
+				"cacheWarming": false,
+				"compactionCosts": false,
+				"reasoningDrops": false
+			},
+			"codemode": {
+				"mode": "on",
+				"inlineBudget": 3000
+			},
+			"cacheWarming": "idle",
+			"tuiMode": "fullscreen",
+			"fullscreenExitOutput": "transcript",
+			"fullscreenScrollbar": "auto",
+			"fullscreenCopyOnSelect": true,
+			"fullscreenWheelScrollLines": "auto"
+		},
+		"defaultThinkingLevel": "medium",
+		"thinkingLevelOptions": [
+			"off",
+			"minimal",
+			"low",
+			"medium",
+			"high",
+			"xhigh",
+			"max"
+		],
+		"experimental": [
+			{
+				"value": null,
+				"enabled": false
+			},
+			{
+				"value": "1",
+				"enabled": true
+			},
+			{
+				"value": "0",
+				"enabled": false
+			},
+			{
+				"value": "true",
+				"enabled": false
+			},
+			{
+				"value": "",
+				"enabled": false
+			}
+		]
+	},
+	"manifestCases": [
+		{
+			"name": "noPi",
+			"content": "{\"name\":\"x\"}",
+			"manifest": null
+		},
+		{
+			"name": "piNotObject",
+			"content": "{\"pi\":5}",
+			"manifest": null
+		},
+		{
+			"name": "emptyPi",
+			"content": "{\"pi\":{}}",
+			"manifest": {}
+		},
+		{
+			"name": "allFields",
+			"content": "{\"pi\":{\"extensions\":[\"ext/a.ts\"],\"skills\":[\"skills\"],\"prompts\":[\"prompts\"],\"themes\":[\"themes/dark.json\"],\"changelogPath\":\"CHANGELOG.md\"}}",
+			"manifest": {
+				"extensions": [
+					"ext/a.ts"
+				],
+				"skills": [
+					"skills"
+				],
+				"prompts": [
+					"prompts"
+				],
+				"themes": [
+					"themes/dark.json"
+				],
+				"changelogPath": "CHANGELOG.md"
+			}
+		},
+		{
+			"name": "oneFieldWrong",
+			"content": "{\"pi\":{\"extensions\":[\"a\"],\"skills\":[\"b\",1],\"prompts\":[],\"themes\":\"x\",\"changelogPath\":5}}",
+			"manifest": {
+				"extensions": [
+					"a"
+				],
+				"prompts": []
+			}
+		},
+		{
+			"name": "notJson",
+			"content": "not json",
+			"manifest": null
+		}
+	],
+	"install": {
+		"execPath": "/usr/local/bin/node",
+		"method": "unknown",
+		"packageName": "@earendil-works/pi-coding-agent",
+		"appName": "pi",
+		"appTitle": "π",
+		"configDirName": ".pi",
+		"envAgentDir": "PI_CODING_AGENT_DIR",
+		"envSessionDir": "PI_CODING_AGENT_SESSION_DIR",
+		"shareViewerUrl": "https://pi.dev/session/#gist-id",
+		"moduleDir": "/home/malachi/pi/packages/coding-agent/src",
+		"tildeCases": [
+			{
+				"value": "/absolute/x",
+				"expanded": "/absolute/x"
+			},
+			{
+				"value": "relative/x",
+				"expanded": "relative/x"
+			},
+			{
+				"value": "file:///tmp/a%20b",
+				"expanded": "/tmp/a b"
+			},
+			{
+				"value": "~/x",
+				"expanded": "/home/malachi/x"
+			}
+		],
+		"stepCases": [
+			{
+				"argv": [
+					"npm",
+					"install",
+					"-g",
+					"a b",
+					"{installSpec}"
+				],
+				"packageName": "@earendil-works/pi-coding-agent",
+				"version": "1.6.1",
+				"step": {
+					"command": "npm",
+					"args": [
+						"install",
+						"-g",
+						"a b",
+						"@earendil-works/pi-coding-agent@1.6.1"
+					],
+					"display": "npm install -g \"a b\" @earendil-works/pi-coding-agent@1.6.1"
+				}
+			},
+			{
+				"argv": [
+					"mise",
+					"use",
+					"-g",
+					"npm:{packageName}@{version}",
+					"{installSpec}",
+					"{version}"
+				],
+				"packageName": "@earendil-works/pi-coding-agent",
+				"version": "1.6.1",
+				"step": {
+					"command": "mise",
+					"args": [
+						"use",
+						"-g",
+						"npm:@earendil-works/pi-coding-agent@1.6.1",
+						"@earendil-works/pi-coding-agent@1.6.1",
+						"1.6.1"
+					],
+					"display": "mise use -g npm:@earendil-works/pi-coding-agent@1.6.1 @earendil-works/pi-coding-agent@1.6.1 1.6.1"
+				}
+			},
+			{
+				"argv": [
+					"pi",
+					"update",
+					"{packageName}",
+					"{version}",
+					"{installSpec}"
+				],
+				"packageName": "@earendil-works/pi-coding-agent",
+				"version": "1.6.1",
+				"step": {
+					"command": "pi",
+					"args": [
+						"update",
+						"@earendil-works/pi-coding-agent",
+						"1.6.1",
+						"@earendil-works/pi-coding-agent@1.6.1"
+					],
+					"display": "pi update @earendil-works/pi-coding-agent 1.6.1 @earendil-works/pi-coding-agent@1.6.1"
+				}
+			}
+		],
+		"configuredArgv": [
+			null,
+			null,
+			[
+				"npm",
+				"install",
+				"-g"
+			]
+		],
+		"updateInstruction": "Update @earendil-works/pi-coding-agent using the package manager, wrapper, or source checkout that provides this installation.",
+		"unavailableInstruction": "Update @earendil-works/pi-coding-agent using the package manager, wrapper, or source checkout that provides this installation."
+	}
+}

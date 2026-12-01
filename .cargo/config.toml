@@ -1,0 +1,19 @@
+# Build settings for a shared, space-constrained checkout.
+#
+# A debug `target/` here reached 59 GB - 26 GB of it `debug/incremental` - on a 232 GB disk shared
+# with the checkout, the Node modules and the fixture generators. A full disk surfaces as a compile
+# error in whichever file the compiler happened to be writing, so it costs more than the time either
+# setting buys back:
+#
+#   * incremental compilation is off: the crates are large and the suites are short, so the cache spent
+#     more space than it saved time;
+#   * dependencies carry no debug info. `cargo test` still gets file/line in its own crate, which is
+#     what a failing oracle assertion needs; a dependency backtrace is not something these tests read.
+[build]
+incremental = false
+
+[profile.dev]
+debug = 2
+
+[profile.dev.package."*"]
+debug = false

@@ -4,10 +4,10 @@
 // image item whose `data` is base64. The host keeps every item until the script ends, so the
 // prelude (not the host) enforces the output limits; see `MAX_OUTPUT_CHARS`.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// One item of the script's output.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]
 pub enum OutputItem {
     /// A `text()` call, or a `console.*` call when `console` is set.

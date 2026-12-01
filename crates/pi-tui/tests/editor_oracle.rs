@@ -352,6 +352,13 @@ fn mouse_clicks_match_oracle() {
                 result.handled
             ));
         }
+        let expected_focus = case["focus"].as_bool().expect("focus");
+        if result.focus != expected_focus {
+            seen.push(format!(
+                "{name}: focus expected {expected_focus}, got {}",
+                result.focus
+            ));
+        }
         compare_state(&editor, &case["after"], width, name, &mut seen);
     }
 

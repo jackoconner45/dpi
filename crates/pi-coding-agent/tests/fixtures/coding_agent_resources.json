@@ -1,0 +1,2110 @@
+{
+	"tree": [
+		{
+			"path": "agent/skills/alpha/SKILL.md",
+			"text": "---\nname: alpha\ndescription: Alpha skill\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/beta/SKILL.md",
+			"text": "---\ndescription: Beta skill without a name\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/gamma/SKILL.md",
+			"text": "---\nname: gamma\ndescription: Hidden from the prompt\ndisable-model-invocation: true\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/delta/SKILL.md",
+			"text": "---\nname: delta\ndescription: Disabled as a string, not a boolean\ndisable-model-invocation: \"true\"\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/Bad_Name/SKILL.md",
+			"text": "---\nname: Bad_Name\ndescription: Upper case and an underscore\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/leading/SKILL.md",
+			"text": "---\nname: -leading\ndescription: Starts with a hyphen\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/trailing/SKILL.md",
+			"text": "---\nname: trailing-\ndescription: Ends with a hyphen\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/consecutive/SKILL.md",
+			"text": "---\nname: consec--utive\ndescription: Consecutive hyphens\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/longname/SKILL.md",
+			"text": "---\nname: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ndescription: A name that is too long\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/longdesc/SKILL.md",
+			"text": "---\nname: longdesc\ndescription: ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/nodesc/SKILL.md",
+			"text": "---\nname: nodesc\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/emptydesc/SKILL.md",
+			"text": "---\nname: emptydesc\ndescription: \"\"\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/spacedesc/SKILL.md",
+			"text": "---\nname: spacedesc\ndescription: \"   \"\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/top.md",
+			"text": "---\nname: root-file\ndescription: A root-level skill file\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/nodescroot.md",
+			"text": "# No frontmatter\n\nJust a body.\n"
+		},
+		{
+			"path": "agent/skills/broken-root.md",
+			"text": "---\nname: [unclosed\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/.gitignore",
+			"text": "# a comment\nsecret.md\nignored/\n*.tmp.md\n!keep.md\n"
+		},
+		{
+			"path": "agent/skills/secret.md",
+			"text": "---\ndescription: Ignored by .gitignore\n---\n"
+		},
+		{
+			"path": "agent/skills/keep.md",
+			"text": "---\ndescription: Re-included by a negation\n---\n"
+		},
+		{
+			"path": "agent/skills/thing.tmp.md",
+			"text": "---\ndescription: Ignored by a glob\n---\n"
+		},
+		{
+			"path": "agent/skills/ignored/SKILL.md",
+			"text": "---\nname: ignored\ndescription: Inside an ignored directory\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/plain-nested/SKILL.md",
+			"text": "---\nname: plain-nested\ndescription: A nested skill\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/nested/deep/SKILL.md",
+			"text": "---\nname: deep\ndescription: Found by recursion\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/nested/.gitignore",
+			"text": "deep/\n"
+		},
+		{
+			"path": "agent/skills/nested/kept/SKILL.md",
+			"text": "---\nname: kept\ndescription: Not matched by the nested rule\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/node_modules/pkg/SKILL.md",
+			"text": "---\nname: from-modules\ndescription: Skipped by name\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/.hidden/SKILL.md",
+			"text": "---\nname: hidden-dir\ndescription: Skipped by the dot rule\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/root-skill/SKILL.md",
+			"text": "---\nname: root-skill\ndescription: Stops the recursion\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/root-skill/sibling.md",
+			"text": "---\ndescription: Not loaded\n---\n"
+		},
+		{
+			"path": "agent/skills/fd/SKILL.md",
+			"text": "---\nname: fd-skill\ndescription: Ignored by .fdignore\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/.fdignore",
+			"text": "fd/\n"
+		},
+		{
+			"path": "agent/skills/ig/SKILL.md",
+			"text": "---\nname: ig-skill\ndescription: Ignored by .ignore\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/.ignore",
+			"text": "ig/\n"
+		},
+		{
+			"path": "agent/skills/crlf-ignore/.gitignore",
+			"text": "crlf/\r\nkept.md\r\n"
+		},
+		{
+			"path": "agent/skills/crlf-ignore/crlf/SKILL.md",
+			"text": "---\nname: crlf-skill\ndescription: Ignored by a CRLF file\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/skills/crlf-ignore/kept.md",
+			"text": "---\nname: crlf-kept\ndescription: Ignored by the second CRLF line\n---\n"
+		},
+		{
+			"path": "project/.pi/skills/alpha/SKILL.md",
+			"text": "---\nname: alpha\ndescription: Project alpha\n---\n\n# Body\n"
+		},
+		{
+			"path": "project/.pi/skills/project-only/SKILL.md",
+			"text": "---\nname: project-only\ndescription: Project only\n---\n\n# Body\n"
+		},
+		{
+			"path": "explicit/dir/SKILL.md",
+			"text": "---\nname: explicit-dir\ndescription: An explicit directory\n---\n\n# Body\n"
+		},
+		{
+			"path": "explicit/dir/notes.md",
+			"text": "---\ndescription: A root file in an explicit directory\n---\n"
+		},
+		{
+			"path": "explicit/one.md",
+			"text": "---\nname: explicit-file\ndescription: An explicit file\n---\n"
+		},
+		{
+			"path": "explicit/nodesc.md",
+			"text": "# A body, no description\n"
+		},
+		{
+			"path": "explicit/readme.txt",
+			"text": "not markdown\n"
+		},
+		{
+			"path": "agent/prompts/review.md",
+			"text": "---\ndescription: Review the current diff\nargument-hint: \"<file> <focus>\"\n---\n\nReview $1 with focus on $2. All: $ARGUMENTS\n"
+		},
+		{
+			"path": "agent/prompts/first-line.md",
+			"text": "No frontmatter here.\nThe first line of the body, not the title.\n"
+		},
+		{
+			"path": "agent/prompts/long-first-line.md",
+			"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+		},
+		{
+			"path": "agent/prompts/exactly-sixty.md",
+			"text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n"
+		},
+		{
+			"path": "agent/prompts/sixty-one.md",
+			"text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n"
+		},
+		{
+			"path": "agent/prompts/blank-first-line.md",
+			"text": "\n\n\n   \nThe first non-blank line.\n"
+		},
+		{
+			"path": "agent/prompts/empty-description.md",
+			"text": "---\ndescription: \"\"\nargument-hint: <hint>\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/prompts/empty-hint.md",
+			"text": "---\ndescription: Has a hint\nargument-hint: \"\"\n---\n\n# Body\n"
+		},
+		{
+			"path": "agent/prompts/not-markdown.txt",
+			"text": "ignored\n"
+		},
+		{
+			"path": "agent/prompts/nested/inner.md",
+			"text": "---\ndescription: Not loaded, no recursion\n---\n\nundefined\n"
+		},
+		{
+			"path": "agent/prompts/sub/ignored.md",
+			"text": "---\ndescription: A prompt in a subdirectory\n---\n"
+		},
+		{
+			"path": "project/.pi/prompts/review.md",
+			"text": "---\ndescription: Project review\n---\n\nReview it.\n"
+		},
+		{
+			"path": "project/.pi/prompts/plan.md",
+			"text": "---\ndescription: Plan the work\nargument-hint: <goal>\n---\n\nPlan $@\n"
+		},
+		{
+			"path": "tpl-explicit/a.md",
+			"text": "---\ndescription: An explicit file\n---\n\n# Body\n"
+		},
+		{
+			"path": "tpl-explicit/dir/b.md",
+			"text": "---\ndescription: In an explicit directory\n---\n\n# Body\n"
+		},
+		{
+			"path": "tpl-explicit/notmd.txt",
+			"text": "ignored\n"
+		}
+	],
+	"skills": {
+		"defaults": {
+			"skills": [
+				{
+					"name": "-leading",
+					"description": "Starts with a hyphen",
+					"filePath": "<root>/agent/skills/leading/SKILL.md",
+					"baseDir": "<root>/agent/skills/leading",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/leading/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/leading",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"description": "A name that is too long",
+					"filePath": "<root>/agent/skills/longname/SKILL.md",
+					"baseDir": "<root>/agent/skills/longname",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longname/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longname",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "alpha",
+					"description": "Alpha skill",
+					"filePath": "<root>/agent/skills/alpha/SKILL.md",
+					"baseDir": "<root>/agent/skills/alpha",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/alpha/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/alpha",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "Bad_Name",
+					"description": "Upper case and an underscore",
+					"filePath": "<root>/agent/skills/Bad_Name/SKILL.md",
+					"baseDir": "<root>/agent/skills/Bad_Name",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/Bad_Name/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/Bad_Name",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "beta",
+					"description": "Beta skill without a name",
+					"filePath": "<root>/agent/skills/beta/SKILL.md",
+					"baseDir": "<root>/agent/skills/beta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/beta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/beta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "consec--utive",
+					"description": "Consecutive hyphens",
+					"filePath": "<root>/agent/skills/consecutive/SKILL.md",
+					"baseDir": "<root>/agent/skills/consecutive",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/consecutive/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/consecutive",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "delta",
+					"description": "Disabled as a string, not a boolean",
+					"filePath": "<root>/agent/skills/delta/SKILL.md",
+					"baseDir": "<root>/agent/skills/delta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/delta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/delta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "gamma",
+					"description": "Hidden from the prompt",
+					"filePath": "<root>/agent/skills/gamma/SKILL.md",
+					"baseDir": "<root>/agent/skills/gamma",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/gamma/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/gamma",
+						"changelogPath": null
+					},
+					"disableModelInvocation": true
+				},
+				{
+					"name": "kept",
+					"description": "Not matched by the nested rule",
+					"filePath": "<root>/agent/skills/nested/kept/SKILL.md",
+					"baseDir": "<root>/agent/skills/nested/kept",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/nested/kept/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/nested/kept",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "longdesc",
+					"description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+					"filePath": "<root>/agent/skills/longdesc/SKILL.md",
+					"baseDir": "<root>/agent/skills/longdesc",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longdesc/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longdesc",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "plain-nested",
+					"description": "A nested skill",
+					"filePath": "<root>/agent/skills/plain-nested/SKILL.md",
+					"baseDir": "<root>/agent/skills/plain-nested",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/plain-nested/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/plain-nested",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "<root>/project/.pi/skills/project-only/SKILL.md",
+					"baseDir": "<root>/project/.pi/skills/project-only",
+					"sourceInfo": {
+						"path": "<root>/project/.pi/skills/project-only/SKILL.md",
+						"source": "local",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "<root>/project/.pi/skills/project-only",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-file",
+					"description": "A root-level skill file",
+					"filePath": "<root>/agent/skills/top.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/top.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-skill",
+					"description": "Stops the recursion",
+					"filePath": "<root>/agent/skills/root-skill/SKILL.md",
+					"baseDir": "<root>/agent/skills/root-skill",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/root-skill/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/root-skill",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "skills",
+					"description": "Re-included by a negation",
+					"filePath": "<root>/agent/skills/keep.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/keep.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "trailing-",
+					"description": "Ends with a hyphen",
+					"filePath": "<root>/agent/skills/trailing/SKILL.md",
+					"baseDir": "<root>/agent/skills/trailing",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/trailing/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/trailing",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "description exceeds 1024 characters (1025)",
+					"path": "<root>/agent/skills/longdesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/emptydesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/nodesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/spacedesc/SKILL.md"
+				},
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "<root>/project/.pi/skills/alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "<root>/agent/skills/alpha/SKILL.md",
+						"loserPath": "<root>/project/.pi/skills/alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "name contains invalid characters (must be lowercase a-z, 0-9, hyphens only)",
+					"path": "<root>/agent/skills/Bad_Name/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name exceeds 64 characters (65)",
+					"path": "<root>/agent/skills/longname/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not contain consecutive hyphens",
+					"path": "<root>/agent/skills/consecutive/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/leading/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/trailing/SKILL.md"
+				}
+			]
+		},
+		"explicit": {
+			"skills": [
+				{
+					"name": "explicit-dir",
+					"description": "An explicit directory",
+					"filePath": "<root>/explicit/dir/SKILL.md",
+					"baseDir": "<root>/explicit/dir",
+					"sourceInfo": {
+						"path": "<root>/explicit/dir/SKILL.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "<root>/explicit/dir",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "explicit-file",
+					"description": "An explicit file",
+					"filePath": "<root>/explicit/one.md",
+					"baseDir": "<root>/explicit",
+					"sourceInfo": {
+						"path": "<root>/explicit/one.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "<root>/explicit",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "skill path does not exist",
+					"path": "<root>/explicit/missing"
+				},
+				{
+					"type": "warning",
+					"message": "skill path is not a markdown file",
+					"path": "<root>/explicit/readme.txt"
+				}
+			]
+		},
+		"nestedDefaultPath": {
+			"skills": [
+				{
+					"name": "-leading",
+					"description": "Starts with a hyphen",
+					"filePath": "<root>/agent/skills/leading/SKILL.md",
+					"baseDir": "<root>/agent/skills/leading",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/leading/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/leading",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"description": "A name that is too long",
+					"filePath": "<root>/agent/skills/longname/SKILL.md",
+					"baseDir": "<root>/agent/skills/longname",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longname/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longname",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "alpha",
+					"description": "Alpha skill",
+					"filePath": "<root>/agent/skills/alpha/SKILL.md",
+					"baseDir": "<root>/agent/skills/alpha",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/alpha/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/alpha",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "Bad_Name",
+					"description": "Upper case and an underscore",
+					"filePath": "<root>/agent/skills/Bad_Name/SKILL.md",
+					"baseDir": "<root>/agent/skills/Bad_Name",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/Bad_Name/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/Bad_Name",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "beta",
+					"description": "Beta skill without a name",
+					"filePath": "<root>/agent/skills/beta/SKILL.md",
+					"baseDir": "<root>/agent/skills/beta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/beta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/beta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "consec--utive",
+					"description": "Consecutive hyphens",
+					"filePath": "<root>/agent/skills/consecutive/SKILL.md",
+					"baseDir": "<root>/agent/skills/consecutive",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/consecutive/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/consecutive",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "delta",
+					"description": "Disabled as a string, not a boolean",
+					"filePath": "<root>/agent/skills/delta/SKILL.md",
+					"baseDir": "<root>/agent/skills/delta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/delta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/delta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "gamma",
+					"description": "Hidden from the prompt",
+					"filePath": "<root>/agent/skills/gamma/SKILL.md",
+					"baseDir": "<root>/agent/skills/gamma",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/gamma/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/gamma",
+						"changelogPath": null
+					},
+					"disableModelInvocation": true
+				},
+				{
+					"name": "kept",
+					"description": "Not matched by the nested rule",
+					"filePath": "<root>/agent/skills/nested/kept/SKILL.md",
+					"baseDir": "<root>/agent/skills/nested/kept",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/nested/kept/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/nested/kept",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "longdesc",
+					"description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+					"filePath": "<root>/agent/skills/longdesc/SKILL.md",
+					"baseDir": "<root>/agent/skills/longdesc",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longdesc/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longdesc",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "plain-nested",
+					"description": "A nested skill",
+					"filePath": "<root>/agent/skills/plain-nested/SKILL.md",
+					"baseDir": "<root>/agent/skills/plain-nested",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/plain-nested/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/plain-nested",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-file",
+					"description": "A root-level skill file",
+					"filePath": "<root>/agent/skills/top.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/top.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-skill",
+					"description": "Stops the recursion",
+					"filePath": "<root>/agent/skills/root-skill/SKILL.md",
+					"baseDir": "<root>/agent/skills/root-skill",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/root-skill/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/root-skill",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "skills",
+					"description": "Re-included by a negation",
+					"filePath": "<root>/agent/skills/keep.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/keep.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "trailing-",
+					"description": "Ends with a hyphen",
+					"filePath": "<root>/agent/skills/trailing/SKILL.md",
+					"baseDir": "<root>/agent/skills/trailing",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/trailing/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/trailing",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "description exceeds 1024 characters (1025)",
+					"path": "<root>/agent/skills/longdesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/emptydesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/nodesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/spacedesc/SKILL.md"
+				},
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "<root>/project/.pi/skills/alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "<root>/agent/skills/alpha/SKILL.md",
+						"loserPath": "<root>/project/.pi/skills/alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "name contains invalid characters (must be lowercase a-z, 0-9, hyphens only)",
+					"path": "<root>/agent/skills/Bad_Name/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name exceeds 64 characters (65)",
+					"path": "<root>/agent/skills/longname/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not contain consecutive hyphens",
+					"path": "<root>/agent/skills/consecutive/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/leading/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/trailing/SKILL.md"
+				}
+			]
+		},
+		"nestedDefaultPathWithDefaults": {
+			"skills": [
+				{
+					"name": "-leading",
+					"description": "Starts with a hyphen",
+					"filePath": "<root>/agent/skills/leading/SKILL.md",
+					"baseDir": "<root>/agent/skills/leading",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/leading/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/leading",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"description": "A name that is too long",
+					"filePath": "<root>/agent/skills/longname/SKILL.md",
+					"baseDir": "<root>/agent/skills/longname",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longname/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longname",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "alpha",
+					"description": "Alpha skill",
+					"filePath": "<root>/agent/skills/alpha/SKILL.md",
+					"baseDir": "<root>/agent/skills/alpha",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/alpha/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/alpha",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "Bad_Name",
+					"description": "Upper case and an underscore",
+					"filePath": "<root>/agent/skills/Bad_Name/SKILL.md",
+					"baseDir": "<root>/agent/skills/Bad_Name",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/Bad_Name/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/Bad_Name",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "beta",
+					"description": "Beta skill without a name",
+					"filePath": "<root>/agent/skills/beta/SKILL.md",
+					"baseDir": "<root>/agent/skills/beta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/beta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/beta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "consec--utive",
+					"description": "Consecutive hyphens",
+					"filePath": "<root>/agent/skills/consecutive/SKILL.md",
+					"baseDir": "<root>/agent/skills/consecutive",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/consecutive/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/consecutive",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "delta",
+					"description": "Disabled as a string, not a boolean",
+					"filePath": "<root>/agent/skills/delta/SKILL.md",
+					"baseDir": "<root>/agent/skills/delta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/delta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/delta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "gamma",
+					"description": "Hidden from the prompt",
+					"filePath": "<root>/agent/skills/gamma/SKILL.md",
+					"baseDir": "<root>/agent/skills/gamma",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/gamma/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/gamma",
+						"changelogPath": null
+					},
+					"disableModelInvocation": true
+				},
+				{
+					"name": "kept",
+					"description": "Not matched by the nested rule",
+					"filePath": "<root>/agent/skills/nested/kept/SKILL.md",
+					"baseDir": "<root>/agent/skills/nested/kept",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/nested/kept/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/nested/kept",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "longdesc",
+					"description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+					"filePath": "<root>/agent/skills/longdesc/SKILL.md",
+					"baseDir": "<root>/agent/skills/longdesc",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longdesc/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longdesc",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "plain-nested",
+					"description": "A nested skill",
+					"filePath": "<root>/agent/skills/plain-nested/SKILL.md",
+					"baseDir": "<root>/agent/skills/plain-nested",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/plain-nested/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/plain-nested",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "<root>/project/.pi/skills/project-only/SKILL.md",
+					"baseDir": "<root>/project/.pi/skills/project-only",
+					"sourceInfo": {
+						"path": "<root>/project/.pi/skills/project-only/SKILL.md",
+						"source": "local",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "<root>/project/.pi/skills/project-only",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-file",
+					"description": "A root-level skill file",
+					"filePath": "<root>/agent/skills/top.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/top.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-skill",
+					"description": "Stops the recursion",
+					"filePath": "<root>/agent/skills/root-skill/SKILL.md",
+					"baseDir": "<root>/agent/skills/root-skill",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/root-skill/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/root-skill",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "skills",
+					"description": "Re-included by a negation",
+					"filePath": "<root>/agent/skills/keep.md",
+					"baseDir": "<root>/agent/skills",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/keep.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "trailing-",
+					"description": "Ends with a hyphen",
+					"filePath": "<root>/agent/skills/trailing/SKILL.md",
+					"baseDir": "<root>/agent/skills/trailing",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/trailing/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/trailing",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "description exceeds 1024 characters (1025)",
+					"path": "<root>/agent/skills/longdesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description exceeds 1024 characters (1025)",
+					"path": "<root>/agent/skills/longdesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/emptydesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/emptydesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/nodesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/nodesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/spacedesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/spacedesc/SKILL.md"
+				},
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "<root>/project/.pi/skills/alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "<root>/agent/skills/alpha/SKILL.md",
+						"loserPath": "<root>/project/.pi/skills/alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "<root>/project/.pi/skills/alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "<root>/agent/skills/alpha/SKILL.md",
+						"loserPath": "<root>/project/.pi/skills/alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "name contains invalid characters (must be lowercase a-z, 0-9, hyphens only)",
+					"path": "<root>/agent/skills/Bad_Name/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name contains invalid characters (must be lowercase a-z, 0-9, hyphens only)",
+					"path": "<root>/agent/skills/Bad_Name/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name exceeds 64 characters (65)",
+					"path": "<root>/agent/skills/longname/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name exceeds 64 characters (65)",
+					"path": "<root>/agent/skills/longname/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not contain consecutive hyphens",
+					"path": "<root>/agent/skills/consecutive/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not contain consecutive hyphens",
+					"path": "<root>/agent/skills/consecutive/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/leading/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/leading/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/trailing/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/trailing/SKILL.md"
+				}
+			]
+		},
+		"singleDir": {
+			"skills": [
+				{
+					"name": "-leading",
+					"description": "Starts with a hyphen",
+					"filePath": "<root>/agent/skills/leading/SKILL.md",
+					"baseDir": "<root>/agent/skills/leading",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/leading/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/leading",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+					"description": "A name that is too long",
+					"filePath": "<root>/agent/skills/longname/SKILL.md",
+					"baseDir": "<root>/agent/skills/longname",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longname/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longname",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "alpha",
+					"description": "Alpha skill",
+					"filePath": "<root>/agent/skills/alpha/SKILL.md",
+					"baseDir": "<root>/agent/skills/alpha",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/alpha/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/alpha",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "Bad_Name",
+					"description": "Upper case and an underscore",
+					"filePath": "<root>/agent/skills/Bad_Name/SKILL.md",
+					"baseDir": "<root>/agent/skills/Bad_Name",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/Bad_Name/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/Bad_Name",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "beta",
+					"description": "Beta skill without a name",
+					"filePath": "<root>/agent/skills/beta/SKILL.md",
+					"baseDir": "<root>/agent/skills/beta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/beta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/beta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "consec--utive",
+					"description": "Consecutive hyphens",
+					"filePath": "<root>/agent/skills/consecutive/SKILL.md",
+					"baseDir": "<root>/agent/skills/consecutive",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/consecutive/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/consecutive",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "delta",
+					"description": "Disabled as a string, not a boolean",
+					"filePath": "<root>/agent/skills/delta/SKILL.md",
+					"baseDir": "<root>/agent/skills/delta",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/delta/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/delta",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "gamma",
+					"description": "Hidden from the prompt",
+					"filePath": "<root>/agent/skills/gamma/SKILL.md",
+					"baseDir": "<root>/agent/skills/gamma",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/gamma/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/gamma",
+						"changelogPath": null
+					},
+					"disableModelInvocation": true
+				},
+				{
+					"name": "kept",
+					"description": "Not matched by the nested rule",
+					"filePath": "<root>/agent/skills/nested/kept/SKILL.md",
+					"baseDir": "<root>/agent/skills/nested/kept",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/nested/kept/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/nested/kept",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "longdesc",
+					"description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+					"filePath": "<root>/agent/skills/longdesc/SKILL.md",
+					"baseDir": "<root>/agent/skills/longdesc",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/longdesc/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/longdesc",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "plain-nested",
+					"description": "A nested skill",
+					"filePath": "<root>/agent/skills/plain-nested/SKILL.md",
+					"baseDir": "<root>/agent/skills/plain-nested",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/plain-nested/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/plain-nested",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "root-skill",
+					"description": "Stops the recursion",
+					"filePath": "<root>/agent/skills/root-skill/SKILL.md",
+					"baseDir": "<root>/agent/skills/root-skill",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/root-skill/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/root-skill",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				},
+				{
+					"name": "trailing-",
+					"description": "Ends with a hyphen",
+					"filePath": "<root>/agent/skills/trailing/SKILL.md",
+					"baseDir": "<root>/agent/skills/trailing",
+					"sourceInfo": {
+						"path": "<root>/agent/skills/trailing/SKILL.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/skills/trailing",
+						"changelogPath": null
+					},
+					"disableModelInvocation": false
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "description exceeds 1024 characters (1025)",
+					"path": "<root>/agent/skills/longdesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/emptydesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/nodesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "description is required",
+					"path": "<root>/agent/skills/spacedesc/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name contains invalid characters (must be lowercase a-z, 0-9, hyphens only)",
+					"path": "<root>/agent/skills/Bad_Name/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name exceeds 64 characters (65)",
+					"path": "<root>/agent/skills/longname/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not contain consecutive hyphens",
+					"path": "<root>/agent/skills/consecutive/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/leading/SKILL.md"
+				},
+				{
+					"type": "warning",
+					"message": "name must not start or end with a hyphen",
+					"path": "<root>/agent/skills/trailing/SKILL.md"
+				}
+			]
+		},
+		"missingDir": {
+			"skills": [],
+			"diagnostics": []
+		},
+		"prompts": [
+			{
+				"reader": "read",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>-leading</name>\n    <description>Starts with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/leading/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</name>\n    <description>A name that is too long</description>\n    <location>&lt;root&gt;/agent/skills/longname/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>alpha</name>\n    <description>Alpha skill</description>\n    <location>&lt;root&gt;/agent/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Bad_Name</name>\n    <description>Upper case and an underscore</description>\n    <location>&lt;root&gt;/agent/skills/Bad_Name/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta</name>\n    <description>Beta skill without a name</description>\n    <location>&lt;root&gt;/agent/skills/beta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>consec--utive</name>\n    <description>Consecutive hyphens</description>\n    <location>&lt;root&gt;/agent/skills/consecutive/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>delta</name>\n    <description>Disabled as a string, not a boolean</description>\n    <location>&lt;root&gt;/agent/skills/delta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>kept</name>\n    <description>Not matched by the nested rule</description>\n    <location>&lt;root&gt;/agent/skills/nested/kept/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>longdesc</name>\n    <description>ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</description>\n    <location>&lt;root&gt;/agent/skills/longdesc/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>plain-nested</name>\n    <description>A nested skill</description>\n    <location>&lt;root&gt;/agent/skills/plain-nested/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>project-only</name>\n    <description>Project only</description>\n    <location>&lt;root&gt;/project/.pi/skills/project-only/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>root-file</name>\n    <description>A root-level skill file</description>\n    <location>&lt;root&gt;/agent/skills/top.md</location>\n  </skill>\n  <skill>\n    <name>root-skill</name>\n    <description>Stops the recursion</description>\n    <location>&lt;root&gt;/agent/skills/root-skill/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skills</name>\n    <description>Re-included by a negation</description>\n    <location>&lt;root&gt;/agent/skills/keep.md</location>\n  </skill>\n  <skill>\n    <name>trailing-</name>\n    <description>Ends with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/trailing/SKILL.md</location>\n  </skill>\n</available_skills>"
+			},
+			{
+				"reader": "bash",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse bash to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>-leading</name>\n    <description>Starts with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/leading/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</name>\n    <description>A name that is too long</description>\n    <location>&lt;root&gt;/agent/skills/longname/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>alpha</name>\n    <description>Alpha skill</description>\n    <location>&lt;root&gt;/agent/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Bad_Name</name>\n    <description>Upper case and an underscore</description>\n    <location>&lt;root&gt;/agent/skills/Bad_Name/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta</name>\n    <description>Beta skill without a name</description>\n    <location>&lt;root&gt;/agent/skills/beta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>consec--utive</name>\n    <description>Consecutive hyphens</description>\n    <location>&lt;root&gt;/agent/skills/consecutive/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>delta</name>\n    <description>Disabled as a string, not a boolean</description>\n    <location>&lt;root&gt;/agent/skills/delta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>kept</name>\n    <description>Not matched by the nested rule</description>\n    <location>&lt;root&gt;/agent/skills/nested/kept/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>longdesc</name>\n    <description>ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</description>\n    <location>&lt;root&gt;/agent/skills/longdesc/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>plain-nested</name>\n    <description>A nested skill</description>\n    <location>&lt;root&gt;/agent/skills/plain-nested/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>project-only</name>\n    <description>Project only</description>\n    <location>&lt;root&gt;/project/.pi/skills/project-only/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>root-file</name>\n    <description>A root-level skill file</description>\n    <location>&lt;root&gt;/agent/skills/top.md</location>\n  </skill>\n  <skill>\n    <name>root-skill</name>\n    <description>Stops the recursion</description>\n    <location>&lt;root&gt;/agent/skills/root-skill/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skills</name>\n    <description>Re-included by a negation</description>\n    <location>&lt;root&gt;/agent/skills/keep.md</location>\n  </skill>\n  <skill>\n    <name>trailing-</name>\n    <description>Ends with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/trailing/SKILL.md</location>\n  </skill>\n</available_skills>"
+			},
+			{
+				"reader": "indirect",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nLoad a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>-leading</name>\n    <description>Starts with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/leading/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</name>\n    <description>A name that is too long</description>\n    <location>&lt;root&gt;/agent/skills/longname/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>alpha</name>\n    <description>Alpha skill</description>\n    <location>&lt;root&gt;/agent/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Bad_Name</name>\n    <description>Upper case and an underscore</description>\n    <location>&lt;root&gt;/agent/skills/Bad_Name/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta</name>\n    <description>Beta skill without a name</description>\n    <location>&lt;root&gt;/agent/skills/beta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>consec--utive</name>\n    <description>Consecutive hyphens</description>\n    <location>&lt;root&gt;/agent/skills/consecutive/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>delta</name>\n    <description>Disabled as a string, not a boolean</description>\n    <location>&lt;root&gt;/agent/skills/delta/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>kept</name>\n    <description>Not matched by the nested rule</description>\n    <location>&lt;root&gt;/agent/skills/nested/kept/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>longdesc</name>\n    <description>ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</description>\n    <location>&lt;root&gt;/agent/skills/longdesc/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>plain-nested</name>\n    <description>A nested skill</description>\n    <location>&lt;root&gt;/agent/skills/plain-nested/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>project-only</name>\n    <description>Project only</description>\n    <location>&lt;root&gt;/project/.pi/skills/project-only/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>root-file</name>\n    <description>A root-level skill file</description>\n    <location>&lt;root&gt;/agent/skills/top.md</location>\n  </skill>\n  <skill>\n    <name>root-skill</name>\n    <description>Stops the recursion</description>\n    <location>&lt;root&gt;/agent/skills/root-skill/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skills</name>\n    <description>Re-included by a negation</description>\n    <location>&lt;root&gt;/agent/skills/keep.md</location>\n  </skill>\n  <skill>\n    <name>trailing-</name>\n    <description>Ends with a hyphen</description>\n    <location>&lt;root&gt;/agent/skills/trailing/SKILL.md</location>\n  </skill>\n</available_skills>"
+			}
+		],
+		"allHidden": "",
+		"escaping": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>a&amp;b</name>\n    <description>&lt;c&gt; &quot;d&quot; &apos;e&apos;</description>\n    <location>/p&amp;q/SKILL.md</location>\n  </skill>\n</available_skills>"
+	},
+	"templates": {
+		"defaults": {
+			"templates": [
+				{
+					"name": "blank-first-line",
+					"description": "The first non-blank line.",
+					"argumentHint": null,
+					"content": "\n\n\n   \nThe first non-blank line.\n",
+					"filePath": "<root>/agent/prompts/blank-first-line.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/blank-first-line.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "empty-description",
+					"description": "# Body",
+					"argumentHint": "<hint>",
+					"content": "# Body",
+					"filePath": "<root>/agent/prompts/empty-description.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/empty-description.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "empty-hint",
+					"description": "Has a hint",
+					"argumentHint": null,
+					"content": "# Body",
+					"filePath": "<root>/agent/prompts/empty-hint.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/empty-hint.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "exactly-sixty",
+					"description": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+					"argumentHint": null,
+					"content": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n",
+					"filePath": "<root>/agent/prompts/exactly-sixty.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/exactly-sixty.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "first-line",
+					"description": "No frontmatter here.",
+					"argumentHint": null,
+					"content": "No frontmatter here.\nThe first line of the body, not the title.\n",
+					"filePath": "<root>/agent/prompts/first-line.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/first-line.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "long-first-line",
+					"description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+					"argumentHint": null,
+					"content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+					"filePath": "<root>/agent/prompts/long-first-line.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/long-first-line.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "plan",
+					"description": "Plan the work",
+					"argumentHint": "<goal>",
+					"content": "Plan $@",
+					"filePath": "<root>/project/.pi/prompts/plan.md",
+					"sourceInfo": {
+						"path": "<root>/project/.pi/prompts/plan.md",
+						"source": "local",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "<root>/project/.pi/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Review the current diff",
+					"argumentHint": "<file> <focus>",
+					"content": "Review $1 with focus on $2. All: $ARGUMENTS",
+					"filePath": "<root>/agent/prompts/review.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/review.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Project review",
+					"argumentHint": null,
+					"content": "Review it.",
+					"filePath": "<root>/project/.pi/prompts/review.md",
+					"sourceInfo": {
+						"path": "<root>/project/.pi/prompts/review.md",
+						"source": "local",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "<root>/project/.pi/prompts",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "sixty-one",
+					"description": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz...",
+					"argumentHint": null,
+					"content": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+					"filePath": "<root>/agent/prompts/sixty-one.md",
+					"sourceInfo": {
+						"path": "<root>/agent/prompts/sixty-one.md",
+						"source": "local",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "<root>/agent/prompts",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"explicit": {
+			"templates": [
+				{
+					"name": "a",
+					"description": "An explicit file",
+					"argumentHint": null,
+					"content": "# Body",
+					"filePath": "<root>/tpl-explicit/a.md",
+					"sourceInfo": {
+						"path": "<root>/tpl-explicit/a.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "<root>/tpl-explicit",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "b",
+					"description": "In an explicit directory",
+					"argumentHint": null,
+					"content": "# Body",
+					"filePath": "<root>/tpl-explicit/dir/b.md",
+					"sourceInfo": {
+						"path": "<root>/tpl-explicit/dir/b.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "<root>/tpl-explicit/dir",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"parseCommandArgs": [
+			{
+				"input": "",
+				"args": []
+			},
+			{
+				"input": "   ",
+				"args": []
+			},
+			{
+				"input": "one",
+				"args": [
+					"one"
+				]
+			},
+			{
+				"input": "one two",
+				"args": [
+					"one",
+					"two"
+				]
+			},
+			{
+				"input": "one \"two three\" four",
+				"args": [
+					"one",
+					"two three",
+					"four"
+				]
+			},
+			{
+				"input": "one 'two three' four",
+				"args": [
+					"one",
+					"two three",
+					"four"
+				]
+			},
+			{
+				"input": "one \"two \\\"three\\\"\" four",
+				"args": [
+					"one",
+					"two \"three\"",
+					"four"
+				]
+			},
+			{
+				"input": "one 'two \\'three\\'' four",
+				"args": [
+					"one",
+					"two 'three'",
+					"four"
+				]
+			},
+			{
+				"input": "one \"unclosed",
+				"args": [
+					"one",
+					"\"unclosed"
+				]
+			},
+			{
+				"input": "one 'unclosed",
+				"args": [
+					"one",
+					"'unclosed"
+				]
+			},
+			{
+				"input": "one \"\" two",
+				"args": [
+					"one",
+					"",
+					"two"
+				]
+			},
+			{
+				"input": "one '' two",
+				"args": [
+					"one",
+					"",
+					"two"
+				]
+			},
+			{
+				"input": "apostrophe's inside",
+				"args": [
+					"apostrophe's",
+					"inside"
+				]
+			},
+			{
+				"input": "trailing   ",
+				"args": [
+					"trailing"
+				]
+			},
+			{
+				"input": "\\\"quoted\\\"",
+				"args": [
+					"\\\"quoted\\\""
+				]
+			},
+			{
+				"input": "pre\"quoted\"",
+				"args": [
+					"pre\"quoted\""
+				]
+			},
+			{
+				"input": "tab\tseparated\twords",
+				"args": [
+					"tab",
+					"separated",
+					"words"
+				]
+			},
+			{
+				"input": "newline\nseparated",
+				"args": [
+					"newline",
+					"separated"
+				]
+			},
+			{
+				"input": "\"a b\" c \"d e\"",
+				"args": [
+					"a b",
+					"c",
+					"d e"
+				]
+			}
+		],
+		"substituteArgs": [
+			{
+				"content": "$1",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "a"
+			},
+			{
+				"content": "$2",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "b"
+			},
+			{
+				"content": "$3",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": ""
+			},
+			{
+				"content": "$0",
+				"args": [
+					"a"
+				],
+				"result": ""
+			},
+			{
+				"content": "$@",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "a b"
+			},
+			{
+				"content": "$ARGUMENTS",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "a b"
+			},
+			{
+				"content": "${1:-default}",
+				"args": [],
+				"result": "default"
+			},
+			{
+				"content": "${2:-default}",
+				"args": [
+					"a"
+				],
+				"result": "default"
+			},
+			{
+				"content": "${1:-default}",
+				"args": [
+					"a"
+				],
+				"result": "a"
+			},
+			{
+				"content": "${@:-default}",
+				"args": [],
+				"result": "default"
+			},
+			{
+				"content": "${@:-default}",
+				"args": [
+					"a"
+				],
+				"result": "a"
+			},
+			{
+				"content": "${ARGUMENTS:-all}",
+				"args": [],
+				"result": "all"
+			},
+			{
+				"content": "${ARGUMENTS:-all}",
+				"args": [
+					"x",
+					"y"
+				],
+				"result": "x y"
+			},
+			{
+				"content": "${@:2}",
+				"args": [
+					"a",
+					"b",
+					"c"
+				],
+				"result": "b c"
+			},
+			{
+				"content": "${@:0}",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "a b"
+			},
+			{
+				"content": "${@:5}",
+				"args": [
+					"a"
+				],
+				"result": ""
+			},
+			{
+				"content": "${@:1:2}",
+				"args": [
+					"a",
+					"b",
+					"c"
+				],
+				"result": "a b"
+			},
+			{
+				"content": "${@:2:5}",
+				"args": [
+					"a",
+					"b",
+					"c"
+				],
+				"result": "b c"
+			},
+			{
+				"content": "${@:2:0}",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": ""
+			},
+			{
+				"content": "${1:-$2}",
+				"args": [
+					"a",
+					"b"
+				],
+				"result": "a"
+			},
+			{
+				"content": "$1 and $2",
+				"args": [
+					"x"
+				],
+				"result": "x and "
+			},
+			{
+				"content": "no placeholders",
+				"args": [
+					"x"
+				],
+				"result": "no placeholders"
+			},
+			{
+				"content": "${unknown}",
+				"args": [
+					"x"
+				],
+				"result": "${unknown}"
+			},
+			{
+				"content": "$5$6",
+				"args": [
+					"a"
+				],
+				"result": ""
+			},
+			{
+				"content": "cost: $",
+				"args": [],
+				"result": "cost: $"
+			},
+			{
+				"content": "$1$1",
+				"args": [
+					"a"
+				],
+				"result": "aa"
+			},
+			{
+				"content": "a$1b$2c",
+				"args": [
+					"1",
+					"2"
+				],
+				"result": "a1b2c"
+			},
+			{
+				"content": "${1:--dash}",
+				"args": [],
+				"result": "-dash"
+			},
+			{
+				"content": "${1:-}",
+				"args": [],
+				"result": ""
+			},
+			{
+				"content": "${@:1:}",
+				"args": [
+					"a"
+				],
+				"result": "${@:1:}"
+			},
+			{
+				"content": "${@:-}",
+				"args": [],
+				"result": ""
+			}
+		],
+		"expand": [
+			{
+				"text": "/review",
+				"names": [
+					"review"
+				],
+				"result": "REVIEW "
+			},
+			{
+				"text": "/review src/a.ts",
+				"names": [
+					"review"
+				],
+				"result": "REVIEW src/a.ts"
+			},
+			{
+				"text": "/review  spaced  args  ",
+				"names": [
+					"review"
+				],
+				"result": "REVIEW spaced args"
+			},
+			{
+				"text": "/unknown",
+				"names": [
+					"review"
+				],
+				"result": "/unknown"
+			},
+			{
+				"text": "not a command",
+				"names": [
+					"review"
+				],
+				"result": "not a command"
+			},
+			{
+				"text": "/",
+				"names": [
+					"review"
+				],
+				"result": "/"
+			},
+			{
+				"text": "/review\nsecond line",
+				"names": [
+					"review"
+				],
+				"result": "REVIEW second line"
+			},
+			{
+				"text": "/multi with $1",
+				"names": [
+					"multi"
+				],
+				"result": "M(with)"
+			},
+			{
+				"text": "/review x",
+				"names": [],
+				"result": "/review x"
+			}
+		]
+	}
+}

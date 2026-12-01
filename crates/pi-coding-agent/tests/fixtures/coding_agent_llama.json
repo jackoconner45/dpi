@@ -1,0 +1,803 @@
+{
+	"source": "/home/malachi/pi/packages/coding-agent/src/extensions/llama/client.ts",
+	"byteCases": [
+		{
+			"bytes": 0,
+			"formatted": "0 B"
+		},
+		{
+			"bytes": 1,
+			"formatted": "1 B"
+		},
+		{
+			"bytes": 512,
+			"formatted": "512 B"
+		},
+		{
+			"bytes": 1023,
+			"formatted": "1023 B"
+		},
+		{
+			"bytes": 1024,
+			"formatted": "1.00 KiB"
+		},
+		{
+			"bytes": 1025,
+			"formatted": "1.00 KiB"
+		},
+		{
+			"bytes": 1536,
+			"formatted": "1.50 KiB"
+		},
+		{
+			"bytes": 10240,
+			"formatted": "10.0 KiB"
+		},
+		{
+			"bytes": 1048576,
+			"formatted": "1.00 MiB"
+		},
+		{
+			"bytes": 13107200,
+			"formatted": "12.5 MiB"
+		},
+		{
+			"bytes": 1048565.76,
+			"formatted": "1024.0 KiB"
+		},
+		{
+			"bytes": 2251799813685248,
+			"formatted": "2048.0 TiB"
+		}
+	],
+	"urlCases": [
+		{
+			"input": "http://host:8080",
+			"normalized": "http://host:8080",
+			"inference": "http://host:8080/v1"
+		},
+		{
+			"input": "http://host:8080/",
+			"normalized": "http://host:8080",
+			"inference": "http://host:8080/v1"
+		},
+		{
+			"input": "http://host:8080/v1",
+			"normalized": "http://host:8080",
+			"inference": "http://host:8080/v1"
+		},
+		{
+			"input": "http://host:8080/v1/",
+			"normalized": "http://host:8080",
+			"inference": "http://host:8080/v1"
+		},
+		{
+			"input": "http://host:8080//v1//",
+			"normalized": "http://host:8080",
+			"inference": "http://host:8080/v1"
+		},
+		{
+			"input": "  http://host:8080/base/  ",
+			"normalized": "http://host:8080/base",
+			"inference": "http://host:8080/base/v1"
+		},
+		{
+			"input": "https://host",
+			"normalized": "https://host",
+			"inference": "https://host/v1"
+		},
+		{
+			"input": "http://host:8080/base?q=1",
+			"normalized": "http://host:8080/base",
+			"inference": "http://host:8080/base/v1"
+		},
+		{
+			"input": "http://host:8080/base#f",
+			"normalized": "http://host:8080/base",
+			"inference": "http://host:8080/base/v1"
+		},
+		{
+			"input": "http://host:8080/a/b",
+			"normalized": "http://host:8080/a/b",
+			"inference": "http://host:8080/a/b/v1"
+		},
+		{
+			"input": "http://host:8080/v1/models",
+			"normalized": "http://host:8080/v1/models",
+			"inference": "http://host:8080/v1/models/v1"
+		}
+	],
+	"refused": [
+		{
+			"input": "ftp://host",
+			"throws": "Server URL must use http or https"
+		},
+		{
+			"input": "file:///tmp/x",
+			"throws": "Server URL must use http or https"
+		},
+		{
+			"input": "not a url",
+			"throws": "Invalid URL"
+		},
+		{
+			"input": "",
+			"throws": "Invalid URL"
+		}
+	],
+	"provider": {
+		"info": {
+			"id": "llama.cpp",
+			"name": "llama.cpp",
+			"baseUrl": "http://127.0.0.1:9931/v1",
+			"authName": "llama.cpp server",
+			"constants": {
+				"id": "llama.cpp",
+				"defaultUrl": "http://127.0.0.1:9931"
+			}
+		},
+		"catalogs": [
+			{
+				"name": "loaded-and-sleeping",
+				"input": {
+					"catalog": [
+						{
+							"meta": {
+								"n_ctx": 32768,
+								"n_ctx_train": 40960
+							},
+							"architecture": {
+								"input_modalities": [
+									"text",
+									"image"
+								],
+								"output_modalities": [
+									"text"
+								]
+							},
+							"id": "qwen3",
+							"status": {
+								"value": "loaded"
+							}
+						},
+						{
+							"meta": {
+								"n_ctx_train": 8192
+							},
+							"id": "llama-small",
+							"status": {
+								"value": "sleeping"
+							}
+						},
+						{
+							"source": "preset",
+							"status": {
+								"value": "unloaded",
+								"args": [
+									"--ctx-size",
+									"16384"
+								]
+							},
+							"id": "cold"
+						}
+					],
+					"serverUrl": "http://127.0.0.1:9931",
+					"routerAutoload": false
+				},
+				"models": [
+					{
+						"id": "qwen3",
+						"name": "qwen3",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 32768,
+						"maxTokens": 32768,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"id": "llama-small",
+						"name": "llama-small",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 8192,
+						"maxTokens": 8192,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					}
+				],
+				"allModels": [
+					{
+						"id": "qwen3",
+						"name": "qwen3",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 32768,
+						"maxTokens": 32768,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"id": "llama-small",
+						"name": "llama-small",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 8192,
+						"maxTokens": 8192,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"type": "classifier",
+						"id": "qwen3",
+						"name": "qwen3",
+						"api": "llama-cpp-classify",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 32768
+					},
+					{
+						"type": "classifier",
+						"id": "llama-small",
+						"name": "llama-small",
+						"api": "llama-cpp-classify",
+						"provider": "llama.cpp",
+						"baseUrl": "http://127.0.0.1:9931",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 8192
+					}
+				]
+			},
+			{
+				"name": "router-autoload",
+				"input": {
+					"catalog": [
+						{
+							"source": "preset",
+							"id": "preset",
+							"status": {
+								"value": "unloaded"
+							}
+						},
+						{
+							"source": "downloaded",
+							"id": "downloaded",
+							"status": {
+								"value": "unloaded"
+							}
+						},
+						{
+							"source": "preset",
+							"status": {
+								"value": "unloaded",
+								"failed": true
+							},
+							"id": "failed-preset"
+						},
+						{
+							"id": "loading",
+							"status": {
+								"value": "loading"
+							}
+						}
+					],
+					"serverUrl": "http://host:9931",
+					"routerAutoload": true
+				},
+				"models": [
+					{
+						"id": "preset",
+						"name": "preset",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					}
+				],
+				"allModels": [
+					{
+						"id": "preset",
+						"name": "preset",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"type": "classifier",
+						"id": "preset",
+						"name": "preset",
+						"api": "llama-cpp-classify",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000
+					}
+				]
+			},
+			{
+				"name": "decision-models",
+				"input": {
+					"catalog": [
+						{
+							"architecture": {
+								"input_modalities": [
+									"text",
+									"image"
+								],
+								"output_modalities": [
+									"decisions"
+								]
+							},
+							"id": "judge",
+							"status": {
+								"value": "loaded"
+							}
+						},
+						{
+							"architecture": {
+								"output_modalities": [
+									"decisions",
+									"text"
+								]
+							},
+							"id": "judge-chat",
+							"status": {
+								"value": "loaded"
+							}
+						},
+						{
+							"architecture": {
+								"output_modalities": [
+									"text"
+								]
+							},
+							"id": "chat",
+							"status": {
+								"value": "loaded"
+							}
+						}
+					],
+					"serverUrl": "http://host:9931",
+					"routerAutoload": false
+				},
+				"models": [
+					{
+						"id": "judge-chat",
+						"name": "judge-chat",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"id": "chat",
+						"name": "chat",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					}
+				],
+				"allModels": [
+					{
+						"id": "judge-chat",
+						"name": "judge-chat",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"id": "chat",
+						"name": "chat",
+						"api": "openai-completions",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"reasoning": false,
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"maxTokens": 128000,
+						"compat": {
+							"supportsStore": false,
+							"supportsReasoningEffort": false,
+							"supportsUsageInStreaming": true,
+							"supportsStrictMode": false,
+							"maxTokensField": "max_tokens"
+						}
+					},
+					{
+						"type": "classifier",
+						"id": "judge",
+						"name": "judge",
+						"api": "typesafe-system-one",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000,
+						"compat": {
+							"imageInput": "images",
+							"sendImageOptInHeader": false
+						}
+					},
+					{
+						"type": "classifier",
+						"id": "judge-chat",
+						"name": "judge-chat",
+						"api": "typesafe-system-one",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931/v1",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000
+					},
+					{
+						"type": "classifier",
+						"id": "chat",
+						"name": "chat",
+						"api": "llama-cpp-classify",
+						"provider": "llama.cpp",
+						"baseUrl": "http://host:9931",
+						"input": [
+							"text"
+						],
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0
+						},
+						"contextWindow": 128000
+					}
+				]
+			}
+		],
+		"auth": [
+			{
+				"name": "nothing",
+				"credential": null,
+				"environment": {},
+				"check": null,
+				"resolve": null
+			},
+			{
+				"name": "credential-url",
+				"credential": {
+					"type": "api_key",
+					"key": "stored-key",
+					"env": {
+						"LLAMA_BASE_URL": "http://stored:9931/"
+					}
+				},
+				"environment": {
+					"LLAMA_BASE_URL": "http://env:9931",
+					"LLAMA_API_KEY": "env-key"
+				},
+				"check": {
+					"type": "api_key",
+					"source": "stored credential"
+				},
+				"resolve": {
+					"auth": {
+						"apiKey": "stored-key",
+						"baseUrl": "http://stored:9931/v1"
+					},
+					"env": {
+						"LLAMA_BASE_URL": "http://stored:9931"
+					},
+					"source": "stored credential"
+				}
+			},
+			{
+				"name": "env-url",
+				"credential": {
+					"type": "api_key"
+				},
+				"environment": {
+					"LLAMA_BASE_URL": "http://env:9931",
+					"LLAMA_API_KEY": "env-key"
+				},
+				"check": {
+					"type": "api_key",
+					"source": "stored credential"
+				},
+				"resolve": {
+					"auth": {
+						"apiKey": "env-key",
+						"baseUrl": "http://env:9931/v1"
+					},
+					"env": {
+						"LLAMA_BASE_URL": "http://env:9931"
+					},
+					"source": "stored credential"
+				}
+			},
+			{
+				"name": "no-url",
+				"credential": {
+					"type": "api_key"
+				},
+				"environment": {},
+				"check": null,
+				"resolve": null
+			},
+			{
+				"name": "stored-without-key",
+				"credential": {
+					"type": "api_key",
+					"env": {
+						"LLAMA_BASE_URL": "http://stored:9931"
+					}
+				},
+				"environment": {},
+				"check": {
+					"type": "api_key",
+					"source": "stored credential"
+				},
+				"resolve": {
+					"auth": {
+						"apiKey": "local",
+						"baseUrl": "http://stored:9931/v1"
+					},
+					"env": {
+						"LLAMA_BASE_URL": "http://stored:9931"
+					},
+					"source": "stored credential"
+				}
+			}
+		]
+	},
+	"progress": [
+		{
+			"name": "settles",
+			"events": [
+				"progress",
+				"update half"
+			],
+			"outcome": {
+				"cancelled": false,
+				"cancelledFlag": false,
+				"value": 7
+			}
+		},
+		{
+			"name": "stopped",
+			"events": [
+				"progress",
+				"confirm Stop loading? qwen"
+			],
+			"outcome": {
+				"cancelled": true,
+				"cancelledFlag": true
+			}
+		},
+		{
+			"name": "declined",
+			"events": [
+				"progress",
+				"confirm Stop loading? qwen",
+				"progress"
+			],
+			"outcome": {
+				"cancelled": false,
+				"cancelledFlag": false,
+				"value": 3
+			}
+		},
+		{
+			"name": "fails",
+			"events": [
+				"progress"
+			],
+			"outcome": {
+				"error": "llama.cpp returned an invalid model catalog",
+				"cancelledFlag": false
+			}
+		}
+	]
+}

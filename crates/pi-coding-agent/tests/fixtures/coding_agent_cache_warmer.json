@@ -1,0 +1,5472 @@
+{
+	"models": {
+		"adaptive": {
+			"id": "claude-opus-4-6",
+			"name": "M",
+			"api": "anthropic-messages",
+			"provider": "anthropic",
+			"baseUrl": "https://example.test",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 15,
+				"output": 75,
+				"cacheRead": 1.5,
+				"cacheWrite": 18.75
+			},
+			"reasoning": true,
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"compat": {
+				"forceAdaptiveThinking": true
+			},
+			"promptCache": {
+				"short": 300,
+				"long": 3600
+			}
+		},
+		"budget": {
+			"id": "claude-sonnet-4-5",
+			"name": "M",
+			"api": "anthropic-messages",
+			"provider": "anthropic",
+			"baseUrl": "https://example.test",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 15,
+				"output": 75,
+				"cacheRead": 1.5,
+				"cacheWrite": 18.75
+			},
+			"reasoning": true,
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"compat": {},
+			"promptCache": {
+				"short": 300,
+				"long": 3600
+			}
+		},
+		"unknown": {
+			"id": "m",
+			"name": "M",
+			"api": "anthropic-messages",
+			"provider": "anthropic",
+			"baseUrl": "https://example.test",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 15,
+				"output": 75,
+				"cacheRead": 1.5,
+				"cacheWrite": 18.75
+			},
+			"reasoning": true,
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"compat": {
+				"forceAdaptiveThinking": true
+			}
+		},
+		"twoHour": {
+			"id": "m",
+			"name": "M",
+			"api": "anthropic-messages",
+			"provider": "anthropic",
+			"baseUrl": "https://example.test",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 15,
+				"output": 75,
+				"cacheRead": 1.5,
+				"cacheWrite": 18.75
+			},
+			"reasoning": true,
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"promptCache": {
+				"short": 300,
+				"long": 7200
+			},
+			"compat": {
+				"forceAdaptiveThinking": true
+			}
+		},
+		"fiveMinute": {
+			"id": "m",
+			"name": "M",
+			"api": "anthropic-messages",
+			"provider": "anthropic",
+			"baseUrl": "https://example.test",
+			"input": [
+				"text"
+			],
+			"cost": {
+				"input": 15,
+				"output": 75,
+				"cacheRead": 1.5,
+				"cacheWrite": 18.75
+			},
+			"reasoning": true,
+			"contextWindow": 200000,
+			"maxTokens": 8192,
+			"promptCache": {
+				"short": 300
+			},
+			"compat": {
+				"forceAdaptiveThinking": true
+			}
+		}
+	},
+	"scenarios": [
+		{
+			"name": "warm-then-repeat",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 269999
+				},
+				{
+					"op": "advance",
+					"ms": 1
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				},
+				{
+					"op": "cancel"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 1s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "810000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						},
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						},
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						},
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null,
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "810000"
+						}
+					]
+				},
+				{
+					"step": "cancel",
+					"status": {
+						"state": "inactive",
+						"reason": "inactive",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (inactive)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						},
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						},
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						},
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null,
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "810000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "deadline-missed",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "jump",
+					"ms": 285001
+				},
+				{
+					"op": "fire"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "jump",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision now (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "fire",
+					"status": {
+						"state": "inactive",
+						"reason": "cache refresh deadline missed",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache refresh deadline missed)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "deadline-missed-after-extension",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "late-warm",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 285001
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "jump",
+					"ms": 270000
+				},
+				{
+					"op": "fire"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "jump",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision now (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "fire",
+					"status": {
+						"state": "inactive",
+						"reason": "cache refresh deadline missed",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache refresh deadline missed)",
+					"calls": [],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "unprofitable",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 3000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"expectedSavings": "0.047175",
+							"economicsAvailable": true,
+							"action": "stop"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $0.047 < $0.050 -> stop)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "inactive",
+						"reason": "expected savings below threshold",
+						"nextWarmAt": null,
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"expectedSavings": "0.047175",
+							"economicsAvailable": true,
+							"action": "stop"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.047 < $0.050 -> stop)",
+					"calls": [],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"action": "stop"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "forced-by-extension",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 3000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "warm",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				},
+				{
+					"op": "cancel"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"expectedSavings": "0.047175",
+							"economicsAvailable": true,
+							"action": "stop"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $0.047 < $0.050 -> stop)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"expectedSavings": "0.047175",
+							"economicsAvailable": true,
+							"action": "stop"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $0.047 < $0.050 -> stop)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"action": "stop"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": "extension override"
+						}
+					],
+					"warmed": [
+						"extension override"
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "cancel",
+					"status": {
+						"state": "inactive",
+						"reason": "inactive",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (inactive)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.004575000000000001",
+							"missCost": "0.051750000000000004",
+							"continuationProbability": "1",
+							"action": "stop"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": "extension override"
+						}
+					],
+					"warmed": [
+						"extension override"
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "vetoed-by-extension",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "stop",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "inactive",
+						"reason": "stopped by extension",
+						"nextWarmAt": null,
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": true
+					},
+					"rendered": "Stopped (extension override, 100% continuation probability while agent is running, expected savings $1.575 >= $0.050)",
+					"calls": [],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "extension-failure-falls-back",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "throw",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				},
+				{
+					"op": "cancel"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "cancel",
+					"status": {
+						"state": "inactive",
+						"reason": "inactive",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (inactive)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "economics-unavailable",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 0,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "cache economics unavailable",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache economics unavailable)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "inactive",
+						"reason": "cache economics unavailable",
+						"nextWarmAt": null,
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.000075",
+							"missCost": "0",
+							"continuationProbability": "1",
+							"expectedSavings": "-0.000075",
+							"economicsAvailable": false,
+							"action": "stop"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Inactive (cache economics unavailable)",
+					"calls": [],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.000075",
+							"missCost": "0",
+							"continuationProbability": "1",
+							"action": "stop"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "disabled-at-start",
+			"config": {
+				"mode": "off",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "cache warming disabled",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache warming disabled)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": []
+				}
+			]
+		},
+		{
+			"name": "disabled-while-armed",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "mode",
+					"value": "off"
+				},
+				{
+					"op": "modeChange"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "mode",
+					"status": {
+						"state": "inactive",
+						"reason": "cache warming disabled",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache warming disabled)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "modeChange",
+					"status": {
+						"state": "inactive",
+						"reason": "cache warming disabled",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache warming disabled)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "inactive",
+						"reason": "cache warming disabled",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache warming disabled)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "unreplayable-request",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "budget",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "request cannot be replayed safely",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (request cannot be replayed safely)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": []
+				}
+			]
+		},
+		{
+			"name": "no-cache-lifetime",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "unknown",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "cache lifetime unavailable",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (cache lifetime unavailable)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": []
+				}
+			]
+		},
+		{
+			"name": "caching-disabled-by-request",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s",
+					"cacheRetention": "none"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "request disabled prompt caching",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (request disabled prompt caching)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": []
+				}
+			]
+		},
+		{
+			"name": "context-changed",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "current",
+					"value": false
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "current",
+					"status": {
+						"state": "inactive",
+						"reason": "conversation context changed",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (conversation context changed)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "inactive",
+						"reason": "conversation context changed",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (conversation context changed)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "streaming-mode-settled",
+			"config": {
+				"mode": "streaming",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "settle"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "settle",
+					"status": {
+						"state": "inactive",
+						"reason": "agent run settled",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (agent run settled)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "idle-settled-warms-idle",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "settle"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				},
+				{
+					"op": "cancel"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "settle",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "idle",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "0.15",
+							"expectedSavings": "0.108675",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (15% continuation probability, expected savings $0.109 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "idle",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "0.15",
+							"expectedSavings": "0.108675",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (15% continuation probability, expected savings $0.109 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "0.15",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "cancel",
+					"status": {
+						"state": "inactive",
+						"reason": "inactive",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (inactive)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "0.15",
+							"action": "warm"
+						}
+					],
+					"usage": [
+						{
+							"kind": "cache_warm",
+							"provider": "anthropic",
+							"model": "claude-opus-4-6",
+							"cost": "0.01",
+							"note": null
+						}
+					],
+					"warmed": [
+						null
+					],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "idle-safety-limit",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s",
+					"cacheRetention": "long"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "settle"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "3240000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 54m (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "3240000",
+							"dueAt": "3240000"
+						}
+					]
+				},
+				{
+					"step": "settle",
+					"status": {
+						"state": "inactive",
+						"reason": "30-minute idle safety limit reached",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (30-minute idle safety limit reached)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "3240000",
+							"dueAt": "3240000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "one-hour-limit",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "twoHour",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s",
+					"cacheRetention": "long"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "inactive",
+						"reason": "one-hour safety limit reached",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (one-hour safety limit reached)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": []
+				}
+			]
+		},
+		{
+			"name": "replaced-while-refreshing",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "pending",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				},
+				{
+					"op": "start"
+				},
+				{
+					"op": "release"
+				},
+				{
+					"op": "cancel"
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "refreshing",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "release",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				},
+				{
+					"step": "cancel",
+					"status": {
+						"state": "inactive",
+						"reason": "inactive",
+						"nextWarmAt": null,
+						"decision": null,
+						"extensionOverride": null
+					},
+					"rendered": "Inactive (inactive)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": true
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "error-refresh-not-recorded",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "error",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 270000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "540000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [
+						{
+							"model": "claude-opus-4-6",
+							"maxTokens": "1",
+							"maxRetries": "0",
+							"disableContinuation": true,
+							"reasoning": "high",
+							"sessionId": "s",
+							"aborted": false
+						}
+					],
+					"events": [
+						{
+							"type": "cache_warming_decision",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"action": "warm"
+						}
+					],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						},
+						{
+							"delayMs": "270000",
+							"dueAt": "540000"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "scheduled-status",
+			"config": {
+				"mode": "idle",
+				"promptTokens": 100000,
+				"model": "adaptive",
+				"options": {
+					"reasoning": "high",
+					"sessionId": "s"
+				},
+				"decide": "pass",
+				"result": "length",
+				"startMs": 0,
+				"lateNow": 0
+			},
+			"steps": [
+				{
+					"op": "start"
+				},
+				{
+					"op": "advance",
+					"ms": 135000
+				}
+			],
+			"observations": [
+				{
+					"step": "start",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 4m 30s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				},
+				{
+					"step": "advance",
+					"status": {
+						"state": "scheduled",
+						"reason": null,
+						"nextWarmAt": "270000",
+						"decision": {
+							"phase": "streaming",
+							"warmCost": "0.150075",
+							"missCost": "1.725",
+							"continuationProbability": "1",
+							"expectedSavings": "1.5749250000000001",
+							"economicsAvailable": true,
+							"action": "warm"
+						},
+						"extensionOverride": false
+					},
+					"rendered": "Decision in 2m 15s (100% continuation probability while agent is running, expected savings $1.575 >= $0.050 -> warm)",
+					"calls": [],
+					"events": [],
+					"usage": [],
+					"warmed": [],
+					"armed": [
+						{
+							"delayMs": "270000",
+							"dueAt": "270000"
+						}
+					]
+				}
+			]
+		}
+	],
+	"statuses": [
+		{
+			"name": "warmIdle/inactive/absent/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold"
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/absent/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/absent/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/absent/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/false/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/false/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/false/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/false/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/inactive/true/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/inactive/true/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/inactive/true/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/inactive/true/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/scheduled/absent/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				}
+			},
+			"now": 0,
+			"rendered": "Decision now (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/absent/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Decision now (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/absent/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/absent/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/false/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/false/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/false/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/false/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/scheduled/true/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/scheduled/true/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/scheduled/true/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/scheduled/true/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/refreshing/absent/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				}
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/absent/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/absent/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/absent/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/false/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/false/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/false/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/false/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (60% continuation probability, expected savings $0.360 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmIdle/refreshing/true/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/refreshing/true/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/refreshing/true/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "warmIdle/refreshing/true/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.013,
+					"missCost": 0.621,
+					"continuationProbability": 0.6,
+					"expectedSavings": 0.36,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 60% continuation probability, expected savings $0.360 >= $0.050)"
+		},
+		{
+			"name": "stopIdle/inactive/absent/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold"
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/absent/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/absent/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/absent/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/false/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/false/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/false/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/false/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/inactive/true/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/inactive/true/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/inactive/true/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/inactive/true/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/scheduled/absent/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Decision now (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/absent/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Decision now (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/absent/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/absent/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/false/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/false/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/false/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/false/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/scheduled/true/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/scheduled/true/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/scheduled/true/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/scheduled/true/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/refreshing/absent/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/absent/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/absent/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/absent/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/false/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/false/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/false/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/false/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (15% continuation probability, expected savings -$0.043 < $0.050 -> stop)"
+		},
+		{
+			"name": "stopIdle/refreshing/true/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/refreshing/true/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/refreshing/true/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stopIdle/refreshing/true/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "warmStreaming/inactive/absent/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold"
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/absent/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/absent/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/absent/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/false/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/false/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/false/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/false/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Stopped (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/inactive/true/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/inactive/true/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/inactive/true/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/inactive/true/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/scheduled/absent/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				}
+			},
+			"now": 0,
+			"rendered": "Decision now (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/absent/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Decision now (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/absent/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/absent/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/false/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/false/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/false/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/false/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/scheduled/true/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/scheduled/true/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/scheduled/true/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/scheduled/true/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/refreshing/absent/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				}
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/absent/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/absent/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/absent/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/false/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/false/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/false/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/false/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (100% continuation probability while agent is running, expected savings $0.450 >= $0.050 -> warm)"
+		},
+		{
+			"name": "warmStreaming/refreshing/true/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/refreshing/true/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/refreshing/true/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "warmStreaming/refreshing/true/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "streaming",
+					"warmCost": 0.05,
+					"missCost": 0.5,
+					"continuationProbability": 1,
+					"expectedSavings": 0.45,
+					"economicsAvailable": true,
+					"action": "warm"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, 100% continuation probability while agent is running, expected savings $0.450 >= $0.050)"
+		},
+		{
+			"name": "unavailable/inactive/absent/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold"
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/absent/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/absent/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/absent/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/false/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/false/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/false/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/false/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Inactive (expected savings below threshold)"
+		},
+		{
+			"name": "unavailable/inactive/true/absent",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/inactive/true/0",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/inactive/true/222000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/inactive/true/3600000",
+			"status": {
+				"state": "inactive",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"reason": "expected savings below threshold",
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/scheduled/absent/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Decision now (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/absent/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Decision now (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/absent/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/absent/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/false/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/false/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision now (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/false/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/false/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/scheduled/true/absent",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/scheduled/true/0",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision now (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/scheduled/true/222000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 3m 42s (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/scheduled/true/3600000",
+			"status": {
+				"state": "scheduled",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Decision in 1h (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/refreshing/absent/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/absent/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/absent/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/absent/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/false/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/false/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/false/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/false/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": false
+			},
+			"now": 0,
+			"rendered": "Warming cache (cache economics unavailable -> stop)"
+		},
+		{
+			"name": "unavailable/refreshing/true/absent",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/refreshing/true/0",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 0,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/refreshing/true/222000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 222000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "unavailable/refreshing/true/3600000",
+			"status": {
+				"state": "refreshing",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				},
+				"nextWarmAt": 3600000,
+				"extensionOverride": true
+			},
+			"now": 0,
+			"rendered": "Warming cache (extension override, cache economics unavailable)"
+		},
+		{
+			"name": "stop/waiting for first request",
+			"status": {
+				"state": "inactive",
+				"reason": "waiting for first request"
+			},
+			"now": 0,
+			"rendered": "Inactive (waiting for first request)"
+		},
+		{
+			"name": "stop/cache warming disabled",
+			"status": {
+				"state": "inactive",
+				"reason": "cache warming disabled"
+			},
+			"now": 0,
+			"rendered": "Inactive (cache warming disabled)"
+		},
+		{
+			"name": "stop/cache economics unavailable",
+			"status": {
+				"state": "inactive",
+				"reason": "cache economics unavailable"
+			},
+			"now": 0,
+			"rendered": "Inactive (cache economics unavailable)"
+		},
+		{
+			"name": "stop/no reason",
+			"status": {
+				"state": "inactive"
+			},
+			"now": 0,
+			"rendered": "Inactive (unknown reason)"
+		},
+		{
+			"name": "stop/stopped by extension",
+			"status": {
+				"state": "inactive",
+				"reason": "stopped by extension",
+				"extensionOverride": true,
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0.09,
+					"missCost": 0.31,
+					"continuationProbability": 0.15,
+					"expectedSavings": -0.0435,
+					"economicsAvailable": true,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Stopped (extension override, 15% continuation probability, expected savings -$0.043 < $0.050)"
+		},
+		{
+			"name": "stop/cache economics unavailable",
+			"status": {
+				"state": "inactive",
+				"reason": "cache economics unavailable",
+				"decision": {
+					"phase": "idle",
+					"warmCost": 0,
+					"missCost": 0,
+					"continuationProbability": 0.15,
+					"expectedSavings": 0,
+					"economicsAvailable": false,
+					"action": "stop"
+				}
+			},
+			"now": 0,
+			"rendered": "Inactive (cache economics unavailable)"
+		}
+	],
+	"usage": [
+		{
+			"cost": "0",
+			"note": null,
+			"rendered": "Cache warmed: $0.000"
+		},
+		{
+			"cost": "0",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.000"
+		},
+		{
+			"cost": "0",
+			"note": "",
+			"rendered": "Cache warmed: $0.000"
+		},
+		{
+			"cost": "0.02949725",
+			"note": null,
+			"rendered": "Cache warmed: $0.029497"
+		},
+		{
+			"cost": "0.02949725",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.029497"
+		},
+		{
+			"cost": "0.02949725",
+			"note": "",
+			"rendered": "Cache warmed: $0.029497"
+		},
+		{
+			"cost": "0.03",
+			"note": null,
+			"rendered": "Cache warmed: $0.030"
+		},
+		{
+			"cost": "0.03",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.030"
+		},
+		{
+			"cost": "0.03",
+			"note": "",
+			"rendered": "Cache warmed: $0.030"
+		},
+		{
+			"cost": "0.1",
+			"note": null,
+			"rendered": "Cache warmed: $0.100"
+		},
+		{
+			"cost": "0.1",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.100"
+		},
+		{
+			"cost": "0.1",
+			"note": "",
+			"rendered": "Cache warmed: $0.100"
+		},
+		{
+			"cost": "0.123456",
+			"note": null,
+			"rendered": "Cache warmed: $0.123456"
+		},
+		{
+			"cost": "0.123456",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.123456"
+		},
+		{
+			"cost": "0.123456",
+			"note": "",
+			"rendered": "Cache warmed: $0.123456"
+		},
+		{
+			"cost": "0.1234565",
+			"note": null,
+			"rendered": "Cache warmed: $0.123456"
+		},
+		{
+			"cost": "0.1234565",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.123456"
+		},
+		{
+			"cost": "0.1234565",
+			"note": "",
+			"rendered": "Cache warmed: $0.123456"
+		},
+		{
+			"cost": "1",
+			"note": null,
+			"rendered": "Cache warmed: $1.000"
+		},
+		{
+			"cost": "1",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $1.000"
+		},
+		{
+			"cost": "1",
+			"note": "",
+			"rendered": "Cache warmed: $1.000"
+		},
+		{
+			"cost": "1.5",
+			"note": null,
+			"rendered": "Cache warmed: $1.500"
+		},
+		{
+			"cost": "1.5",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $1.500"
+		},
+		{
+			"cost": "1.5",
+			"note": "",
+			"rendered": "Cache warmed: $1.500"
+		},
+		{
+			"cost": "-0.5",
+			"note": null,
+			"rendered": "Cache warmed: $-0.500"
+		},
+		{
+			"cost": "-0.5",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $-0.500"
+		},
+		{
+			"cost": "-0.5",
+			"note": "",
+			"rendered": "Cache warmed: $-0.500"
+		},
+		{
+			"cost": "12.3456789",
+			"note": null,
+			"rendered": "Cache warmed: $12.345679"
+		},
+		{
+			"cost": "12.3456789",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $12.345679"
+		},
+		{
+			"cost": "12.3456789",
+			"note": "",
+			"rendered": "Cache warmed: $12.345679"
+		},
+		{
+			"cost": "0.000001",
+			"note": null,
+			"rendered": "Cache warmed: $0.000001"
+		},
+		{
+			"cost": "0.000001",
+			"note": "extension override",
+			"rendered": "Cache warmed (extension override): $0.000001"
+		},
+		{
+			"cost": "0.000001",
+			"note": "",
+			"rendered": "Cache warmed: $0.000001"
+		}
+	]
+}

@@ -23,6 +23,26 @@ async-trait = { workspace = true }
 # decoder as they come instead of buffering the whole reply first.
 reqwest = { workspace = true, optional = true }
 
+# AWS SigV4 and the framed event stream Bedrock's ConverseStream replies in: the original signs
+# through `@aws-sdk/client-bedrock-runtime`, and the signature is part of the request a server sees.
+hmac = { workspace = true }
+crc32fast = { workspace = true }
+
+# The Codex Responses transport's WebSocket upgrade, and the zstd body the Codex backend accepts.
+tokio-tungstenite = { workspace = true }
+futures-util = { workspace = true }
+zstd = { workspace = true }
+
+# The PKCE verifier/challenge, the JWT segment decode and `URL`/`URLSearchParams` semantics the
+# OAuth flows are written in terms of. All three are workspace-level already; the flows use them
+# rather than a second implementation of SHA-256, base64 or WHATWG URL parsing.
+base64 = { workspace = true }
+sha2 = { workspace = true }
+url = { workspace = true }
+
+# Entropy for the PKCE verifier and OAuth state values.
+rand = { workspace = true }
+
 [dev-dependencies]
 # The oracle tests drive one stream with a scripted client, so they need a runtime and its macros but
 # nothing more.

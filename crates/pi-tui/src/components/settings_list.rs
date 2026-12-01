@@ -511,6 +511,7 @@ impl Component for SettingsList {
                 return MouseResult {
                     handled: true,
                     changed: self.selected_index != previous,
+                    ..MouseResult::default()
                 };
             }
         }
@@ -533,15 +534,17 @@ impl Component for SettingsList {
         if event.kind == MouseEventType::Press {
             self.mouse_pressed_index = Some(item_index);
             self.selected_index = item_index;
-            return MouseResult::handled();
+            return MouseResult::handled_with_focus();
         }
 
         self.selected_index = self.mouse_pressed_index.unwrap_or(item_index);
         self.mouse_pressed_index = None;
         self.activate_item();
+        // Bare `{ handled: true }`, as the original: activating an item already asked for its own frame.
         MouseResult {
             handled: true,
             changed: false,
+            ..MouseResult::default()
         }
     }
 

@@ -1,0 +1,418 @@
+{
+	"cases": [
+		{
+			"name": "single character",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "a",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "a"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "several characters",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "abc",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "a"
+						},
+						{
+							"kind": "data",
+							"sequence": "b"
+						},
+						{
+							"kind": "data",
+							"sequence": "c"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "split SGR mouse report",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b",
+					"emitted": []
+				},
+				{
+					"chunk": "[<35",
+					"emitted": []
+				},
+				{
+					"chunk": ";20;5m",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[<35;20;5m"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "whole SGR mouse report",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[<35;20;5M",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[<35;20;5M"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "lone escape is buffered",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b",
+					"emitted": []
+				}
+			],
+			"buffered": "\u001b",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "up arrow whole",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[A",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[A"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "up arrow split",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[",
+					"emitted": []
+				},
+				{
+					"chunk": "A",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[A"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "SS3 up arrow",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001bOA",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001bOA"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "partial CSI",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[1",
+					"emitted": []
+				}
+			],
+			"buffered": "\u001b[1",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "partial CSI then completion",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[1",
+					"emitted": []
+				},
+				{
+					"chunk": "5A",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[15A"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "whole bracketed paste",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[200~hello\u001b[201~",
+					"emitted": [
+						{
+							"kind": "paste",
+							"content": "hello"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "bracketed paste split across chunks",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[200~hel",
+					"emitted": []
+				},
+				{
+					"chunk": "lo world\u001b[20",
+					"emitted": []
+				},
+				{
+					"chunk": "1~",
+					"emitted": [
+						{
+							"kind": "paste",
+							"content": "hello world"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "text before and after a paste",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "a\u001b[200~x\u001b[201~b",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "a"
+						},
+						{
+							"kind": "paste",
+							"content": "x"
+						},
+						{
+							"kind": "data",
+							"sequence": "b"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "paste containing an escape",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[200~a\u001b[Ab\u001b[201~",
+					"emitted": [
+						{
+							"kind": "paste",
+							"content": "a\u001b[Ab"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "OSC colour reply",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b]11;rgb:1e1e/1e1e/1e1e\u001b\\",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b]11;rgb:1e1e/1e1e/1e1e\u001b\\"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "program status reply",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b]7501;?\u001b\\",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b]7501;?\u001b\\"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "kitty printable with text",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[97u",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[97u"
+						}
+					]
+				},
+				{
+					"chunk": "a",
+					"emitted": []
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "kitty printable alone",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[97u",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[97u"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "old-style mouse whole",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[Mabc",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[Mabc"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "old-style mouse split",
+			"options": null,
+			"steps": [
+				{
+					"chunk": "\u001b[Ma",
+					"emitted": []
+				},
+				{
+					"chunk": "bc",
+					"emitted": [
+						{
+							"kind": "data",
+							"sequence": "\u001b[Mabc"
+						}
+					]
+				}
+			],
+			"buffered": "",
+			"sequenceTimeoutMs": 50,
+			"escapeTimeoutMs": 10
+		},
+		{
+			"name": "custom timeouts",
+			"options": {
+				"timeout": 20,
+				"escapeTimeout": 5
+			},
+			"steps": [
+				{
+					"chunk": "\u001b",
+					"emitted": []
+				}
+			],
+			"buffered": "\u001b",
+			"sequenceTimeoutMs": 20,
+			"escapeTimeoutMs": 5
+		}
+	]
+}

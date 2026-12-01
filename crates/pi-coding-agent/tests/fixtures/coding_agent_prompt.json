@@ -1,0 +1,4170 @@
+{
+	"packageDir": "/home/malachi/pi/packages/coding-agent",
+	"docs": {
+		"readme": "/home/malachi/pi/packages/coding-agent/README.md",
+		"docs": "/home/malachi/pi/packages/coding-agent/docs",
+		"examples": "/home/malachi/pi/packages/coding-agent/examples"
+	},
+	"sourceInfo": {
+		"syntheticSource": [
+			{
+				"path": "builtin:read",
+				"source": "builtin",
+				"isSynthetic": true
+			},
+			{
+				"path": "builtin:",
+				"source": "builtin",
+				"isSynthetic": true
+			},
+			{
+				"path": "builtin:mcp/server",
+				"source": "builtin",
+				"isSynthetic": true
+			},
+			{
+				"path": "<inline:x>",
+				"source": "inline",
+				"isSynthetic": true
+			},
+			{
+				"path": "<inline:>",
+				"source": "inline",
+				"isSynthetic": true
+			},
+			{
+				"path": "<>",
+				"source": "temporary",
+				"isSynthetic": true
+			},
+			{
+				"path": "<:x>",
+				"source": "temporary",
+				"isSynthetic": true
+			},
+			{
+				"path": "<sdk:resource:1>",
+				"source": "sdk",
+				"isSynthetic": true
+			},
+			{
+				"path": "<a:b:c>",
+				"source": "a",
+				"isSynthetic": true
+			},
+			{
+				"path": "<unterminated",
+				"source": null,
+				"isSynthetic": true
+			},
+			{
+				"path": "plain/path.ts",
+				"source": null,
+				"isSynthetic": false
+			},
+			{
+				"path": "/etc/hosts",
+				"source": null,
+				"isSynthetic": false
+			},
+			{
+				"path": "/nonexistent/pi/x",
+				"source": null,
+				"isSynthetic": false
+			},
+			{
+				"path": "",
+				"source": null,
+				"isSynthetic": false
+			}
+		],
+		"resourceKeys": [
+			{
+				"path": "builtin:read",
+				"posix": "builtin:read",
+				"windows": "builtin:read"
+			},
+			{
+				"path": "builtin:",
+				"posix": "builtin:",
+				"windows": "builtin:"
+			},
+			{
+				"path": "builtin:mcp/server",
+				"posix": "builtin:mcp/server",
+				"windows": "builtin:mcp/server"
+			},
+			{
+				"path": "<inline:x>",
+				"posix": "<inline:x>",
+				"windows": "<inline:x>"
+			},
+			{
+				"path": "<inline:>",
+				"posix": "<inline:>",
+				"windows": "<inline:>"
+			},
+			{
+				"path": "<:x>",
+				"posix": "<:x>",
+				"windows": "<:x>"
+			},
+			{
+				"path": "<sdk:resource:1>",
+				"posix": "<sdk:resource:1>",
+				"windows": "<sdk:resource:1>"
+			},
+			{
+				"path": "<a:b:c>",
+				"posix": "<a:b:c>",
+				"windows": "<a:b:c>"
+			},
+			{
+				"path": "/home/malachi/pi/packages/coding-agent/package.json",
+				"posix": "/home/malachi/pi/packages/coding-agent/package.json",
+				"windows": "\\home\\malachi\\pi\\packages\\coding-agent\\package.json"
+			},
+			{
+				"path": "/home/malachi/pi/packages/coding-agent/src/../package.json",
+				"posix": "/home/malachi/pi/packages/coding-agent/package.json",
+				"windows": "\\home\\malachi\\pi\\packages\\coding-agent\\package.json"
+			},
+			{
+				"path": "/etc/hosts",
+				"posix": "/etc/hosts",
+				"windows": "\\etc\\hosts"
+			},
+			{
+				"path": "/nonexistent/pi/x",
+				"posix": "/nonexistent/pi/x",
+				"windows": "\\nonexistent\\pi\\x"
+			},
+			{
+				"path": "/NONEXISTENT/Pi/X",
+				"posix": "/NONEXISTENT/Pi/X",
+				"windows": "\\nonexistent\\pi\\x"
+			}
+		],
+		"packageKeys": [
+			{
+				"source": "builtin",
+				"scope": "user",
+				"key": "{\"source\":\"builtin\",\"scope\":\"user\"}"
+			},
+			{
+				"source": "npm:@a/b",
+				"scope": "project",
+				"key": "{\"source\":\"npm:@a/b\",\"scope\":\"project\"}"
+			},
+			{
+				"source": "quote\"and\\backslash",
+				"scope": "temporary",
+				"key": "{\"source\":\"quote\\\"and\\\\backslash\",\"scope\":\"temporary\"}"
+			},
+			{
+				"source": "üñïcode",
+				"scope": "user",
+				"key": "{\"source\":\"üñïcode\",\"scope\":\"user\"}"
+			}
+		],
+		"synthetic": [
+			{
+				"path": "builtin:read",
+				"options": {
+					"source": "builtin"
+				},
+				"info": {
+					"path": "builtin:read",
+					"source": "builtin",
+					"scope": "temporary",
+					"origin": "top-level"
+				}
+			},
+			{
+				"path": "<inline:x>",
+				"options": {
+					"source": "sdk",
+					"scope": "project",
+					"origin": "package"
+				},
+				"info": {
+					"path": "<inline:x>",
+					"source": "sdk",
+					"scope": "project",
+					"origin": "package"
+				}
+			},
+			{
+				"path": "<inline:y>",
+				"options": {
+					"source": "local",
+					"scope": "user",
+					"origin": "top-level",
+					"baseDir": "/base/dir",
+					"changelogPath": "/base/CHANGELOG.md"
+				},
+				"info": {
+					"path": "<inline:y>",
+					"source": "local",
+					"scope": "user",
+					"origin": "top-level",
+					"baseDir": "/base/dir",
+					"changelogPath": "/base/CHANGELOG.md"
+				}
+			},
+			{
+				"path": "<inline:z>",
+				"options": {
+					"source": "local",
+					"changelogPath": ""
+				},
+				"info": {
+					"path": "<inline:z>",
+					"source": "local",
+					"scope": "temporary",
+					"origin": "top-level"
+				}
+			},
+			{
+				"path": "builtin:x",
+				"options": {
+					"source": "builtin",
+					"baseDir": ""
+				},
+				"info": {
+					"path": "builtin:x",
+					"source": "builtin",
+					"scope": "temporary",
+					"origin": "top-level",
+					"baseDir": ""
+				}
+			}
+		],
+		"created": [
+			{
+				"path": "/pkg/a/extension.ts",
+				"metadata": {
+					"source": "npm:@a/b",
+					"scope": "project",
+					"origin": "package",
+					"baseDir": "/pkg/a",
+					"changelogPath": "/pkg/a/CHANGELOG.md",
+					"packageRoot": "/pkg/a"
+				},
+				"info": {
+					"path": "/pkg/a/extension.ts",
+					"source": "npm:@a/b",
+					"scope": "project",
+					"origin": "package",
+					"baseDir": "/pkg/a",
+					"changelogPath": "/pkg/a/CHANGELOG.md"
+				}
+			},
+			{
+				"path": "/pkg/b/extension.ts",
+				"metadata": {
+					"source": "local",
+					"scope": "user",
+					"origin": "top-level",
+					"baseDir": "/pkg/b"
+				},
+				"info": {
+					"path": "/pkg/b/extension.ts",
+					"source": "local",
+					"scope": "user",
+					"origin": "top-level",
+					"baseDir": "/pkg/b"
+				}
+			},
+			{
+				"path": "/pkg/c/extension.ts",
+				"metadata": {
+					"source": "local",
+					"scope": "temporary",
+					"origin": "top-level",
+					"changelogPath": ""
+				},
+				"info": {
+					"path": "/pkg/c/extension.ts",
+					"source": "local",
+					"scope": "temporary",
+					"origin": "top-level"
+				}
+			}
+		]
+	},
+	"slashCommands": {
+		"appName": "pi",
+		"commands": [
+			{
+				"name": "settings",
+				"description": "Open settings menu",
+				"argumentHint": null
+			},
+			{
+				"name": "model",
+				"description": "Select model (opens selector UI)",
+				"argumentHint": "<provider/model>"
+			},
+			{
+				"name": "tree",
+				"description": "Navigate session tree (switch branches)",
+				"argumentHint": null
+			},
+			{
+				"name": "thinking",
+				"description": "Set thinking level",
+				"argumentHint": "<level>"
+			},
+			{
+				"name": "scoped-models",
+				"description": "Enable/disable models for Ctrl+P cycling",
+				"argumentHint": null
+			},
+			{
+				"name": "export",
+				"description": "Export session (HTML default, or specify path: .html/.jsonl)",
+				"argumentHint": null
+			},
+			{
+				"name": "import",
+				"description": "Import a JSONL session, preserving its ID and working directory",
+				"argumentHint": null
+			},
+			{
+				"name": "share",
+				"description": "Share session via a Radius artifact or a GitHub gist",
+				"argumentHint": null
+			},
+			{
+				"name": "bug",
+				"description": "Report a bug to the Pi developers",
+				"argumentHint": "<description>"
+			},
+			{
+				"name": "copy",
+				"description": "Copy last agent message to clipboard",
+				"argumentHint": null
+			},
+			{
+				"name": "name",
+				"description": "Set session display name",
+				"argumentHint": null
+			},
+			{
+				"name": "session",
+				"description": "Show session info and stats",
+				"argumentHint": null
+			},
+			{
+				"name": "changelog",
+				"description": "Show changelog entries",
+				"argumentHint": null
+			},
+			{
+				"name": "hotkeys",
+				"description": "Show all keyboard shortcuts",
+				"argumentHint": null
+			},
+			{
+				"name": "fork",
+				"description": "Create a new fork from a previous user message",
+				"argumentHint": null
+			},
+			{
+				"name": "clone",
+				"description": "Duplicate the current session at the current position",
+				"argumentHint": null
+			},
+			{
+				"name": "trust",
+				"description": "Save project trust decision for future sessions",
+				"argumentHint": null
+			},
+			{
+				"name": "login",
+				"description": "Configure provider authentication",
+				"argumentHint": "<provider>"
+			},
+			{
+				"name": "logout",
+				"description": "Remove provider authentication",
+				"argumentHint": null
+			},
+			{
+				"name": "new",
+				"description": "Start a new session",
+				"argumentHint": null
+			},
+			{
+				"name": "compact",
+				"description": "Manually compact the session context",
+				"argumentHint": null
+			},
+			{
+				"name": "resume",
+				"description": "Resume another session",
+				"argumentHint": null
+			},
+			{
+				"name": "reload",
+				"description": "Reload keybindings, extensions, skills, prompts, themes, and context files",
+				"argumentHint": null
+			},
+			{
+				"name": "quit",
+				"description": "Quit pi",
+				"argumentHint": null
+			}
+		]
+	},
+	"systemPrompt": {
+		"cases": [
+			{
+				"name": "cwd only",
+				"options": {
+					"cwd": "/work"
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "default tools with snippets",
+				"options": {
+					"cwd": "/work/project",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Use absolute paths"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						],
+						[
+							"edit",
+							[]
+						],
+						[
+							"write",
+							[
+								"Do not create files the user did not ask for"
+							]
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Use absolute paths\n- Prefer one command over many\n- Do not create files the user did not ask for\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work/project\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Use absolute paths\n- Prefer one command over many\n- Do not create files the user did not ask for\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work/project\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Use absolute paths\n- Prefer one command over many\n- Do not create files the user did not ask for\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work/project\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "guideline deduplication",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Read before you edit",
+								"  Read before you edit  ",
+								""
+							]
+						],
+						[
+							"bash",
+							[
+								"Read before you edit",
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Prefer one command over many",
+						"   ",
+						"Show file paths clearly when working with files"
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Show file paths clearly when working with files\n- Be concise in your responses\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Show file paths clearly when working with files\n- Be concise in your responses\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Show file paths clearly when working with files\n- Be concise in your responses\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "explicit tool selection",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"grep",
+						"find",
+						"ls"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"grep",
+							"Search contents"
+						],
+						[
+							"find",
+							"Find files"
+						],
+						[
+							"ls",
+							"List files"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n- grep: Search contents\n- find: Find files\n- ls: List files\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n- grep: Search contents\n- find: Find files\n- ls: List files\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n- grep: Search contents\n- find: Find files\n- ls: List files\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "no tools",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [],
+					"hiddenTools": [
+						"read"
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "hidden tools",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Bash only"
+							]
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Read before you edit\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Read before you edit\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Read before you edit\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "empty snippet is not listed",
+				"options": {
+					"cwd": "/work",
+					"toolSnippets": [
+						[
+							"read",
+							""
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "powershell only",
+				"options": {
+					"cwd": "C:\\work",
+					"selectedTools": [
+						"powershell"
+					],
+					"toolSnippets": [
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\nC:/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\nC:/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\nC:/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "bash and powershell",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash",
+						"powershell"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- bash: Run a command\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash or PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- bash: Run a command\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash or PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- bash: Run a command\n- powershell: Run a PowerShell command\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash or PowerShell for file operations like listing, searching, and finding files\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "bash with grep",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash",
+						"grep"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"grep",
+							"Search contents"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- bash: Run a command\n- grep: Search contents\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- bash: Run a command\n- grep: Search contents\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- bash: Run a command\n- grep: Search contents\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "append only",
+				"options": {
+					"cwd": "/work",
+					"appendSystemPrompt": "Be careful with production data."
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<addendum>\nBe careful with production data.\n</addendum>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"addendum",
+						"<addendum>\nBe careful with production data.\n</addendum>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"addendum",
+							"<addendum>\nBe careful with production data.\n</addendum>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "context files",
+				"options": {
+					"cwd": "/work",
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						},
+						{
+							"path": "/work/sub/AGENTS.md",
+							"content": "Rule two.\n\nRule three."
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n\n<project_instructions path=\"/work/sub/AGENTS.md\">\nRule two.\n\nRule three.\n</project_instructions>\n</project_context>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"project_context",
+						"<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n\n<project_instructions path=\"/work/sub/AGENTS.md\">\nRule two.\n\nRule three.\n</project_instructions>\n</project_context>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"project_context",
+							"<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n\n<project_instructions path=\"/work/sub/AGENTS.md\">\nRule two.\n\nRule three.\n</project_instructions>\n</project_context>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "skills with a reader",
+				"options": {
+					"cwd": "/work",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"skills",
+						"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"skills",
+							"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "skills with bash as reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse bash to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"skills",
+						"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse bash to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- bash: Run a command\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"skills",
+							"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse bash to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "skills read through a hidden reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"hiddenTools": [
+						"read",
+						"bash"
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<skills>\nThe following skills provide specialized instructions for specific tasks.\nLoad a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"skills",
+						"<skills>\nThe following skills provide specialized instructions for specific tasks.\nLoad a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"skills",
+							"<skills>\nThe following skills provide specialized instructions for specific tasks.\nLoad a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "skills without a reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"edit"
+					],
+					"toolSnippets": [
+						[
+							"edit",
+							"Edit a file"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- edit: Edit a file\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- edit: Edit a file\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- edit: Edit a file\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "skills all hidden",
+				"options": {
+					"cwd": "/work",
+					"skills": [
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "custom prompt",
+				"options": {
+					"cwd": "/work",
+					"customPrompt": "You are a terse reviewer.",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						]
+					],
+					"appendSystemPrompt": "Appended."
+				},
+				"prompt": "You are a terse reviewer.\n\n<addendum>\nAppended.\n</addendum>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a terse reviewer."
+					],
+					[
+						"addendum",
+						"<addendum>\nAppended.\n</addendum>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a terse reviewer."
+						],
+						[
+							"addendum",
+							"<addendum>\nAppended.\n</addendum>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "empty custom prompt falls back",
+				"options": {
+					"cwd": "/work",
+					"customPrompt": ""
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "custom sections",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"extra",
+							"Extra content"
+						],
+						[
+							"second",
+							"<already tagged>"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>\n\n<extra>\nExtra content\n</extra>\n\n<second>\n<already tagged>\n</second>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					],
+					[
+						"extra",
+						"<extra>\nExtra content\n</extra>"
+					],
+					[
+						"second",
+						"<second>\n<already tagged>\n</second>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						],
+						[
+							"extra",
+							"<extra>\nExtra content\n</extra>"
+						],
+						[
+							"second",
+							"<second>\n<already tagged>\n</second>"
+						]
+					]
+				}
+			},
+			{
+				"name": "custom section overrides a default",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"tools",
+							"Replaced tool list"
+						],
+						[
+							"cwd",
+							"/replaced"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\nReplaced tool list\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/replaced\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\nReplaced tool list\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/replaced\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\nReplaced tool list\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/replaced\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "empty custom section is skipped",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"empty",
+							""
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						]
+					]
+				}
+			},
+			{
+				"name": "section name with digits and dashes",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"a1_b-2",
+							"kept"
+						]
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n(none)\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<cwd>\n/work\n</cwd>\n\n<a1_b-2>\nkept\n</a1_b-2>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work\n</cwd>"
+					],
+					[
+						"a1_b-2",
+						"<a1_b-2>\nkept\n</a1_b-2>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n(none)\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work\n</cwd>"
+						],
+						[
+							"a1_b-2",
+							"<a1_b-2>\nkept\n</a1_b-2>"
+						]
+					]
+				}
+			},
+			{
+				"name": "everything",
+				"options": {
+					"cwd": "/work/π",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Ask before destructive actions"
+					],
+					"appendSystemPrompt": "Extra instruction.",
+					"sections": [
+						[
+							"notes",
+							"Project notes"
+						]
+					],
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						}
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						}
+					]
+				},
+				"prompt": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.\n\n<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>\n\n<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Ask before destructive actions\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>\n\n<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>\n\n<addendum>\nExtra instruction.\n</addendum>\n\n<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n</project_context>\n\n<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>\n\n<cwd>\n/work/π\n</cwd>\n\n<notes>\nProject notes\n</notes>",
+				"sections": [
+					[
+						"preamble",
+						"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+					],
+					[
+						"tools",
+						"<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+					],
+					[
+						"rules",
+						"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Ask before destructive actions\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+					],
+					[
+						"docs",
+						"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+					],
+					[
+						"addendum",
+						"<addendum>\nExtra instruction.\n</addendum>"
+					],
+					[
+						"project_context",
+						"<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n</project_context>"
+					],
+					[
+						"skills",
+						"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+					],
+					[
+						"cwd",
+						"<cwd>\n/work/π\n</cwd>"
+					],
+					[
+						"notes",
+						"<notes>\nProject notes\n</notes>"
+					]
+				],
+				"state": {
+					"content": "",
+					"sections": [
+						[
+							"preamble",
+							"You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code."
+						],
+						[
+							"tools",
+							"<tools>\n- read: Read a file\n- bash: Run a command\n- edit: Edit a file\n- write: Write a file\n\nAdditional tools may be available.\n</tools>"
+						],
+						[
+							"rules",
+							"<rules>\n- Use bash for file operations like ls, rg, find\n- Read before you edit\n- Prefer one command over many\n- Ask before destructive actions\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>"
+						],
+						[
+							"docs",
+							"<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: /home/malachi/pi/packages/coding-agent/README.md\n- Additional docs: /home/malachi/pi/packages/coding-agent/docs\n- Examples: /home/malachi/pi/packages/coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>"
+						],
+						[
+							"addendum",
+							"<addendum>\nExtra instruction.\n</addendum>"
+						],
+						[
+							"project_context",
+							"<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"/work/AGENTS.md\">\nRule one.\n</project_instructions>\n</project_context>"
+						],
+						[
+							"skills",
+							"<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>"
+						],
+						[
+							"cwd",
+							"<cwd>\n/work/π\n</cwd>"
+						],
+						[
+							"notes",
+							"<notes>\nProject notes\n</notes>"
+						]
+					]
+				}
+			}
+		],
+		"forced": [
+			{
+				"name": "forced",
+				"options": {
+					"cwd": "/work",
+					"forceSystemPrompt": "Forced prompt."
+				},
+				"prompt": "Forced prompt.",
+				"state": {
+					"content": "Forced prompt.",
+					"sections": []
+				}
+			},
+			{
+				"name": "forced empty",
+				"options": {
+					"cwd": "/work",
+					"forceSystemPrompt": ""
+				},
+				"prompt": "",
+				"state": {
+					"content": "",
+					"sections": []
+				}
+			},
+			{
+				"name": "forced wins over a custom prompt",
+				"options": {
+					"cwd": "/work",
+					"customPrompt": "Custom.",
+					"forceSystemPrompt": "Forced."
+				},
+				"prompt": "Forced.",
+				"state": {
+					"content": "Forced.",
+					"sections": []
+				}
+			}
+		],
+		"invalid": [
+			{
+				"sections": [
+					[
+						"1bad",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: 1bad"
+			},
+			{
+				"sections": [
+					[
+						"Pre",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: Pre"
+			},
+			{
+				"sections": [
+					[
+						"a b",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: a b"
+			},
+			{
+				"sections": [
+					[
+						"",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: "
+			},
+			{
+				"sections": [
+					[
+						"ok-name",
+						"x"
+					],
+					[
+						"preamble",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: preamble"
+			},
+			{
+				"sections": [
+					[
+						"bad name",
+						"x"
+					],
+					[
+						"2bad",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: bad name"
+			},
+			{
+				"sections": [
+					[
+						"2bad",
+						"x"
+					],
+					[
+						"bad name",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: 2bad"
+			},
+			{
+				"sections": [
+					[
+						"trailing\nnewline",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: trailing\nnewline"
+			},
+			{
+				"sections": [
+					[
+						"ünicode",
+						"x"
+					]
+				],
+				"error": "Invalid system prompt section name: ünicode"
+			}
+		],
+		"diffs": [
+			{
+				"name": "unchanged",
+				"previous": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"tools",
+						"B"
+					]
+				],
+				"current": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"tools",
+						"B"
+					]
+				],
+				"patch": null
+			},
+			{
+				"name": "one changed",
+				"previous": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"tools",
+						"B"
+					]
+				],
+				"current": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"tools",
+						"B2"
+					],
+					[
+						"cwd",
+						"C"
+					]
+				],
+				"patch": [
+					[
+						"tools",
+						"B2"
+					],
+					[
+						"cwd",
+						"C"
+					]
+				]
+			},
+			{
+				"name": "one removed",
+				"previous": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"addendum",
+						"X"
+					]
+				],
+				"current": [
+					[
+						"preamble",
+						"A"
+					]
+				],
+				"patch": [
+					[
+						"addendum",
+						null
+					]
+				]
+			},
+			{
+				"name": "null in previous",
+				"previous": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"skills",
+						null
+					]
+				],
+				"current": [
+					[
+						"preamble",
+						"A"
+					],
+					[
+						"skills",
+						"S"
+					]
+				],
+				"patch": [
+					[
+						"skills",
+						"S"
+					]
+				]
+			},
+			{
+				"name": "reordered but equal",
+				"previous": [
+					[
+						"a",
+						"1"
+					],
+					[
+						"b",
+						"2"
+					]
+				],
+				"current": [
+					[
+						"b",
+						"2"
+					],
+					[
+						"a",
+						"1"
+					]
+				],
+				"patch": null
+			},
+			{
+				"name": "added and removed",
+				"previous": [
+					[
+						"a",
+						"1"
+					],
+					[
+						"gone",
+						"x"
+					]
+				],
+				"current": [
+					[
+						"a",
+						"2"
+					],
+					[
+						"added",
+						"y"
+					]
+				],
+				"patch": [
+					[
+						"a",
+						"2"
+					],
+					[
+						"added",
+						"y"
+					],
+					[
+						"gone",
+						null
+					]
+				]
+			}
+		],
+		"normalized": [
+			{
+				"name": "cwd only",
+				"options": {
+					"cwd": "/work"
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "default tools with snippets",
+				"options": {
+					"cwd": "/work/project",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Use absolute paths"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						],
+						[
+							"edit",
+							[]
+						],
+						[
+							"write",
+							[
+								"Do not create files the user did not ask for"
+							]
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Use absolute paths"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						],
+						[
+							"edit",
+							[]
+						],
+						[
+							"write",
+							[
+								"Do not create files the user did not ask for"
+							]
+						]
+					],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work/project",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "guideline deduplication",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Read before you edit",
+								"  Read before you edit  ",
+								""
+							]
+						],
+						[
+							"bash",
+							[
+								"Read before you edit",
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Prefer one command over many",
+						"   ",
+						"Show file paths clearly when working with files"
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit",
+								"Read before you edit",
+								"  Read before you edit  ",
+								""
+							]
+						],
+						[
+							"bash",
+							[
+								"Read before you edit",
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Prefer one command over many",
+						"   ",
+						"Show file paths clearly when working with files"
+					],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "explicit tool selection",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"grep",
+						"find",
+						"ls"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"grep",
+							"Search contents"
+						],
+						[
+							"find",
+							"Find files"
+						],
+						[
+							"ls",
+							"List files"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"grep",
+						"find",
+						"ls"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"grep",
+							"Search contents"
+						],
+						[
+							"find",
+							"Find files"
+						],
+						[
+							"ls",
+							"List files"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "no tools",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [],
+					"hiddenTools": [
+						"read"
+					]
+				},
+				"normalized": {
+					"selectedTools": [],
+					"hiddenTools": [
+						"read"
+					],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "hidden tools",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Bash only"
+							]
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Bash only"
+							]
+						]
+					],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "empty snippet is not listed",
+				"options": {
+					"cwd": "/work",
+					"toolSnippets": [
+						[
+							"read",
+							""
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							""
+						],
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "powershell only",
+				"options": {
+					"cwd": "C:\\work",
+					"selectedTools": [
+						"powershell"
+					],
+					"toolSnippets": [
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"powershell"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "C:\\work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "bash and powershell",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash",
+						"powershell"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"bash",
+						"powershell"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"powershell",
+							"Run a PowerShell command"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "bash with grep",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash",
+						"grep"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"grep",
+							"Search contents"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"bash",
+						"grep"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"grep",
+							"Search contents"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "append only",
+				"options": {
+					"cwd": "/work",
+					"appendSystemPrompt": "Be careful with production data."
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "Be careful with production data.",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "context files",
+				"options": {
+					"cwd": "/work",
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						},
+						{
+							"path": "/work/sub/AGENTS.md",
+							"content": "Rule two.\n\nRule three."
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						},
+						{
+							"path": "/work/sub/AGENTS.md",
+							"content": "Rule two.\n\nRule three."
+						}
+					],
+					"skills": []
+				}
+			},
+			{
+				"name": "skills with a reader",
+				"options": {
+					"cwd": "/work",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"disableModelInvocation": true
+						}
+					]
+				}
+			},
+			{
+				"name": "skills with bash as reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"bash"
+					],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"bash"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"bash",
+							"Run a command"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"disableModelInvocation": true
+						}
+					]
+				}
+			},
+			{
+				"name": "skills read through a hidden reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"hiddenTools": [
+						"read",
+						"bash"
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash"
+					],
+					"hiddenTools": [
+						"read",
+						"bash"
+					],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"disableModelInvocation": true
+						}
+					]
+				}
+			},
+			{
+				"name": "skills without a reader",
+				"options": {
+					"cwd": "/work",
+					"selectedTools": [
+						"edit"
+					],
+					"toolSnippets": [
+						[
+							"edit",
+							"Edit a file"
+						]
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"baseDir": "/skills/beta",
+							"sourceInfo": {
+								"path": "<inline:beta>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"edit"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"edit",
+							"Edit a file"
+						]
+					],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "beta & <gamma>",
+							"description": "Quotes \" and ' apostrophes",
+							"filePath": "/skills/beta/SKILL.md",
+							"disableModelInvocation": false
+						},
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"disableModelInvocation": true
+						}
+					]
+				}
+			},
+			{
+				"name": "skills all hidden",
+				"options": {
+					"cwd": "/work",
+					"skills": [
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"baseDir": "/skills/hidden",
+							"sourceInfo": {
+								"path": "<inline:hidden>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": true
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": [
+						{
+							"name": "hidden",
+							"description": "Only reachable explicitly",
+							"filePath": "/skills/hidden/SKILL.md",
+							"disableModelInvocation": true
+						}
+					]
+				}
+			},
+			{
+				"name": "custom prompt",
+				"options": {
+					"cwd": "/work",
+					"customPrompt": "You are a terse reviewer.",
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						]
+					],
+					"appendSystemPrompt": "Appended."
+				},
+				"normalized": {
+					"customPrompt": "You are a terse reviewer.",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						]
+					],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "Appended.",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "empty custom prompt falls back",
+				"options": {
+					"cwd": "/work",
+					"customPrompt": ""
+				},
+				"normalized": {
+					"customPrompt": "",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "custom sections",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"extra",
+							"Extra content"
+						],
+						[
+							"second",
+							"<already tagged>"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [
+						[
+							"extra",
+							"Extra content"
+						],
+						[
+							"second",
+							"<already tagged>"
+						]
+					],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "custom section overrides a default",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"tools",
+							"Replaced tool list"
+						],
+						[
+							"cwd",
+							"/replaced"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [
+						[
+							"tools",
+							"Replaced tool list"
+						],
+						[
+							"cwd",
+							"/replaced"
+						]
+					],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "empty custom section is skipped",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"empty",
+							""
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [
+						[
+							"empty",
+							""
+						]
+					],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "section name with digits and dashes",
+				"options": {
+					"cwd": "/work",
+					"sections": [
+						[
+							"a1_b-2",
+							"kept"
+						]
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [],
+					"toolGuidelines": [],
+					"promptGuidelines": [],
+					"appendSystemPrompt": "",
+					"sections": [
+						[
+							"a1_b-2",
+							"kept"
+						]
+					],
+					"cwd": "/work",
+					"contextFiles": [],
+					"skills": []
+				}
+			},
+			{
+				"name": "everything",
+				"options": {
+					"cwd": "/work/π",
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Ask before destructive actions"
+					],
+					"appendSystemPrompt": "Extra instruction.",
+					"sections": [
+						[
+							"notes",
+							"Project notes"
+						]
+					],
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						}
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"baseDir": "/skills/alpha",
+							"sourceInfo": {
+								"path": "<inline:alpha>",
+								"source": "sdk",
+								"scope": "temporary",
+								"origin": "top-level"
+							},
+							"disableModelInvocation": false
+						}
+					]
+				},
+				"normalized": {
+					"selectedTools": [
+						"read",
+						"bash",
+						"edit",
+						"write"
+					],
+					"hiddenTools": [],
+					"toolSnippets": [
+						[
+							"read",
+							"Read a file"
+						],
+						[
+							"bash",
+							"Run a command"
+						],
+						[
+							"edit",
+							"Edit a file"
+						],
+						[
+							"write",
+							"Write a file"
+						]
+					],
+					"toolGuidelines": [
+						[
+							"read",
+							[
+								"Read before you edit"
+							]
+						],
+						[
+							"bash",
+							[
+								"Prefer one command over many"
+							]
+						]
+					],
+					"promptGuidelines": [
+						"Ask before destructive actions"
+					],
+					"appendSystemPrompt": "Extra instruction.",
+					"sections": [
+						[
+							"notes",
+							"Project notes"
+						]
+					],
+					"cwd": "/work/π",
+					"contextFiles": [
+						{
+							"path": "/work/AGENTS.md",
+							"content": "Rule one."
+						}
+					],
+					"skills": [
+						{
+							"name": "alpha",
+							"description": "Use for alpha tasks",
+							"filePath": "/skills/alpha/SKILL.md",
+							"disableModelInvocation": false
+						}
+					]
+				}
+			}
+		],
+		"skillPrompt": [
+			{
+				"name": "visible",
+				"input": [
+					{
+						"name": "alpha",
+						"description": "Use for alpha tasks",
+						"filePath": "/skills/alpha/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "beta & <gamma>",
+						"description": "Quotes \" and ' apostrophes",
+						"filePath": "/skills/beta/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "hidden",
+						"description": "Only reachable explicitly",
+						"filePath": "/skills/hidden/SKILL.md",
+						"disableModelInvocation": true
+					}
+				],
+				"fileReadTool": "read",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>"
+			},
+			{
+				"name": "bash reader",
+				"input": [
+					{
+						"name": "alpha",
+						"description": "Use for alpha tasks",
+						"filePath": "/skills/alpha/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "beta & <gamma>",
+						"description": "Quotes \" and ' apostrophes",
+						"filePath": "/skills/beta/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "hidden",
+						"description": "Only reachable explicitly",
+						"filePath": "/skills/hidden/SKILL.md",
+						"disableModelInvocation": true
+					}
+				],
+				"fileReadTool": "bash",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse bash to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>"
+			},
+			{
+				"name": "indirect reader",
+				"input": [
+					{
+						"name": "alpha",
+						"description": "Use for alpha tasks",
+						"filePath": "/skills/alpha/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "beta & <gamma>",
+						"description": "Quotes \" and ' apostrophes",
+						"filePath": "/skills/beta/SKILL.md",
+						"disableModelInvocation": false
+					},
+					{
+						"name": "hidden",
+						"description": "Only reachable explicitly",
+						"filePath": "/skills/hidden/SKILL.md",
+						"disableModelInvocation": true
+					}
+				],
+				"fileReadTool": "indirect",
+				"text": "\n\nThe following skills provide specialized instructions for specific tasks.\nLoad a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>alpha</name>\n    <description>Use for alpha tasks</description>\n    <location>/skills/alpha/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>beta &amp; &lt;gamma&gt;</name>\n    <description>Quotes &quot; and &apos; apostrophes</description>\n    <location>/skills/beta/SKILL.md</location>\n  </skill>\n</available_skills>"
+			},
+			{
+				"name": "all hidden",
+				"input": [
+					{
+						"name": "hidden",
+						"description": "Only reachable explicitly",
+						"filePath": "/skills/hidden/SKILL.md",
+						"disableModelInvocation": true
+					}
+				],
+				"fileReadTool": "read",
+				"text": ""
+			},
+			{
+				"name": "empty",
+				"input": [],
+				"fileReadTool": "read",
+				"text": ""
+			}
+		]
+	}
+}

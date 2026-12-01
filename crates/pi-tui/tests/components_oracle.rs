@@ -578,3 +578,100 @@ fn alt_screen_flash_matches_oracle() {
         mismatches.join("\n")
     );
 }
+
+/// `Box`: padding, background painting, and the cache invalidation rules the original relies on.
+///
+/// The cache is the interesting part. The original keys it on the child-lines array identity, the
+/// width, and a sample of the background painter's output, and `setBgFn` deliberately does not
+/// invalidate. Every case below is a frame sequence from tools/suites/components.mjs, so a cache
+/// that returns a stale frame shows up as a byte difference rather than as a missed repaint nobody
+/// can see in a unit test.
+#[test]
+fn box_matches_oracle() {
+    use pi_tui::components::basic::{Box, Text};
+
+    let data = fixture();
+    let cases = data["box"].as_array().expect("box");
+    let mut mismatches = Vec::new();
+
+    for (index, case) in cases.iter().enumerate() {
+        let label = case["label"].as_str().expect("label");
+        let width = case["width"].as_u64().expect("width") as usize;
+        let expected: Vec<Vec<String>> = case["renders"]
+            .as_array()
+            .expect("renders")
+            .iter()
+            .map(strings)
+            .collect();
+
+        let actual = match label {
+            "empty with padding" => {
+                let box_ = Box::new(1, 2, None);
+                vec![box_.render(width)]
+            }
+            "child text change repaints" => {
+                let mut box_ = Box::new(1, 1, None);
+                let text = Rc::new(RefCell::new(Text::new("hello", 1, 1, None)));
+                box_.add_child(Rc::clone(&text) as SharedComponent);
+                let first = box_.render(width);
+                text.borrow_mut().set_text("bye");
+                vec![first, box_.render(width)]
+            }
+            "background painter swap repaints" => {
+                let mut box_ = Box::new(0, 0, Some(paint("31", "39")));
+                box_.add_child(Rc::new(RefCell::new(Text::new("x", 1, 1, None))) as SharedComponent);
+                let first = box_.render(width);
+                box_.set_bg(Some(paint("32", "39")));
+                vec![first, box_.render(width)]
+            }
+            "stable frame with background" => {
+                let mut box_ = Box::new(1, 1, Some(paint("36", "39")));
+                box_.add_child(
+                    Rc::new(RefCell::new(Text::new("stable", 1, 1, None))) as SharedComponent
+                );
+                let first = box_.render(width);
+                vec![first, box_.render(width)]
+            }
+            "padding 0" | "padding 1" | "padding 2" => {
+                let padding = label
+                    .rsplit(' ')
+                    .next()
+                    .and_then(|value| value.parse().ok())
+                    .expect("padding");
+                let mut box_ = Box::new(padding, padding, None);
+                box_.add_child(
+                    Rc::new(RefCell::new(Text::new("ab", 1, 1, None))) as SharedComponent
+                );
+                vec![box_.render(width)]
+            }
+            "width below padding" => {
+                let mut box_ = Box::new(3, 0, None);
+                box_.add_child(
+                    Rc::new(RefCell::new(Text::new("abcdef", 1, 1, None))) as SharedComponent
+                );
+                vec![box_.render(width)]
+            }
+            "two children then a removal" => {
+                let mut box_ = Box::new(1, 0, None);
+                let first = Rc::new(RefCell::new(Text::new("one", 1, 1, None))) as SharedComponent;
+                let second = Rc::new(RefCell::new(Text::new("two", 1, 1, None))) as SharedComponent;
+                box_.add_child(Rc::clone(&first));
+                box_.add_child(second);
+                let with_both = box_.render(width);
+                box_.remove_child(&first);
+                vec![with_both, box_.render(width)]
+            }
+            other => panic!("unhandled box case {other:?}"),
+        };
+
+        compare("box", index, &expected, actual, &mut mismatches);
+    }
+
+    assert!(
+        mismatches.is_empty(),
+        "box: {} of {} cases differ:\n{}",
+        mismatches.len(),
+        cases.len(),
+        mismatches.join("\n")
+    );
+}

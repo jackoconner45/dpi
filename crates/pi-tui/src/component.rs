@@ -91,12 +91,24 @@ impl MouseEvent {
 }
 
 /// How a component consumed a mouse event.
+///
+/// Mirrors `TuiMouseEventResult` from `tui.ts`, which has four independent signals rather than one.
+/// `changed` is the port's spelling of the original's explicit `render: true`: the renderer needs a
+/// repaint. `focus` and `capture` keep their original meanings and are applied by the renderer, not
+/// by the component, because a component cannot reach the base's focus state on its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct MouseResult {
     /// The component handled the event and it must not reach the parent.
     pub handled: bool,
     /// The component changed and the renderer should repaint.
+    ///
+    /// The original also repaints unconditionally for press, click, drag and wheel events; that rule
+    /// lives in the renderer, so an unhandled press still paints.
     pub changed: bool,
+    /// Give keyboard focus to this component, as `TuiMouseEventResult.focus` does.
+    pub focus: bool,
+    /// Route the rest of the gesture (drag, release) to this component, as `capture` does.
+    pub capture: bool,
 }
 
 impl MouseResult {
@@ -105,6 +117,19 @@ impl MouseResult {
         Self {
             handled: true,
             changed: true,
+            focus: false,
+            capture: false,
+        }
+    }
+
+    /// An event that was consumed, needs a repaint, and moves keyboard focus here.
+    ///
+    /// This is the port of the original's `{ handled: true, focus: true }`, which every clickable
+    /// component returns so a click both activates and focuses it.
+    pub fn handled_with_focus() -> Self {
+        Self {
+            focus: true,
+            ..Self::handled()
         }
     }
 
@@ -213,7 +238,7 @@ pub fn render_fake_cursor(text: &str) -> String {
 }
 
 /// Bounds of a rendered layout region, used to translate mouse coordinates.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Bounds {
     pub x: isize,
     pub y: isize,

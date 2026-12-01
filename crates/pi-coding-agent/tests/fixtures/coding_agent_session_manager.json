@@ -1,0 +1,2455 @@
+{
+	"generatedBy": "tools/suites/coding_agent_session_manager.mjs",
+	"source": "packages/coding-agent/src/core/session-manager.ts",
+	"at": "2026-01-02T03:04:05.678Z",
+	"atMs": 1767323045678,
+	"currentVersion": 3,
+	"cases": [
+		{
+			"name": "linear",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "e4",
+			"entryCount": 4,
+			"contextIds": [
+				"e1",
+				"e2",
+				"e3",
+				"e4"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "openai",
+				"modelId": "gpt-5"
+			},
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			]
+		},
+		{
+			"name": "linear-at-middle",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "e2",
+			"entryCount": 4,
+			"contextIds": [
+				"e1",
+				"e2"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "anthropic",
+				"modelId": "claude-opus-4-7"
+			},
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				}
+			]
+		},
+		{
+			"name": "branched",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e5",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "a different second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "e5",
+			"entryCount": 5,
+			"contextIds": [
+				"e1",
+				"e5"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "user",
+					"text": "a different second question"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "user",
+					"text": "a different second question"
+				}
+			]
+		},
+		{
+			"name": "branched-default-leaf",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e5",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "a different second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": null,
+			"entryCount": 5,
+			"contextIds": [
+				"e1",
+				"e5"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "user",
+					"text": "a different second question"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "user",
+					"text": "a different second question"
+				}
+			]
+		},
+		{
+			"name": "with-state",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "thinking_level_change",
+					"id": "t1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"thinkingLevel": "high"
+				},
+				{
+					"type": "model_change",
+					"id": "m1",
+					"parentId": "t1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"provider": "berry",
+					"modelId": "some-model"
+				}
+			],
+			"leafId": "m1",
+			"entryCount": 6,
+			"contextIds": [
+				"e1",
+				"e2",
+				"e3",
+				"e4",
+				"t1",
+				"m1"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			],
+			"thinkingLevel": "high",
+			"model": {
+				"provider": "berry",
+				"modelId": "some-model"
+			},
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			]
+		},
+		{
+			"name": "model-from-assistant",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "e4",
+			"entryCount": 4,
+			"contextIds": [
+				"e1",
+				"e2",
+				"e3",
+				"e4"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "openai",
+				"modelId": "gpt-5"
+			},
+			"context": [
+				{
+					"role": "user",
+					"text": "first question"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				}
+			]
+		},
+		{
+			"name": "compacted",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "c1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"summary": "we discussed two questions",
+					"firstKeptEntryId": "e3",
+					"tokensBefore": 1234
+				},
+				{
+					"type": "message",
+					"id": "e6",
+					"parentId": "c1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "third question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "e6",
+			"entryCount": 6,
+			"contextIds": [
+				"c1",
+				"e3",
+				"e4",
+				"e6"
+			],
+			"projection": [
+				{
+					"role": "compactionSummary",
+					"summary": "we discussed two questions"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				},
+				{
+					"role": "user",
+					"text": "third question"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "openai",
+				"modelId": "gpt-5"
+			},
+			"context": [
+				{
+					"role": "compactionSummary",
+					"summary": "we discussed two questions"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				},
+				{
+					"role": "user",
+					"text": "third question"
+				}
+			]
+		},
+		{
+			"name": "older-compaction-in-range",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e3",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e4",
+					"parentId": "e3",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "second answer"
+							}
+						],
+						"provider": "openai",
+						"model": "gpt-5",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "c1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"summary": "we discussed two questions",
+					"firstKeptEntryId": "e3",
+					"tokensBefore": 1234
+				},
+				{
+					"type": "message",
+					"id": "e6",
+					"parentId": "c1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "third question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "c2",
+					"parentId": "e6",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"summary": "everything so far",
+					"firstKeptEntryId": "e2",
+					"tokensBefore": 4321
+				}
+			],
+			"leafId": "c2",
+			"entryCount": 7,
+			"contextIds": [
+				"c2",
+				"e2",
+				"e3",
+				"e4",
+				"c1",
+				"e6"
+			],
+			"projection": [
+				{
+					"role": "compactionSummary",
+					"summary": "everything so far"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				},
+				{
+					"role": "user",
+					"text": "third question"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "openai",
+				"modelId": "gpt-5"
+			},
+			"context": [
+				{
+					"role": "compactionSummary",
+					"summary": "everything so far"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				},
+				{
+					"role": "user",
+					"text": "second question"
+				},
+				{
+					"role": "assistant",
+					"text": "second answer"
+				},
+				{
+					"role": "user",
+					"text": "third question"
+				}
+			]
+		},
+		{
+			"name": "system-skipped",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "s1",
+					"parentId": "e2",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "system",
+						"content": "you are a coding agent",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "c3",
+					"parentId": "s1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"summary": "summary",
+					"firstKeptEntryId": "e2",
+					"tokensBefore": 99
+				}
+			],
+			"leafId": "c3",
+			"entryCount": 4,
+			"contextIds": [
+				"c3",
+				"e2"
+			],
+			"projection": [
+				{
+					"role": "compactionSummary",
+					"summary": "summary"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": {
+				"provider": "anthropic",
+				"modelId": "claude-opus-4-7"
+			},
+			"context": [
+				{
+					"role": "compactionSummary",
+					"summary": "summary"
+				},
+				{
+					"role": "assistant",
+					"text": "first answer"
+				}
+			]
+		},
+		{
+			"name": "compaction-with-system",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "c4",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"summary": "summary",
+					"firstKeptEntryId": "c4",
+					"tokensBefore": 10,
+					"systemMessage": {
+						"role": "system",
+						"content": "prompt at the boundary",
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"leafId": "c4",
+			"entryCount": 3,
+			"contextIds": [
+				"c4"
+			],
+			"projection": [
+				{
+					"role": "system",
+					"text": "prompt at the boundary"
+				},
+				{
+					"role": "compactionSummary",
+					"summary": "summary"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "system",
+					"text": "prompt at the boundary"
+				},
+				{
+					"role": "compactionSummary",
+					"summary": "summary"
+				}
+			]
+		},
+		{
+			"name": "custom-message",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "custom_message",
+					"id": "x1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"customType": "artifact",
+					"content": "an injected note",
+					"display": true
+				}
+			],
+			"leafId": "x1",
+			"entryCount": 3,
+			"contextIds": [
+				"x1"
+			],
+			"projection": [
+				{
+					"role": "custom",
+					"text": "an injected note",
+					"customType": "artifact",
+					"display": true
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "custom",
+					"text": "an injected note",
+					"customType": "artifact",
+					"display": true
+				}
+			]
+		},
+		{
+			"name": "custom-message-blocks",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "custom_message",
+					"id": "x2",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"customType": "artifact",
+					"content": [
+						{
+							"type": "text",
+							"text": "block content"
+						}
+					],
+					"display": false
+				}
+			],
+			"leafId": "x2",
+			"entryCount": 3,
+			"contextIds": [
+				"x2"
+			],
+			"projection": [
+				{
+					"role": "custom",
+					"text": "block content",
+					"customType": "artifact",
+					"display": false
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "custom",
+					"text": "block content",
+					"customType": "artifact",
+					"display": false
+				}
+			]
+		},
+		{
+			"name": "branch-summary",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "branch_summary",
+					"id": "b1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"fromId": "e1",
+					"summary": "the branch we left"
+				}
+			],
+			"leafId": "b1",
+			"entryCount": 3,
+			"contextIds": [
+				"b1"
+			],
+			"projection": [
+				{
+					"role": "branchSummary",
+					"summary": "the branch we left"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": [
+				{
+					"role": "branchSummary",
+					"summary": "the branch we left"
+				}
+			]
+		},
+		{
+			"name": "custom-entry-dropped",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "custom",
+					"id": "k1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"customType": "state",
+					"data": {
+						"whatever": 1
+					}
+				}
+			],
+			"leafId": "k1",
+			"entryCount": 3,
+			"contextIds": [
+				"k1"
+			],
+			"projection": [],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": []
+		},
+		{
+			"name": "label-dropped",
+			"caseEntries": [
+				{
+					"type": "message",
+					"id": "e1",
+					"parentId": null,
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "e2",
+					"parentId": "e1",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first answer"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "label",
+					"id": "l1",
+					"parentId": "e4",
+					"timestamp": "2026-01-02T03:04:05.678Z",
+					"targetId": "e1",
+					"label": "bookmark"
+				}
+			],
+			"leafId": "l1",
+			"entryCount": 3,
+			"contextIds": [
+				"l1"
+			],
+			"projection": [],
+			"thinkingLevel": "off",
+			"model": null,
+			"context": []
+		}
+	],
+	"edits": {
+		"replaceUser": [
+			{
+				"role": "user",
+				"text": "edited question"
+			}
+		],
+		"replaceAssistantString": [
+			{
+				"role": "assistant",
+				"text": "edited answer"
+			}
+		],
+		"omit": [],
+		"noEdit": [
+			{
+				"role": "user",
+				"text": "first question"
+			}
+		],
+		"replaceAssistantBlocks": [
+			{
+				"role": "assistant",
+				"text": "replaced"
+			}
+		]
+	},
+	"conversion": {
+		"user": [
+			{
+				"role": "user",
+				"text": "first question"
+			}
+		],
+		"assistant": [
+			{
+				"role": "assistant",
+				"text": "first answer"
+			}
+		],
+		"customMessage": [
+			{
+				"role": "custom",
+				"text": "an injected note",
+				"customType": "artifact",
+				"display": true
+			}
+		],
+		"branchSummary": [
+			{
+				"role": "branchSummary",
+				"summary": "the branch we left"
+			}
+		],
+		"compaction": [
+			{
+				"role": "compactionSummary",
+				"summary": "we discussed two questions"
+			}
+		],
+		"plainCustom": [],
+		"label": [],
+		"thinking": [],
+		"nullContentSystem": [
+			{
+				"role": "system"
+			}
+		],
+		"nullContentUser": [
+			{
+				"role": "user"
+			}
+		]
+	},
+	"parser": {
+		"entryTypes": [
+			"message",
+			"message",
+			"compaction",
+			"message"
+		],
+		"skipsMalformed": [
+			"message",
+			"message"
+		],
+		"skipsBlank": [
+			"message",
+			"message"
+		],
+		"latestCompaction": "c2",
+		"noCompaction": null
+	},
+	"ids": [
+		{
+			"id": "abc",
+			"valid": true
+		},
+		{
+			"id": "a",
+			"valid": true
+		},
+		{
+			"id": "a1",
+			"valid": true
+		},
+		{
+			"id": "a-b_c.d",
+			"valid": true
+		},
+		{
+			"id": "a-",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "-a",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "a b",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "a/b",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "0abc",
+			"valid": true
+		},
+		{
+			"id": "abc9",
+			"valid": true
+		},
+		{
+			"id": "a..b",
+			"valid": true
+		},
+		{
+			"id": ".a",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		},
+		{
+			"id": "a.",
+			"valid": false,
+			"message": "Session id must be non-empty, contain only alphanumeric characters, '-', '_', and '.', and start and end with an alphanumeric character"
+		}
+	],
+	"migration": [
+		{
+			"type": "session",
+			"id": "<session>",
+			"timestamp": "<ts-header>",
+			"cwd": "/tmp/p",
+			"version": 3
+		},
+		{
+			"type": "message",
+			"timestamp": "<ts-entry>",
+			"message": {
+				"role": "user",
+				"content": "hi",
+				"timestamp": 1767323045678
+			},
+			"id": "<id0>",
+			"parentId": null
+		},
+		{
+			"type": "message",
+			"timestamp": "<ts-entry>",
+			"message": {
+				"role": "assistant",
+				"content": [],
+				"timestamp": 1767323045678
+			},
+			"id": "<id1>",
+			"parentId": "<id0>"
+		},
+		{
+			"type": "compaction",
+			"timestamp": "<ts-entry>",
+			"summary": "s",
+			"firstKeptEntryId": "<id0>",
+			"tokensBefore": 5,
+			"id": "<id2>",
+			"parentId": "<id1>"
+		},
+		{
+			"type": "message",
+			"timestamp": "<ts-entry>",
+			"message": {
+				"role": "custom",
+				"customType": "t",
+				"content": "c",
+				"display": true,
+				"timestamp": 1767323045678
+			},
+			"id": "<id3>",
+			"parentId": "<id2>"
+		}
+	],
+	"stores": [
+		{
+			"name": "setup-only",
+			"fileNameFacts": {
+				"hasFile": false,
+				"endsWithJsonl": false,
+				"containsSessionId": false,
+				"startsWithIsoShape": false
+			},
+			"lines": [],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "4e499fe1",
+			"entryCount": 2,
+			"entryTypes": [
+				"model_change",
+				"thinking_level_change"
+			],
+			"projection": [],
+			"thinkingLevel": "high",
+			"model": {
+				"provider": "anthropic",
+				"modelId": "claude-opus-4-7"
+			},
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.540Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": []
+		},
+		{
+			"name": "first-message-creates-file",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "hello"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "55088c30",
+			"entryCount": 1,
+			"entryTypes": [
+				"message"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "hello"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.541Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": []
+		},
+		{
+			"name": "full-session",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "model_change",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"provider": "anthropic",
+					"modelId": "claude-opus-4-7"
+				},
+				{
+					"type": "message",
+					"id": "<id2>",
+					"parentId": "<id1>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "reply"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "thinking_level_change",
+					"id": "<id3>",
+					"parentId": "<id2>",
+					"timestamp": "<ts-entry>",
+					"thinkingLevel": "max"
+				},
+				{
+					"type": "label",
+					"id": "<id4>",
+					"parentId": "<id3>",
+					"timestamp": "<ts-entry>",
+					"targetId": "<id0>",
+					"label": "start"
+				},
+				{
+					"type": "session_info",
+					"id": "<id5>",
+					"parentId": "<id4>",
+					"timestamp": "<ts-entry>",
+					"name": "my session"
+				},
+				{
+					"type": "custom",
+					"customType": "state",
+					"data": {
+						"n": 1
+					},
+					"id": "<id6>",
+					"parentId": "<id5>",
+					"timestamp": "<ts-entry>"
+				},
+				{
+					"type": "custom_message",
+					"customType": "note",
+					"content": "injected",
+					"display": true,
+					"details": {
+						"d": 1
+					},
+					"id": "<id7>",
+					"parentId": "<id6>",
+					"timestamp": "<ts-entry>"
+				},
+				{
+					"type": "usage",
+					"id": "<id8>",
+					"parentId": "<id7>",
+					"timestamp": "<ts-entry>",
+					"kind": "cache_warm",
+					"provider": "anthropic",
+					"model": "claude-opus-4-7",
+					"usage": {
+						"input": 10,
+						"output": 5,
+						"cacheRead": 1,
+						"cacheWrite": 0,
+						"totalTokens": 16,
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0
+						}
+					},
+					"note": "a note"
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "ccd8f813",
+			"entryCount": 9,
+			"entryTypes": [
+				"message",
+				"model_change",
+				"message",
+				"thinking_level_change",
+				"label",
+				"session_info",
+				"custom",
+				"custom_message",
+				"usage"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first"
+				},
+				{
+					"role": "assistant",
+					"text": "reply"
+				},
+				{
+					"role": "custom",
+					"text": "injected",
+					"customType": "note",
+					"display": true
+				}
+			],
+			"thinkingLevel": "max",
+			"model": {
+				"provider": "anthropic",
+				"modelId": "claude-opus-4-7"
+			},
+			"sessionName": "my session",
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.542Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [
+				"start"
+			],
+			"branches": [
+				[
+					"message",
+					"model_change",
+					"message",
+					"thinking_level_change",
+					"label",
+					"session_info",
+					"custom",
+					"custom_message",
+					"usage"
+				]
+			]
+		},
+		{
+			"name": "branching",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "first reply"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id2>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "second branch"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "012270a0",
+			"entryCount": 3,
+			"entryTypes": [
+				"message",
+				"message",
+				"message"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first"
+				},
+				{
+					"role": "user",
+					"text": "second branch"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.544Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": [
+				[
+					"message",
+					"message"
+				]
+			],
+			"treeShape": [
+				{
+					"type": "message",
+					"children": 2
+				}
+			]
+		},
+		{
+			"name": "compaction",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "system",
+						"content": "you are a coding agent",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "compaction",
+					"id": "<id2>",
+					"parentId": "<id1>",
+					"timestamp": "<ts-entry>",
+					"summary": "a summary of the first turn",
+					"firstKeptEntryId": "<id0>",
+					"tokensBefore": 500,
+					"details": {
+						"detail": true
+					},
+					"fromHook": false,
+					"systemMessage": {
+						"role": "system",
+						"content": "you are a coding agent",
+						"timestamp": 1795822279545
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id3>",
+					"parentId": "<id2>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "next question"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "6d5fb3d9",
+			"entryCount": 4,
+			"entryTypes": [
+				"message",
+				"message",
+				"compaction",
+				"message"
+			],
+			"projection": [
+				{
+					"role": "system",
+					"text": "you are a coding agent"
+				},
+				{
+					"role": "compactionSummary",
+					"summary": "a summary of the first turn"
+				},
+				{
+					"role": "user",
+					"text": "question"
+				},
+				{
+					"role": "user",
+					"text": "next question"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.544Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": []
+		},
+		{
+			"name": "branch-with-summary",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "message",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "reply"
+							}
+						],
+						"provider": "anthropic",
+						"model": "claude-opus-4-7",
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "branch_summary",
+					"id": "<id2>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"fromId": "67540faa",
+					"summary": "the abandoned reply",
+					"details": {
+						"d": 1
+					},
+					"fromHook": true
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "3b7fe93a",
+			"entryCount": 3,
+			"entryTypes": [
+				"message",
+				"message",
+				"branch_summary"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "first"
+				},
+				{
+					"role": "branchSummary",
+					"summary": "the abandoned reply"
+				}
+			],
+			"thinkingLevel": "off",
+			"model": null,
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.545Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": []
+		},
+		{
+			"name": "context-edit",
+			"fileNameFacts": {
+				"hasFile": true,
+				"endsWithJsonl": true,
+				"containsSessionId": true,
+				"startsWithIsoShape": true
+			},
+			"lines": [
+				{
+					"type": "session",
+					"version": 3,
+					"id": "<session>",
+					"timestamp": "<ts-header>",
+					"cwd": "/tmp/pi-oracle-project"
+				},
+				{
+					"type": "message",
+					"id": "<id0>",
+					"parentId": null,
+					"timestamp": "<ts-entry>",
+					"message": {
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "first"
+							}
+						],
+						"timestamp": 1767323045678
+					}
+				},
+				{
+					"type": "thinking_level_change",
+					"id": "<id1>",
+					"parentId": "<id0>",
+					"timestamp": "<ts-entry>",
+					"thinkingLevel": "high"
+				},
+				{
+					"type": "context_edit",
+					"id": "<id2>",
+					"parentId": "<id1>",
+					"timestamp": "<ts-entry>",
+					"targetId": "<id0>",
+					"replacement": {
+						"content": "edited"
+					}
+				}
+			],
+			"sessionId": "oracle-session",
+			"sessionFileFacts": {
+				"hasFile": true
+			},
+			"isPersisted": true,
+			"leafId": "4cc16a96",
+			"entryCount": 3,
+			"entryTypes": [
+				"message",
+				"thinking_level_change",
+				"context_edit"
+			],
+			"projection": [
+				{
+					"role": "user",
+					"text": "edited"
+				}
+			],
+			"thinkingLevel": "high",
+			"model": null,
+			"header": {
+				"type": "session",
+				"version": 3,
+				"id": "oracle-session",
+				"timestamp": "2026-11-27T23:31:19.546Z",
+				"cwd": "/tmp/pi-oracle-project"
+			},
+			"labels": [],
+			"branches": [],
+			"refusals": [
+				"Entry nope not found",
+				"Entry 97d98f3d does not contribute editable model content",
+				"Context edit replacement must be null or contain string/array content"
+			]
+		}
+	]
+}

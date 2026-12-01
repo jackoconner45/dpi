@@ -67,6 +67,26 @@ elif isinstance(value, float):
 	container[key] = value + 1000.5
 elif isinstance(value, list) and value:
 	container[key] = list(value) + ["TAMPERED"]
+elif isinstance(value, dict) and value:
+	# An object expected value (a schema, an identity) is compared as JSON, so corrupting one leaf
+	# deep is what the test will see. Corrupting the outermost key would be no different, but a
+	# dict has no addition operator and used to abort the whole walk, which reported a suite as
+	# vacuous when it had expected values all along.
+	leaf_key = next(iter(value))
+	leaf = value[leaf_key]
+	if isinstance(leaf, str):
+		value[leaf_key] = leaf + "\u0000TAMPERED"
+	elif isinstance(leaf, bool):
+		value[leaf_key] = not leaf
+	elif isinstance(leaf, int):
+		value[leaf_key] = leaf + 1000003
+	elif isinstance(leaf, float):
+		value[leaf_key] = leaf + 1000.5
+	elif isinstance(leaf, list):
+		value[leaf_key] = list(leaf) + ["TAMPERED"]
+	else:
+		# A nested object: replace it outright, which no test can mistake for an input.
+		value[leaf_key] = "TAMPERED"
 elif value is None:
 	container[key] = "TAMPERED"
 else:
@@ -104,11 +124,13 @@ W_KEYS='targets = [(case, "key") for case in data["parseCases"]] + [(case, "valu
 W_COLORS='targets = [(entry, "hex") for entry in data["indexed"]] + [(entry, "hex") for entry in data["rgb"]] + [(entry, "oklch") for entry in data["oklch"]] + [(entry, "hex") for entry in data["okhsl"]]'
 W_FUZZY='targets = [(case["result"], "score") for case in data["matches"]] + [(case, "backward") for case in data["navigation"]] + [(case, "forward") for case in data["navigation"]]'
 W_LATEX='targets = [(case, "result") for case in data["inline"] if case["result"] is not None] + [(case, "result") for case in data["display"] if case["result"] is not None]'
-W_EDITOR='targets = [(step, "render") for script in data["scripts"] for step in script["steps"] if step.get("render")]'
-W_COMPONENTS='targets = [(case, "renders") for case in data["input"]] + [(case, "renders") for case in data["selectList"]] + [(case, "renders") for case in data["settingsList"]] + [(case, "renders") for case in data["loader"]]'
-W_RENDER='targets = [(scenario["frames"], 0) for scenario in data["scenarios"] if scenario["frames"]]'
+W_EDITOR='targets = [(step, "render") for script in data["scripts"] for step in script["steps"] if step.get("render")] + [(case, "focus") for case in data["mouse"]]'
+W_STDIN_BUFFER='targets = [(step, "emitted") for case in data["cases"] for step in case["steps"] if step.get("emitted")] + [(case, "buffered") for case in data["cases"] if case.get("buffered")] + [(case, "sequenceTimeoutMs") for case in data["cases"]] + [(case, "escapeTimeoutMs") for case in data["cases"]]'
+W_COMPONENTS='targets = [(case, "renders") for case in data["scrollView"]["renders"] if case.get("renders")] + [(state, "scrollTop") for trace in data["scrollView"]["traces"] for state in trace["states"]] + [(case, "renders") for case in data["altScreenFlash"] if case.get("renders")] + [(case, "renders") for case in data["input"]] + [(case, "renders") for case in data["selectList"]] + [(case, "renders") for case in data["settingsList"]] + [(case, "renders") for case in data["loader"]] + [(case, "renders") for case in data["box"]]'
+W_RENDER='targets = [(scenario["frames"], len(scenario["frames"]) - 1) for scenario in data["scenarios"] if len(scenario["frames"]) > 1] + [(scenario["frames"], 0) for scenario in data["scenarios"] if scenario["frames"]]'
 W_AUTOCOMPLETE='targets = [(case, "pathPrefix") for case in data["tokens"] if case.get("pathPrefix") is not None] + [(case, "result") for case in data["paths"]]'
 W_MARKDOWN='targets = [(doc["base"]["tokens"][0], "raw") for doc in data["docs"] if doc["base"]["tokens"]]'
+W_TERMINAL='targets = [(case, "parsed") for case in data["negotiation"] if case.get("parsed") is not None] + [(case, "timeoutMs") for case in data["escapeTimeout"]]'
 W_IMAGE='targets = [(case, "sequence") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "sequence" in case]'
 # The markdown render fixture has three expected-value shapes: top-level sections and list entries
 # that hold `renders` (one list of lines per width), and streaming steps that hold an `actual`.
@@ -149,6 +171,14 @@ W_AITYPES='targets = [(case, "json") for case in data["cases"] if case.get("json
 # is always the recorded answer as JSON text (or the plain string when the answer is a string), so one
 # walker covers all of them - every function in the group is asserted against its own expectation.
 W_AIUTILS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
+# Every group in the ai_retry fixture is a list of `{ name, input, expected }` cases, and `expected`
+# is the recorded answer as text: a delay, a `true`/`false` verdict, a callback trace, or the JSON of
+# the ids a sequence produced. One walker covers all four groups.
+W_AIRETRY='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
+# The provider catalog fixture records the original's construction per provider (id, name, base URL,
+# auth names, api set, model counts), one number row per model, and the full model objects of the
+# sampled providers. Every one of those is an expected value the Rust catalog is compared with.
+W_PROVIDERS='targets = [(row, "name") for row in data["providers"]] + [(row, "chat") for row in data["providers"]] + [(row, "baseUrl") for row in data["providers"] if row.get("baseUrl")] + [(model, "maxTokens") for row in data["providers"] for model in row["models"] if isinstance(model.get("maxTokens"), (int, float))] + [(model, "name") for group in data["samples"].values() for model in group]'
 # Each row is `[code point, nfd, nfc]`, so tampering index 2 corrupts the expected NFC of one row.
 W_NFC='targets = [(row, 2) for row in data["singles"]] + [(row, 2) for row in data["staged"]]'
 # The codemode fixture's expected values: each script's recorded `ok` flag (a bool, so it flips),
@@ -250,14 +280,33 @@ check "latex_oracle"             crates/pi-tui/tests/fixtures/latex.json        
 check "editor_oracle"            crates/pi-tui/tests/fixtures/editor.json           "$W_EDITOR"       -p pi-tui --test editor_oracle
 check "components_oracle"        crates/pi-tui/tests/fixtures/components.json       "$W_COMPONENTS"   -p pi-tui --test components_oracle
 check "render_oracle"            crates/pi-tui/tests/fixtures/render.json           "$W_RENDER"       -p pi-tui --test render_oracle
+check "stdin_buffer_oracle"      crates/pi-tui/tests/fixtures/stdin_buffer.json     "$W_STDIN_BUFFER" -p pi-tui --test stdin_buffer_oracle
 check "autocomplete_oracle"      crates/pi-tui/tests/fixtures/autocomplete.json     "$W_AUTOCOMPLETE" -p pi-tui --test autocomplete_oracle
 check "markdown_oracle"          crates/pi-tui-marked/tests/fixtures/markdown.json  "$W_MARKDOWN"     -p pi-tui-marked --test markdown_oracle
 check "terminal_image_oracle"    crates/pi-tui/tests/fixtures/terminal_image.json   "$W_IMAGE"        -p pi-tui --test terminal_image_oracle
+check "terminal_oracle"          crates/pi-tui/tests/fixtures/terminal.json         "$W_TERMINAL"     -p pi-tui --test terminal_oracle
 check "markdown_render_oracle"   crates/pi-tui/tests/fixtures/markdown_render.json  "$W_MDRENDER"     -p pi-tui --test markdown_render_oracle
 check "alt_screen_search_oracle" crates/pi-tui/tests/fixtures/alt_screen_search.json "$W_SEARCH"      -p pi-tui --test alt_screen_search_oracle
 check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
 check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
+check "ai_retry_oracle"          crates/pi-ai/tests/fixtures/ai_retry.json         "$W_AIRETRY"      -p pi-ai --test ai_retry_oracle
 check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
+check "ai_providers_oracle"      crates/pi-ai/tests/fixtures/providers.json         "$W_PROVIDERS"    -p pi-ai --test providers_all_oracle
+# The cache-warming policy: the refresh delay per lifetime, the prompt-cache lifetime per retention
+# tier, each replayability verdict, every spread option, and every warm-or-stop decision with its four
+# monetary figures. A decision is where a wrong rate or a swapped probability shows, so each figure is
+# a target as well as the verdict itself.
+W_CACHE_WARMING='targets = (
+  [(case, "delayMs") for case in data["delays"] if case["delayMs"] is not None]
+  + [(case, "ttlMs") for case in data["ttl"] if case["ttlMs"] is not None]
+  + [(case, "replayable") for case in data["replay"]]
+  + [(case["decision"], "expectedSavings") for case in data["decisions"]]
+  + [(case["decision"], "warmCost") for case in data["decisions"]]
+  + [(case["decision"], "missCost") for case in data["decisions"]]
+  + [(case["decision"], "action") for case in data["decisions"]]
+  + [(case["decision"], "economicsAvailable") for case in data["decisions"]]
+  + [(data["requestOptions"]["refreshed"], "maxTokens")])'
+check "ai_cache_warming"         crates/pi-ai/tests/fixtures/cache_warming.json        "$W_CACHE_WARMING" -p pi-ai --test cache_warming
 check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
 check "mistral_oracle"          crates/pi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
 check "google_generative_ai_oracle" crates/pi-ai/tests/fixtures/google_generative_ai.json "$W_GOOGLE" -p pi-ai --test google_generative_ai_oracle
@@ -345,6 +394,151 @@ check "coding_agent_mcp"        crates/pi-coding-agent/tests/fixtures/coding_age
 # signature sniffing, the paths, the shell configuration, the output files and the accumulator.
 W_CODING_AGENT_TOOLS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
 check "coding_agent_tools"    crates/pi-coding-agent/tests/fixtures/coding_agent_tools.json "$W_CODING_AGENT_TOOLS" -p pi-coding-agent --test coding_agent_tools
+# The edit-diff fixture: every group is a list of cases recording its answer as JSON text, except
+# `applyEditsToNormalizedContent`, whose answer is an `ok` envelope around a value.
+W_CODING_AGENT_EDIT_TOOLS='targets = ([(case, "expected") for case in data["normalizeToLF"]]
+  + [(case, "expected") for case in data["normalizeForFuzzyMatch"]]
+  + [(case, "expected") for case in data["fuzzyFindText"]]
+  + [(case, "expected") for case in data["applyEditsToNormalizedContent"]]
+  + [(case, "expected") for case in data["applyReplacementsToOriginal"]]
+  + [(case, "expected") for group in ("generateDiffString", "generateUnifiedPatch", "generateEditDiff", "computeEditsDiff") for case in data[group]])'
+check "coding_agent_edit_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_edit_tools.json "$W_CODING_AGENT_EDIT_TOOLS" -p pi-coding-agent --test coding_agent_edit_tools
+# The built-in tools fixture: the definitions group carries an answer per case, and each execution
+# group records `{ok, value}` or `{ok:false, error}`. The wrappers below are the envelopes, so the
+# corruption has to reach the recorded `expected` text itself.
+W_CODING_AGENT_BUILTIN_TOOLS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
+check "coding_agent_builtin_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_builtin_tools.json "$W_CODING_AGENT_BUILTIN_TOOLS" -p pi-coding-agent --test coding_agent_builtin_tools
+W_CODING_AGENT_TOOL_SEARCH='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
+check "coding_agent_tool_search" crates/pi-coding-agent/tests/fixtures/coding_agent_tool_search.json "$W_CODING_AGENT_TOOL_SEARCH" -p pi-coding-agent --test coding_agent_tool_search
+# The Rust extension contract. Its expected values are the event tags the original's union declares,
+# so the corruption is a missing or renamed event rather than a byte.
+W_CODING_AGENT_EXTENSION='targets = [(data, "eventTags")] + [(data, "uiTags")]'
+check "coding_agent_extension" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION" -p pi-coding-agent --test coding_agent_extension_contract
+# The llama client: the recorded `formatBytes` renderings, the normalized and inference URLs, and the
+# messages a refused URL throws. Every one of those is an expected value.
+W_CODING_AGENT_LLAMA='targets = (
+  [(case, "formatted") for case in data["byteCases"]]
+  + [(case, "normalized") for case in data["urlCases"]]
+  + [(case, "inference") for case in data["urlCases"] if case["inference"] is not None]
+  + [(case, "throws") for case in data["refused"] if case["throws"] is not None])'
+check "coding_agent_llama"    crates/pi-coding-agent/tests/fixtures/coding_agent_llama.json "$W_CODING_AGENT_LLAMA" -p pi-coding-agent --test coding_agent_llama
+# The session layer: the recorded event sequences of a plain turn and a tool turn, the per-message
+# token estimates, and the retry classification. Those are what a wrong port gets wrong first.
+W_CODING_AGENT_AGENT_SESSION='targets = (
+  [(data["groups"]["plainTurn"], "events")]
+  + [(data["groups"]["toolTurn"], "events")]
+  + [(data["groups"]["compaction"], "messageTokens")]
+  + [(case, "expected") for case in data["groups"]["retryClassification"] if "expected" in case])'
+check "coding_agent_agent_session" crates/pi-coding-agent/tests/fixtures/coding_agent_agent_session.json "$W_CODING_AGENT_AGENT_SESSION" -p pi-coding-agent --test coding_agent_agent_session
+# The runtime chain: every initial-model choice, the tool-list corpus, and the service member list.
+W_CODING_AGENT_RUNTIME_CHAIN='targets = (
+  [(case, "model") for case in data["find_initial_model"] if case.get("model") is not None]
+  + [(case, "thinking_level") for case in data["find_initial_model"] if case.get("thinking_level") is not None]
+  + [(case, "applied_to_defaults") for case in data["tool_lists"]]
+  + [(data["services"], "members")])'
+check "coding_agent_runtime_chain" crates/pi-coding-agent/tests/fixtures/coding_agent_runtime_chain.json "$W_CODING_AGENT_RUNTIME_CHAIN" -p pi-coding-agent --test coding_agent_runtime_chain
+# The session store: what a model is shown per case, the conversions per entry kind, the parser's
+# skip rules, the id verdicts, and the exact file lines a real store wrote. Every one is an expected
+# value; the file lines are corrupted inside a message so the member-order walk is exercised.
+W_CODING_AGENT_SESSION_MANAGER='targets = (
+  [(case, "projection") for case in data["cases"]]
+  + [(case, "contextIds") for case in data["cases"]]
+  + [(data["conversion"], key) for key in ("user", "customMessage", "branchSummary", "compaction")]
+  + [(data["parser"], "skipsMalformed")]
+  + [(case, "valid") for case in data["ids"]]
+  + [(store["lines"][0], "cwd") for store in data["stores"] if store["lines"]]
+  + [(store["lines"][-1], "timestamp") for store in data["stores"] if store["lines"]])'
+W_CODING_AGENT_NESTED_CALLS='targets = (
+  [(case, "snapshot") for case in data["cases"]]
+  + [(case, "totalUsage") for case in data["cases"]]
+  + [(case, "recordedCalls") for case in data["cases"] if "recordedCalls" in case]
+  + [(case, "text") for case in data["exports"]]
+  + [(data["written"], "text")])'
+check "coding_agent_session_manager" crates/pi-coding-agent/tests/fixtures/coding_agent_session_manager.json "$W_CODING_AGENT_SESSION_MANAGER" -p pi-coding-agent --test coding_agent_session_manager
+# The expected values here are lists of `{level, message}` objects. Corrupting the list itself hits the
+# corruptor's list branch, which appends a marker; corrupting an entry's "message" is what a test reads,
+# so the walker targets the message STRING of a non-empty entry rather than the list.
+W_CODING_AGENT_SETTINGS_DIAGNOSTICS='targets = (
+  [(entry, "message") for case in data["collect"] for entry in case["diagnostics"]]
+  + [(entry, "message") for case in data["deduplicate"] for entry in case["output"]]
+  + [(entry, "level") for case in data["collect"] for entry in case["diagnostics"]])'
+check "coding_agent_nested_calls" crates/pi-coding-agent/tests/fixtures/coding_agent_nested_calls.json "$W_CODING_AGENT_NESTED_CALLS" -p pi-coding-agent --test coding_agent_nested_calls
+W_CODING_AGENT_COMPACTION='targets = (
+  [(case, "result") for case in data["threshold"]]
+  + [(case, "computed") for case in data["contextTokens"]]
+  + [(case["result"], "tokens") for case in data["estimates"]]
+  + [(case["result"], "firstKeptEntryIndex") for case in data["cutPoints"]]
+  + [(case, "result") for case in data["turnStarts"] if isinstance(case["result"], int)]
+  + [(case, "result") for case in data["failures"] if isinstance(case["result"], str)]
+  + [(case, "contextText") for case in data["prompts"]])'
+check "coding_agent_settings_diagnostics" crates/pi-coding-agent/tests/fixtures/coding_agent_settings_diagnostics.json "$W_CODING_AGENT_SETTINGS_DIAGNOSTICS" -p pi-coding-agent --test coding_agent_settings_diagnostics
+W_CODING_AGENT_BRANCH_SUMMARY='targets = (
+  [(case, "commonAncestorId") for case in data["collection"] if case["commonAncestorId"] is not None]
+  + [(case["messages"][0], "text") for case in data["preparation"] if case["messages"]]
+  + [(case, "totalTokens") for case in data["preparation"] if case["totalTokens"] > 0]
+  + [(case, "contextText") for case in data["prompts"]]
+  + [(case, "error") for case in data["results"] if case["error"] is not None]
+  + [(data, "emptySummary")])'
+check "coding_agent_compaction" crates/pi-coding-agent/tests/fixtures/coding_agent_compaction.json "$W_CODING_AGENT_COMPACTION" -p pi-coding-agent --test coding_agent_compaction
+W_CODING_AGENT_SEMVER='targets = (
+  [(case, "result") for case in data["valid"] if case["result"] is not None]
+  + [(case, "result") for case in data["validRange"] if case["result"] is not None]
+  + [(case["row"], 0) for case in data["satisfies"]]
+  + [(case, "result") for case in data["gt"]]
+  + [(case, "result") for case in data["maxSatisfying"] if case["result"] is not None])'
+check "coding_agent_branch_summary" crates/pi-coding-agent/tests/fixtures/coding_agent_branch_summary.json "$W_CODING_AGENT_BRANCH_SUMMARY" -p pi-coding-agent --test coding_agent_branch_summary
+check "coding_agent_semver" crates/pi-coding-agent/tests/fixtures/coding_agent_semver.json "$W_CODING_AGENT_SEMVER" -p pi-coding-agent --test coding_agent_semver
+# The data layer: each composed provider's merged catalog and auth shape, each refusal's text, each
+# configured auth status, each resolved header map, the virtual catalog rule, each branch selection,
+# each store's persisted text, and each cache miss. All of those are expected values.
+W_CODING_AGENT_DATA_LAYER='targets = (
+  [(case, "provider") for case in data["composition"]]
+  + [(case, "error") for case in data["refusals"]]
+  + [(case, "configError") for case in data["refusals"] if case.get("configError") is not None]
+  + [(case, "status") for case in data["configuredAuthStatus"]]
+  + [(case, "headers") for case in data["headers"] if case.get("headers") is not None]
+  + [(case, "error") for case in data["headers"] if case.get("error") is not None]
+  + [(case, "model") for case in data["virtual"] if case.get("model") is not None]
+  + [(case, "models") for case in data["virtual"] if case.get("models") is not None]
+  + [(case, "streamError") for case in data["virtual"] if case.get("streamError") is not None]
+  + [(case, "selection") for case in data["branch"] if case.get("selection") is not None]
+  + [(case, "state") for case in data["branch"] if case.get("state") is not None]
+  + [(case, "read") for case in data["stores"] if case.get("read") is not None]
+  + [(case, "text") for case in data["stores"] if case.get("text") is not None]
+  + [(case, "value") for case in data["auth"] if case.get("value") is not None]
+  + [(case, "write") for case in data["auth"] if case.get("write") is not None]
+  + [(case, "error") for case in data["auth"] if case.get("error") is not None]
+  + [(case, "totals") for case in data["cache"]]
+  + [(case, "misses") for case in data["cache"]]
+  + [(case, "detected") for case in data["cache"] if case.get("detected") is not None])'
+check "coding_agent_data_layer" crates/pi-coding-agent/tests/fixtures/coding_agent_data_layer.json "$W_CODING_AGENT_DATA_LAYER" -p pi-coding-agent --test coding_agent_data_layer
+
+# The events fixture: the projected JSON text of every agent event, the two throwing inputs' messages,
+# each severity's rendered line in both colour modes, each transcript's file-operation sets and tags,
+# each conversation's serialization, the summarization prompt, the seven schema texts and each
+# schema's verdict on every probe document.
+W_CODING_AGENT_EVENTS='targets = (
+  [(case, "projected") for case in data["events"] if "projected" in case]
+  + [(case, "threw") for case in data["events"] if "threw" in case]
+  + [(case, "plain") for case in data["diagnostics"]] + [(case, "colored") for case in data["diagnostics"]]
+  + [(case, "formatted") for case in data["fileOps"]]
+  + [(case, "serialized") for case in data["conversations"]]
+  + [(data, "summarizationSystemPrompt")]
+  + [(data["schemas"], name) for name in data["schemas"]]
+  + [(case, "valid") for case in data["schemaCases"]])'
+check "coding_agent_events"  crates/pi-coding-agent/tests/fixtures/coding_agent_events.json "$W_CODING_AGENT_EVENTS" -p pi-coding-agent --test coding_agent_events
+
+# The session-event wire fixture: every projected object and both throwing inputs.
+W_CODING_AGENT_MODES='targets = (
+  [(case, "projected") for case in data["jsonEvents"] if "projected" in case]
+  + [(case, "threw") for case in data["jsonEvents"] if "threw" in case])'
+check "coding_agent_modes" crates/pi-coding-agent/tests/fixtures/coding_agent_modes.json "$W_CODING_AGENT_MODES" -p pi-coding-agent --test coding_agent_modes
+
+# The extension runner's decisions and the errors it reports, over real scripted extensions.
+W_CODING_AGENT_EXTENSION_RUNNER='targets = (
+  [(case, "expected") for case in data["cases"]]
+  + [(case, "errors") for case in data["cases"] if case["errors"]])'
+check "coding_agent_extension_runner" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_runner.json "$W_CODING_AGENT_EXTENSION_RUNNER" -p pi-coding-agent --test coding_agent_extension_runner
 
 # The configuration fixture: the two schema texts, every settings verdict, every models.json error,
 # every config-value resolution and header map, every provider match and sort order, the gateway
@@ -372,6 +566,224 @@ W_CODING_AGENT_CONFIG='targets = (
   + [(case, "expanded") for case in data["install"]["tildeCases"]]
   + [(case["step"], "display") for case in data["install"]["stepCases"]])'
 check "coding_agent_config"   crates/pi-coding-agent/tests/fixtures/coding_agent_config.json "$W_CODING_AGENT_CONFIG" -p pi-coding-agent --test coding_agent_config_oracle
+# The runtime fixture: the identity JSON, every StringEnum schema, every resolver verdict (the path
+# a specifier resolved to, or the message it was refused with), the recorded /proc/self/environ text
+# and every recovered environment. The resolved paths and the sandbox pairs are the expected values.
+W_CODING_AGENT_RUNTIME='targets = (
+  [(data["clientIdentity"], "identity")]
+  + [(case, "schema") for case in data["stringEnum"]]
+  + [(case, "resolved") for case in data["sourceResolver"]["cases"] if case["resolved"] is not None]
+  + [(case, "error") for case in data["sourceResolver"]["cases"] if case["error"] is not None]
+  + [(data["sandboxEnv"], "environ")]
+  + [(case, "pairs") for case in data["sandboxEnv"]["cases"]])'
+check "coding_agent_runtime"  crates/pi-coding-agent/tests/fixtures/coding_agent_runtime.json "$W_CODING_AGENT_RUNTIME" -p pi-coding-agent --test coding_agent_runtime
+# The OS/helper utilities. Expected values live in nine shapes: the two platform spellings of every
+# comparison key, the containment and shortening answers, the local-path and shell-path verdicts, the
+# normalized and resolved paths, the parsed frontmatter documents, the serialized records, the
+# scripted reader outputs, the search texts and distinct names, the fixed messages, the user agents,
+# the version lookups and the WSL verdicts.
+W_CODING_AGENT_UTIL='targets = (
+  [(case, "posixKey") for case in data["comparison"]]
+  + [(case, "windowsKey") for case in data["comparison"]]
+  + [(case, "posixEqual") for case in data["comparison"]]
+  + [(case, "windowsEqual") for case in data["comparison"]]
+  + [(case, "posix") for case in data["within"]]
+  + [(case, "windows") for case in data["within"]]
+  + [(case, "result") for case in data["shorten"]]
+  + [(case, "result") for case in data["localPaths"]]
+  + [(case, "result") for case in data["windowsShellPaths"]]
+  + [(case, "result") for case in data["normalize"]]
+  + [(case, "result") for case in data["resolve"]]
+  + [(case, "relative") for case in data["cwdRelative"] if case["relative"] is not None]
+  + [(case, "display") for case in data["cwdRelative"]]
+  + [(case, "body") for case in data["frontmatter"] if case["body"] is not None]
+  + [(case, "result") for case in data["stripped"]]
+  + [(case, "line") for case in data["records"]]
+  + [(case, "lines") for case in data["readers"]]
+  + [(case, "text") for case in data["search"]]
+  + [(case, "selectorText") for case in data["search"]]
+  + [(case, "distinct") for case in data["search"] if case["distinct"] is not None]
+  + [(data["messages"], "loginHelp"), (data["messages"], "noModels"), (data["messages"], "noSelection"), (data["messages"], "noKeyUnknown"), (data["messages"], "noKeyNamed")]
+  + [(case, "value") for case in data["userAgents"]]
+  + [(case, "version") for case in data["versions"] if case["version"] is not None]
+  + [(case, "threw") for case in data["versions"] if case["threw"] is not None]
+  + [(case, "result") for case in data["wsl"]])'
+check "coding_agent_util"     crates/pi-coding-agent/tests/fixtures/coding_agent_util.json "$W_CODING_AGENT_UTIL" -p pi-coding-agent --test coding_agent_util
+
+# The theme fixture: the token table's own fields, the two schema texts, every validation case's
+# verdict and failure list, the token check templates, and the Hugging Face client's recorded answers
+# (messages, quantization groups, gates, search mappings and request URLs). Payloads are inputs.
+W_CODING_AGENT_THEME='targets = (
+  [(case, "slot") for case in data["tokens"]]
+  + [(case, "description") for case in data["tokens"]]
+  + [(case, "fallback") for case in data["tokens"] if case["fallback"]]
+  + [(data["tokenPartitions"], "foreground"), (data["tokenPartitions"], "background")]
+  + [(data["tokenPartitions"], "required"), (data["tokenPartitions"], "optional")]
+  + [(data["tokenChecks"], "templates")]
+  + [(data, "colorValueSchema"), (data, "themeSchema")]
+  + [(case, "valid") for case in data["themeCases"]]
+  + [(case, "errors") for case in data["themeCases"] if case["errors"]]
+  + [(case, "thrown") for case in data["themeCases"] if case["thrown"]]
+  + [(case, "thrown") for case in data["huggingFace"]["rateLimitCases"] if case["thrown"]]
+  + [(case, "thrown") for case in data["huggingFace"]["retryAfterCases"] if case["thrown"]]
+  + [(case, "quantizations") for case in data["huggingFace"]["detailsCases"] if case["quantizations"]]
+  + [(case, "thrown") for case in data["huggingFace"]["detailsCases"] if case["thrown"]]
+  + [(case, "gated") for case in data["huggingFace"]["detailsCases"] if case["gated"]]
+  + [(case, "withError") for case in data["huggingFace"]["failureCases"]]
+  + [(case, "withoutError") for case in data["huggingFace"]["failureCases"]]
+  + [(case, "thrown") for case in data["huggingFace"]["searchCases"] if case["thrown"]]
+  + [(case, "models") for case in data["huggingFace"]["searchCases"] if case["models"]]
+  + [(case, "url") for case in data["huggingFace"]["requestCases"] if case["url"]]
+  + [(data["huggingFace"], "orderedQuantizations")])'
+check "coding_agent_theme"   crates/pi-coding-agent/tests/fixtures/coding_agent_theme.json "$W_CODING_AGENT_THEME" -p pi-coding-agent --test coding_agent_theme
+
+# The cache warmer: every observation of every scripted run (the status object, its rendering, the
+# refresh requests, the decision events, the usage entries and the armed timers), plus the status and
+# usage rendering corpora. The rendering is the highest-value target: it folds the decision's four
+# figures into one string, so a wrong number changes it.
+W_CODING_AGENT_CACHE_WARMER='targets = (
+  [(observation, "rendered") for scenario in data["scenarios"] for observation in scenario["observations"]]
+  + [(observation["status"], "state") for scenario in data["scenarios"] for observation in scenario["observations"]]
+  + [(observation["status"], "nextWarmAt") for scenario in data["scenarios"] for observation in scenario["observations"]]
+  + [(observation, "calls") for scenario in data["scenarios"] for observation in scenario["observations"]]
+  + [(observation, "armed") for scenario in data["scenarios"] for observation in scenario["observations"]]
+  + [(case, "rendered") for case in data["statuses"]]
+  + [(case, "rendered") for case in data["usage"]])'
+check "coding_agent_cache_warmer" crates/pi-coding-agent/tests/fixtures/coding_agent_cache_warmer.json "$W_CODING_AGENT_CACHE_WARMER" -p pi-coding-agent --test coding_agent_cache_warmer
+
+# The prompt layer fixture holds three modules' answers. Source info: each synthetic path's source
+# and synthetic verdict, both platform spellings of each resource key, each package key, and each
+# built info object's members. Slash commands: the table's names and descriptions. The system prompt:
+# every case's whole prompt text and ordered section list, a forced prompt's content, each invalid
+# section name's message, each section diff, and each skills block's text.
+W_CODING_AGENT_SOURCE_INFO='targets = ([(case, "source") for case in data["sourceInfo"]["syntheticSource"] if case["source"] is not None]
+  + [(case, "isSynthetic") for case in data["sourceInfo"]["syntheticSource"]]
+  + [(case, "posix") for case in data["sourceInfo"]["resourceKeys"]]
+  + [(case, "windows") for case in data["sourceInfo"]["resourceKeys"]]
+  + [(case, "key") for case in data["sourceInfo"]["packageKeys"]]
+  + [(case["info"], "source") for case in data["sourceInfo"]["synthetic"]]
+  + [(case["info"], "scope") for case in data["sourceInfo"]["created"]])'
+W_CODING_AGENT_SLASH_COMMANDS='targets = ([(case, "description") for case in data["slashCommands"]["commands"]]
+  + [(case, "name") for case in data["slashCommands"]["commands"]])'
+W_CODING_AGENT_SYSTEM_PROMPT='targets = ([(case, "prompt") for case in data["systemPrompt"]["cases"]]
+  + [(case, "sections") for case in data["systemPrompt"]["cases"]]
+  + [(case, "prompt") for case in data["systemPrompt"]["forced"]]
+  + [(case, "error") for case in data["systemPrompt"]["invalid"]]
+  + [(case, "patch") for case in data["systemPrompt"]["diffs"] if case["patch"] is not None]
+  + [(case, "text") for case in data["systemPrompt"]["skillPrompt"]])'
+check "coding_agent_source_info" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SOURCE_INFO" -p pi-coding-agent --test coding_agent_source_info
+check "coding_agent_slash_commands" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SLASH_COMMANDS" -p pi-coding-agent --test coding_agent_slash_commands
+check "coding_agent_system_prompt" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SYSTEM_PROMPT" -p pi-coding-agent --test coding_agent_system_prompt
+# The keybindings fixture: the schema's verdict on every key id and binding value, the whole resolved
+# table per host, the migration's reordered config and flag, and each config file's loaded bindings,
+# resolved table and conflicts.
+W_CODING_AGENT_KEYBINDINGS='targets = ([(case, "valid") for case in data["keyId"]["cases"]]
+  + [(case, "valid") for case in data["keyId"]["values"]]
+  + [(case, "entries") for case in data["hosts"]]
+  + [(case, "config") for case in data["migrations"]]
+  + [(case, "migrated") for case in data["migrations"]]
+  + [(case, "effective") for case in data["files"]]
+  + [(case, "conflicts") for case in data["files"]])'
+check "coding_agent_keybindings" crates/pi-coding-agent/tests/fixtures/coding_agent_keybindings.json "$W_CODING_AGENT_KEYBINDINGS" -p pi-coding-agent --test coding_agent_keybindings
+# The startup migrations: the lines the original prints, the providers it moved, the warnings it
+# collected, and every file it left behind with its text and its permission bits. A recorded file's
+# path is an input only in the sense that it names the tree; the text and mode are what is compared.
+W_CODING_AGENT_MIGRATIONS='targets = (
+  [(case, "printed") for case in data["cases"] if case["printed"]]
+  + [(case, "authProviders") for case in data["cases"] if case["authProviders"]]
+  + [(case, "deprecationWarnings") for case in data["cases"] if case["deprecationWarnings"]]
+  + [(entry, "text") for case in data["cases"] for entry in case["agentTree"] if "text" in entry]
+  + [(entry, "text") for case in data["cases"] for entry in case["projectTree"] if "text" in entry]
+  + [(entry, "mode") for case in data["cases"] for entry in case["agentTree"]])'
+check "coding_agent_migrations" crates/pi-coding-agent/tests/fixtures/coding_agent_migrations.json "$W_CODING_AGENT_MIGRATIONS" -p pi-coding-agent --test coding_agent_migrations
+# The HTML session export: the document's hash (the whole template, CSS, bundles and payload), the
+# theme declarations by name, the sorted-block hash, and the decoded payload. The declarations are
+# compared by name because this port's theme colours are sorted.
+W_CODING_AGENT_EXPORT_HTML='targets = (
+  [(case, "sha256SortedThemeVars") for case in data["cases"] if case.get("sha256SortedThemeVars")]
+  + [(case, "payload") for case in data["cases"] if case.get("payload")]
+  + [(case, "themeVars") for case in data["cases"] if case.get("themeVars")]
+  + [(case, "error") for case in data["cases"] if case.get("error")])'
+# The extension contract: the export table (every declared export with the item that answers for it,
+# ported or referenced), and the loader's behaviour - discovery tiers, inline extensions, refusals,
+# the pre-bind flag rules and the runtime member list.
+W_CODING_AGENT_EXTENSION_TYPES='targets = (
+  [(case, "kind") for case in data["typeExports"]])'
+check "coding_agent_extension_types" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION_TYPES" -p pi-coding-agent --test coding_agent_extension_types
+W_CODING_AGENT_EXTENSION_LOADER='targets = (
+  [(case, "tier") for case in data["discovery"]["extensions"]]
+  + [(case, "handlers") for case in data["discovery"]["extensions"] if case["handlers"]]
+  + [(command, "name") for case in data["discovery"]["extensions"] for command in case["commands"]]
+  + [(case, "path") for case in data["discovery"]["errors"]]
+  + [(data["discovery"], "tierOrder")]
+  + [(data["inline"], "resolvedPath")]
+  + [(data["refusals"], "emptyCommandName")]
+  + [(data["refusals"], "toolWithArrayParameters")]
+  + [(data["flagBeforeBind"], "registered")])'
+check "coding_agent_extension_loader" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_loader.json "$W_CODING_AGENT_EXTENSION_LOADER" -p pi-coding-agent --test coding_agent_extension_loader
+
+# The MCP extension's tools and resources: the tool definitions (raw `$ref`-bearing schemas emitted
+# verbatim), the result conversion, the resource calls and the servers section.
+W_CODING_AGENT_MCP_TOOLS='targets = (
+  [(case, "description") for case in data["toolDefinitions"] if "description" in case]
+  + [(case, "inputSchema") for case in data["toolDefinitions"] if "inputSchema" in case]
+  + [(case, "exposure") for case in data["exposureMapping"]]
+  + [(case, "result") for case in data["convertResult"] if "result" in case]
+  + [(case, "result") for case in data["resourceCalls"] if "result" in case]
+  + [(case, "section") for case in data["serversSection"] if "section" in case])'
+check "coding_agent_mcp_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP_TOOLS" -p pi-coding-agent --test coding_agent_mcp_tools
+check "coding_agent_export_html" crates/pi-coding-agent/tests/fixtures/coding_agent_export_html.json "$W_CODING_AGENT_EXPORT_HTML" -p pi-coding-agent --test coding_agent_export_html
+# The CLI parse: every recorded argv's parsed `Args`, the unknown-flag map, the diagnostics, and the
+# help page in both colour levels. The walker targets the expected halves only: a recorded `argv` is an
+# input, and flipping one would leave the port self-consistent.
+W_CODING_AGENT_CLI_ARGS='targets = (
+  [(case["result"], "messages") for case in data["parse"] if case["result"]["messages"]]
+  + [(case["result"], "diagnostics") for case in data["parse"] if case["result"]["diagnostics"]]
+  + [(case["result"], "unknownFlags") for case in data["parse"] if case["result"]["unknownFlags"]]
+  + [(data["help"], "none")]
+  + [(data["help"], "colored")]
+  + [(case, "valid") for case in data["thinkingLevels"]]
+  + [(case, "normalized") for case in data["sessionNames"] if case["normalized"] is not None])'
+check "coding_agent_cli_args" crates/pi-coding-agent/tests/fixtures/coding_agent_cli_args.json "$W_CODING_AGENT_CLI_ARGS" -p pi-coding-agent --test coding_agent_cli_args
+# The web-URL pair: each case's normalized `href` and its display fallback. The input is an input.
+W_CODING_AGENT_WEB_URL='targets = (
+  [(case, "webUrl") for case in data["cases"] if case["webUrl"] is not None]
+  + [(case, "displayUrl") for case in data["cases"] if case["webUrl"] is None])'
+check "coding_agent_web_url" crates/pi-coding-agent/tests/fixtures/coding_agent_web_url.json "$W_CODING_AGENT_WEB_URL" -p pi-coding-agent --test coding_agent_web_url
+# The resource loaders: every recorded skill and template member (the tree is the input, so it is not a
+# target), each diagnostic's message, and each collision's winner. The text functions' results are
+# expected values too.
+W_CODING_AGENT_RESOURCES='targets = (
+  [(skill, "filePath") for group in data["skills"].values() if isinstance(group, dict) for skill in group.get("skills", [])]
+  + [(skill, "description") for group in data["skills"].values() if isinstance(group, dict) for skill in group.get("skills", [])]
+  + [(entry, "message") for group in data["skills"].values() if isinstance(group, dict) for entry in group.get("diagnostics", [])]
+  + [(collision["collision"], "winnerPath") for group in data["skills"].values() if isinstance(group, dict) for collision in group.get("diagnostics", []) if "collision" in collision]
+  + [(template, "content") for group in data["templates"].values() if isinstance(group, dict) for template in group.get("templates", [])]
+  + [(template, "description") for group in data["templates"].values() if isinstance(group, dict) for template in group.get("templates", [])]
+  + [(case, "result") for case in data["templates"]["substituteArgs"]]
+  + [(case, "args") for case in data["templates"]["parseCommandArgs"] if case["args"]]
+  + [(case, "result") for case in data["templates"]["expand"]]
+  + [(case, "text") for case in data["skills"]["prompts"]] )'
+check "coding_agent_resources" crates/pi-coding-agent/tests/fixtures/coding_agent_resources.json "$W_CODING_AGENT_RESOURCES" -p pi-coding-agent --test coding_agent_resources
+# The model resolver: each reference's resolution, the scoped-model lists and their diagnostics, each
+# CLI answer's model and message, and each initial-model choice. `usable` and the catalog are inputs.
+W_CODING_AGENT_MODEL_RESOLVER='targets = (
+  [(case["result"], "status") for case in data["references"]]
+  + [(case, "model") for case in data["exact"] if case["model"] is not None]
+  + [(case, "scopedModels") for case in data["scopes"]]
+  + [(case, "diagnostics") for case in data["scopes"] if case["diagnostics"]]
+  + [(case, "model") for case in data["cli"] if case["model"] is not None]
+  + [(case, "error") for case in data["cli"] if case["error"] is not None]
+  + [(case, "warning") for case in data["cli"] if case["warning"] is not None]
+  + [(case, "model") for case in data["initial"] if case["model"] is not None]
+  + [(case, "thinkingLevel") for case in data["initial"]])'
+check "coding_agent_model_resolver" crates/pi-coding-agent/tests/fixtures/coding_agent_model_resolver.json "$W_CODING_AGENT_MODEL_RESOLVER" -p pi-coding-agent --test coding_agent_model_resolver
+# The bash execution component: every recorded frame is an expected value (a list of rendered lines,
+# ANSI included), and the raw output a case held is the transcript message's text.
+W_CODING_AGENT_BASH_EXECUTION='targets = (
+  [(case["frames"], stage) for case in data["cases"] for stage in case["frames"]]
+  + [(case, "output") for case in data["cases"] if "output" in case])'
+check "coding_agent_bash_execution" crates/pi-coding-agent/tests/fixtures/coding_agent_bash_execution.json "$W_CODING_AGENT_BASH_EXECUTION" -p pi-coding-agent --test coding_agent_bash_execution
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

@@ -357,6 +357,15 @@ impl JsonObject {
             .map(|(_, value)| value)
     }
 
+    /// The value at `key`, mutably.
+    #[must_use]
+    pub fn get_mut(&mut self, key: &str) -> Option<&mut JsonValue> {
+        self.entries
+            .iter_mut()
+            .find(|(name, _)| name == key)
+            .map(|(_, value)| value)
+    }
+
     /// Removes `key`, returning its value.
     pub fn remove(&mut self, key: &str) -> Option<JsonValue> {
         let index = self.entries.iter().position(|(name, _)| name == key)?;

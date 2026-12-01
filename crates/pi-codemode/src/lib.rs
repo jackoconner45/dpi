@@ -165,6 +165,7 @@ mod js_string;
 mod limits;
 mod message;
 mod output;
+pub mod protocol;
 mod sandbox;
 mod tool;
 mod vm;
@@ -185,6 +186,11 @@ pub use limits::{
     MAX_STORE_VALUE_CHARS,
 };
 pub use output::{CallRecord, CallStatus, ContentItem, OutputItem, StoreWrites};
+pub use protocol::{
+    CallTarget as ProtocolCallTarget, DatzDuring, Done as ProtocolDone,
+    HostToWorkerMessage, WorkerToHostMessage, is_host_to_worker_message,
+    is_worker_to_host_message,
+};
 pub use result::ExecutionResult;
 pub use sandbox::{ExecuteOptions, Sandbox};
 pub use source::{

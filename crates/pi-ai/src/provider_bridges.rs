@@ -1,8 +1,9 @@
 // `ProviderStreams` for every chat adapter that shares the `stream(model, context, options, request)`
-// shape: `anthropic`, `openai-responses`, `mistral`, `google-generative-ai`, `google-vertex`.
+// shape: `anthropic`, `openai-responses`, `mistral`, `google-generative-ai`, `google-vertex` and
+// `pi-messages`.
 //
-// All five adapters take exactly that signature, so the bridge is one pattern repeated rather than
-// five designs: deserialise the composed options into the adapter's own type, hand it the request
+// All six adapters take exactly that signature, so the bridge is one pattern repeated rather than
+// six designs: deserialise the composed options into the adapter's own type, hand it the request
 // context, return its stream. `openai-completions` has its own module because its `streamSimple`
 // derives options from the transcript rather than the composed object, and that difference is worth
 // its own file.
@@ -54,7 +55,7 @@ impl std::fmt::Debug for RequestParts {
 /// `None` input is `None` output, which the adapters treat as "no options"; a malformed object is an
 /// error rather than an empty options set, because an empty set would silently drop the caller's
 /// settings.
-fn options_of<T: serde::de::DeserializeOwned>(
+pub(crate) fn options_of<T: serde::de::DeserializeOwned>(
     composed: &ComposedRequest,
 ) -> Result<Option<T>, String> {
     let Some(object) = composed.provider_options.as_ref() else {
@@ -67,7 +68,7 @@ fn options_of<T: serde::de::DeserializeOwned>(
 }
 
 /// The adapter takes a `Context`; the facade hands a normalised `TranscriptContext`.
-fn context_of(transcript: &TranscriptContext) -> pi_ai_core::context::Context {
+pub(crate) fn context_of(transcript: &TranscriptContext) -> pi_ai_core::context::Context {
     pi_ai_core::context::Context {
         system_prompt: None,
         messages: transcript.messages.clone(),
@@ -80,7 +81,7 @@ fn context_of(transcript: &TranscriptContext) -> pi_ai_core::context::Context {
 ///
 /// A malformed options object is the caller's mistake, so it is reported the way every other setup
 /// failure is: as the stream's terminal error event, not as a thrown exception.
-fn failing(
+pub(crate) fn failing(
     message: String,
     model: &Model,
     _transcript: &TranscriptContext,
@@ -95,7 +96,7 @@ fn failing(
 }
 
 /// The wall clock in milliseconds, matching `Date.now()`.
-fn now_millis() -> f64 {
+pub(crate) fn now_millis() -> f64 {
     use std::time::{SystemTime, UNIX_EPOCH};
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -351,4 +352,153 @@ pub fn google_vertex_streams(parts: Arc<RequestParts>) -> Arc<ProviderStreams> {
         stream,
         stream_simple,
     })
+}
+
+/// `ProviderStreams` for `azure-openai-responses`.
+///
+/// Azure is the same Responses stream under a different wire profile, so this bridge differs from the
+/// plain one in one place: `wire_profile` needs the Azure endpoint fields to resolve the deployment,
+/// the api version and the URL. Measured consequence: the request's `model` member is the
+/// *deployment* name rather than the model id, and the credential header is `api-key`.
+///
+/// Two option types are involved. `pi-ai-core`'s `AzureOpenAIResponsesOptions` flattens the Responses
+/// fields and owns its strings, so it deserialises straight from the composed object and feeds the
+/// request body. The adapter's own `AzureOpenAIResponsesOptions<'a>` borrows the four endpoint strings
+/// and is what `wire_profile` reads. A bridge that used only one of them would either lose the
+/// endpoint or fail to compile.
+#[must_use]
+pub fn azure_openai_responses_streams(parts: Arc<RequestParts>) -> Arc<ProviderStreams> {
+    let simple_parts = Arc::clone(&parts);
+    let stream: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let body_options: Option<pi_ai_core::AzureOpenAIResponsesOptions> =
+                match options_of(&composed) {
+                    Ok(options) => options,
+                    Err(message) => return failing(message, model, transcript),
+                };
+            let wire = match azure_wire(model, body_options.as_ref()) {
+                Ok(wire) => wire,
+                Err(message) => return failing(message, model, transcript),
+            };
+            // The body options come from the composed object: the adapters read the credential out of
+            // them, so a `Default` here would refuse with "No API key for provider".
+            let options: Option<pi_ai_core::OpenAIResponsesOptions> = match options_of(&composed) {
+                Ok(options) => options,
+                Err(message) => return failing(message, model, transcript),
+            };
+            let request = crate::openai_responses::OpenAIResponsesRequest {
+                http: Arc::clone(&parts.http),
+                clock: parts.clock.clone(),
+                hooks: parts.hooks.clone(),
+                runtime: parts.runtime.clone(),
+                wire,
+            };
+            crate::openai_responses::stream(
+                model,
+                &context_of(transcript),
+                options.as_ref(),
+                &request,
+            )
+        },
+    );
+    let stream_simple: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let body_options: Option<pi_ai_core::AzureOpenAIResponsesOptions> =
+                match options_of(&composed) {
+                    Ok(options) => options,
+                    Err(message) => return failing(message, model, transcript),
+                };
+            let wire = match azure_wire(model, body_options.as_ref()) {
+                Ok(wire) => wire,
+                Err(message) => return failing(message, model, transcript),
+            };
+            let estimated = crate::estimate::estimate_context_tokens(&transcript.messages).tokens;
+            let simple = composed.simple_options();
+            let options = crate::openai_responses::simple_options(
+                model,
+                &simple,
+                simple.api_key.clone(),
+                estimated,
+            );
+            let request = crate::openai_responses::OpenAIResponsesRequest {
+                http: Arc::clone(&simple_parts.http),
+                clock: simple_parts.clock.clone(),
+                hooks: simple_parts.hooks.clone(),
+                runtime: simple_parts.runtime.clone(),
+                wire,
+            };
+            crate::openai_responses::stream(
+                model,
+                &context_of(transcript),
+                Some(&options),
+                &request,
+            )
+        },
+    );
+    Arc::new(ProviderStreams {
+        stream,
+        stream_simple,
+    })
+}
+
+/// `ProviderStreams` for `pi-messages`.
+///
+/// The adapter takes its own options type and its own request struct, and it has no
+/// `simple_options`: `merge_simple_options` *is* the original's `streamSimple` mapping, so the simple
+/// member calls it rather than restating the mapping here. The estimate the other bridges compute is
+/// not needed - the payload carries the caller's `maxTokens` verbatim.
+#[must_use]
+pub fn pi_messages_streams(parts: Arc<RequestParts>) -> Arc<ProviderStreams> {
+    let simple_parts = Arc::clone(&parts);
+    let stream: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let options: Option<pi_ai_core::PiMessagesOptions> = match options_of(&composed) {
+                Ok(options) => options,
+                Err(message) => return failing(message, model, transcript),
+            };
+            let request = crate::pi_messages::PiMessagesRequest {
+                http: Arc::clone(&parts.http),
+                clock: parts.clock.clone(),
+                hooks: parts.hooks.clone(),
+                runtime: parts.runtime.clone(),
+            };
+            crate::pi_messages::stream(model, &context_of(transcript), options.as_ref(), &request)
+        },
+    );
+    let stream_simple: StreamMember = Arc::new(
+        move |model: &Model, transcript: &TranscriptContext, composed: ComposedRequest| {
+            let options = crate::pi_messages::merge_simple_options(&composed.simple_options());
+            let request = crate::pi_messages::PiMessagesRequest {
+                http: Arc::clone(&simple_parts.http),
+                clock: simple_parts.clock.clone(),
+                hooks: simple_parts.hooks.clone(),
+                runtime: simple_parts.runtime.clone(),
+            };
+            crate::pi_messages::stream(model, &context_of(transcript), Some(&options), &request)
+        },
+    );
+    Arc::new(ProviderStreams {
+        stream,
+        stream_simple,
+    })
+}
+
+/// The Azure wire profile for a request, from the caller's endpoint fields.
+fn azure_wire(
+    model: &Model,
+    options: Option<&pi_ai_core::AzureOpenAIResponsesOptions>,
+) -> Result<crate::openai_responses::WireProfile, String> {
+    let empty = pi_ai_core::AzureOpenAIResponsesOptions::default();
+    let options = options.unwrap_or(&empty);
+    let borrowed = crate::azure_openai_responses::AzureOpenAIResponsesOptions {
+        responses: pi_ai_core::OpenAIResponsesOptions::default(),
+        endpoint: crate::azure_openai_config::AzureEndpointOptions {
+            azure_api_version: options.azure_api_version.as_deref(),
+            azure_resource_name: options.azure_resource_name.as_deref(),
+            azure_base_url: options.azure_base_url.as_deref(),
+            azure_deployment_name: options.azure_deployment_name.as_deref(),
+            ..Default::default()
+        },
+    };
+    crate::azure_openai_responses::wire_profile(model, &borrowed)
 }

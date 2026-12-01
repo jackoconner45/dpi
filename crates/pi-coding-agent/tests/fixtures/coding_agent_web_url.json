@@ -1,0 +1,364 @@
+{
+	"cases": [
+		{
+			"input": "https://example.com",
+			"canParse": true,
+			"webUrl": "https://example.com/",
+			"displayUrl": "https://example.com/"
+		},
+		{
+			"input": "https://example.com/",
+			"canParse": true,
+			"webUrl": "https://example.com/",
+			"displayUrl": "https://example.com/"
+		},
+		{
+			"input": "HTTP://Example.COM/Path",
+			"canParse": true,
+			"webUrl": "http://example.com/Path",
+			"displayUrl": "http://example.com/Path"
+		},
+		{
+			"input": "HtTpS://ex.com",
+			"canParse": true,
+			"webUrl": "https://ex.com/",
+			"displayUrl": "https://ex.com/"
+		},
+		{
+			"input": "https://ex.com:443/",
+			"canParse": true,
+			"webUrl": "https://ex.com/",
+			"displayUrl": "https://ex.com/"
+		},
+		{
+			"input": "http://ex.com:80/",
+			"canParse": true,
+			"webUrl": "http://ex.com/",
+			"displayUrl": "http://ex.com/"
+		},
+		{
+			"input": "http://ex.com:8080/",
+			"canParse": true,
+			"webUrl": "http://ex.com:8080/",
+			"displayUrl": "http://ex.com:8080/"
+		},
+		{
+			"input": "https://ex.com:8080/",
+			"canParse": true,
+			"webUrl": "https://ex.com:8080/",
+			"displayUrl": "https://ex.com:8080/"
+		},
+		{
+			"input": "https://ex.com/a/b?c=d#e",
+			"canParse": true,
+			"webUrl": "https://ex.com/a/b?c=d#e",
+			"displayUrl": "https://ex.com/a/b?c=d#e"
+		},
+		{
+			"input": "https://ex.com/a/b?c=d#e f",
+			"canParse": true,
+			"webUrl": "https://ex.com/a/b?c=d#e%20f",
+			"displayUrl": "https://ex.com/a/b?c=d#e%20f"
+		},
+		{
+			"input": "https://user:pw@ex.com/",
+			"canParse": true,
+			"webUrl": "https://user:pw@ex.com/",
+			"displayUrl": "https://user:pw@ex.com/"
+		},
+		{
+			"input": "https://ex.com",
+			"canParse": true,
+			"webUrl": "https://ex.com/",
+			"displayUrl": "https://ex.com/"
+		},
+		{
+			"input": "https://ex.com.",
+			"canParse": true,
+			"webUrl": "https://ex.com./",
+			"displayUrl": "https://ex.com./"
+		},
+		{
+			"input": "https://ex.com\\a\\b",
+			"canParse": true,
+			"webUrl": "https://ex.com/a/b",
+			"displayUrl": "https://ex.com/a/b"
+		},
+		{
+			"input": "https:/ex.com",
+			"canParse": true,
+			"webUrl": "https://ex.com/",
+			"displayUrl": "https://ex.com/"
+		},
+		{
+			"input": "https:ex.com",
+			"canParse": true,
+			"webUrl": "https://ex.com/",
+			"displayUrl": "https://ex.com/"
+		},
+		{
+			"input": "http://",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "http://"
+		},
+		{
+			"input": "https://",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "https://"
+		},
+		{
+			"input": "file:///tmp/x",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "file:///tmp/x"
+		},
+		{
+			"input": "ftp://ex.com/",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "ftp://ex.com/"
+		},
+		{
+			"input": "javascript:alert(1)",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "javascript:alert(1)"
+		},
+		{
+			"input": "data:text/plain,hello",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "data:text/plain,hello"
+		},
+		{
+			"input": "mailto:a@b.c",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "mailto:a@b.c"
+		},
+		{
+			"input": "tel:+1",
+			"canParse": true,
+			"webUrl": null,
+			"displayUrl": "tel:+1"
+		},
+		{
+			"input": "foo",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "foo"
+		},
+		{
+			"input": "./relative",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "./relative"
+		},
+		{
+			"input": "/absolute/path",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "/absolute/path"
+		},
+		{
+			"input": "//host/path",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "//host/path"
+		},
+		{
+			"input": "?query",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "?query"
+		},
+		{
+			"input": "#hash",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "#hash"
+		},
+		{
+			"input": "",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": ""
+		},
+		{
+			"input": "   ",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "   "
+		},
+		{
+			"input": "  https://ok.com  ",
+			"canParse": true,
+			"webUrl": "https://ok.com/",
+			"displayUrl": "https://ok.com/"
+		},
+		{
+			"input": "\thttps://tabs.example\t",
+			"canParse": true,
+			"webUrl": "https://tabs.example/",
+			"displayUrl": "https://tabs.example/"
+		},
+		{
+			"input": "not a url at all",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "not a url at all"
+		},
+		{
+			"input": "https://ex.com:abc/",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "https://ex.com:abc/"
+		},
+		{
+			"input": "http://[::1]/",
+			"canParse": true,
+			"webUrl": "http://[::1]/",
+			"displayUrl": "http://[::1]/"
+		},
+		{
+			"input": "http://[::1]:8080/",
+			"canParse": true,
+			"webUrl": "http://[::1]:8080/",
+			"displayUrl": "http://[::1]:8080/"
+		},
+		{
+			"input": "https://ex.com/a b",
+			"canParse": true,
+			"webUrl": "https://ex.com/a%20b",
+			"displayUrl": "https://ex.com/a%20b"
+		},
+		{
+			"input": "https://ex.com/a%20b",
+			"canParse": true,
+			"webUrl": "https://ex.com/a%20b",
+			"displayUrl": "https://ex.com/a%20b"
+		},
+		{
+			"input": "https://ex.com/a\u0007b",
+			"canParse": true,
+			"webUrl": "https://ex.com/a%07b",
+			"displayUrl": "https://ex.com/a%07b"
+		},
+		{
+			"input": "https://ex.com/ü",
+			"canParse": true,
+			"webUrl": "https://ex.com/%C3%BC",
+			"displayUrl": "https://ex.com/%C3%BC"
+		},
+		{
+			"input": "https://ex.com/a\tb",
+			"canParse": true,
+			"webUrl": "https://ex.com/ab",
+			"displayUrl": "https://ex.com/ab"
+		},
+		{
+			"input": "https://ex.com/a\nb",
+			"canParse": true,
+			"webUrl": "https://ex.com/ab",
+			"displayUrl": "https://ex.com/ab"
+		},
+		{
+			"input": "https://ex.com/a\u001b[31mb",
+			"canParse": true,
+			"webUrl": "https://ex.com/a%1B[31mb",
+			"displayUrl": "https://ex.com/a%1B[31mb"
+		},
+		{
+			"input": "https://ex.com/你好",
+			"canParse": true,
+			"webUrl": "https://ex.com/%E4%BD%A0%E5%A5%BD",
+			"displayUrl": "https://ex.com/%E4%BD%A0%E5%A5%BD"
+		},
+		{
+			"input": "https://ex.com/éè",
+			"canParse": true,
+			"webUrl": "https://ex.com/%C3%A9%C3%A8",
+			"displayUrl": "https://ex.com/%C3%A9%C3%A8"
+		},
+		{
+			"input": "https://ex.com/a?b=c d",
+			"canParse": true,
+			"webUrl": "https://ex.com/a?b=c%20d",
+			"displayUrl": "https://ex.com/a?b=c%20d"
+		},
+		{
+			"input": "https://ex.com/a#b\u0007c",
+			"canParse": true,
+			"webUrl": "https://ex.com/a#b%07c",
+			"displayUrl": "https://ex.com/a#b%07c"
+		},
+		{
+			"input": "plain\u0007text",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "plain text"
+		},
+		{
+			"input": "a\u001b[31mred\u001b[0m",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "a [31mred [0m"
+		},
+		{
+			"input": "line\nbreak",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "line break"
+		},
+		{
+			"input": "tab\there",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "tab here"
+		},
+		{
+			"input": "multi\u0001\u0002run",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "multi run"
+		},
+		{
+			"input": "\u0000lead",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": " lead"
+		},
+		{
+			"input": "trail\u0000",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "trail "
+		},
+		{
+			"input": "bell\u0007\u0007\u0007",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "bell "
+		},
+		{
+			"input": "",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": " "
+		},
+		{
+			"input": "",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": ""
+		},
+		{
+			"input": "pi.dev/session/1234",
+			"canParse": false,
+			"webUrl": null,
+			"displayUrl": "pi.dev/session/1234"
+		}
+	]
+}
