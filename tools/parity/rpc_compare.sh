@@ -27,20 +27,29 @@ run() {
 run ts "node $PI_TS_ENTRY"
 run rs "$PI_RS_BIN"
 
+# Each side names its own checkout in the `docs` system-prompt section: the original points at
+# `packages/coding-agent`, the port at the repository root. That path is correct for whichever
+# binary is running, so it is normalised per side rather than compared; everything else in the
+# section still has to match byte for byte.
+TS_ROOT=${PI_TS_ROOT:-/home/malachi/pi/packages/coding-agent}
+RS_ROOT=${PI_RS_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+
 normalise() {
+  local file=$1 root=$2
   sed -E \
     -e 's/"(id|sessionId|timestamp|createdAt|time)":("[^"]*"|[0-9.]+)/"\1":"<x>"/g' \
-    -e 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<id>/g' "$1"
+    -e 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<id>/g' \
+    -e "s#${root}#<repo>#g" "$file"
 }
 
 status=0
 compare() {
   local name=$1 a=$2 b=$3
-  if diff -q <(normalise "$a") <(normalise "$b") > /dev/null 2>&1; then
+  if diff -q <(normalise "$a" "$TS_ROOT") <(normalise "$b" "$RS_ROOT") > /dev/null 2>&1; then
     echo "rpc $name: IDENTICAL"
   else
     echo "rpc $name: DIFF"
-    diff <(normalise "$a") <(normalise "$b") | head -20
+    diff <(normalise "$a" "$TS_ROOT") <(normalise "$b" "$RS_ROOT") | head -20
     status=1
   fi
 }

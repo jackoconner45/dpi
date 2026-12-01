@@ -88,7 +88,7 @@ pub fn to_json_event(event: &AgentEvent) -> Result<JsonValue, JsonEventError> {
         }
         AgentEvent::AgentEnd { messages } => {
             object.insert("type", "agent_end");
-            object.insert("messages", json_of(messages));
+            object.insert("messages", messages_json(messages));
         }
         AgentEvent::TurnStart => {
             object.insert("type", "turn_start");
@@ -98,12 +98,12 @@ pub fn to_json_event(event: &AgentEvent) -> Result<JsonValue, JsonEventError> {
             tool_results,
         } => {
             object.insert("type", "turn_end");
-            object.insert("message", json_of(message));
+            object.insert("message", message_json(message));
             object.insert("toolResults", json_of(tool_results));
         }
         AgentEvent::MessageStart { message } => {
             object.insert("type", "message_start");
-            object.insert("message", json_of(message));
+            object.insert("message", message_json(message));
         }
         AgentEvent::MessageUpdate {
             message,
@@ -118,7 +118,7 @@ pub fn to_json_event(event: &AgentEvent) -> Result<JsonValue, JsonEventError> {
         }
         AgentEvent::MessageEnd { message } => {
             object.insert("type", "message_end");
-            object.insert("message", json_of(message));
+            object.insert("message", message_json(message));
         }
         AgentEvent::ToolExecutionStart {
             tool_call_id,
@@ -192,7 +192,7 @@ pub fn to_json_session_event(event: &AgentSessionEvent) -> Result<JsonValue, Jso
         AgentSessionEvent::AgentEnd(end) => {
             let mut object = JsonObject::new();
             object.insert("type", "agent_end");
-            object.insert("messages", json_of(&end.messages));
+            object.insert("messages", messages_json(&end.messages));
             object.insert("willRetry", end.will_retry);
             object
         }
@@ -397,4 +397,39 @@ pub fn to_json_assistant_message_event(
 fn json_of<T: serde::Serialize>(value: &T) -> JsonValue {
     let text = serde_json::to_string(value).expect("an event member serialises to JSON");
     JsonValue::parse(&text).expect("the serializer's own output is JSON")
+}
+
+/// The JSON form of one message, in the member order the original's live objects have.
+///
+/// A system message is the one type whose wire order is not its type order. The original builds the
+/// leading message as `{ role, content, sections, timestamp }` (`agent-session.ts`) and the agent
+/// loop appends `toolsAdded`/`toolsRemoved` to that same object, so JavaScript writes the timestamp
+/// before the tool declarations. The `SystemMessage` type declares them the other way round because
+/// that is the order the type oracle records, so the reorder belongs here, on the event path, and
+/// not in the type: `JSON.stringify` order is insertion order, and this is where the insertion
+/// order of the original's object is known.
+fn message_json(message: &AgentMessage) -> JsonValue {
+    let AgentMessage::Llm(pi_ai_core::Message::System(_)) = message else {
+        return json_of(message);
+    };
+    let JsonValue::Object(object) = json_of(message) else {
+        return json_of(message);
+    };
+    let mut ordered = JsonObject::new();
+    for key in ["role", "content", "sections", "timestamp"] {
+        if let Some(value) = object.get(key) {
+            ordered.insert(key, value.clone());
+        }
+    }
+    for (key, value) in object.iter() {
+        if !matches!(key, "role" | "content" | "sections" | "timestamp") {
+            ordered.insert(key, value.clone());
+        }
+    }
+    JsonValue::Object(ordered)
+}
+
+/// The JSON form of a message list, each message through [`message_json`].
+fn messages_json(messages: &[AgentMessage]) -> JsonValue {
+    JsonValue::Array(messages.iter().map(message_json).collect())
 }
