@@ -1103,7 +1103,7 @@ fn load_scripted(
     host.bind_mcp_servers(Arc::clone(context.runtime.mcp_servers()));
     let engine = match JsExtension::load(extension_name(path), path, source, Arc::clone(&host)) {
         Ok(engine) => engine,
-        Err(JsLoadError::NoFactory) => {
+        Err(JsLoadError::NoFactory { .. }) => {
             return Err(format!(
                 "Extension does not export a valid factory function: {path}"
             ));

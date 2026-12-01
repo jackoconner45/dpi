@@ -191,7 +191,10 @@ pub enum JsLoadError {
     /// The file could not be read.
     Unreadable(String),
     /// The file has no default-exported factory.
-    NoFactory,
+    NoFactory {
+        /// The path as the extension was named, which the message quotes.
+        path: String,
+    },
     /// The prelude or the module threw while loading.
     Load(String),
     /// The thread panicked before it could answer.
@@ -204,10 +207,13 @@ impl std::fmt::Display for JsLoadError {
             JsLoadError::Unreadable(message) => {
                 write!(formatter, "the extension file could not be read: {message}")
             }
-            JsLoadError::NoFactory => formatter.write_str(
-                "the extension has no default-exported factory (expected `module.exports = function (api) {...}`)",
+            JsLoadError::NoFactory { path } => write!(
+                formatter,
+                "Extension does not export a valid factory function: {path}"
             ),
-            JsLoadError::Load(message) => write!(formatter, "the extension failed to load: {message}"),
+            JsLoadError::Load(message) => {
+                write!(formatter, "the extension failed to load: {message}")
+            }
             JsLoadError::Stopped(message) => {
                 write!(formatter, "the extension's thread stopped: {message}")
             }
@@ -1172,7 +1178,9 @@ fn load_module(
     } else {
         evaluate_common_js(ctx, path, source)?
     };
-    let factory = factory_of(exported).ok_or(JsLoadError::NoFactory)?;
+    let factory = factory_of(exported).ok_or_else(|| JsLoadError::NoFactory {
+        path: path.to_owned(),
+    })?;
 
     // The context object Pi hands every handler, built before the factory so the factory can read it.
     let make_context: Function<'_> = ctx.globals().get("__makeContext").map_err(|error| {

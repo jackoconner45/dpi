@@ -2014,21 +2014,13 @@ async fn discover_async(config: &ResourceConfig) -> Result<ResourceData, String>
         .reload(&ResourceLoaderReloadOptions::default())
         .await?;
 
+    // Skill, prompt and theme diagnostics are not startup diagnostics. The original keeps them on the
+    // resource's own listing (`getSkills().diagnostics`, `getThemes().diagnostics`) and shows them in
+    // the `/skills` and `/theme` views; its loader's `diagnostics` list, which is what main.ts writes to
+    // stderr at startup, never sees them. Merging them here made `pi --help` warn about four skills whose
+    // frontmatter the same YAML parser rejects upstream and about a package theme the original does not
+    // validate at startup - text the original does not print.
     let mut diagnostics = Vec::new();
-    for diagnostic in loader
-        .skill_diagnostics()
-        .iter()
-        .chain(loader.prompt_diagnostics())
-        .chain(loader.theme_diagnostics())
-    {
-        diagnostics.push(
-            crate::core::agent_session_services::DiagnosticLevel::Warning.diagnostic(format!(
-                "{}: {}",
-                diagnostic.path.as_deref().unwrap_or("resource"),
-                diagnostic.message
-            )),
-        );
-    }
     let extensions = loader.extensions();
     for warning in &extensions.warnings {
         diagnostics.push(
