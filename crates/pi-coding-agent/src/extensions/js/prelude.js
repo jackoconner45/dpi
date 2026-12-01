@@ -1429,6 +1429,13 @@
 			// mode answers with the user's choice. Nothing is a no-op that silently drops a call,
 			// because an extension that draws a footer expects it to appear.
 			ui: {
+				// `ctx.ui.theme`: the painting functions a handler styles its own line with. The theme is
+				// `pi_tui.js`'s, which asks the host for a token's open and close sequences, so a status
+				// line an extension draws is the colour the transcript is drawn in. It is a getter
+				// because the module that owns it is evaluated after this file.
+				get theme() {
+					return globalThis.__piTuiTheme;
+				},
 				notify: function (message, type) {
 					__host.notify(String(message), type === undefined ? "info" : String(type));
 				},

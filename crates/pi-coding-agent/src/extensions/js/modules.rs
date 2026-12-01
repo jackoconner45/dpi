@@ -721,11 +721,22 @@ pub(crate) fn install_native<'js>(ctx: &Ctx<'js>, host: &Object<'js>) -> JsResul
     Ok(())
 }
 
-/// Appends one extension `process.stdout`/`process.stderr` write to the debug log.
+/// Forwards one extension `process.stdout`/`process.stderr` write to stderr, and to the debug log.
+///
+/// The original takes over `process.stdout` for its own output and points every other write at
+/// stderr (`core/output-guard.ts`'s `takeOverStdout`), so an extension's `console.log`,
+/// `console.error` and both stream writes all reach the terminal's stderr, in that order relative to
+/// each other. This does the same: the chunk is written to stderr as it came, with its own newline,
+/// and copied into the debug log so a diagnostic survives a redirected run.
 ///
 /// A failure to write is dropped rather than raised: the extension called `console.error`, and
 /// turning a diagnostic into a second error is what this exists to stop.
 fn append_extension_log(stream: &str, text: &str) {
+    use std::io::Write as _;
+    let mut stderr = std::io::stderr().lock();
+    let _ = stderr.write_all(text.as_bytes());
+    let _ = stderr.flush();
+    drop(stderr);
     crate::utils::debug_log::append_debug_log(&format!("[extension {stream}] {text}"));
 }
 
