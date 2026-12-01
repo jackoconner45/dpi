@@ -638,53 +638,38 @@
 
 	// --- keys -------------------------------------------------------------------------------
 
-	/** The key names an extension compares against, as `Key` exports them. */
-	const Key = {
-		enter: "enter",
-		return: "enter",
-		escape: "escape",
-		tab: "tab",
-		backspace: "backspace",
-		delete: "delete",
-		up: "up",
-		down: "down",
-		left: "left",
-		right: "right",
-		home: "home",
-		end: "end",
-		pageUp: "pageup",
-		pageDown: "pagedown",
-		space: "space",
-		insert: "insert",
-		...Object.fromEntries(
-			Array.from({ length: 12 }, (_, index) => [`f${index + 1}`, `f${index + 1}`]),
-		),
-	};
+	// The identifiers and the matching are `virtual/pi_tui_keys.js`'s: `keys.ts` is a table and a
+	// parser, and `Key` here is the same object it exports. `CURSOR_MARKER` is `tui.ts`'s zero-width
+	// APC sequence a focused component emits at the cursor position, with the pair that brackets a
+	// cursor the component draws itself.
+	const keys = globalThis.__piTuiKeys || {};
+	const Key = keys.Key;
+	const parseKey = keys.parseKey;
+	const isKeyRelease = keys.isKeyRelease;
+	const CURSOR_MARKER = "\x1b_pi:c\x07";
+	const FAKE_CURSOR_START = "\x1b_pi:fc\x07";
+	const FAKE_CURSOR_END = "\x1b_pi:/fc\x07";
 
-	/**
-	 * `matchesKey(key, name)`: whether a key event is the named key.
-	 *
-	 * A key event is `{ name, ctrl, alt, shift, meta }`; the name may carry modifiers as a prefix
-	 * (`ctrl+c`, `alt+enter`), which is how both the original's keybindings and its tests spell one.
-	 */
-	function matchesKey(key, name) {
-		if (!key) return false;
-		if (typeof key === "string") return key === name;
-		const wanted = String(name).toLowerCase();
-		const parts = wanted.split("+");
-		const bare = parts[parts.length - 1];
-		const modifiers = parts.slice(0, -1);
-		const name_ = String(key.name || key.id || "").toLowerCase();
-		if (name_ !== bare && !(bare === "return" && name_ === "enter")) return false;
-		if (modifiers.includes("ctrl") !== Boolean(key.ctrl)) return false;
-		if (modifiers.includes("alt") !== Boolean(key.alt)) return false;
-		if (modifiers.includes("shift") !== Boolean(key.shift)) return false;
-		if (modifiers.includes("meta") !== Boolean(key.meta)) return false;
-		return true;
+	/** `renderFakeCursor`: the text the component drew as its cursor, bracketed by the pair. */
+	function renderFakeCursor(text) {
+		return `${FAKE_CURSOR_START}${text}${FAKE_CURSOR_END}`;
 	}
 
-	function isKeyRelease(event) {
-		return Boolean(event && event.release === true);
+	/**
+	 * `matchesKey`, for a raw input chunk or for a host key event.
+	 *
+	 * The original's argument is the terminal's chunk. A component here is also driven by the host,
+	 * which hands it `{ name, ctrl, alt, shift }`; that shape is the same key spelled differently, so
+	 * it is turned back into an identifier rather than matched a second way.
+	 */
+	function matchesKey(key, name) {
+		if (key === undefined || key === null) return false;
+		if (typeof key === "object") {
+			const modifiers = ["ctrl", "alt", "shift", "super"].filter((modifier) => key[modifier] === true);
+			const identifier = [...modifiers, String(key.name || key.id || "")].join("+");
+			return keys.matchesKey(identifier, name);
+		}
+		return keys.matchesKey(String(key), name);
 	}
 
 	// --- fuzzy ------------------------------------------------------------------------------
@@ -823,14 +808,78 @@
 			return this.bindings[action] || [];
 		}
 
-		matches(action, key) {
-			const bound = this.get(action);
-			return (Array.isArray(bound) ? bound : [bound]).some((name) => matchesKey(key, name));
+		/** `matches(data, keybinding)`: whether the input chunk is bound to the action. */
+		matches(data, keybinding) {
+			const bound = this.get(keybinding);
+			return (Array.isArray(bound) ? bound : [bound]).some((name) => matchesKey(data, name));
 		}
 
 		set(action, keys) {
 			this.bindings[action] = keys;
 		}
+	}
+
+	/**
+	 * The action table a manager starts from, `TUI_KEYBINDINGS`.
+	 *
+	 * An extension that asks for a binding gets the default keys the original would answer with, so
+	 * the only thing this table is for is that read: the interactive mode binds the real keys itself.
+	 */
+	const TUI_KEYBINDINGS = {
+		"tui.editor.cursorUp": "up",
+		"tui.editor.cursorDown": "down",
+		"tui.editor.historyPrevious": [],
+		"tui.editor.historyNext": [],
+		"tui.editor.cursorLeft": ["left", "ctrl+b"],
+		"tui.editor.cursorRight": ["right", "ctrl+f"],
+		"tui.editor.cursorWordLeft": ["alt+left", "ctrl+left", "alt+b"],
+		"tui.editor.cursorWordRight": ["alt+right", "ctrl+right", "alt+f"],
+		"tui.editor.cursorLineStart": ["home", "ctrl+a"],
+		"tui.editor.cursorLineEnd": ["end", "ctrl+e"],
+		"tui.editor.jumpForward": "ctrl+]",
+		"tui.editor.jumpBackward": "ctrl+alt+]",
+		"tui.editor.pageUp": ["pageUp", "ctrl+pageUp"],
+		"tui.editor.pageDown": ["pageDown", "ctrl+pageDown"],
+		"tui.editor.deleteCharBackward": "backspace",
+		"tui.editor.deleteCharForward": ["delete", "ctrl+d"],
+		"tui.editor.deleteWordBackward": ["ctrl+w", "alt+backspace"],
+		"tui.editor.deleteWordForward": ["alt+d", "alt+delete"],
+		"tui.editor.deleteToLineStart": "ctrl+u",
+		"tui.editor.deleteToLineEnd": "ctrl+k",
+		"tui.editor.yank": "ctrl+y",
+		"tui.editor.yankPop": "alt+y",
+		"tui.editor.undo": "ctrl+-",
+		"tui.input.newLine": ["shift+enter", "ctrl+j"],
+		"tui.input.submit": "enter",
+		"tui.input.tab": "tab",
+		"tui.input.copy": "ctrl+c",
+		"tui.select.up": "up",
+		"tui.select.down": "down",
+		"tui.select.pageUp": "pageUp",
+		"tui.select.pageDown": "pageDown",
+		"tui.select.confirm": "enter",
+		"tui.select.cancel": ["escape", "ctrl+c"],
+		"tui.altScreen.pageUp": "pageUp",
+		"tui.altScreen.pageDown": "pageDown",
+		"tui.altScreen.halfPageUp": [],
+		"tui.altScreen.halfPageDown": [],
+		"tui.altScreen.lineUp": [],
+		"tui.altScreen.lineDown": [],
+		"tui.altScreen.previousPrompt": ["ctrl+shift+up", "ctrl+up"],
+		"tui.altScreen.nextPrompt": ["ctrl+shift+down", "ctrl+down"],
+		"tui.altScreen.search": "ctrl+shift+f",
+		"tui.altScreen.searchNext": ["enter", "ctrl+g"],
+		"tui.altScreen.searchPrevious": ["shift+enter", "ctrl+shift+g"],
+		"tui.altScreen.searchClose": "escape",
+		"tui.altScreen.top": "ctrl+home",
+		"tui.altScreen.bottom": "ctrl+end",
+	};
+
+	/** The one manager an extension gets, built on first use, `getKeybindings`'s global. */
+	let globalKeybindings;
+	function getKeybindings() {
+		if (!globalKeybindings) globalKeybindings = new KeybindingsManager(TUI_KEYBINDINGS);
+		return globalKeybindings;
 	}
 
 	/** `SettingsList`: a list of `SettingItem`s, which the interactive host draws. */
@@ -851,6 +900,172 @@
 		}
 	}
 
+	/**
+	 * `SelectList`: the scrollable list a dialog picks from, `components/select-list.ts`.
+	 *
+	 * A value and its description share a line, the value in a column whose width follows the widest
+	 * one in the list, and the visible window follows the selection. The bindings are the `tui.select.*`
+	 * defaults (`packages/tui/src/keybindings.ts`), which is what an extension that never loaded a
+	 * keybindings file gets.
+	 */
+	class SelectList extends Component {
+		constructor(items, maxVisible, theme, layout) {
+			super();
+			this.capturesViewportInput = true;
+			this.items = Array.isArray(items) ? items : [];
+			this.filteredItems = this.items;
+			this.selectedIndex = 0;
+			this.maxVisible = Number(maxVisible) || 5;
+			this.theme = theme || {};
+			this.layout = layout || {};
+			this.onSelect = undefined;
+			this.onCancel = undefined;
+			this.onSelectionChange = undefined;
+		}
+
+		/** The original's default column width, `DEFAULT_PRIMARY_COLUMN_WIDTH`. */
+		static get DEFAULT_PRIMARY_COLUMN_WIDTH() {
+			return 32;
+		}
+
+		setFilter(filter) {
+			const text = String(filter || "").toLowerCase();
+			this.filteredItems = this.items.filter((item) => String(item.value).toLowerCase().startsWith(text));
+			this.selectedIndex = 0;
+		}
+
+		setSelectedIndex(index) {
+			this.selectedIndex = Math.max(0, Math.min(index, this.filteredItems.length - 1));
+		}
+
+		invalidate() {}
+
+		getSelectedItem() {
+			return this.filteredItems[this.selectedIndex] || null;
+		}
+
+		render(width) {
+			const lines = [];
+			const style = (name, text) => (typeof this.theme[name] === "function" ? this.theme[name](text) : text);
+			if (this.filteredItems.length === 0) {
+				lines.push(style("noMatch", "  No matching commands"));
+				return lines;
+			}
+			const primaryColumnWidth = this.getPrimaryColumnWidth();
+			const { startIndex, endIndex } = this.getVisibleRange();
+			for (let index = startIndex; index < endIndex; index += 1) {
+				const item = this.filteredItems[index];
+				if (!item) continue;
+				const description = item.description ? String(item.description).replace(/[\r\n]+/g, " ").trim() : undefined;
+				lines.push(this.renderItem(item, index === this.selectedIndex, width, description, primaryColumnWidth, style));
+			}
+			if (startIndex > 0 || endIndex < this.filteredItems.length) {
+				const scrollText = `  (${this.selectedIndex + 1}/${this.filteredItems.length})`;
+				lines.push(style("scrollInfo", truncateToWidth(scrollText, width - 2, "")));
+			}
+			return lines;
+		}
+
+		handleInput(keyData) {
+			if (this.filteredItems.length === 0) return;
+			const count = this.filteredItems.length;
+			if (matchesKey(keyData, "up")) {
+				this.selectedIndex = this.selectedIndex === 0 ? count - 1 : this.selectedIndex - 1;
+				this.notifySelectionChange();
+				return;
+			}
+			if (matchesKey(keyData, "down")) {
+				this.selectedIndex = this.selectedIndex === count - 1 ? 0 : this.selectedIndex + 1;
+				this.notifySelectionChange();
+				return;
+			}
+			let direction;
+			if (matchesKey(keyData, "pageUp")) direction = -1;
+			else if (matchesKey(keyData, "pageDown")) direction = 1;
+			if (direction !== undefined) {
+				const pageIndex = Math.max(0, Math.min(count - 1, this.selectedIndex + direction * this.maxVisible));
+				if (pageIndex !== this.selectedIndex) {
+					this.selectedIndex = pageIndex;
+					this.notifySelectionChange();
+				}
+				return;
+			}
+			if (matchesKey(keyData, "enter")) {
+				const item = this.filteredItems[this.selectedIndex];
+				if (item && typeof this.onSelect === "function") this.onSelect(item);
+				return;
+			}
+			if (matchesKey(keyData, "escape") || matchesKey(keyData, "ctrl+c")) {
+				if (typeof this.onCancel === "function") this.onCancel();
+			}
+		}
+
+		notifySelectionChange() {
+			const item = this.filteredItems[this.selectedIndex];
+			if (item && typeof this.onSelectionChange === "function") this.onSelectionChange(item);
+		}
+
+		getVisibleRange() {
+			const startIndex = Math.max(
+				0,
+				Math.min(this.selectedIndex - Math.floor(this.maxVisible / 2), this.filteredItems.length - this.maxVisible),
+			);
+			return {
+				startIndex,
+				endIndex: Math.min(startIndex + this.maxVisible, this.filteredItems.length),
+			};
+		}
+
+		getPrimaryColumnWidth() {
+			const rawMin =
+				this.layout.minPrimaryColumnWidth ?? this.layout.maxPrimaryColumnWidth ?? SelectList.DEFAULT_PRIMARY_COLUMN_WIDTH;
+			const rawMax =
+				this.layout.maxPrimaryColumnWidth ?? this.layout.minPrimaryColumnWidth ?? SelectList.DEFAULT_PRIMARY_COLUMN_WIDTH;
+			const min = Math.max(1, Math.min(rawMin, rawMax));
+			const max = Math.max(1, Math.max(rawMin, rawMax));
+			const widest = this.filteredItems.reduce(
+				(widest, item) => Math.max(widest, visibleWidth(this.displayValue(item)) + 2),
+				0,
+			);
+			return Math.max(min, Math.min(widest, max));
+		}
+
+		displayValue(item) {
+			return item.label || item.value;
+		}
+
+		truncatePrimary(item, isSelected, maxWidth, columnWidth) {
+			const displayValue = this.displayValue(item);
+			const truncated =
+				typeof this.layout.truncatePrimary === "function"
+					? this.layout.truncatePrimary({ text: displayValue, maxWidth, columnWidth, item, isSelected })
+					: truncateToWidth(displayValue, maxWidth, "");
+			return truncateToWidth(truncated, maxWidth, "");
+		}
+
+		renderItem(item, isSelected, width, description, primaryColumnWidth, style) {
+			const prefix = isSelected ? "→ " : "  ";
+			const prefixWidth = visibleWidth(prefix);
+			if (description && width > 40) {
+				const effectivePrimaryColumnWidth = Math.max(1, Math.min(primaryColumnWidth, width - prefixWidth - 4));
+				const maxPrimaryWidth = Math.max(1, effectivePrimaryColumnWidth - 2);
+				const truncatedValue = this.truncatePrimary(item, isSelected, maxPrimaryWidth, effectivePrimaryColumnWidth);
+				const truncatedValueWidth = visibleWidth(truncatedValue);
+				const spacing = " ".repeat(Math.max(1, effectivePrimaryColumnWidth - truncatedValueWidth));
+				const remainingWidth = width - (prefixWidth + truncatedValueWidth + spacing.length) - 2;
+				if (remainingWidth > 10) {
+					const truncatedDescription = truncateToWidth(description, remainingWidth, "");
+					if (isSelected) return style("selectedText", `${prefix}${truncatedValue}${spacing}${truncatedDescription}`);
+					return prefix + truncatedValue + style("description", spacing + truncatedDescription);
+				}
+			}
+			const maxWidth = width - prefixWidth - 2;
+			const truncatedValue = this.truncatePrimary(item, isSelected, maxWidth, maxWidth);
+			if (isSelected) return style("selectedText", `${prefix}${truncatedValue}`);
+			return prefix + truncatedValue;
+		}
+	}
+
 	/** The module's exports. */
 	const piTuiModule = {
 		visibleWidth,
@@ -862,8 +1077,14 @@
 		indexedColor,
 		fuzzyFilter,
 		matchesKey,
+		parseKey,
 		isKeyRelease,
+		isKeyRepeat: keys.isKeyRepeat,
 		Key,
+		CURSOR_MARKER,
+		FAKE_CURSOR_START,
+		FAKE_CURSOR_END,
+		renderFakeCursor,
 		Component,
 		Text,
 		Container,
@@ -878,6 +1099,8 @@
 		ScrollView,
 		KeybindingsManager,
 		SettingsList,
+		SelectList,
+		getKeybindings,
 		// The terminal shapes: an extension constructs one to render, and the host draws it.
 		TUI: class TUI extends Container {},
 		Terminal: class Terminal extends Container {},

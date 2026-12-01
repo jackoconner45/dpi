@@ -291,6 +291,133 @@
 		};
 	}
 
+	/**
+	 * `uuidv7`: a time-ordered identifier, `utils/uuid.ts`.
+	 *
+	 * The timestamp is the first 48 bits, the generator's sequence the next 12, and the rest random.
+	 * A timestamp the caller supplies is preserved, and an ordinary call never goes backwards, so two
+	 * ids in one millisecond still sort.
+	 */
+	const MAX_UUID_V7_TIMESTAMP = 0xffffffffffff;
+	const MAX_UUID_SEQUENCE = (1n << 41n) - 1n;
+	let lastOrdinaryTimestamp = -1;
+	let uuidSequence;
+
+	function uuidv7(timestampMs) {
+		const requestedTimestamp = timestampMs === undefined ? Date.now() : timestampMs;
+		if (!Number.isInteger(requestedTimestamp) || requestedTimestamp < 0 || requestedTimestamp > MAX_UUID_V7_TIMESTAMP) {
+			throw new RangeError(`UUIDv7 timestamp must be an integer between 0 and ${MAX_UUID_V7_TIMESTAMP}`);
+		}
+		const effectiveTimestamp =
+			timestampMs === undefined ? Math.max(requestedTimestamp, lastOrdinaryTimestamp) : requestedTimestamp;
+		if (timestampMs === undefined) lastOrdinaryTimestamp = effectiveTimestamp;
+
+		const bytes = new Uint8Array(16);
+		R.crypto.getRandomValues(bytes);
+		if (uuidSequence === undefined) {
+			uuidSequence =
+				(BigInt(bytes[1]) << 32n) |
+				(BigInt(bytes[2]) << 24n) |
+				(BigInt(bytes[3]) << 16n) |
+				(BigInt(bytes[4]) << 8n) |
+				BigInt(bytes[5]);
+		} else {
+			if (uuidSequence === MAX_UUID_SEQUENCE) throw new RangeError("UUIDv7 generator sequence exhausted");
+			uuidSequence += 1n;
+		}
+
+		const timestamp = BigInt(effectiveTimestamp);
+		for (let index = 5; index >= 0; index -= 1) {
+			bytes[index] = Number(timestamp >> BigInt((5 - index) * 8)) & 0xff;
+		}
+		bytes[6] = 0x70 | Number((uuidSequence >> 37n) & 0x0fn);
+		bytes[7] = Number((uuidSequence >> 29n) & 0xffn);
+		bytes[8] = 0x80 | Number((uuidSequence >> 23n) & 0x3fn);
+		bytes[9] = Number((uuidSequence >> 15n) & 0xffn);
+		bytes[10] = Number((uuidSequence >> 7n) & 0xffn);
+		bytes[11] = Number((uuidSequence & 0x7fn) << 1n) | (bytes[11] & 0x01);
+
+		const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
+		return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
+	}
+
+	/** `contentText`: a message's text, whether it is a string or a block list. */
+	function contentText(content, separator) {
+		if (typeof content === "string") return content;
+		if (!Array.isArray(content)) return "";
+		return content
+			.filter((block) => block && block.type === "text")
+			.map((block) => block.text)
+			.join(separator === undefined ? "\n" : separator);
+	}
+
+	/** `getSystemMessageText`: a system message's content followed by its sections. */
+	function getSystemMessageText(message) {
+		const parts = [contentText(message.content)];
+		for (const text of Object.values(message.sections || {})) {
+			if (text !== null) parts.push(text);
+		}
+		return parts.filter((part) => part.length > 0).join("\n\n");
+	}
+
+	/** `getCurrentTools`: the tools a transcript's system messages leave in force. */
+	function getCurrentTools(messages) {
+		const tools = new Map();
+		for (const message of messages || []) {
+			if (!message || message.role !== "system") continue;
+			for (const tool of message.toolsRemoved || []) tools.delete(tool.name);
+			for (const tool of message.toolsAdded || []) tools.set(tool.name, tool);
+		}
+		return Array.from(tools.values());
+	}
+
+	/**
+	 * `getCurrentSystemMessage`: every system message replayed into one.
+	 *
+	 * Later content is appended, sections are patched by name (a `null` removes one), and the tools
+	 * are resolved in order.
+	 */
+	function getCurrentSystemMessage(messages) {
+		const content = [];
+		const sections = new Map();
+		let timestamp;
+		for (const message of messages || []) {
+			if (!message || message.role !== "system") continue;
+			if (timestamp === undefined) timestamp = message.timestamp;
+			const text = contentText(message.content);
+			if (text.length > 0) content.push(text);
+			for (const [name, value] of Object.entries(message.sections || {})) {
+				if (value === null) sections.delete(name);
+				else sections.set(name, value);
+			}
+		}
+		const tools = getCurrentTools(messages);
+		if (timestamp === undefined && tools.length === 0) return undefined;
+		return Object.assign(
+			{ role: "system", content: content.join("\n\n"), timestamp: timestamp === undefined ? 0 : timestamp },
+			sections.size > 0 ? { sections: Object.fromEntries(sections) } : {},
+			tools.length > 0 ? { toolsAdded: tools } : {},
+		);
+	}
+
+	/** `getCurrentSystemPrompt`: the prompt a transcript's system messages add up to. */
+	function getCurrentSystemPrompt(messages) {
+		const message = getCurrentSystemMessage(messages);
+		return message ? getSystemMessageText(message) : "";
+	}
+
+	/**
+	 * `collapseSystemMessages`: the transcript for an api that only accepts a leading system message.
+	 *
+	 * The replayed message leads and every later system message is dropped.
+	 */
+	function collapseSystemMessages(context) {
+		const transcript = context || {};
+		const head = getCurrentSystemMessage(transcript.messages);
+		const messages = (transcript.messages || []).filter((message) => !message || message.role !== "system");
+		return Object.assign({}, transcript, { messages: head ? [head, ...messages] : messages });
+	}
+
 	/** The catalog helpers: the host owns the catalog, so these ask it rather than inventing one. */
 	function catalogModels(provider) {
 		try {
@@ -442,6 +569,31 @@
 		});
 	}
 
+	/**
+	 * One built-in api implementation, as the compat entry point exports it.
+	 *
+	 * `anthropicMessagesApi()` and its siblings answer `{ api, stream, streamSimple }`, where the two
+	 * members send a request on that api whatever the model says. The original's wrappers throw when
+	 * `model.api` is not the api the implementation belongs to, and so do these.
+	 */
+	function apiStreams(api) {
+		return {
+			api,
+			stream: (model, context, options) => {
+				if (!model || model.api !== api) {
+					throw new Error(`Mismatched api: ${model ? model.api : undefined} expected ${api}`);
+				}
+				return streamRequest("full", model, context, options);
+			},
+			streamSimple: (model, context, options) => {
+				if (!model || model.api !== api) {
+					throw new Error(`Mismatched api: ${model ? model.api : undefined} expected ${api}`);
+				}
+				return streamRequest("simple", model, context, options);
+			},
+		};
+	}
+
 	const piAiModule = {
 		// TypeBox, which Pi's extension view re-exports
 		Type,
@@ -452,6 +604,25 @@
 		emptyUsage,
 		calculateCost,
 		hasApi,
+		// identifiers and the transcript helpers built on them
+		uuidv7,
+		contentText,
+		getSystemMessageText,
+		getCurrentSystemMessage,
+		getCurrentSystemPrompt,
+		getCurrentTools,
+		collapseSystemMessages,
+		// the api implementations the compat entry point names
+		anthropicMessagesApi: () => apiStreams("anthropic-messages"),
+		openAICompletionsApi: () => apiStreams("openai-completions"),
+		openAIResponsesApi: () => apiStreams("openai-responses"),
+		openAICodexResponsesApi: () => apiStreams("openai-codex-responses"),
+		azureOpenAIResponsesApi: () => apiStreams("azure-openai-responses"),
+		googleGenerativeAIApi: () => apiStreams("google-generative-ai"),
+		googleVertexApi: () => apiStreams("google-vertex"),
+		mistralConversationsApi: () => apiStreams("mistral-conversations"),
+		bedrockConverseStreamApi: () => apiStreams("bedrock-converse-stream"),
+		piMessagesApi: () => apiStreams("pi-messages"),
 		// api registry
 		registerApiProvider,
 		getApiProvider,

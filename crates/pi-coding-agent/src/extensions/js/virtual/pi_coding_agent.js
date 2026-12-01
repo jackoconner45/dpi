@@ -369,6 +369,365 @@
 		}
 	}
 
+	// --- truncation ------------------------------------------------------------------------
+	//
+	// `core/tools/truncate.ts`: the shared rule every tool output follows - whichever of a line cap and
+	// a byte cap is hit first wins, and a partial line is never returned (except the tail case, where
+	// the end of an over-long line is kept so the output is not only blank lines). It is here rather
+	// than behind a host call because it is arithmetic an extension reads: a tool the extension writes
+	// truncates its own output with it.
+
+	const DEFAULT_MAX_LINES = 2000;
+	const DEFAULT_MAX_BYTES = 50 * 1024;
+	/** The most characters of one grep match line, `GREP_MAX_LINE_LENGTH`. */
+	const GREP_MAX_LINE_LENGTH = 500;
+
+	/** `Buffer.byteLength` for UTF-8, which is the only encoding these limits are counted in. */
+	function byteLength(text) {
+		return globalThis.Buffer ? globalThis.Buffer.byteLength(text, "utf-8") : text.length;
+	}
+
+	/** `formatSize`: bytes as `12B`, `1.5KB` or `2.0MB`. */
+	function formatSize(bytes) {
+		if (bytes < 1024) return `${bytes}B`;
+		if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)}KB`;
+		return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+	}
+
+	/** The lines a truncation counts: a trailing newline does not add an empty last line. */
+	function splitLinesForCounting(content) {
+		if (content.length === 0) return [];
+		const lines = content.split("\n");
+		if (content.endsWith("\n")) lines.pop();
+		return lines;
+	}
+
+	function isBlankLine(line) {
+		return line.trim().length === 0;
+	}
+
+	/** `truncateHead`: keep the first lines that fit. */
+	function truncateHead(content, options) {
+		const settings = options || {};
+		const maxLines = settings.maxLines === undefined ? DEFAULT_MAX_LINES : settings.maxLines;
+		const maxBytes = settings.maxBytes === undefined ? DEFAULT_MAX_BYTES : settings.maxBytes;
+
+		const totalBytes = byteLength(content);
+		const lines = splitLinesForCounting(content);
+		const totalLines = lines.length;
+
+		if (totalLines <= maxLines && totalBytes <= maxBytes) {
+			return {
+				content,
+				truncated: false,
+				truncatedBy: null,
+				totalLines,
+				totalBytes,
+				outputLines: totalLines,
+				outputBytes: totalBytes,
+				lastLinePartial: false,
+				firstLineExceedsLimit: false,
+				maxLines,
+				maxBytes,
+			};
+		}
+
+		const firstLineBytes = byteLength(lines[0]);
+		if (firstLineBytes > maxBytes) {
+			return {
+				content: "",
+				truncated: true,
+				truncatedBy: "bytes",
+				totalLines,
+				totalBytes,
+				outputLines: 0,
+				outputBytes: 0,
+				lastLinePartial: false,
+				firstLineExceedsLimit: true,
+				maxLines,
+				maxBytes,
+			};
+		}
+
+		const kept = [];
+		let countedBytes = 0;
+		let truncatedBy = "lines";
+		for (let index = 0; index < lines.length && index < maxLines; index += 1) {
+			const line = lines[index];
+			// The newline before a line counts, except before the first.
+			const lineBytes = byteLength(line) + (index > 0 ? 1 : 0);
+			if (countedBytes + lineBytes > maxBytes) {
+				truncatedBy = "bytes";
+				break;
+			}
+			kept.push(line);
+			countedBytes += lineBytes;
+		}
+		if (kept.length >= maxLines && countedBytes <= maxBytes) truncatedBy = "lines";
+
+		const outputContent = kept.join("\n");
+		return {
+			content: outputContent,
+			truncated: true,
+			truncatedBy,
+			totalLines,
+			totalBytes,
+			outputLines: kept.length,
+			outputBytes: byteLength(outputContent),
+			lastLinePartial: false,
+			firstLineExceedsLimit: false,
+			maxLines,
+			maxBytes,
+		};
+	}
+
+	/** The end of a string that fits in `maxBytes`, cut on a UTF-8 character boundary. */
+	function truncateStringToBytesFromEnd(text, maxBytes) {
+		const buffer = globalThis.Buffer ? globalThis.Buffer.from(text, "utf-8") : null;
+		if (!buffer) return text.slice(Math.max(0, text.length - maxBytes));
+		if (buffer.length <= maxBytes) return text;
+		let start = buffer.length - maxBytes;
+		while (start < buffer.length && (buffer[start] & 0xc0) === 0x80) start += 1;
+		return buffer.slice(start).toString("utf-8");
+	}
+
+	/** `truncateTail`: keep the last lines that fit, for output whose end is the interesting part. */
+	function truncateTail(content, options) {
+		const settings = options || {};
+		const maxLines = settings.maxLines === undefined ? DEFAULT_MAX_LINES : settings.maxLines;
+		const maxBytes = settings.maxBytes === undefined ? DEFAULT_MAX_BYTES : settings.maxBytes;
+
+		const totalBytes = byteLength(content);
+		const lines = splitLinesForCounting(content);
+		const totalLines = lines.length;
+
+		if (totalLines <= maxLines && totalBytes <= maxBytes) {
+			return {
+				content,
+				truncated: false,
+				truncatedBy: null,
+				totalLines,
+				totalBytes,
+				outputLines: totalLines,
+				outputBytes: totalBytes,
+				lastLinePartial: false,
+				firstLineExceedsLimit: false,
+				maxLines,
+				maxBytes,
+			};
+		}
+
+		const kept = [];
+		let countedBytes = 0;
+		let truncatedBy = "lines";
+		let lastLinePartial = false;
+		for (let index = lines.length - 1; index >= 0 && kept.length < maxLines; index -= 1) {
+			const line = lines[index];
+			const lineBytes = byteLength(line) + (kept.length > 0 ? 1 : 0);
+			if (countedBytes + lineBytes > maxBytes) {
+				truncatedBy = "bytes";
+				// An over-long line with nothing but blank lines after it keeps its end, so the output is
+				// not a column of empty lines.
+				const remainingBytes = maxBytes - countedBytes - (kept.length > 0 ? 1 : 0);
+				if (kept.length === 0 || (!isBlankLine(line) && kept.every(isBlankLine) && remainingBytes > 0)) {
+					const truncatedLine = truncateStringToBytesFromEnd(line, remainingBytes);
+					kept.unshift(truncatedLine);
+					countedBytes += lineBytes - byteLength(line) + byteLength(truncatedLine);
+					lastLinePartial = true;
+				}
+				break;
+			}
+			kept.unshift(line);
+			countedBytes += lineBytes;
+		}
+		if (kept.length >= maxLines && countedBytes <= maxBytes) truncatedBy = "lines";
+
+		const outputContent = kept.join("\n");
+		return {
+			content: outputContent,
+			truncated: true,
+			truncatedBy,
+			totalLines,
+			totalBytes,
+			outputLines: kept.length,
+			outputBytes: byteLength(outputContent),
+			lastLinePartial,
+			firstLineExceedsLimit: false,
+			maxLines,
+			maxBytes,
+		};
+	}
+
+	function isHighSurrogate(code) {
+		return code >= 0xd800 && code <= 0xdbff;
+	}
+
+	function isLowSurrogate(code) {
+		return code >= 0xdc00 && code <= 0xdfff;
+	}
+
+	/** `sliceHead`: at most `maxUnits` UTF-16 units, without splitting a surrogate pair. */
+	function sliceHead(text, maxUnits) {
+		const end = Math.max(0, maxUnits);
+		return isHighSurrogate(text.charCodeAt(end - 1)) && isLowSurrogate(text.charCodeAt(end))
+			? text.slice(0, end - 1)
+			: text.slice(0, end);
+	}
+
+	/** `truncateLine`: one grep match line, with the suffix that says it was cut. */
+	function truncateLine(line, maxChars) {
+		const limit = maxChars === undefined ? GREP_MAX_LINE_LENGTH : maxChars;
+		if (line.length <= limit) return { text: line, wasTruncated: false };
+		return { text: `${sliceHead(line, limit)}... [truncated]`, wasTruncated: true };
+	}
+
+	/** A finite number or a numeric string, `render-utils.ts`'s `parseLineNumber`. */
+	function parseLineNumber(value) {
+		let number = value;
+		if (typeof number === "string" && number.trim() !== "") number = Number(number);
+		return typeof number === "number" && Number.isFinite(number) ? number : undefined;
+	}
+
+	/** The text a summarization prompt reads for one tool result, `truncateForSummary`. */
+	function truncateForSummary(text, maxChars) {
+		if (text.length <= maxChars) return text;
+		return `${sliceHead(text, maxChars)}\n\n[... ${text.length - maxChars} more characters truncated]`;
+	}
+
+	/** `formatReadLineRange`: `:12`, `:12-20`, or nothing when the range is malformed. */
+	function formatReadLineRange(offset, limit) {
+		const hasOffset = offset !== null && offset !== undefined;
+		const hasLimit = limit !== null && limit !== undefined;
+		if (!hasOffset && !hasLimit) return "";
+		const start = hasOffset ? parseLineNumber(offset) : 1;
+		if (start === undefined) return "";
+		if (!hasLimit) return `:${start}`;
+		const count = parseLineNumber(limit);
+		if (count === undefined) return "";
+		const end = start + count - 1;
+		return `:${start}${end ? `-${end}` : ""}`;
+	}
+
+	/**
+	 * `serializeConversation`: a transcript as the text a summarization prompt reads.
+	 *
+	 * Thinking is left out, tool results are cut to a budget, and the shape is the original's frame
+	 * (`[User]:`, `[Assistant tool calls]:`, `[Tool result]:`) so a compaction prompt sees the same text.
+	 */
+	const TOOL_RESULT_MAX_CHARS = 2000;
+
+	function serializeConversation(messages) {
+		const parts = [];
+		const textOf = (content, separator) => {
+			if (typeof content === "string") return content;
+			if (!Array.isArray(content)) return "";
+			return content
+				.filter((block) => block && block.type === "text")
+				.map((block) => block.text)
+				.join(separator === undefined ? "\n" : separator);
+		};
+		for (const message of messages || []) {
+			if (!message) continue;
+			if (message.role === "user") {
+				const content = textOf(message.content, "");
+				if (content) parts.push(`[User]: ${content}`);
+			} else if (message.role === "assistant") {
+				const toolCalls = [];
+				for (const block of message.content || []) {
+					if (block && block.type === "toolCall") {
+						const args = block.arguments || {};
+						const argsText = Object.entries(args)
+							.map(([key, value]) => `${key}=${JSON.stringify(value)}`)
+							.join(", ");
+						toolCalls.push(`${block.name}(${argsText})`);
+					}
+				}
+				if ((message.content || []).some((block) => block && block.type === "text")) {
+					parts.push(`[Assistant]: ${textOf(message.content)}`);
+				}
+				if (toolCalls.length > 0) parts.push(`[Assistant tool calls]: ${toolCalls.join("; ")}`);
+			} else if (message.role === "toolResult") {
+				const content = textOf(message.content, "");
+				if (content) parts.push(`[Tool result]: ${truncateForSummary(content, TOOL_RESULT_MAX_CHARS)}`);
+			}
+		}
+		return parts.join("\n\n");
+	}
+
+	/**
+	 * `parseFrontmatter`: a markdown file's YAML header and its body, `utils/frontmatter.ts`.
+	 *
+	 * The YAML reader is the `yaml` module this build already serves, which is the one the original
+	 * parses a skill or agent file with.
+	 */
+	function parseFrontmatter(content) {
+		const normalize = (value) => String(value).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+		const normalized = normalize(String(content === undefined || content === null ? "" : content)).replace(
+			/^\uFEFF/,
+			"",
+		);
+		if (!normalized.startsWith("---")) return { frontmatter: {}, body: normalized };
+		const endIndex = normalized.indexOf("\n---", 3);
+		if (endIndex === -1) return { frontmatter: {}, body: normalized };
+		const yamlText = normalized.slice(4, endIndex);
+		const body = normalized.slice(endIndex + 4).trim();
+		const yaml = globalThis.__piModules && globalThis.__piModules.yaml;
+		const parsed = yaml && typeof yaml.parse === "function" ? yaml.parse(yamlText) : undefined;
+		return { frontmatter: parsed || {}, body };
+	}
+
+	/** `stripFrontmatter`: the body alone. */
+	function stripFrontmatter(content) {
+		return parseFrontmatter(content).body;
+	}
+
+	/**
+	 * `BorderedLoader`: the framed spinner a command shows while it waits, `BorderedLoader`.
+	 *
+	 * The frame is a `DynamicBorder` above and below, the loader in between, a spacer and the cancel
+	 * hint when the loader may be cancelled, and a trailing spacer - which is the original's order.
+	 * The original's loader is a `CancellableLoader`, whose cancellation is an `AbortSignal` and an
+	 * `onAbort` handler; this one owns the controller those are and fires the handler on the escape
+	 * and ctrl+c bindings, which is the part the original's loader contributes.
+	 */
+	class BorderedLoader extends piTuiModule.Container {
+		constructor(tui, theme, message, options) {
+			super();
+			const settings = options || {};
+			this.cancellable = settings.cancellable === undefined ? true : Boolean(settings.cancellable);
+			this.abortController = new AbortController();
+			this.onAbort = undefined;
+			const borderColor = (text) => theme.fg("border", text);
+			this.addChild(new DynamicBorder(borderColor));
+			this.loader = new piTuiModule.Loader({ tui, message });
+			this.addChild(this.loader);
+			if (this.cancellable) {
+				this.addChild(new piTuiModule.Spacer(1));
+				this.addChild(new piTuiModule.Text(keyHint("tui.select.cancel", "cancel"), 1, 0));
+			}
+			this.addChild(new piTuiModule.Spacer(1));
+			this.addChild(new DynamicBorder(borderColor));
+		}
+
+		/** The signal the work being waited on watches for a cancellation. */
+		get signal() {
+			return this.abortController.signal;
+		}
+
+		handleInput(data) {
+			if (!this.cancellable) return;
+			const matches = piTuiModule.matchesKey;
+			if (!matches) return;
+			if (!matches(data, "escape") && !matches(data, "ctrl+c")) return;
+			if (typeof this.onAbort === "function") this.onAbort();
+			if (!this.abortController.signal.aborted) this.abortController.abort();
+		}
+
+		dispose() {
+			if (this.loader && typeof this.loader.stop === "function") this.loader.stop();
+		}
+	}
+
 	const piCodingAgentModule = {
 		AuthStorage,
 		defineTool,
@@ -389,6 +748,24 @@
 		createExtensionRuntime,
 		DynamicBorder,
 		CustomEditor,
+		BorderedLoader,
+		// The version and the project's config directory, which the host's package facts answer
+		VERSION: R.host.version ? R.host.version() : "0.0.0",
+		CONFIG_DIR_NAME: R.host.configDirName ? R.host.configDirName() : ".pi",
+		// The truncation rule and the helpers built on it
+		DEFAULT_MAX_LINES,
+		DEFAULT_MAX_BYTES,
+		GREP_MAX_LINE_LENGTH,
+		formatSize,
+		truncateHead,
+		truncateTail,
+		truncateLine,
+		sliceHead,
+		formatReadLineRange,
+		// Transcript and file text an extension reads
+		serializeConversation,
+		parseFrontmatter,
+		stripFrontmatter,
 		// The session's own manager, as an extension reads it
 		SessionManager: undefined,
 		SettingsManager: undefined,

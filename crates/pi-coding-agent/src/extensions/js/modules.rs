@@ -69,6 +69,12 @@ pub(crate) const EXTRA_SOURCES: &[(&str, &str)] = &[
         "virtual/pi_agent_core.js",
         include_str!("virtual/pi_agent_core.js"),
     ),
+    // Before `pi_tui.js`, which exports its members: `Key`, `matchesKey` and `parseKey` are the
+    // keyboard surface, and it is large enough to be its own file.
+    (
+        "virtual/pi_tui_keys.js",
+        include_str!("virtual/pi_tui_keys.js"),
+    ),
     ("virtual/pi_tui.js", include_str!("virtual/pi_tui.js")),
     (
         "virtual/pi_coding_agent.js",
@@ -667,6 +673,21 @@ pub(crate) fn install_native<'js>(ctx: &Ctx<'js>, host: &Object<'js>) -> JsResul
         "agentDir",
         Function::new(ctx.clone(), || -> String {
             crate::config::get_agent_dir(&crate::config::PackageInfo::defaults())
+        })?,
+    )?;
+    // `VERSION` and `CONFIG_DIR_NAME`, the two package constants an extension imports from
+    // `@earendil-works/pi-coding-agent`. Both are facts about the installed package, which the host
+    // is the only one that read.
+    host.set(
+        "version",
+        Function::new(ctx.clone(), || -> String {
+            crate::config::PackageInfo::defaults().version
+        })?,
+    )?;
+    host.set(
+        "configDirName",
+        Function::new(ctx.clone(), || -> String {
+            crate::config::PackageInfo::defaults().config_dir_name
         })?,
     )?;
     host.set(
