@@ -46,6 +46,7 @@ pub mod module_loader;
 pub mod modules;
 pub mod provider_bridge;
 pub mod registry;
+pub mod tool_bridge;
 pub mod type_erasure;
 
 // The extension render tree's converter: the JSON a renderer answers, rebuilt as `pi_tui`

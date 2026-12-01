@@ -728,6 +728,113 @@
 		}
 	}
 
+	// --- the built-in tools an extension creates for itself ---------------------------------
+	//
+	// The original's `createReadTool(cwd, options)` and its siblings return a tool whose body is a
+	// closure. This crate already has those bodies, so the definition is answered by the host
+	// (`tool_bridge.rs`): what crosses back is the declaration - name, label, description, schema,
+	// snippet and guidelines - and the call itself. Re-registering one under a built-in name is how an
+	// extension overrides a renderer and keeps the tool, which is why the declaration has to be the
+	// built-in's own.
+
+	/** The tool kinds this build creates, which is every built-in tool the original exports. */
+	const TOOL_KINDS = ["bash", "read", "write", "edit", "find", "grep", "ls"];
+
+	/** The host's answer for `kind`, or a thrown error naming the refusal. */
+	function toolAnswer(text) {
+		const answer = JSON.parse(text);
+		if (answer && answer.ok === true) return answer.value;
+		throw new Error((answer && answer.message) || "the host refused the tool request");
+	}
+
+	/** The declaration of one built-in tool, as the host's own definition states it. */
+	function builtInToolDeclaration(kind, cwd) {
+		return toolAnswer(R.host.toolDefinition(kind, String(cwd === undefined || cwd === null ? "" : cwd)));
+	}
+
+	/**
+	 * The `execute` a `create*Tool` definition carries.
+	 *
+	 * The path is resolved against `ctx.cwd` when the call has one, which is the original's
+	 * `ctx?.cwd || cwd`, and a `spawnHook` is applied here because its whole input is data: the host
+	 * answers the context, this file runs the hook, and the host runs the command the hook decided.
+	 * `operations` is refused by name - it is a remote file system, and the body that would use it runs
+	 * on the host's thread while this VM is suspended, so the host cannot call back into it.
+	 */
+	function toolExecute(kind, cwd, options) {
+		return async function execute(toolCallId, params, _signal, _onUpdate, ctx) {
+			if (options && options.operations) {
+				throw new Error(
+					`${kind} was created with custom \`operations\`, which this build cannot honour: the tool body runs in the host and cannot call back into the extension`,
+				);
+			}
+			const directory = ctx && typeof ctx.cwd === "string" && ctx.cwd !== "" ? ctx.cwd : cwd;
+			const request = {
+				kind,
+				cwd: String(directory === undefined || directory === null ? "" : directory),
+				params: params === undefined ? {} : params,
+				toolCallId: String(toolCallId === undefined || toolCallId === null ? "" : toolCallId),
+			};
+			// The options that are data cross as they are: a command prefix and whether the session's
+			// `PI_*` variables are exposed. The rest of the original's options are functions.
+			const settings = options || {};
+			if (typeof settings.commandPrefix === "string" || typeof settings.exposeSessionEnvironment === "boolean") {
+				request.options = {};
+				if (typeof settings.commandPrefix === "string") request.options.commandPrefix = settings.commandPrefix;
+				if (typeof settings.exposeSessionEnvironment === "boolean") {
+					request.options.exposeSessionEnvironment = settings.exposeSessionEnvironment;
+				}
+			}
+			if (kind === "bash" && options && typeof options.spawnHook === "function") {
+				const base = toolAnswer(R.host.bashSpawnContext(String(params && params.command ? params.command : ""), request.cwd));
+				const hooked = options.spawnHook(base) || base;
+				request.spawn = { command: hooked.command, cwd: hooked.cwd, env: hooked.env || {} };
+			}
+			return toolAnswer(R.host.toolCall(JSON.stringify(request)));
+		};
+	}
+
+	/** One `create*ToolDefinition`: the built-in's declaration with a body that runs it. */
+	function createToolDefinition(kind, cwd, options) {
+		const declaration = builtInToolDeclaration(kind, cwd);
+		const definition = {
+			name: declaration.name,
+			label: declaration.label,
+			description: declaration.description,
+			promptSnippet: declaration.promptSnippet,
+			promptGuidelines: declaration.promptGuidelines,
+			parameters: declaration.parameters,
+			execute: toolExecute(kind, cwd, options),
+		};
+		if (declaration.outputSchema) definition.outputSchema = declaration.outputSchema;
+		return definition;
+	}
+
+	/**
+	 * One `create*Tool`: the definition as the runtime's tool.
+	 *
+	 * `wrapToolDefinition` copies the declaration's model-facing members and *not* its prompt ones, so
+	 * a tool an extension registers with `{...createReadTool(cwd)}` contributes no tools-section line
+	 * or guideline - which is why `ssh.ts` overrides read, write and edit without listing them, while
+	 * its bash does list itself. `createBashTool` is the one factory that assigns the two back.
+	 */
+	function createTool(kind, cwd, options) {
+		const declaration = builtInToolDeclaration(kind, cwd);
+		const tool = {
+			name: declaration.name,
+			label: declaration.label,
+			description: declaration.description,
+			parameters: declaration.parameters,
+			execute: toolExecute(kind, cwd, options),
+		};
+		if (declaration.outputSchema) tool.outputSchema = declaration.outputSchema;
+		if (kind === "bash") {
+			tool.promptSnippet = declaration.promptSnippet;
+			tool.promptGuidelines = declaration.promptGuidelines;
+		}
+		return tool;
+	}
+
 	const piCodingAgentModule = {
 		AuthStorage,
 		defineTool,
@@ -766,6 +873,22 @@
 		serializeConversation,
 		parseFrontmatter,
 		stripFrontmatter,
+		// The built-in tools an extension creates for itself
+		createBashTool: (cwd, options) => createTool("bash", cwd, options),
+		createBashToolDefinition: (cwd, options) => createToolDefinition("bash", cwd, options),
+		createReadTool: (cwd, options) => createTool("read", cwd, options),
+		createReadToolDefinition: (cwd, options) => createToolDefinition("read", cwd, options),
+		createWriteTool: (cwd, options) => createTool("write", cwd, options),
+		createWriteToolDefinition: (cwd, options) => createToolDefinition("write", cwd, options),
+		createEditTool: (cwd, options) => createTool("edit", cwd, options),
+		createEditToolDefinition: (cwd, options) => createToolDefinition("edit", cwd, options),
+		createFindTool: (cwd, options) => createTool("find", cwd, options),
+		createFindToolDefinition: (cwd, options) => createToolDefinition("find", cwd, options),
+		createGrepTool: (cwd, options) => createTool("grep", cwd, options),
+		createGrepToolDefinition: (cwd, options) => createToolDefinition("grep", cwd, options),
+		createLsTool: (cwd, options) => createTool("ls", cwd, options),
+		createLsToolDefinition: (cwd, options) => createToolDefinition("ls", cwd, options),
+		TOOL_KINDS,
 		// The session's own manager, as an extension reads it
 		SessionManager: undefined,
 		SettingsManager: undefined,

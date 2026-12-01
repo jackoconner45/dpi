@@ -2383,6 +2383,8 @@ impl HostBridge {
         )?;
         // The Node surface extensions import: the file system, the home and temp directories, entropy.
         crate::extensions::js::modules::install_native(&ctx, &host)?;
+        // The built-in tools an extension may create for itself, `createBashTool` and its siblings.
+        crate::extensions::js::tool_bridge::install(&ctx, &host)?;
         // `undefined` is not JSON, so a missing flag answers the empty string and the prelude turns it
         // into `undefined`.
         let bridge = Arc::clone(self);
