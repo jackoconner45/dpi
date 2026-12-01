@@ -201,3 +201,33 @@ flags in print/RPC all work.
   generated fixture directories to `.gitignore`), reformatted the workspace, fixed the provider-table
   drift, the RPC member order and the startup diagnostics, and replaced this file with the measured
   list above. Parity at that point: 28/28 TUI, all extension checks, print and RPC identical.
+
+## 8. Example-extension load matrix (78 examples, measured)
+
+Every example in `/home/malachi/pi/packages/coding-agent/examples/extensions` was loaded through both
+binaries with `-p hi --mode json --offline -e <path>` and compared on exit code, load errors, the
+system-prompt sections and the `toolsAdded` list. Result: **52 identical, 20 fail to load only in the
+port, 5 load but silently lose behaviour, 1 env-dependent on both sides.**
+
+### Failures, by root cause (all in the extension surface, not the loader)
+
+1. **Missing virtual-module exports** — `uuidv7` from `@earendil-works/pi-ai` (3 examples),
+   `createBashTool`/`createBashToolDefinition` from `@earendil-works/pi-coding-agent` (3),
+   `CONFIG_DIR_NAME` (2), `VERSION` (1), `BorderedLoader` (1), `anthropicMessagesApi` from
+   `@earendil-works/pi-ai/compat` (1), `parseKey` and `CURSOR_MARKER` from `@earendil-works/pi-tui` (2).
+2. **`Key.ctrlAlt` is not a function** — `plan-mode` throws at `registerShortcut`, because the port
+   exports `Key` as a data object where the original exports constructor functions.
+3. **Bare Node builtin specifiers are not served** — only `node:`-prefixed names resolve; `fs`, `os`
+   and `child_process` are rejected (4 examples). Any published extension written against Node
+   conventions dies here.
+4. **No `node_modules` resolution** — `ms`, `@anthropic-ai/sdk`, `@earendil-works/gondolin` are not
+   served (2 examples plus the 1 env-dependent).
+
+### Silent behaviour losses (both exit 0)
+
+- `pi.registerTool` inside a `session_start` handler is dropped (`dynamic-tools`): the tool never
+  reaches the prompt though the event fires.
+- A `resources_discover` handler's return value is ignored (`dynamic-resources`).
+- `event.systemPromptOptions.sections` is `undefined` (`prompt-customizer` throws).
+- `ctx.ui.theme` is `undefined` (`status-line`, `working-indicator` throw, then no-op).
+- Extension `console.*` and `process.stderr.write` are swallowed (the original forwards them).
