@@ -85,6 +85,32 @@ PASS 13   FAIL 0   SKIP 1
 - **Regression check**: `fallback_tool_renders_name_args_and_output` now asserts the arguments are on
   the header line and that the raw JSON block is absent.
 
+### F5 — `/export` dropped the system prompt and tool list — **fixed**
+
+- **Symptom**: exporting the same resumed session in both binaries produced an HTML document whose
+  `session-data` script lacked `systemPrompt` (34,411 chars) and `tools`; the port's file was 204 KB of
+  data against the original's 294 KB.
+- **Root cause**: `/export` goes through `SessionCore::export_to_html` → the `SessionExporter` seam,
+  whose `to_html` can only read the `SessionStore`; the implementation then called
+  `export_from_file`, which has no live agent state. The module header recorded this as a deliberate
+  difference, but the original's `exportSessionToHtml(sessionManager, this.state, …)` does carry both.
+- **Fix**: the seam has `to_html_with_state` (defaulting to `to_html`), `FileSessionExporter`
+  implements it by opening the file for its header/entries and layering the live `systemPrompt` and
+  tool declarations on top, and `export_to_html` passes `self.agent.state()`. Commit `5a2e…` (this
+  slice).
+- **Evidence**: the same session now exports `systemPrompt` 34,411 chars — byte-identical to the
+  original — plus `tools`.
+- **Regression check**: `tools/parity/check-export.sh` resumes one session file in both binaries, runs
+  `/export`, decodes `session-data` and requires the five members with an identical `systemPrompt`.
+
+### F6 — active extension tools differ at export time — **open, recorded**
+
+- Resuming the same session shows the port with the six `pi-goal-x` tools active and the original with
+  `subagent_supervisor` instead (`check-export.sh` prints the set difference as a note). Entry counts
+  differ by one for the same reason: what a resumed session appends at startup depends on the loaded
+  extensions. This is a tool-activation question (`registerTool`'s activation policy), not the export
+  path, and needs its own investigation.
+
 ### F4 — `/bug` report metadata differs — **open, recorded**
 
 - `/bug`'s local bundle (both binaries export `report.json` + `diagnostics.json`; the flow and its

@@ -962,6 +962,22 @@ pub trait SessionExporter: Send + Sync {
         theme_name: Option<&str>,
         output_path: Option<&str>,
     ) -> Result<String, String>;
+    /// Writes the session as HTML, with the live agent's system prompt and tool list.
+    ///
+    /// The original's `/export` renders the session it is running: the document carries
+    /// `systemPrompt` and `tools`, which `/export` from a file cannot know. A host that has no live
+    /// state keeps the file-only document, which is why this defaults to [`SessionExporter::to_html`].
+    fn to_html_with_state(
+        &self,
+        store: &dyn SessionStore,
+        theme_name: Option<&str>,
+        output_path: Option<&str>,
+        state: Option<&pi_agent::AgentState>,
+    ) -> Result<String, String> {
+        let _ = state;
+        self.to_html(store, theme_name, output_path)
+    }
+
     /// Writes the current branch as JSONL and returns the path.
     fn to_jsonl(
         &self,

@@ -7,7 +7,8 @@ use std::sync::Arc;
 use crate::config::{PackageInfo, get_crate_dir, get_export_template_dir};
 use crate::core::agent_session::seams::{SessionExporter, SessionStore};
 use crate::core::export_html::index::{
-    ExportError, ExportOptions, ExportTemplates, SessionData, export_from_file, generate_html,
+    ExportError, ExportOptions, ExportTemplates, ExportedTool, SessionData, export_from_file,
+    generate_html,
 };
 use crate::session_manager::{SessionClock, SystemSessionClock};
 
@@ -87,6 +88,72 @@ impl SessionExporter for FileSessionExporter {
         };
         export_from_file(&file, &options, &self.templates, &PackageInfo::defaults())
             .map_err(|error| error.to_string())
+    }
+
+    /// `/export` from the running session: the same document `export_from_file` writes, plus the
+    /// live `systemPrompt` and `tools` the agent is working with.
+    fn to_html_with_state(
+        &self,
+        store: &dyn SessionStore,
+        theme_name: Option<&str>,
+        output_path: Option<&str>,
+        state: Option<&pi_agent::AgentState>,
+    ) -> Result<String, String> {
+        let Some(state) = state else {
+            return self.to_html(store, theme_name, output_path);
+        };
+        let Some(file) = store.session_file() else {
+            return Err(ExportError::InMemorySession.to_string());
+        };
+        let tools: Vec<ExportedTool> = state
+            .tools
+            .iter()
+            .map(|tool| ExportedTool {
+                name: tool.name().to_owned(),
+                description: tool.description().to_owned(),
+                parameters: tool.parameters().clone(),
+            })
+            .collect();
+        let data = if Path::new(&file).exists() {
+            let session = crate::session_manager::SessionManager::open(
+                &file,
+                None,
+                None,
+                std::sync::Arc::new(crate::session_manager::SystemSessionClock),
+                crate::utils::paths::PathPlatform::Posix,
+            );
+            SessionData {
+                header: session.header(),
+                entries: session.entries(),
+                leaf_id: session.leaf_id(),
+                system_prompt: Some(state.system_prompt.clone()),
+                tools,
+                rendered_tools: std::collections::BTreeMap::new(),
+            }
+        } else {
+            SessionData {
+                header: None,
+                entries: store.branch_entries(),
+                leaf_id: store.leaf_id(),
+                system_prompt: Some(state.system_prompt.clone()),
+                tools,
+                rendered_tools: std::collections::BTreeMap::new(),
+            }
+        };
+        let html = generate_html(&data, &self.templates, theme_name);
+        let stem = Path::new(&file)
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().into_owned())
+            .unwrap_or_else(|| store.session_id());
+        let output = match output_path {
+            Some(path) => crate::utils::paths::normalize_path(
+                path,
+                &crate::utils::paths::PathInputOptions::default(),
+            ),
+            None => format!("{}-session-{stem}.html", PackageInfo::defaults().app_name),
+        };
+        std::fs::write(&output, html).map_err(|error| error.to_string())?;
+        Ok(output)
     }
 
     fn to_jsonl(

@@ -1716,8 +1716,16 @@ impl SessionCore {
             .into_iter()
             .flatten()
             .find(|candidate| (self.deps.theme_exists)(candidate));
+        // The live agent's system prompt and tools travel with the document, which is what the
+        // original's `/export` carries and a file-only export cannot know.
+        let state = self.agent.state();
         exporter
-            .to_html(self.deps.store.as_ref(), chosen.as_deref(), output_path)
+            .to_html_with_state(
+                self.deps.store.as_ref(),
+                chosen.as_deref(),
+                output_path,
+                Some(&state),
+            )
             .map_err(|message| SessionError::ExportFailed { message })
     }
 
