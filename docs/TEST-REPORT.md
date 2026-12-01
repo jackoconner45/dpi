@@ -68,6 +68,37 @@ PASS 13   FAIL 0   SKIP 1
   present. On the pre-fix binary it fails (`colours start: DIFF`, `colours bash: DIFF`, and the
   assertion fires); on the fixed binary all three are `IDENTICAL`.
 
+### F3 — a tool with no renderer drew its raw argument JSON — **fixed**
+
+- **Symptom**: in a live session and on resume, an extension tool (`web_search` from tinyfish) was
+  drawn as `web_search`, a blank line, then `{"max_results":1,"query":"…"}`. The original draws
+  `web_search max_results=1 query="…"` on one line, then the output.
+- **Root cause**: `ToolExecutionComponent`'s no-renderer branch (`tool_execution.rs`) used
+  `format_tool_execution`, which prints the name, a blank line and `JSON.stringify(args)`. Every
+  built-in tool has a renderer, so no harness scenario had ever taken that branch; extension tools are
+  the only callers. The original's default is `formatToolCallWithArgs` plus the result text.
+- **Fix**: the branch now renders `format_tool_call_with_args` and the capped result text (the same
+  helper the custom-renderer fallback uses). `ed9c652`.
+- **Evidence**: resume the same session file in both binaries — before: `web_search` / blank /
+  `{"max_results":1,…}`; after: `web_search max_results=1 query="rust axum 0.8 release date"`,
+  identical to TS.
+- **Regression check**: `fallback_tool_renders_name_args_and_output` now asserts the arguments are on
+  the header line and that the raw JSON block is absent.
+
+### F4 — `/bug` report metadata differs — **open, recorded**
+
+- `/bug`'s local bundle (both binaries export `report.json` + `diagnostics.json`; the flow and its
+  screens are identical) differs in two fields:
+  - `extensions[].source` is `"local"` for the four auto-discovered user extensions where the original
+    says `"auto"` (the extension *loader* now labels them `auto` — `ad9824b` — but `DefaultResourceLoader`'s
+    `apply_extension_source_info` overwrites it through `find_source_info_for_path`, which falls back
+    to a port-only `default_source_info_for_path` that answers `local`).
+  - the four built-in extensions (`builtin:codemode`, `builtin:llama.cpp`, `builtin:mcp`,
+    `builtin:tool-search`) are absent from the port's list, because built-in paths are removed before
+    loading and the report describes only loaded extensions.
+- **Effect**: metadata only; the bug bundle's content, the local zip, and the report's other fields
+  match. Not fixed yet; the two locations are named above.
+
 ### F2 — /goal extension (reported by the user) — **not reproducible on HEAD; one port-only extension failure found and fixed**
 
 - **Reported**: errors at first start and the `/goal` extension not working.
@@ -93,12 +124,24 @@ PASS 13   FAIL 0   SKIP 1
 
 ## 3. Manual sessions (real credential)
 
+All sessions run in tmux on socket `manual`, real default credential, cwd `/tmp/m1` (or the noted
+directory), the two binaries on the same pane size (110×40).
+
 | # | Session | Result |
 | --- | --- | --- |
-| M1 | startup + `/goal` guided draft (port) | flow completes; frames compared with TS, text identical modulo the update-banner timing above |
-| M2 | `/goal-list`, `/goal-status` (port vs TS) | line multisets identical |
+| M1 | startup + real turn ("say hello and name the model") | port replies and renders; footer usage/cost update; TS same structure (wording differs, which is the model, not the harness) |
+| M2 | tool use: "write /tmp/m1/<file> with exact content" | both create the file byte-identically (`hello-from-write`), both show the write row; port's row also reports `Took 0.0s` |
+| M3 | `/goal` guided draft (port, then TS) | topic → clarification select → auditor select → "Goal draft ready" + Confirm dialog; text identical |
+| M3b | `/goal-list`, `/goal-status` | line multisets identical (only startup-banner timing differs) |
+| M4 | `/sudo status` | port prints `SUDO_PASSWORD: set` / `passwordless sudo: no` |
+| M4b | tinyfish `web_search` ("rust axum 0.8 release date", max_results 1) | port returns results; row format now matches TS after F3 |
+| M5 | `/compact` | both answer `Error: Compaction failed: Nothing to compact (session too small)` |
+| M5b | `/resume` via `--session <file>` | both replay the same transcript; after F3 the frames match (only banner timing differs) |
+| M6 | `/export /tmp/m1/export-<w>.html` | both write the file and report `Session exported to:`; file sizes differ (488 KB vs 579 KB) — HTML body text is the same 7 rendered lines; the difference is embedded assets, not the transcript |
+| M7 | `/bug test bundle` → no transcript → no summary → Export as Zip | both export a zip with `report.json` + `diagnostics.json`; F4 records the metadata delta |
 
-Pending: real multi-turn turn, file-edit tool use, /sudo + tinyfish + wait, /compact + /resume, /export.
+Not yet exercised on the real credential: stickily `web_fetch`, the `wait` tool, and `edit`/`bash`
+(covered by parity scenarios on the mock and by the `write` session here).
 
 ## 4. verify-all summary
 
