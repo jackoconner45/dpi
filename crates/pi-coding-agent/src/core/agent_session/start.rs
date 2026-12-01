@@ -288,7 +288,6 @@ impl SessionCore {
             .cloned()
             .collect();
         self.agent.set_tools(declared);
-
         let snapshot = self.resource_snapshot();
         let next = self.deps.prompt_builder.sections(&options, &snapshot);
         let llm: Vec<pi_ai_core::Message> = crate::messages::convert_to_llm(messages);
