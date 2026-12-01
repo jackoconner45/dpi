@@ -4906,6 +4906,29 @@ fn run_with(
         .borrow_mut()
         .editor_mut()
         .set_render_handle(Some(tui.render_handle()));
+    // `updateEditorBorderColor`: the editor's box is painted in the *thinking level's* colour, not
+    // the muted border, and in bash mode's colour while the buffer starts with `!`. That is what made
+    // the port read as uniformly darker: every rule sat at `borderMuted` where the original shows
+    // `thinkingHigh`'s purple at the default level.
+    {
+        let bash_mode = Rc::new(std::cell::Cell::new(false));
+        let border_session = session.clone();
+        let mut editor_ref = editor.borrow_mut();
+        let editor = editor_ref.editor_mut();
+        let flag = Rc::clone(&bash_mode);
+        editor.set_on_change(Box::new(move |text: &str| {
+            flag.set(crate::modes::interactive::bash_mode::is_bash_mode(text));
+        }));
+        let flag = Rc::clone(&bash_mode);
+        editor.set_border_color(Some(Rc::new(move |text: &str| {
+            let theme = current_theme();
+            if flag.get() {
+                theme.get_bash_mode_border_color(text)
+            } else {
+                theme.get_thinking_border_color(border_session.thinking_level(), text)
+            }
+        })));
+    }
     if !initial.is_empty() {
         editor.borrow_mut().editor_mut().set_text(&initial);
     }
