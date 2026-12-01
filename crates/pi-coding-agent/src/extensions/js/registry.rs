@@ -407,8 +407,12 @@ pub fn reply_from_json(tag: &str, reply: &Json) -> ExtensionReply {
                     .get("systemPrompt")
                     .and_then(Json::as_str)
                     .map(str::to_owned),
+                system_prompt_options: reply.get("systemPromptOptions").cloned(),
             };
-            if contribution.message.is_none() && contribution.system_prompt.is_none() {
+            if contribution.message.is_none()
+                && contribution.system_prompt.is_none()
+                && contribution.system_prompt_options.is_none()
+            {
                 ExtensionReply::None
             } else {
                 ExtensionReply::BeforeAgentStart(contribution)

@@ -213,6 +213,13 @@ pub struct BeforeAgentStartReply {
     pub message: Option<crate::core::agent_session::extensions::ExtensionMessage>,
     /// The complete prompt text, which becomes the next handler's forced prompt.
     pub system_prompt: Option<String>,
+    /// The `systemPromptOptions` object after the handler ran.
+    ///
+    /// The original hands the handler the live object, so an in-place edit
+    /// (`event.systemPromptOptions.sections.tool_guidance = ...`) is the answer even when the handler
+    /// returns nothing. The ported event crosses as JSON, and the prelude returns the edited event
+    /// when it changed, so this carries that object back to the runner.
+    pub system_prompt_options: Option<serde_json::Value>,
 }
 
 /// What a `session_before_compact` handler answered, `SessionBeforeCompactResult`.

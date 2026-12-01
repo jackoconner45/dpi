@@ -796,6 +796,32 @@ impl ExtensionRunner {
                         if let Some(prompt) = contribution.system_prompt {
                             options.force_system_prompt = Some(prompt);
                         }
+                        // The handler edited `systemPromptOptions` in place, which the original sees
+                        // because it is one object; the port has to take the edited shape back.
+                        if let Some(edited) = contribution.system_prompt_options {
+                            if let Some(sections) = edited.get("sections").and_then(Json::as_object)
+                            {
+                                for (name, value) in sections.iter() {
+                                    let Some(value) = value.as_str() else {
+                                        continue;
+                                    };
+                                    options.sections.insert(name.to_owned(), value.to_owned());
+                                }
+                            }
+                            if let Some(tools) = edited
+                                .get("selectedTools")
+                                .and_then(Json::as_array)
+                                .map(|tools| {
+                                    tools
+                                        .iter()
+                                        .filter_map(Json::as_str)
+                                        .map(str::to_owned)
+                                        .collect::<Vec<_>>()
+                                })
+                            {
+                                options.selected_tools = tools;
+                            }
+                        }
                     }
                     Ok(_) => {}
                     Err(error) => errors.push(error),
@@ -1093,6 +1119,11 @@ fn prompt_options_json(options: &NormalizedBuildSystemPromptOptions) -> JsonValu
         "customPrompt": options.custom_prompt,
         "forceSystemPrompt": options.force_system_prompt,
         "appendSystemPrompt": options.append_system_prompt,
+        // The rendered section texts, which a handler edits in place
+        // (`event.systemPromptOptions.sections.tool_guidance = ...` in the original and in
+        // `examples/extensions/prompt-customizer.ts`). Without this the member is `undefined` and the
+        // handler throws.
+        "sections": options.sections,
     })
     .into()
 }
