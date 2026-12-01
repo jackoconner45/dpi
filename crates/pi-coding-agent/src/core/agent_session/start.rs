@@ -123,6 +123,54 @@ impl SessionCore {
         if !handler_edited_tools {
             options.selected_tools = self.active_tool_names();
         }
+        // A tool registered *during* this dispatch (a `session_start` or `before_agent_start` handler
+        // calling `pi.registerTool`) is in the refreshed registry but was not in the options the
+        // handler was handed, so its snippet and guidelines are absent here and the `<tools>` block
+        // would omit it while `toolsAdded` declares it - which is what the original never does.
+        // Take the missing rows from the refreshed base, rebuild the sections, then re-apply the
+        // sections the handler actually changed.
+        let handler_sections: Vec<(String, Option<String>)> = {
+            let mut changes: Vec<(String, Option<String>)> = Vec::new();
+            for (name, value) in &options.sections {
+                let original = before
+                    .sections
+                    .iter()
+                    .find(|(section, _)| section == name)
+                    .map(|(_, text)| text);
+                if original != Some(value) {
+                    changes.push((name.clone(), Some(value.clone())));
+                }
+            }
+            for (name, _) in &before.sections {
+                if !options.sections.iter().any(|(section, _)| section == name) {
+                    changes.push((name.clone(), None));
+                }
+            }
+            changes
+        };
+        let fresh = self.base_prompt_options();
+        for (name, snippet) in &fresh.tool_snippets {
+            if !options.tool_snippets.iter().any(|(tool, _)| tool == name) {
+                options.tool_snippets.push((name.clone(), snippet.clone()));
+            }
+        }
+        for (name, guidelines) in &fresh.tool_guidelines {
+            if !options.tool_guidelines.iter().any(|(tool, _)| tool == name) {
+                options
+                    .tool_guidelines
+                    .push((name.clone(), guidelines.clone()));
+            }
+        }
+        options.sections = self
+            .deps
+            .prompt_builder
+            .sections(&options, &self.resource_snapshot());
+        for (name, value) in handler_sections {
+            options.sections.retain(|(section, _)| section != &name);
+            if let Some(value) = value {
+                options.sections.push((name, value));
+            }
+        }
         if let Some(forced) = result.system_prompt {
             options.force_system_prompt = Some(forced);
         }

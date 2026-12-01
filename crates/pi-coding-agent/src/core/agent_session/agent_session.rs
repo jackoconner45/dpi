@@ -1243,13 +1243,19 @@ impl SessionCore {
     /// passes the initial names rather than a flag.
     pub(crate) fn refresh_tool_registry(&self, active: Option<&mut Vec<String>>) {
         let mut definitions: Vec<ToolDefinition> = Vec::new();
+        // The registry is keyed by name in the original (`registerTool` replaces the entry), so the
+        // first source to supply a name wins and the later ones are skipped: an extension that
+        // re-registers `bash` replaces the built-in rather than appearing twice. Without this the
+        // declaration list carried both and the prompt listed the built-in's snippet for a tool the
+        // extension had overridden (`ssh.ts` showed `read/edit/write` for the same reason).
+        let mut seen: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
         for definition in self.deps.extensions.registered_tools() {
-            if self.filters.allows(definition.name()) {
+            if self.filters.allows(definition.name()) && seen.insert(definition.name().to_owned()) {
                 definitions.push(definition);
             }
         }
         for definition in self.deps.builtin_tools.iter() {
-            if self.filters.allows(definition.name()) {
+            if self.filters.allows(definition.name()) && seen.insert(definition.name().to_owned()) {
                 definitions.push(definition.clone());
             }
         }
@@ -1260,7 +1266,7 @@ impl SessionCore {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .iter()
         {
-            if self.filters.allows(definition.name()) {
+            if self.filters.allows(definition.name()) && seen.insert(definition.name().to_owned()) {
                 definitions.push(definition.clone());
             }
         }

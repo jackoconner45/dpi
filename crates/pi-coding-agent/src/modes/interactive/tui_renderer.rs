@@ -7856,7 +7856,13 @@ impl HostPrompt {
         }
         let mut sections = pi_ai_core::json::OrderedMap::new();
         for (name, text) in &state.sections {
-            if name != "preamble" {
+            // `tools` and `rules` are regenerated below from `selected_tools` plus the snippet and
+            // guideline maps, so carrying the session's rendered copies through would make the
+            // builder's own output lose to the older text - a tool an extension registered during
+            // this dispatch would be declared but never listed. The other sections are carried
+            // through because a handler's edits to them (and the `mcp_servers` insertion) are what
+            // `options.sections` is for.
+            if name != "preamble" && name != "tools" && name != "rules" {
                 // Session state holds rendered sections; the builder expects their inner text.
                 let opening = format!("<{name}>\n");
                 let closing = format!("\n</{name}>");

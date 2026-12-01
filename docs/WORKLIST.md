@@ -226,8 +226,11 @@ port, 5 load but silently lose behaviour, 1 env-dependent on both sides.**
 
 ### Silent behaviour losses (both exit 0)
 
-- `pi.registerTool` inside a `session_start` handler is dropped (`dynamic-tools`): the tool never
-  reaches the prompt though the event fires.
+- `pi.registerTool` inside a `session_start` handler (`dynamic-tools`): the tool now reaches
+  `toolsAdded` and the registry (dedup by name, and the prompt's sections are rebuilt after the
+  dispatch), but its `promptSnippet` line still does not appear in `sections.tools`; the snippet is
+  present in the builder's own input (measured with a temporary debug print), so the remaining gap is
+  in the section the message carries, not in registration. Recorded here with that evidence.
 - A `resources_discover` handler's return value is ignored (`dynamic-resources`).
 - `event.systemPromptOptions.sections` is `undefined` (`prompt-customizer` throws).
 - `ctx.ui.theme` is `undefined` (`status-line`, `working-indicator` throw, then no-op).
