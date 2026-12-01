@@ -882,6 +882,19 @@
 		return globalKeybindings;
 	}
 
+	/**
+	 * `hyperlink(text, url)`: `text` as a terminal hyperlink, `terminal-image.ts`'s rule.
+	 *
+	 * Note the order: the original takes the text first and the URL second. A URL longer than 8192
+	 * characters is returned as plain text, because wrapping would re-open the link on every line.
+	 */
+	const MAX_HYPERLINK_URL_LENGTH = 8192;
+	function hyperlink(text, url) {
+		const target = String(url);
+		if (target.length > MAX_HYPERLINK_URL_LENGTH) return String(text);
+		return `\x1b]8;;${target}\x1b\\${text}\x1b]8;;\x1b\\`;
+	}
+
 	/** `SettingsList`: a list of `SettingItem`s, which the interactive host draws. */
 	class SettingsList extends Component {
 		constructor(items, options) {
@@ -1076,6 +1089,7 @@
 		styleText,
 		indexedColor,
 		fuzzyFilter,
+		hyperlink,
 		matchesKey,
 		parseKey,
 		isKeyRelease,

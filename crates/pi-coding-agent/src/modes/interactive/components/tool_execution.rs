@@ -383,7 +383,7 @@ fn create_call_fallback(inner: &ToolExecutionInner) -> SharedComponent {
     Rc::new(RefCell::new(Text::new(formatted, 0, 0, None)))
 }
 
-fn create_result_fallback(inner: &ToolExecutionInner) -> Option<SharedComponent> {
+fn result_fallback_text(inner: &ToolExecutionInner) -> Option<String> {
     let output = text_output_for(inner);
     if output.is_empty() {
         return None;
@@ -409,22 +409,12 @@ fn create_result_fallback(inner: &ToolExecutionInner) -> Option<SharedComponent>
             theme.fg("muted", ")"),
         ));
     }
-    Some(Rc::new(RefCell::new(Text::new(text, 0, 0, None))))
+    Some(text)
 }
 
-fn format_tool_execution(inner: &ToolExecutionInner) -> String {
-    let theme = current_theme();
-    let mut text = theme.fg("toolTitle", &theme.bold(&inner.tool_name));
-    if !inner.args.is_null() {
-        text.push_str("\n\n");
-        text.push_str(&inner.args.to_json_text());
-    }
-    let output = text_output_for(inner);
-    if !output.is_empty() {
-        text.push('\n');
-        text.push_str(&output);
-    }
-    text
+fn create_result_fallback(inner: &ToolExecutionInner) -> Option<SharedComponent> {
+    result_fallback_text(inner)
+        .map(|text| Rc::new(RefCell::new(Text::new(text, 0, 0, None))) as SharedComponent)
 }
 
 fn update_display(inner_rc: &Rc<RefCell<ToolExecutionInner>>) {
@@ -501,7 +491,22 @@ fn update_display(inner_rc: &Rc<RefCell<ToolExecutionInner>>) {
             }
         }
     } else {
-        let formatted = format_tool_execution(&inner);
+        // A tool with no renderer of its own (`web_search` from an extension, for example) still gets
+        // the original's default row: `formatToolCallWithArgs` - the title and `key=value` pairs on
+        // one line - then the result's text. Printing the tool name, a blank line and the raw
+        // argument JSON was a different row entirely, and only showed up for tools outside the
+        // built-in renderer table.
+        let static_theme = crate::modes::interactive::theme::theme::default_theme();
+        let call = format_tool_call_with_args(
+            &inner.tool_name,
+            Some(&inner.args),
+            static_theme,
+            inner.expanded,
+        );
+        let formatted = match result_fallback_text(&inner) {
+            Some(result) => format!("{call}\n{result}"),
+            None => call,
+        };
         let mut text_ref = inner.content_text.borrow_mut();
         text_ref.set_custom_bg(Some(bg_styler));
         text_ref.set_padding_x(inner.output_pad);
@@ -690,6 +695,22 @@ mod tests {
         assert!(rendered.contains("custom_tool"));
         assert!(rendered.contains("src/lib.rs"));
         assert!(rendered.contains("line1"));
+        // The original's default row is `formatToolCallWithArgs`: the title and `key=value` pairs on
+        // one line, then the output. Printing the name, a blank line and the raw argument JSON is a
+        // different row - and one no built-in renderer test would catch, because every built-in has
+        // a renderer.
+        let header = rendered
+            .lines()
+            .find(|line| line.contains("custom_tool"))
+            .expect("a header line");
+        assert!(
+            header.contains("path=\"src/lib.rs\""),
+            "the arguments belong on the header line: {header:?}"
+        );
+        assert!(
+            !rendered.contains("{\"path\":\"src/lib.rs\"}"),
+            "the raw argument JSON must not be printed as its own block: {rendered:?}"
+        );
     }
 
     #[test]
