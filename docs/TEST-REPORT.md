@@ -82,6 +82,11 @@ PASS 13   FAIL 0   SKIP 1
   the port's virtual `pi-tui` module did not export `hyperlink`, which the original has
   (`packages/tui/src/terminal-image.ts:811`, signature `(text, url)`, 8192-char URL cap). Fixed in
   `crates/pi-coding-agent/src/extensions/js/virtual/pi_tui.js`.
+- **Regression check**: `tools/parity/check-project-extensions.sh` loads each extension in
+  `/home/malachi/pi/.pi/extensions` through both binaries and compares their load diagnostics. With
+  the export removed again it prints, for `prompt-url-widget.ts`:
+  `ts: <no load error>` / `rs: Error: Failed to load extension … Could not find export 'hyperlink' …`;
+  with the fix all four are `IDENTICAL`.
 - **Still open**: the user's exact `/goal` error text was not available, so it is not yet proven that
   the reported symptom is the same one. This report records what was driven; the error text is
   requested in the turn summary.
