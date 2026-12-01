@@ -200,7 +200,31 @@ flags in print/RPC all work.
 - Regenerate, never hand-edit: `tools/gen-provider-catalog.mjs`, `tools/gen-golden.mjs`,
   `tools/check-generated.sh`, `tools/verify-oracles.sh`.
 
-## 7. Progress log
+## 7. What still stands between the port and "everything identical"
+
+Ordered by user impact. Each has its evidence above; none is a guess.
+
+1. **Provider auth chains** (`pi-ai`): Vertex ADC, Anthropic workload identity federation,
+   Bedrock SSO/assume-role/IMDS. A deployment that relies on the cloud SDK's credential discovery
+   cannot authenticate. (Explicit API keys and static Bedrock keys work.)
+2. **`ctx.ui.custom` components**: every extension component is answered `cancelled`, so `/llama`
+   has no manager UI and snake/space-invaders/modal-editor close instantly.
+3. **`/bug` and `/share` block the render thread** and ignore Escape: the upload/gist arm runs inside
+   the UI thread's `block_on` with `signal: None`, where the original runs it async under the
+   loader's cancel token.
+4. **MCP browser sign-in** still uses pi-ai's callback server: no `state` comparison, no `iss`
+   forwarding, and pi-ai's wording. `pi_mcp::oauth::loopback`/`callback` are ported and unused.
+5. **Two prompt-section gaps**: a tool registered during `session_start` is declared but its snippet
+   is missing from `sections.tools`; a `before_agent_start` handler's edited
+   `systemPromptOptions.sections` reaches the runner but not the emitted message.
+6. **`/login` argument completer** missing (the provider picker's provider list).
+7. **Scenario coverage**: ~24 interactive modules still have no TUI scenario (login/logout dialogs,
+   trust, resume, first-time setup, extension dialogs, easter eggs, branch summary, mermaid).
+8. **Smaller**: codemode worker pool/`PI_CODEMODE_MAX_WORKERS`, `httpProxy` setting unused,
+   `markPathIgnoredByCloudSync`, OpenRouter catalogue personalisation, prompt-template paths from
+   `resources_discover`.
+
+## 8. Progress log
 
 - **2026-12-01, baseline pass.** Committed the 1,263-file work-in-progress tree (after adding the
   generated fixture directories to `.gitignore`), reformatted the workspace, fixed the provider-table
