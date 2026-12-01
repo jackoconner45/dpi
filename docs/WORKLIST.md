@@ -14,6 +14,8 @@ Source of truth: `/home/malachi/pi` (the TypeScript package) and the built binar
 
 Commands run from `/home/malachi/rust-pi`, in this order, on 2026-12-01 after commit `04ca36a`:
 
+> **2026-12-01, second measurement (after the fix slices below).** `cargo fmt --check` clean; `cargo clippy --workspace --exclude chord --all-targets` warning-free (chord keeps its 15, untouched by instruction); `cargo test --workspace --exclude chord` green; `compare.sh` **37/37 IDENTICAL** (28 original + 9 selector scenarios); every extension harness, print, RPC, resume and the new completions harness identical; 77 of the 78 example extensions load (gondolin needs `node:dgram`, and the original times out on it too).
+
 | Check | Command | Result |
 | --- | --- | --- |
 | build | `cargo build --workspace --all-targets` | **green**, 8m03s, 5 rustc warnings |
@@ -86,11 +88,13 @@ crates/pi-tui/src` → ~30 distinct sites outside `chord`. Opening the original 
 | extension custom components (`ctx.ui.custom`) | `modes/interactive/tui_renderer.rs:3543` answers `DIALOG_CANCELLED` for every dialog kind except select/confirm/input/editor | `modes/interactive/interactive-mode.ts` mounts the component; this is why `/llama` has no manager UI and `snake.ts`/`space-invaders.ts`/`modal-editor.ts` close instantly |
 | `/bug` and `/share` cancel signals | `core/bug_report_upload.rs:119` passes `signal: None`; `tui_renderer.rs:3925` creates a token nothing cancels; both flows run on the render thread | `bug-report.ts:186,193` passes and polls `loader.signal`; `session-share.ts:174` runs the gist/upload async with the loader |
 | codemode worker pool | `extensions/codemode/execute.rs:54-58` — no `PI_CODEMODE_MAX_WORKERS`, no `reserveCodemodeWorker`, no 60 s wait | `execute.ts:61-110,591` |
+| `resources_discover` return value | dispatched but discarded (`modes/print_host.rs:305-311`, `tui_renderer.rs:6466`); the session's `ResourceProvider` has no `extend_resources` | `interactive-mode.ts` applies the offered paths to the loader — measured: `dynamic-resources` adds a skill in TS, not in the port |
+| `ctx.ui.custom` components | `tui_renderer.rs:3543` answers every non-text dialog `cancelled`, so an extension's own component never mounts (`/llama`, snake, space-invaders, modal-editor) | `showExtensionCustom` mounts the component and routes input to it |
 | `markPathIgnoredByCloudSync` | absent (`utils/paths.rs:15-22`) | three `xattr`/`setfattr` spawns (`utils/paths.ts:169-184`), called for the install root |
 | `httpProxy` setting | schema only (`settings_schema.rs:288`), no consumer | `applyHttpProxySettings` (`core/http-dispatcher.ts:45`, `main.ts:134`) |
 | `pi update` on a managed install | falls through to `npm install -g` (`package_manager_cli.rs:1256-1259`) | routes `PI_MANAGED_INSTALL_ROOT` to the installer API |
 | MCP browser sign-in | `extensions/mcp/cli.rs:1573-1610` uses pi-ai's callback server: no `state` check, no `iss`, pi-ai's failure wording | `pi_mcp::oauth::loopback`/`callback` are ported (`crates/pi-mcp/src/oauth/`), carry the original words (`callback.rs:101,406`) and are unused |
-| extension argument completions | `getArgumentCompletions` dropped at the JS boundary (`extensions/js/api.rs:583-590`), never attached to palette rows (`tui_renderer.rs:4521-4544`) | passed through for every registered command (`interactive-mode.ts:906-914`) — the port loses the menu, not just a keypress |
+| ~~extension argument completions~~ **fixed** | `getArgumentCompletions` now crosses on the extension's queue (`extensions/js/completions.rs`) and the palette row carries it; `tools/parity/check-completions.sh` compares the menu, the swallowed Enter and the control | `interactive-mode.ts:906-914` |
 | `/login` completer | missing (`tui_renderer.rs` has `/model` and `/thinking` only) | `interactive-mode.ts:884-895` |
 | `/login` argument completer | missing from the palette; `/model` and `/thinking` have one | `interactive-mode.ts:884-895` (`getLoginProviderCompletionOptions` over the picker's providers) |
 | compaction live path | the card now replays on resume (`1fa3fe9`); the event that follows a compaction in the same process is still the spinner only | `interactive-mode.ts:3897-3934` clears and re-renders with the card, then the cost notice (no counterpart for the notice) |
