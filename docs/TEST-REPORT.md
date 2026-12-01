@@ -25,7 +25,26 @@ Environment: Linux, tmux, `target/debug/pi` (the port), `/home/malachi/pi` run t
 
 ### 1.1 Harness results
 
-Filled from the run log once `verify-all.sh` finished (see §4 for the raw summary).
+`verify-all.sh` (run at `9fc02d7`, before the `hyperlink` and default-tool-row fixes in `ed9c652`):
+
+```
+PASS cargo fmt --check
+PASS cargo clippy (excl. chord)      0 warnings
+PASS cargo test (excl. chord)
+PASS TUI scenarios (compare.sh)      37/37 identical
+PASS colour-exact prompt model       identical
+PASS extension hooks                 identical
+PASS installed extensions            tool list + system prompt identical
+PASS extension renderers             identical
+PASS extension API members           identical
+PASS extension completions           all four identical
+PASS print mode                      stdout/stderr/exit identical
+PASS RPC mode                        stdout/stderr/exit identical
+PASS rpc-resume                      identical
+SKIP example extension sweep         (run separately: 77/78 load)
+────────────────────────────────────────────────
+PASS 13   FAIL 0   SKIP 1
+```
 
 ## 2. Findings
 
@@ -78,4 +97,14 @@ Pending: real multi-turn turn, file-edit tool use, /sudo + tinyfish + wait, /com
 
 ## 4. verify-all summary
 
-_(pasted from the run log)_
+See §1.1. The final gate run (after every fix in this report) is appended here when task-6 runs.
+
+## 5. Example-extension matrix
+
+`/tmp/xprobe/run.sh` (78 examples, `-p hi --mode json --offline -e <path>` through both binaries):
+**77 load identically**; `gondolin` needs `node:dgram` (a QEMU/VM package) and times out on the TS
+side too. Re-verified on the examples that previously failed after the extension-surface fixes:
+`bash-spawn-hook`, `built-in-tool-renderer`, `custom-compaction`, `custom-header`,
+`custom-provider-anthropic`, `custom-provider-gitlab-duo`, `doom-overlay`, `handoff`, `minimal-mode`,
+`overlay-qa-tests`, `overlay-test`, `plan-mode`, `preset`, `provider-payload`, `qna`, `ssh`,
+`summarize`, `tool-override`, `truncated-tool`, `with-deps` — all exit 0 like the original.
