@@ -23,6 +23,7 @@ use std::thread;
 
 use rquickjs::context::EvalOptions;
 use rquickjs::{Context, Ctx, Function, Module, Runtime, Value};
+use pi_tui::autocomplete::AutocompleteItem;
 use serde_json::Value as Json;
 use tokio::sync::oneshot;
 
@@ -115,6 +116,16 @@ enum Request {
         args: String,
         reply: oneshot::Sender<Result<Json, String>>,
     },
+    /// Ask one registered command for its argument completions.
+    ///
+    /// `getArgumentCompletions` is a VM function and the TUI asks for completions synchronously
+    /// while the user types, so the answer crosses on a `std::sync` channel: this is the same
+    /// blocking shape as [`Request::UiRender`], and for the same reason.
+    ArgumentCompletions {
+        command: String,
+        prefix: String,
+        reply: std::sync::mpsc::Sender<Result<Option<Json>, String>>,
+    },
     /// Run a registered message/entry/tool renderer and answer the component tree it produced.
     ///
     /// A renderer is a closure in the VM, so the host cannot call it; it asks the extension's own
@@ -170,6 +181,14 @@ struct EmitAnswer {
     /// rather than only at load. It is the answer to Pi's `hasHandlers(tag)`, which the session reads
     /// to skip building a payload nobody wants.
     handler_tags: Vec<String>,
+}
+
+/// What loading produced, reported from the extension's thread.
+struct LoadReport {
+    /// The event tags the extension has handlers for.
+    handler_tags: Vec<String>,
+    /// The commands whose registration carried `getArgumentCompletions`.
+    commands_with_completions: Vec<String>,
 }
 
 /// What one handler produced.
@@ -311,7 +330,7 @@ impl JsExtension {
         let name = name.into();
         let path = path.into();
         let (requests, incoming) = channel::<Request>();
-        let (ready_tx, ready_rx) = channel::<Result<Vec<String>, JsLoadError>>();
+        let (ready_tx, ready_rx) = channel::<Result<LoadReport, JsLoadError>>();
 
         let thread_host = std::sync::Arc::clone(&host);
         let thread_source = source.to_owned();
@@ -339,7 +358,20 @@ impl JsExtension {
         // a mysterious first-event failure. The message carries the handler tags the factory
         // registered, which is what `has_handler` answers from until the first dispatch.
         match ready_rx.recv() {
-            Ok(Ok(handler_tags)) => {
+            Ok(Ok(report)) => {
+                for command in &report.commands_with_completions {
+                    let queue = requests.clone();
+                    let key = command.clone();
+                    let requested = command.clone();
+                    let owner = path.clone();
+                    super::completions::insert(
+                        &owner,
+                        &key,
+                        std::sync::Arc::new(move |prefix: &str| {
+                            completions_for(&queue, &requested, prefix)
+                        }),
+                    );
+                }
                 // The bus reaches this extension through the same queue its events use, so an emit
                 // from another extension is delivered between dispatches rather than on the emitter's
                 // thread.
@@ -366,7 +398,7 @@ impl JsExtension {
                     host,
                     requests,
                     thread: Some(thread),
-                    handler_tags: std::sync::Mutex::new(handler_tags),
+                    handler_tags: std::sync::Mutex::new(report.handler_tags),
                 })
             }
             Ok(Err(error)) => {
@@ -709,6 +741,34 @@ impl JsExtension {
             .map_err(|_| "the extension's thread stopped without answering".to_owned())?
     }
 
+    /// `command`'s argument completions for `prefix`, as the command registered them.
+    ///
+    /// Blocking, because the palette asks while the render thread is building a frame; the answer is
+    /// the extension's own function, or `None` when it has no completer or the call failed. The
+    /// prelude normalises the three shapes Pi accepts (an array, `null`, a promise) before this sees
+    /// them.
+    pub fn argument_completions(
+        &self,
+        command: &str,
+        prefix: &str,
+    ) -> Result<Option<Json>, String> {
+        let (reply, answer) = std::sync::mpsc::channel();
+        if self
+            .requests
+            .send(Request::ArgumentCompletions {
+                command: command.to_owned(),
+                prefix: prefix.to_owned(),
+                reply,
+            })
+            .is_err()
+        {
+            return Err("the extension's thread is no longer running".to_owned());
+        }
+        answer
+            .recv()
+            .map_err(|_| "the extension's thread stopped without answering".to_owned())?
+    }
+
     /// The types this extension has a renderer for, in the kind `"message"`, `"entry"` or `"tool"`.
     ///
     /// Lets a host skip asking for a row it knows will answer `None`. Read on the extension's thread
@@ -743,6 +803,8 @@ impl JsExtension {
         // And its path watchers: their poll threads would otherwise keep reporting into a VM that
         // will never drain the events again.
         self.host.clear_watches(&self.path);
+        // Its command completers close over the request sender of the thread that just stopped.
+        super::completions::remove_owner(&self.path);
     }
 }
 
@@ -927,7 +989,7 @@ fn run_vm(
     source: String,
     host: std::sync::Arc<HostBridge>,
     incoming: Receiver<Request>,
-    ready: Sender<Result<Vec<String>, JsLoadError>>,
+    ready: Sender<Result<LoadReport, JsLoadError>>,
 ) {
     let runtime = match Runtime::new() {
         Ok(runtime) => runtime,
@@ -1064,6 +1126,16 @@ fn run_vm(
             Request::CallCommand { name, args, reply } => {
                 let _ = reply.send(context.with(|ctx| invoke(&ctx, "__callCommand", (name, args))));
             }
+            Request::ArgumentCompletions {
+                command,
+                prefix,
+                reply,
+            } => {
+                let _ = reply.send(context.with(|ctx| {
+                    invoke(&ctx, "__argumentCompletions", (command, prefix))
+                        .map(|value| (value != Json::Null).then_some(value))
+                }));
+            }
             Request::UiRender {
                 kind,
                 name,
@@ -1135,7 +1207,7 @@ fn load_module(
     path: &str,
     source: &str,
     host: &std::sync::Arc<HostBridge>,
-) -> Result<Vec<String>, JsLoadError> {
+) -> Result<LoadReport, JsLoadError> {
     host.install(ctx.clone(), path).map_err(|error| {
         JsLoadError::Load(format!("the host bridge could not be installed: {error}"))
     })?;
@@ -1216,7 +1288,25 @@ fn load_module(
             JsLoadError::Load(format!("the extension factory did not finish: {message}"))
         })?;
     }
-    Ok(handler_tags(ctx))
+    Ok(LoadReport {
+        handler_tags: handler_tags(ctx),
+        commands_with_completions: command_completer_names(ctx)?,
+    })
+}
+
+/// The commands whose registration carried `getArgumentCompletions`, from the prelude's own table.
+fn command_completer_names(ctx: &Ctx<'_>) -> Result<Vec<String>, JsLoadError> {
+    let answer = invoke(ctx, "__commandCompleterNames", (String::new(), String::new()))
+        .map_err(JsLoadError::Load)?;
+    Ok(answer
+        .as_array()
+        .map(|names| {
+            names
+                .iter()
+                .filter_map(|name| name.as_str().map(str::to_owned))
+                .collect()
+        })
+        .unwrap_or_default())
 }
 
 /// The exported factory of a loaded module.
@@ -1467,6 +1557,51 @@ fn renderer_types(ctx: &Ctx<'_>, kind: &str) -> Vec<String> {
 ///
 /// The two entry points it serves are a registered tool's `execute` and a command's `handler`: both are
 /// functions the extension's thread owns, and both may be `async`.
+/// One command's completions, across the request queue.
+///
+/// The palette's completer is synchronous, so this posts [`Request::ArgumentCompletions`] and waits.
+/// `None` is every shape that means "nothing to offer": no completer, a completer that answered
+/// `null`, a call that threw, or a thread that is gone. The original's editor treats all of them the
+/// same way, which is why one `Option` carries them.
+fn completions_for(
+    queue: &Sender<Request>,
+    command: &str,
+    prefix: &str,
+) -> Option<Vec<AutocompleteItem>> {
+    let (reply, answer) = std::sync::mpsc::channel();
+    queue
+        .send(Request::ArgumentCompletions {
+            command: command.to_owned(),
+            prefix: prefix.to_owned(),
+            reply,
+        })
+        .ok()?;
+    let value = answer.recv().ok()?.ok()??;
+    let items = value.as_array()?;
+    Some(
+        items
+            .iter()
+            .filter_map(|item| {
+                let object = item.as_object()?;
+                let value = object.get("value")?.as_str()?.to_owned();
+                let label = object
+                    .get("label")
+                    .and_then(Json::as_str)
+                    .unwrap_or(&value)
+                    .to_owned();
+                Some(AutocompleteItem {
+                    value,
+                    label,
+                    description: object
+                        .get("description")
+                        .and_then(Json::as_str)
+                        .map(str::to_owned),
+                })
+            })
+            .collect(),
+    )
+}
+
 fn invoke(ctx: &Ctx<'_>, function: &str, arguments: (String, String)) -> Result<Json, String> {
     let call: Function<'_> = ctx
         .globals()

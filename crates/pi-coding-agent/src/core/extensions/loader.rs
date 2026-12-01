@@ -277,6 +277,9 @@ impl ExtensionApi {
                 changelog_path: None,
             },
             handler,
+            // This API object is the Rust-side one: a command registered through it has no VM
+            // completer, so the palette row offers none.
+            argument_completions: None,
         });
         Ok(())
     }
@@ -1136,6 +1139,7 @@ fn load_scripted(
                     source: "extension".to_owned(),
                     source_info: extension.source_info.clone(),
                     handler: unavailable_command(),
+                    argument_completions: None,
                 });
             }
             "flag" => {

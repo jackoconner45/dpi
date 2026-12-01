@@ -4540,6 +4540,14 @@ fn completion_provider(
                 if let Some(description) = description {
                     slash = slash.with_description(description);
                 }
+                // The original copies the registration's own `getArgumentCompletions` onto the row,
+                // which is what makes `/sudo status` offer its menu - and what makes the editor
+                // consume the Enter that confirms an exact match instead of submitting it.
+                if let Some(completions) = command.argument_completions {
+                    slash = slash.with_argument_completions(Box::new(move |prefix| {
+                        completions(prefix)
+                    }));
+                }
                 CommandEntry::Command(slash)
             }),
     );

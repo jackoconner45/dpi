@@ -234,6 +234,12 @@ pub struct RegisteredCommand {
     pub source_info: crate::core::source_info::SourceInfo,
     /// The handler.
     pub handler: CommandHandler,
+    /// The command's argument completions, when its extension registered `getArgumentCompletions`.
+    ///
+    /// The original hands this function straight to the palette row it builds for the command, and
+    /// the editor asks it while the user types. A command without one is `None`, which is the same
+    /// thing as a completer that always answers `null`.
+    pub argument_completions: Option<crate::extensions::js::completions::CompletionFn>,
 }
 
 impl std::fmt::Debug for RegisteredCommand {
@@ -243,6 +249,10 @@ impl std::fmt::Debug for RegisteredCommand {
             .field("name", &self.name)
             .field("source", &self.source)
             .field("source_info", &self.source_info)
+            .field(
+                "argument_completions",
+                &self.argument_completions.is_some(),
+            )
             .finish()
     }
 }

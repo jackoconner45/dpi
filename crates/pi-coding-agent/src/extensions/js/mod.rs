@@ -39,6 +39,7 @@
 
 pub mod ai_stream;
 pub mod api;
+pub mod completions;
 pub mod engine;
 pub mod fetch_bridge;
 pub mod module_loader;

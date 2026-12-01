@@ -872,6 +872,54 @@
 	};
 
 	/**
+	 * The registered commands that carry `getArgumentCompletions`.
+	 *
+	 * A name list rather than the functions: the host needs to know which rows to ask, and asking is
+	 * `__argumentCompletions`.
+	 */
+	globalThis.__commandCompleterNames = function () {
+		const names = Object.keys(registrations.commands).filter(
+			(name) => typeof registrations.commands[name].getArgumentCompletions === "function",
+		);
+		return JSON.stringify({ ok: true, value: names });
+	};
+
+	/**
+	 * One command's argument completions for `prefix`, `getArgumentCompletions(argumentPrefix)`.
+	 *
+	 * Pi accepts an array, `null`, or a promise of either; all three collapse to an array or `null`
+	 * here so the host has one shape to read. An item is normalised to `{ value, label, description }`
+	 * the way the palette's own items are, because a completer may return only `value`.
+	 */
+	globalThis.__argumentCompletions = function (name, prefix) {
+		return (async function () {
+			const definition = registrations.commands[name];
+			if (!definition || typeof definition.getArgumentCompletions !== "function") {
+				return JSON.stringify({ ok: true, value: null });
+			}
+			try {
+				const items = await definition.getArgumentCompletions(String(prefix));
+				if (!Array.isArray(items)) {
+					return JSON.stringify({ ok: true, value: null });
+				}
+				return JSON.stringify({
+					ok: true,
+					value: items.map((item) => ({
+						value: String(item.value),
+						label: item.label === undefined ? String(item.value) : String(item.label),
+						description: item.description === undefined ? undefined : String(item.description),
+					})),
+				});
+			} catch (error) {
+				return JSON.stringify({
+					ok: false,
+					error: error && error.message ? String(error.message) : String(error),
+				});
+			}
+		})();
+	};
+
+	/**
 	 * Runs one of this extension's registered commands, `/name <args>`.
 	 *
 	 * Pi's command handler is `(args, ctx)`; the command context's session control is not modelled
