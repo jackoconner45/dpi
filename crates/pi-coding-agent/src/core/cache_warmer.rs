@@ -401,9 +401,7 @@ impl pi_agent::StreamFn for WarmingStream {
                         .messages()
                         .iter()
                         .map(|message| match message {
-                            pi_agent::AgentMessage::Llm(message) => {
-                                Some(message.timestamp().clone())
-                            }
+                            pi_agent::AgentMessage::Llm(message) => Some(*message.timestamp()),
                             pi_agent::AgentMessage::Custom(_) => None,
                         })
                         .collect()

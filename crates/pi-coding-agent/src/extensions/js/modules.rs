@@ -794,7 +794,7 @@ fn file_system(op: &str, args: &str) -> Json {
         }
         "copyFile" => {
             let to = args.get("to").and_then(Json::as_str).unwrap_or_default();
-            std::fs::copy(path, to).map(|bytes| Json::from(bytes))
+            std::fs::copy(path, to).map(Json::from)
         }
         "symlink" => {
             // `path` is the link that is created and `text` its target, which is the argument order

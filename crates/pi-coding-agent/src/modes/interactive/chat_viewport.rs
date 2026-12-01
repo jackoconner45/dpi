@@ -975,6 +975,10 @@ impl ChatViewport {
 }
 
 /// One entry's component.
+// Eight: the original's `component_of` equivalent takes the entry, the notice table, the theme,
+// the streaming flag, expansion, hidden-thinking label, cwd and the notice index. Bundling them in a
+// struct here would only move the list.
+#[allow(clippy::too_many_arguments)]
 fn component_of(
     entry: &Entry,
     notices: &[SharedComponent],

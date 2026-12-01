@@ -40,6 +40,9 @@
 // module names its own parent - the original's shape, kept for the same reason.
 #[allow(clippy::module_inception)]
 pub mod abort_stream;
+// The file is the module the directory is named for, which is the original's layout
+// (`core/agent-session/agent-session.ts`) and what every path in this crate spells.
+#[allow(clippy::module_inception)]
 pub mod agent_session;
 pub mod checkpoints;
 pub mod compaction;

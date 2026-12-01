@@ -1190,15 +1190,14 @@ impl State {
             pi_ai_core::JsonValue::String(text) => text.clone(),
             pi_ai_core::JsonValue::Array(parts) => parts
                 .iter()
-                .filter_map(|part| {
-                    (part.get("type").and_then(pi_ai_core::JsonValue::as_str) == Some("text")).then(
-                        || {
-                            part.get("text")
-                                .and_then(pi_ai_core::JsonValue::as_str)
-                                .unwrap_or_default()
-                                .to_owned()
-                        },
-                    )
+                .filter(|&part| {
+                    part.get("type").and_then(pi_ai_core::JsonValue::as_str) == Some("text")
+                })
+                .map(|part| {
+                    part.get("text")
+                        .and_then(pi_ai_core::JsonValue::as_str)
+                        .unwrap_or_default()
+                        .to_owned()
                 })
                 .collect::<Vec<_>>()
                 .join("\n"),
@@ -2328,7 +2327,7 @@ async fn assemble(
             })
         },
         Arc::clone(&clock),
-        Arc::new(crate::core::cache_warmer::TokioCacheWarmerScheduler::default()),
+        Arc::new(crate::core::cache_warmer::TokioCacheWarmerScheduler),
     )));
     deps.previous_session_file = previous_session_file;
     deps.initial_active_tool_names = Some(resolved.initial_active_tool_names.clone());
@@ -6528,7 +6527,6 @@ fn restored_queue_text(steering: Vec<String>, follow_up: Vec<String>, current: &
 pub struct TestDriver {
     state: Rc<RefCell<State>>,
     tui: Rc<RefCell<TuiMainScreen>>,
-    editor: Rc<RefCell<CustomEditor>>,
     settings: Arc<AppSettings>,
     updates: std::sync::mpsc::Receiver<Update>,
     commands: tokio::sync::mpsc::UnboundedReceiver<Command>,
@@ -6654,7 +6652,6 @@ impl TestDriver {
         Self {
             state,
             tui,
-            editor,
             settings,
             updates,
             commands: command_receiver,

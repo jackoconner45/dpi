@@ -1,3 +1,8 @@
+// The callback types at the extension, MCP and dialog boundaries are genuinely nested closures
+// (`Arc<dyn Fn(&str, &str) -> String + Send + Sync>`); naming each one as a `type` would hide the
+// signature at the point it is read, and the original has no such alias to mirror.
+#![allow(clippy::type_complexity)]
+
 //! Pi's coding agent, ported from `@earendil-works/pi-coding-agent`.
 //!
 //! The original is 79,258 lines across 266 modules. This crate carries the part that can be ported

@@ -113,10 +113,10 @@ fn usage_breakdown(session: &AgentSession) -> Vec<CostLine> {
     let mut order: Vec<String> = Vec::new();
     let mut totals: std::collections::HashMap<String, (f64, f64)> =
         std::collections::HashMap::new();
-    let mut add = |order: &mut Vec<String>,
-                   totals: &mut std::collections::HashMap<String, (f64, f64)>,
-                   key: String,
-                   usage: &pi_ai_core::Usage| {
+    let add = |order: &mut Vec<String>,
+               totals: &mut std::collections::HashMap<String, (f64, f64)>,
+               key: String,
+               usage: &pi_ai_core::Usage| {
         let slot = totals.entry(key.clone()).or_insert_with(|| {
             order.push(key);
             (0.0, 0.0)

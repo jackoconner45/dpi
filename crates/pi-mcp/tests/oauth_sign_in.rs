@@ -112,10 +112,6 @@ impl MockServer {
         self.requests.lock().expect("requests").clone()
     }
 
-    fn clear(&self) {
-        self.requests.lock().expect("requests").clear();
-    }
-
     /// The first request whose method and path match.
     fn find(&self, method: &str, path: &str) -> Option<Recorded> {
         self.requests()

@@ -1767,7 +1767,7 @@ mod tests {
             &project,
             &agent,
             ExtensionMode::Tui,
-            &[path.clone()],
+            std::slice::from_ref(&path),
         );
         assert!(
             runtime.load_errors().is_empty(),
@@ -1842,7 +1842,7 @@ mod tests {
             &project,
             &agent,
             ExtensionMode::Tui,
-            &[path.clone()],
+            std::slice::from_ref(&path),
         );
         let command = runtime.command("sudo").expect("the command is registered");
         assert_eq!(command.source_info.scope, SourceScope::User);

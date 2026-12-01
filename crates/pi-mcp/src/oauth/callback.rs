@@ -63,7 +63,7 @@ impl OAuthCallbackPage {
 pub type CallbackPageRenderer = Arc<dyn Fn(&OAuthCallbackPage) -> String + Send + Sync>;
 
 /// [`OAuthCallbackServer::listen`] options.
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub struct OAuthCallbackServerOptions {
     /// Address to listen on. Default: `127.0.0.1`.
     pub host: Option<String>,
@@ -78,20 +78,6 @@ pub struct OAuthCallbackServerOptions {
     pub timeout_ms: Option<u64>,
     /// Render the browser page as HTML. Default: a plain-text message.
     pub render_page: Option<CallbackPageRenderer>,
-}
-
-impl Default for OAuthCallbackServerOptions {
-    fn default() -> Self {
-        Self {
-            host: None,
-            redirect_host: None,
-            port: None,
-            path: None,
-            extra_paths: Vec::new(),
-            timeout_ms: None,
-            render_page: None,
-        }
-    }
 }
 
 /// The default page body, `plainText`.

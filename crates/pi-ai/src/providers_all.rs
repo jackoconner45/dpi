@@ -1270,7 +1270,7 @@ mod tests {
             questions: pi_ai_core::json::OrderedMap::new(),
             extra: Default::default(),
         };
-        let _ = wrapped(&model, &context, None);
+        std::mem::drop(wrapped(&model, &context, None));
         assert_eq!(
             seen.lock().expect("not poisoned").clone(),
             Some(format!("{}/v1", model.base_url.trim_end_matches('/')))

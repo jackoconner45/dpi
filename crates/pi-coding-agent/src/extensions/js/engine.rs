@@ -969,12 +969,12 @@ fn install_provider_members(
                                 on_event(pi_ai_core::json::JsonValue::from(event));
                             }
                         }
-                        let outcome = answer.recv().map_err(|_| {
+
+                        answer.recv().map_err(|_| {
                             format!(
                                 "the extension at {extension} exited before finishing its stream"
                             )
-                        })?;
-                        outcome
+                        })?
                     });
                 host.register_provider_streamer(path, &registration.name, &member, streamer);
             }

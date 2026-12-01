@@ -122,7 +122,6 @@ pub struct OneShot {
 
 impl ExtensionUi {
     /// The widgets on one side of the editor, in key order.
-    #[must_use]
     pub fn widgets_on(&self, below: bool) -> impl Iterator<Item = &Widget> {
         self.widgets
             .iter()
@@ -130,7 +129,6 @@ impl ExtensionUi {
     }
 
     /// The factory widgets on one side of the editor, in key order.
-    #[must_use]
     pub fn factory_widgets_on(&self, below: bool) -> impl Iterator<Item = &FactoryWidget> {
         self.factory_widgets
             .iter()

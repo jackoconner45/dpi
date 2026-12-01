@@ -60,9 +60,6 @@ pub const REFRESH_LOCK_WAIT_MS: u64 = 25_000;
 /// The retry interval of the refresh lock.
 pub const REFRESH_LOCK_RETRY_MS: u64 = 100;
 
-/// Access tokens this close to expiry are refreshed before they are sent.
-const REFRESH_SKEW_MS: f64 = 30_000.0;
-
 /// pi's identity for sign-in and refresh, `PI_CLIENT`.
 pub const PI_CLIENT_METADATA_BASE_URL: &str = "https://pi.dev/oauth";
 

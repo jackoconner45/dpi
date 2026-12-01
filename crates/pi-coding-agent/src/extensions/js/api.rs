@@ -1509,9 +1509,8 @@ impl HostBridge {
                 .expect("the child mutex is never poisoned");
             let mut done = Vec::new();
             for (id, handle) in children.iter_mut() {
-                match handle.child.try_wait() {
-                    Ok(Some(status)) => done.push((*id, status)),
-                    _ => {}
+                if let Ok(Some(status)) = handle.child.try_wait() {
+                    done.push((*id, status))
                 }
             }
             for (id, status) in done {

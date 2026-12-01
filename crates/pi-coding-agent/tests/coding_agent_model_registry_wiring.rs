@@ -128,7 +128,6 @@ async fn a_stream_without_a_transport_answers_from_the_facade() {
     let stream = registry
         .stream(&model, &Context::default(), None)
         .expect("the facade answers a stream");
-    let mut stream = stream;
     while !stream.is_finished() {
         tokio::task::yield_now().await;
     }

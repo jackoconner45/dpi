@@ -1143,7 +1143,7 @@ impl RuntimeBuilder {
                 })
             },
             Arc::clone(&clock),
-            Arc::new(crate::core::cache_warmer::TokioCacheWarmerScheduler::default()),
+            Arc::new(crate::core::cache_warmer::TokioCacheWarmerScheduler),
         )));
 
         let create_options = CreateAgentSessionOptions {
