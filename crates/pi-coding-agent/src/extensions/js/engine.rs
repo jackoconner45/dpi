@@ -21,9 +21,9 @@ use std::rc::Rc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 
+use pi_tui::autocomplete::AutocompleteItem;
 use rquickjs::context::EvalOptions;
 use rquickjs::{Context, Ctx, Function, Module, Runtime, Value};
-use pi_tui::autocomplete::AutocompleteItem;
 use serde_json::Value as Json;
 use tokio::sync::oneshot;
 
@@ -1296,8 +1296,12 @@ fn load_module(
 
 /// The commands whose registration carried `getArgumentCompletions`, from the prelude's own table.
 fn command_completer_names(ctx: &Ctx<'_>) -> Result<Vec<String>, JsLoadError> {
-    let answer = invoke(ctx, "__commandCompleterNames", (String::new(), String::new()))
-        .map_err(JsLoadError::Load)?;
+    let answer = invoke(
+        ctx,
+        "__commandCompleterNames",
+        (String::new(), String::new()),
+    )
+    .map_err(JsLoadError::Load)?;
     Ok(answer
         .as_array()
         .map(|names| {

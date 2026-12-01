@@ -249,10 +249,7 @@ impl std::fmt::Debug for RegisteredCommand {
             .field("name", &self.name)
             .field("source", &self.source)
             .field("source_info", &self.source_info)
-            .field(
-                "argument_completions",
-                &self.argument_completions.is_some(),
-            )
+            .field("argument_completions", &self.argument_completions.is_some())
             .finish()
     }
 }

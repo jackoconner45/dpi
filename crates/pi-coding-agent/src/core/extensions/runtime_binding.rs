@@ -1382,7 +1382,11 @@ impl ExtensionRuntime for ExtensionRuntimeBinding {
                 description: resolved.description,
                 source: "extension".to_owned(),
                 source_info: self.source_info_for(&resolved.owner),
-                handler: command_handler(Arc::clone(&runner), resolved.owner.clone(), resolved.name.clone()),
+                handler: command_handler(
+                    Arc::clone(&runner),
+                    resolved.owner.clone(),
+                    resolved.name.clone(),
+                ),
                 // The completer lives on the bridge's table, keyed by the extension that registered
                 // it and the name it registered, so the palette row asks its own extension.
                 argument_completions: crate::extensions::js::completions::get(

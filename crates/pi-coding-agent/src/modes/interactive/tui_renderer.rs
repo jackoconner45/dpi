@@ -4544,9 +4544,8 @@ fn completion_provider(
                 // which is what makes `/sudo status` offer its menu - and what makes the editor
                 // consume the Enter that confirms an exact match instead of submitting it.
                 if let Some(completions) = command.argument_completions {
-                    slash = slash.with_argument_completions(Box::new(move |prefix| {
-                        completions(prefix)
-                    }));
+                    slash = slash
+                        .with_argument_completions(Box::new(move |prefix| completions(prefix)));
                 }
                 CommandEntry::Command(slash)
             }),
