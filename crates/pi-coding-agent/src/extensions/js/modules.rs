@@ -156,6 +156,13 @@ pub(crate) enum Resolved {
     },
 }
 
+/// The built-ins Node serves only with the `node:` prefix.
+///
+/// Every other built-in answers its bare spelling too (`fs` is `node:fs`), which is what Node does
+/// and what a published extension relies on: `import { promises as fs } from "fs"` is the ordinary
+/// spelling, and it was a load failure here until the alias existed.
+const PREFIX_ONLY: &[&str] = &["test", "test/reporters", "sea", "sqlite", "quic"];
+
 /// The specifiers this build serves, in the order a refusal lists them.
 #[must_use]
 pub(crate) fn builtin_specifiers() -> Vec<&'static str> {
@@ -163,11 +170,21 @@ pub(crate) fn builtin_specifiers() -> Vec<&'static str> {
 }
 
 /// The `modules.js` id that answers `specifier`, when this build serves it.
+///
+/// A bare specifier is answered by its `node:`-prefixed twin, which is Node's own rule: `fs` and
+/// `node:fs` are one module, and only [`PREFIX_ONLY`] refuses the bare spelling. Both spellings are
+/// distinct module names to the ES module loader, which is harmless - each wraps the same object.
 #[must_use]
 pub(crate) fn builtin_id(specifier: &str) -> Option<&'static str> {
+    if let Some((_, id)) = BUILTINS.iter().find(|(name, _)| *name == specifier) {
+        return Some(id);
+    }
+    if PREFIX_ONLY.contains(&specifier) {
+        return None;
+    }
     BUILTINS
         .iter()
-        .find(|(name, _)| *name == specifier)
+        .find(|(name, _)| name.strip_prefix("node:") == Some(specifier))
         .map(|(_, id)| *id)
 }
 
@@ -178,7 +195,7 @@ pub(crate) fn builtin_id(specifier: &str) -> Option<&'static str> {
 /// The specifier is not served, or the file it names could not be read or transformed. The message is
 /// the one a load failure carries, so it names the specifier and what would have answered it.
 pub(crate) fn resolve(from: &str, specifier: &str) -> Result<Resolved, String> {
-    if let Some((_, id)) = BUILTINS.iter().find(|(name, _)| *name == specifier) {
+    if let Some(id) = builtin_id(specifier) {
         return Ok(Resolved::Builtin(id));
     }
     if specifier.starts_with("./") || specifier.starts_with("../") || specifier.starts_with('/') {
@@ -228,6 +245,10 @@ pub(crate) fn resolve_package(from: &str, specifier: &str) -> Option<PathBuf> {
     if specifier.starts_with('.') || specifier.starts_with('/') || specifier.contains(':') {
         return None;
     }
+    // `from` is a module name, which the ES module path spells as a file URL and the CommonJS path
+    // spells as a path. `Path::new("file:///...").parent()` is not the importing directory, so the
+    // scheme is stripped here: the walk must start beside the importer or it never finds a package.
+    let from = from.strip_prefix("file://").unwrap_or(from);
     let base = Path::new(from).parent()?.to_path_buf();
     let (package, subpath) = match specifier.split_once('/') {
         Some((scope, rest)) if scope.starts_with('@') => match rest.split_once('/') {

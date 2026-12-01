@@ -947,6 +947,13 @@
 		// `node:module`'s `createRequire` resolves a bare specifier the same way the CommonJS
 		// wrapper does; both go through the host's `moduleSource`.
 		requireFrom,
+		// A CommonJS file the ES module loader was handed: evaluated once, under its own path, so a
+		// `require` of it and an `import` of it are the same instance.
+		commonJs: function (path, source) {
+			const cached = loaded[path];
+			if (cached) return cached.exports;
+			return evaluate(path, source);
+		},
 		install: function (id, module) {
 			BUILTINS[id] = module;
 			return module;

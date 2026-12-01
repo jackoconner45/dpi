@@ -122,21 +122,46 @@ impl Loader for ExtensionModules {
             .map_err(|error| Error::new_loading_message(name, format!("{path}: {error}")))?;
         let text = erase_extension_source(Path::new(path), &text)
             .map_err(|error| Error::new_loading_message(name, format!("{path}: {error}")))?;
-        // A CommonJS dependency is still a text file the module path cannot run: `module` and
-        // `exports` do not exist in module scope. Declaring it would produce a `ReferenceError` at
-        // evaluation, so say what it is instead.
-        if !is_es_module(&text) && looks_common_js(&text) {
-            return Err(Error::new_loading_message(
-                name,
-                format!(
-                    "`{path}` is a CommonJS module, and this build's module loader serves ES modules only"
-                ),
-            ));
-        }
-        let module = Module::declare(ctx.clone(), name, text)?;
+        // A CommonJS dependency is a text file whose `module`/`exports`/`require` do not exist in
+        // module scope, so it is wrapped rather than declared: the instance is the one `require`
+        // gives (`__piRuntime.commonJs`), and the module's default export is its `module.exports`.
+        // That is Node's own rule for an `import` of a CommonJS package, and it is what lets an
+        // extension import `ms` or `@anthropic-ai/sdk`.
+        let module_source =
+            if path.ends_with(".cjs") || (!is_es_module(&text) && looks_common_js(&text)) {
+                common_js_module(path, &text)
+            } else {
+                text
+            };
+        let module = Module::declare(ctx.clone(), name, module_source)?;
         set_import_meta(&module, false)?;
         Ok(module)
     }
+}
+
+/// A CommonJS file as a module whose default export is its `module.exports`.
+///
+/// The body is evaluated by `modules.js`'s `commonJs`, which is the wrapper `require` uses, so a
+/// package reached by both spellings is one instance. Only the default export exists: a named import
+/// from a CommonJS package would need the static analysis Node does with `cjs-module-lexer`, and an
+/// extension that needs a member reads it off the default export instead.
+fn common_js_module(path: &str, text: &str) -> String {
+    format!(
+        "export default globalThis.__piRuntime.commonJs({}, {});\n",
+        json_string(path),
+        json_string(text)
+    )
+}
+
+/// `text` as a JavaScript string literal.
+///
+/// JSON string syntax is JavaScript's; the two line separators are escaped because a literal one is a
+/// line terminator to a parser, which would end the string early.
+fn json_string(text: &str) -> String {
+    let quoted = serde_json::to_string(text).unwrap_or_else(|_| "\"\"".to_owned());
+    quoted
+        .replace('\u{2028}', "\\u2028")
+        .replace('\u{2029}', "\\u2029")
 }
 
 /// Installs the `import.meta` members an extension reads.
