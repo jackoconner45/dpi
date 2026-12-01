@@ -159,6 +159,8 @@ pub enum Entry {
     },
     /// An error or a status line.
     Info(String),
+    /// An accent confirmation with a blank line above and below (`/new`).
+    AccentNotice(String),
     /// A startup notice, held by index into the viewport's notice table.
     ///
     /// The original appends these to its chat container as components, which is why they land under
@@ -239,7 +241,8 @@ impl Entry {
             | Self::Tool(text)
             | Self::Info(text)
             | Self::Error(text)
-            | Self::Warning(text) => text.clone(),
+            | Self::Warning(text)
+            | Self::AccentNotice(text) => text.clone(),
             Self::CustomMessage {
                 custom_type, text, ..
             } => format!("[{custom_type}]\n{text}"),
@@ -416,6 +419,12 @@ impl ChatViewport {
     /// Adds a warning line the way `showWarning` draws one: a blank line, then the message.
     pub fn push_warning(&mut self, text: impl Into<String>) {
         self.entries.push(Entry::Warning(text.into()));
+    }
+
+    /// Adds an accent confirmation with a blank line above and below, the original's
+    /// `Spacer(1)` + `ThemedText(text, 1, 1)` in the accent colour (`/new`).
+    pub fn push_accent_notice(&mut self, text: impl Into<String>) {
+        self.entries.push(Entry::AccentNotice(text.into()));
     }
 
     /// Adds an extension's notification line, the way `showStatus` adds one.
@@ -1079,6 +1088,19 @@ fn component_of(
             },
             std::rc::Rc::clone,
         ),
+        Entry::AccentNotice(text) => {
+            let mut block = VStack::new(Vec::new(), 0);
+            block.add_child(
+                std::rc::Rc::new(std::cell::RefCell::new(Spacer::new(1))) as SharedComponent
+            );
+            block.add_child(std::rc::Rc::new(std::cell::RefCell::new(Text::new(
+                theme.fg("accent", text),
+                1,
+                1,
+                None,
+            ))) as SharedComponent);
+            std::rc::Rc::new(std::cell::RefCell::new(block)) as SharedComponent
+        }
         Entry::InfoPair { accent, muted } => {
             let text = format!(
                 "{}\n{}",

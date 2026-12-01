@@ -232,6 +232,11 @@ enum LineKind {
     Status,
     Warning,
     Error,
+    /// An accent confirmation with its own padding, `ThemedText(..., 1, 1)` under a `Spacer(1)`.
+    ///
+    /// `/new` is the command that uses this shape in the original; a status line is dim and can be
+    /// replaced in place, which is not what the confirmation is.
+    Accent,
 }
 
 /// What the agent thread reports to the UI thread.
@@ -1377,6 +1382,7 @@ impl State {
                         // `showStatus`: a dim line under a blank spacer, replaced rather than
                         // appended when another status follows.
                         LineKind::Status => self.viewport.push_extension_status(message),
+                        LineKind::Accent => self.viewport.push_accent_notice(message),
                         LineKind::Warning => {
                             self.viewport.push_warning(format!("Warning: {message}"));
                         }
@@ -5297,7 +5303,13 @@ fn run_with(
                             Some(runtime) => match runtime.new_session(None).await {
                                 Ok(outcome) if !outcome.cancelled() => {
                                     agent = runtime.session();
-                                    Ok(Some(slash::new::STARTED.to_owned()))
+                                    // `/new` renders `Spacer(1)` + `ThemedText(..., 1, 1)` in accent,
+                                    // not the dim status line `report_result` writes.
+                                    let _ = error_sender.send(Update::Line(
+                                        LineKind::Accent,
+                                        slash::new::STARTED.to_owned(),
+                                    ));
+                                    Ok(None)
                                 }
                                 Ok(_) => Ok(None),
                                 Err(error) => Err(slash::new::failed(&error.to_string())),
@@ -5873,13 +5885,26 @@ fn run_with(
         let pending_logout = state.borrow_mut().pending_logout.take();
         if let Some(result) = pending_logout {
             match result {
+                // Both lines are transcript notices in the original (`showInfo`), not the status
+                // strip above the composer: they scroll with the conversation and appear where the
+                // turn left off.
+                // `showError` for an unreadable credential file; `showStatus` (the dim transcript
+                // line, which replaces itself if another status follows) for "nothing to remove".
+                // Neither is the status strip above the composer.
                 Err(message) => {
-                    state.borrow_mut().status = Some(auth_menu::credentials_unreadable(&message));
-                    state.borrow().redraw();
+                    let mut state = state.borrow_mut();
+                    state.viewport.push_error(format!(
+                        "Error: {}",
+                        auth_menu::credentials_unreadable(&message)
+                    ));
+                    state.redraw();
                 }
                 Ok(credentials) if credentials.is_empty() => {
-                    state.borrow_mut().status = Some(auth_menu::no_stored_credentials());
-                    state.borrow().redraw();
+                    let mut state = state.borrow_mut();
+                    state
+                        .viewport
+                        .push_extension_status(auth_menu::no_stored_credentials());
+                    state.redraw();
                 }
                 Ok(credentials) => {
                     let providers = model_runtime

@@ -132,6 +132,17 @@ case "$SC" in
   # status line. It refuses with "Nothing to compact" only when the session is too small, which is why
   # the turn runs first.
   compact)  lit "hi"; key Enter; sleep 4; lit "/compact"; sleep 1; key Enter; sleep 8; key End; sleep 1; cap after ;;
+  # Selector-command coverage: every builtin that opens a picker, opened and left on its first frame.
+  thinking) lit "/thinking"; sleep 1; key Enter; sleep 2; cap after; key Escape; sleep 1; cap dismissed ;;
+  scoped)   lit "/scoped-models"; sleep 1; key Enter; sleep 3; cap after; key Escape; sleep 1; cap dismissed ;;
+  trust)    lit "/trust"; sleep 1; key Enter; sleep 2; cap after; key Escape; sleep 1; cap dismissed ;;
+  login)    lit "/login"; sleep 1; key Enter; sleep 3; cap after; key Escape; sleep 1; cap dismissed ;;
+  logout)   lit "/logout"; sleep 1; key Enter; sleep 2; cap after; key Escape; sleep 1; cap dismissed ;;
+  resume)   lit "/resume"; sleep 1; key Enter; sleep 3; cap after; key Escape; sleep 1; cap dismissed ;;
+  clone)    lit "/clone"; sleep 1; key Enter; sleep 2; cap after ;;
+  new)      lit "/new"; sleep 1; key Enter; sleep 2; cap after ;;
+  # `/model` filtered: the fuzzy list is what the user navigates, not just the empty selector.
+  modelsearch) lit "/model"; sleep 1; key Enter; sleep 2; lit "mock"; sleep 2; cap after; key Escape; sleep 1; cap dismissed ;;
   *) echo "unknown scenario: $SC" >&2; exit 2 ;;
 esac
 tmux -L "$SOCKET" kill-session -t "$S" 2>/dev/null

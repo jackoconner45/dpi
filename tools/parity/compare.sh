@@ -34,7 +34,8 @@ scenarios=("$@")
 if [ ${#scenarios[@]} -eq 0 ]; then
   scenarios=(prompt help model settings theme tree export quit tool error cancel scroll
              session changelog hotkeys name skills mcp copy fork debug reload
-             bash bashskip expand interrupt multiturn compact)
+             bash bashskip expand interrupt multiturn compact
+             thinking scoped trust login logout resume clone new modelsearch)
 fi
 
 strip() {
