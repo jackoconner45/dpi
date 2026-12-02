@@ -565,7 +565,7 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
                 continue;
             };
             // OSC 133 prompt markers are for the terminal's prompt navigation, not for display.
-            let mut line = strip_osc133_zone_prefix(source);
+            let mut line = copy_row(source);
             // A Kitty image extends downward from its line; rows past the box's clip are cut off.
             if let Some(metadata) = get_kitty_image_metadata(&line) {
                 let clip_bottom =
@@ -638,6 +638,9 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
 /// whatever the row had open.
 const SCROLLBAR_CELL_RESET: &str = "\x1b[0m\x1b]8;;\x07";
 
+/// Space a row keeps free for a scrollbar glyph and the reset that precedes it.
+const SCROLLBAR_CELL_HEADROOM: usize = 32;
+
 /// Replace one cell of a row with a scrollbar glyph, keeping the row's styling.
 fn replace_scrollbar_cell(
     line: &mut String,
@@ -656,14 +659,18 @@ fn replace_scrollbar_cell(
     if line_width <= total_width {
         // The scrollbar sits in the row's last column, so the cell is the last visible character and
         // is found by a few bytes from the end rather than a walk across the row.
+        let mut last_ascii_cell_used = false;
         let bounds = if column + 1 == line_width && line_width > 0 {
             match last_ascii_cell(line) {
-                Some(start_byte) => Some(GraphemeBounds {
-                    start_col: line_width - 1,
-                    end_col: line_width,
-                    start_byte,
-                    end_byte: start_byte + 1,
-                }),
+                Some(start_byte) => {
+                    last_ascii_cell_used = true;
+                    Some(GraphemeBounds {
+                        start_col: line_width - 1,
+                        end_col: line_width,
+                        start_byte,
+                        end_byte: start_byte + 1,
+                    })
+                }
                 None => grapheme_bounds_at(line, column),
             }
         } else {
@@ -690,7 +697,13 @@ fn replace_scrollbar_cell(
                 get_active_background_ansi(target_prefix)
             )
         });
-        let before_padding = start_col.saturating_sub(visible_width(&line[..cell_start]));
+        // The cell starts where the row's last visible column is, so nothing precedes it that could
+        // need padding: measuring the prefix again would only re-scan the row.
+        let before_padding = if last_ascii_cell_used {
+            0
+        } else {
+            start_col.saturating_sub(visible_width(&line[..cell_start]))
+        };
         let cell_padding_before = column.saturating_sub(start_col);
         let cell_padding_after = end_col.saturating_sub(column + 1);
         // The cell and its styling are replaced inside the row: moving the tail is cheaper than
@@ -913,6 +926,18 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
 pub fn strip_osc133_zone_prefix(line: &str) -> String {
     let prefix_len = osc133_zone_prefix_len(line);
     line[prefix_len..].to_string()
+}
+
+/// Copy a row without its OSC 133 markers, leaving room for what painting appends to it.
+///
+/// A row is written with the segment reset on its end and may have a scrollbar glyph spliced into it,
+/// so reserving that space here keeps those two steps from reallocating every row of every frame.
+fn copy_row(source: &str) -> String {
+    let mut row = String::with_capacity(
+        source.len() + crate::composite::SEGMENT_RESET.len() + SCROLLBAR_CELL_HEADROOM,
+    );
+    row.push_str(&source[osc133_zone_prefix_len(source)..]);
+    row
 }
 
 /// [`strip_osc133_zone_prefix`] without the copy, for a frame that owns its lines.
