@@ -3230,8 +3230,15 @@ impl Screen for AltScreen {
 
         let cursor_pos = base.extract_cursor_position(&mut screen, height);
         base.apply_line_resets(&mut screen);
+        // One scan decides whether this frame or the last one held an image line at all: without
+        // one, the truncation loop and both image redraw tests have nothing to look for.
+        let image_lines_present = screen.iter().any(|line| is_image_line(line))
+            || self.previous_screen.iter().any(|line| is_image_line(line));
         for line in screen.iter_mut() {
-            if !is_image_line(line) && visible_width(line) > width {
+            if image_lines_present && is_image_line(line) {
+                continue;
+            }
+            if visible_width(line) > width {
                 *line = slice_by_column(line, 0, width, true);
             }
         }
@@ -3244,15 +3251,17 @@ impl Screen for AltScreen {
             .enumerate()
             .map(|(row, line)| self.previous_screen.get(row) != Some(line))
             .collect();
-        let image_anchors_need_redraw = screen.iter().enumerate().any(|(row, line)| {
-            changed_rows[row]
-                && (is_image_line(line)
-                    || self
-                        .previous_screen
-                        .get(row)
-                        .is_some_and(|previous| is_image_line(previous)))
-        });
-        let image_cells_need_redraw = !image_anchors_need_redraw
+        let image_anchors_need_redraw = image_lines_present
+            && screen.iter().enumerate().any(|(row, line)| {
+                changed_rows[row]
+                    && (is_image_line(line)
+                        || self
+                            .previous_screen
+                            .get(row)
+                            .is_some_and(|previous| is_image_line(previous)))
+            });
+        let image_cells_need_redraw = image_lines_present
+            && !image_anchors_need_redraw
             && self.image_protocol == Some(ImageProtocol::Kitty)
             && changed_rows.iter().any(|changed| *changed)
             && screen.iter().enumerate().any(|(row, line)| {
