@@ -21,7 +21,8 @@ use crate::terminal_image::{
     crop_kitty_image_line, get_kitty_image_metadata, get_max_kitty_image_rows, is_image_line,
 };
 use crate::transform::{
-    ansi_code_run_before, get_grapheme_cell_range, grapheme_bounds_at, slice_by_column,
+    GraphemeBounds, ansi_code_run_before, get_grapheme_cell_range, grapheme_bounds_at,
+    slice_by_column,
 };
 use crate::width::{grapheme_width, graphemes, is_printable_ascii, visible_width};
 use std::cell::RefCell;
@@ -166,7 +167,7 @@ impl RenderedLines {
     pub fn to_flat(&self) -> Vec<String> {
         match self {
             Self::Flat(lines) => (**lines).clone(),
-            Self::Segmented(segments) => self.iter().cloned().collect(),
+            Self::Segmented(_) => self.iter().cloned().collect(),
         }
     }
 }
@@ -653,7 +654,21 @@ fn replace_scrollbar_cell(
     // ranges, so only the cell itself is walked. This is the case for every ordinary scrollbar row.
     let line_width = visible_width(line);
     if line_width <= total_width {
-        let bounds = grapheme_bounds_at(line, column);
+        // The scrollbar sits in the row's last column, so the cell is the last visible character and
+        // is found by a few bytes from the end rather than a walk across the row.
+        let bounds = if column + 1 == line_width && line_width > 0 {
+            match last_ascii_cell(line) {
+                Some(start_byte) => Some(GraphemeBounds {
+                    start_col: line_width - 1,
+                    end_col: line_width,
+                    start_byte,
+                    end_byte: start_byte + 1,
+                }),
+                None => grapheme_bounds_at(line, column),
+            }
+        } else {
+            grapheme_bounds_at(line, column)
+        };
         let (start_col, end_col, start_byte, end_byte) = match bounds {
             Some(bounds) => (
                 bounds.start_col,
@@ -766,6 +781,21 @@ fn replace_scrollbar_cell(
     format!(
         "{before}{before_padding}{target_style}{cell_padding_before}{replacement}{cell_padding_after}{after}"
     )
+}
+
+/// The byte index of a row's last visible ASCII cell, if the row ends in one.
+///
+/// `None` means the tail is not a single printable ASCII byte - a wide character or a control code -
+/// so the caller has to walk the row instead.
+fn last_ascii_cell(line: &str) -> Option<usize> {
+    let bytes = line.as_bytes();
+    let (codes_start, _) = ansi_code_run_before(line, line.len());
+    let end = codes_start;
+    if end == 0 {
+        return None;
+    }
+    let byte = bytes[end - 1];
+    (0x20..=0x7e).contains(&byte).then_some(end - 1)
 }
 
 /// Where a scroll view's scrollbar sits, or `None` when it is not drawn.
