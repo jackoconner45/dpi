@@ -56,6 +56,7 @@
 pub mod diagnostics;
 pub mod event_bus;
 pub mod messages;
+pub mod migration;
 pub mod output_guard;
 pub mod timings;
 

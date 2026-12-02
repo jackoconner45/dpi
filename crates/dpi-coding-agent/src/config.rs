@@ -1211,7 +1211,7 @@ pub fn expand_tilde_path(path: &str) -> String {
 }
 
 /// The home directory, as `os.homedir()` reads it.
-fn home_dir() -> Option<String> {
+pub fn home_dir() -> Option<String> {
     let variable = if cfg!(windows) { "USERPROFILE" } else { "HOME" };
     std::env::var(variable)
         .ok()

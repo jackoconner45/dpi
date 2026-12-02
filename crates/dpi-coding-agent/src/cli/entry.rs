@@ -68,6 +68,19 @@ const EXTENSION_LOAD_FAILURE_HINT: &str = "Hint: Start without extensions using 
 /// A current-thread Tokio runtime is enough: the entry point awaits sequentially (a subcommand, then a
 /// runtime, then one mode), and every long-lived loop inside a mode owns its own threads.
 pub fn main(args: Vec<String>) -> i32 {
+    // Before anything reads the agent directory: a first start copies the Pi profile, and the notice
+    // goes out before the interface takes the screen.
+    let migrated = crate::migration::migrate_from_pi();
+    if let Some(report) = &migrated {
+        use std::io::IsTerminal;
+        if crate::migration::notice_applies(
+            &args,
+            std::io::stdin().is_terminal(),
+            std::io::stdout().is_terminal(),
+        ) {
+            eprint!("{}", crate::migration::notice(report));
+        }
+    }
     let runtime = match tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
