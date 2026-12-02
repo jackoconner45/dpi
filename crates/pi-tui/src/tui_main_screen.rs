@@ -12,6 +12,7 @@
 
 use std::collections::BTreeSet;
 
+use crate::component::CURSOR_MARKER;
 use crate::terminal::Terminal;
 use crate::terminal_image::{delete_kitty_image, is_image_line};
 use crate::tui::{BoundedWriter, CursorPos, Screen, StopOptions, TuiBase, TuiMode};
@@ -44,6 +45,19 @@ pub struct MainScreenRenderState {
 #[derive(Debug, Clone, Default)]
 pub struct MainScreen {
     previous_lines: Vec<String>,
+    /// The raw render output `previous_lines` was prepared from.
+    ///
+    /// Preparing a line - dropping OSC 133 markers, resolving fake cursors, removing cursor markers
+    /// and appending the segment reset - is a pure function of the raw line and the fake-cursor
+    /// setting, so a frame whose raw line is unchanged can take the prepared line from last frame
+    /// instead of running the pipeline again. That is what keeps the cost of a frame proportional
+    /// to what actually changed rather than to the length of the transcript.
+    previous_raw: Vec<String>,
+    /// Whether the last frame composited overlays. Composed lines are not a function of their raw
+    /// line, so the next frame cannot reuse them.
+    previous_had_overlays: bool,
+    /// The fake-cursor setting the prepared lines were produced with.
+    previous_show_hardware: bool,
     previous_kitty_image_ids: BTreeSet<u64>,
     /// Previous frame width, or 0 before the first frame (`-1` after a forced reset).
     previous_width: isize,
@@ -91,6 +105,9 @@ impl MainScreen {
                 }
             })
             .collect();
+        // The prepared lines no longer match the raw lines they came from, so nothing may be reused.
+        self.previous_raw.clear();
+        self.previous_had_overlays = true;
         self.previous_kitty_image_ids.clear();
         self.previous_width = state.previous_width;
         self.previous_height = state.previous_height;
@@ -104,6 +121,8 @@ impl MainScreen {
 impl Screen for MainScreen {
     fn reset_render_state(&mut self) {
         self.previous_lines.clear();
+        self.previous_raw.clear();
+        self.previous_had_overlays = false;
         // -1 rather than 0: 0 means "no frame yet", -1 means "the next frame must not compare sizes".
         self.previous_width = -1;
         self.previous_height = -1;
@@ -152,38 +171,55 @@ impl Screen for MainScreen {
         let mut hardware_cursor_row = self.hardware_cursor_row as isize;
 
         // Resolve fake cursors before compositing so overlays and line slicing see plain SGR codes,
-        // and drop OSC 133 markers: the terminal reads 133;A as a new shell prompt. Both steps run
-        // in place: a frame re-renders the whole tree, so copying every line again is pure cost.
-        let mut new_lines = base.render(width);
-        for line in &mut new_lines {
-            crate::layout::strip_osc133_zone_prefix_in_place(line);
-        }
-        base.resolve_fake_cursors_in_place(&mut new_lines);
+        // and drop OSC 133 markers: the terminal reads 133;A as a new shell prompt.
+        let raw = base.render(width);
+        let has_overlays = base.has_overlay_entries();
+        let show_hardware = base.show_hardware_cursor_setting();
+        // A frame may take last frame's prepared lines where its raw line is unchanged: nothing
+        // composed them, and the fake-cursor setting they were prepared with has not moved.
+        let reusable = !has_overlays
+            && !self.previous_had_overlays
+            && !self.previous_raw.is_empty()
+            && show_hardware == self.previous_show_hardware;
+        // Read before the reuse pass moves the lines out of the frame state.
+        let had_previous_frame = !self.previous_lines.is_empty();
 
-        if base.has_overlay_entries() {
-            new_lines = base.composite_overlays(new_lines, width, height);
-        }
+        let (new_lines, cursor_pos, frame_has_images, reused_diff) = if reusable {
+            let (lines, cursor_pos, has_images, changed) =
+                self.reuse_prepared_lines(base, &raw, show_hardware, height);
+            (lines, cursor_pos, has_images, Some(changed))
+        } else {
+            let mut lines = raw.to_vec();
+            base.prepare_lines_in_place(&mut lines);
+            if has_overlays {
+                lines = base.composite_overlays(lines, width, height);
+            }
+            // The cursor marker must be found before the resets normalize the line away.
+            let cursor_pos = base.extract_cursor_position(&mut lines, height);
+            // The reset pass classifies every line, so it also reports whether this frame has
+            // images: a frame without any can skip the kitty bookkeeping entirely.
+            let has_images = base.apply_line_resets_reporting_images(&mut lines);
+            (lines, cursor_pos, has_images, None)
+        };
+        // Recorded before the frame returns, so every early return below leaves the next frame a
+        // consistent view of what it may reuse.
+        self.previous_raw = raw;
+        self.previous_had_overlays = has_overlays;
+        self.previous_show_hardware = show_hardware;
 
-        // The cursor marker must be found before line resets normalize the line away.
-        let cursor_pos = base.extract_cursor_position(&mut new_lines, height);
-
-        // The reset pass classifies every line, so it also reports whether this frame has images:
-        // a transcript frame without any can skip the kitty bookkeeping entirely.
-        let frame_has_images = base.apply_line_resets_reporting_images(&mut new_lines);
-
-        if self.previous_lines.is_empty() && !width_changed && !height_changed {
-            self.full_render(base, width, height, &new_lines, false, cursor_pos);
+        if !had_previous_frame && !width_changed && !height_changed {
+            self.full_render(base, width, height, new_lines, false, cursor_pos);
             return;
         }
         // Width changes always need a full re-render because wrapping changes.
         if width_changed {
-            self.full_render(base, width, height, &new_lines, true, cursor_pos);
+            self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
             return;
         }
         // Height changes normally realign the viewport. Termux changes height when its software
         // keyboard shows, where a full redraw would replay the whole history, so it keeps going.
         if height_changed && !is_termux_session() {
-            self.full_render(base, width, height, &new_lines, true, cursor_pos);
+            self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
             return;
         }
         // Content shrank below the working area: repaint to clear the rows it left behind. Overlays
@@ -192,27 +228,16 @@ impl Screen for MainScreen {
             && new_lines.len() < self.max_lines_rendered
             && !base.has_overlay_entries()
         {
-            self.full_render(base, width, height, &new_lines, true, cursor_pos);
+            self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
             return;
         }
 
-        let mut first_changed: isize = -1;
-        let mut last_changed: isize = -1;
-        let max_lines = new_lines.len().max(self.previous_lines.len());
-        for index in 0..max_lines {
-            let old_line = self
-                .previous_lines
-                .get(index)
-                .map(String::as_str)
-                .unwrap_or("");
-            let new_line = new_lines.get(index).map(String::as_str).unwrap_or("");
-            if old_line != new_line {
-                if first_changed == -1 {
-                    first_changed = index as isize;
-                }
-                last_changed = index as isize;
-            }
-        }
+        let (mut first_changed, mut last_changed) = match reused_diff {
+            // The reuse pass already compared the lines it had to prepare; the lines it kept are
+            // the last frame's own strings, so they cannot have changed.
+            Some(diff) => diff,
+            None => diff_lines(&self.previous_lines, &new_lines),
+        };
         let appended_lines = new_lines.len() > self.previous_lines.len();
         if appended_lines {
             if first_changed == -1 {
@@ -235,11 +260,13 @@ impl Screen for MainScreen {
             && first_changed == self.previous_lines.len() as isize
             && first_changed > 0;
 
-        // No changes: only the hardware cursor may have moved.
+        // No changes: only the hardware cursor may have moved. The lines still go back into the
+        // frame state, because a reuse pass may have moved them out of it.
         if first_changed == -1 {
             self.position_hardware_cursor(base, cursor_pos, new_lines.len());
             self.previous_viewport_top = prev_viewport_top;
             self.previous_height = height as isize;
+            self.previous_lines = new_lines;
             return;
         }
 
@@ -254,7 +281,7 @@ impl Screen for MainScreen {
                 // Move to the end of the new content, clamped to 0 for empty content.
                 let target_row = new_lines.len().saturating_sub(1);
                 if (target_row as isize) < prev_viewport_top as isize {
-                    self.full_render(base, width, height, &new_lines, true, cursor_pos);
+                    self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
                     return;
                 }
                 let line_diff = compute_line_diff(
@@ -272,7 +299,7 @@ impl Screen for MainScreen {
                 // Clear the extra lines without scrolling.
                 let extra_lines = self.previous_lines.len() - new_lines.len();
                 if extra_lines > height {
-                    self.full_render(base, width, height, &new_lines, true, cursor_pos);
+                    self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
                     return;
                 }
                 let clear_start_offset = usize::from(!new_lines.is_empty());
@@ -310,7 +337,7 @@ impl Screen for MainScreen {
         // A differential repaint can only touch what was visible; above the viewport needs a full
         // redraw.
         if (first_changed as usize) < prev_viewport_top {
-            self.full_render(base, width, height, &new_lines, true, cursor_pos);
+            self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
             return;
         }
 
@@ -378,7 +405,7 @@ impl Screen for MainScreen {
                 if image_start_screen_row < 0
                     || image_start_screen_row + image_reserved_rows as isize > height as isize
                 {
-                    self.full_render(base, width, height, &new_lines, true, cursor_pos);
+                    self.full_render(base, width, height, new_lines.clone(), true, cursor_pos);
                     return;
                 }
                 output.append("\x1b[2K");
@@ -448,13 +475,69 @@ impl Screen for MainScreen {
 }
 
 impl MainScreen {
+    /// Build the frame's prepared lines, taking last frame's line wherever the raw line is unchanged.
+    ///
+    /// Returns the lines, the cursor position and whether the frame holds an image line. A prepared
+    /// line is a pure function of its raw line and the fake-cursor setting, so an identical raw line
+    /// keeps its prepared form; the cursor position is read from the raw lines, where the marker
+    /// still is.
+    fn reuse_prepared_lines(
+        &mut self,
+        base: &TuiBase<Self>,
+        raw: &[String],
+        show_hardware: bool,
+        height: usize,
+    ) -> (Vec<String>, Option<CursorPos>, bool, (isize, isize)) {
+        // The previous lines stay in place, with the reused strings moved out one by one, so their
+        // count is still the frame's old line count for the repaint arithmetic below.
+        let previous_raw = std::mem::take(&mut self.previous_raw);
+        let mut lines = Vec::with_capacity(raw.len());
+        // An image line that left the frame is not in the reused lines, but the previous frame's ids
+        // still make the bookkeeping run once more, which is what clears them.
+        let mut has_images = !self.previous_kitty_image_ids.is_empty();
+        let mut first_changed: isize = -1;
+        let mut last_changed: isize = -1;
+        for (index, raw_line) in raw.iter().enumerate() {
+            let unchanged = previous_raw
+                .get(index)
+                .is_some_and(|previous| previous == raw_line);
+            if unchanged && index < self.previous_lines.len() {
+                // The prepared string is exactly last frame's, so it cannot have changed.
+                lines.push(std::mem::take(&mut self.previous_lines[index]));
+                continue;
+            }
+            let (prepared, image) = base.prepare_line(raw_line, show_hardware);
+            has_images |= image;
+            if self.previous_lines.get(index) != Some(&prepared) {
+                if first_changed == -1 {
+                    first_changed = index as isize;
+                }
+                last_changed = index as isize;
+            }
+            lines.push(prepared);
+        }
+        // Rows the content no longer fills are changes too, exactly as a line-by-line diff counts
+        // them: the new side is empty there.
+        if lines.len() < self.previous_lines.len() {
+            if first_changed == -1 {
+                first_changed = lines.len() as isize;
+            }
+            last_changed = self.previous_lines.len() as isize - 1;
+        }
+        let cursor_pos = cursor_position_in(raw, height);
+        (lines, cursor_pos, has_images, (first_changed, last_changed))
+    }
+
     /// Paint every line, optionally clearing the screen and scrollback first.
+    ///
+    /// Takes the lines by value: a full render replaces the frame, so keeping them costs a move
+    /// instead of a copy of every line in the transcript.
     fn full_render(
         &mut self,
         base: &TuiBase<Self>,
         width: usize,
         height: usize,
-        new_lines: &[String],
+        new_lines: Vec<String>,
         clear: bool,
         cursor_pos: Option<CursorPos>,
     ) {
@@ -476,7 +559,7 @@ impl MainScreen {
             let image = is_image_line(line);
             frame_has_images |= image;
             let image_reserved_rows = if image {
-                self.get_kitty_image_reserved_rows(new_lines, index, None)
+                self.get_kitty_image_reserved_rows(&new_lines, index, None)
             } else {
                 1
             };
@@ -507,11 +590,11 @@ impl MainScreen {
         self.previous_viewport_top = buffer_length.saturating_sub(height);
         self.position_hardware_cursor(base, cursor_pos, new_lines.len());
         self.previous_kitty_image_ids = if frame_has_images {
-            self.collect_kitty_image_ids(new_lines)
+            self.collect_kitty_image_ids(&new_lines)
         } else {
             BTreeSet::new()
         };
-        self.previous_lines = new_lines.to_vec();
+        self.previous_lines = new_lines;
         self.previous_width = width as isize;
         self.previous_height = height as isize;
     }
@@ -644,6 +727,40 @@ impl MainScreen {
         }
         self.delete_kitty_images(ids.into_iter())
     }
+}
+
+/// The first and last line that differs between two frames, or `(-1, -1)` when none does.
+fn diff_lines(previous: &[String], new: &[String]) -> (isize, isize) {
+    let mut first_changed: isize = -1;
+    let mut last_changed: isize = -1;
+    let max_lines = new.len().max(previous.len());
+    for index in 0..max_lines {
+        let old_line = previous.get(index).map(String::as_str).unwrap_or("");
+        let new_line = new.get(index).map(String::as_str).unwrap_or("");
+        if old_line != new_line {
+            if first_changed == -1 {
+                first_changed = index as isize;
+            }
+            last_changed = index as isize;
+        }
+    }
+    (first_changed, last_changed)
+}
+
+/// The bottom-most cursor marker in the viewport, as `TuiBase::extract_cursor_position` finds it,
+/// without touching the lines.
+fn cursor_position_in(lines: &[String], height: usize) -> Option<CursorPos> {
+    let viewport_top = lines.len().saturating_sub(height);
+    for row in (viewport_top..lines.len()).rev() {
+        let Some(marker) = lines[row].find(CURSOR_MARKER) else {
+            continue;
+        };
+        return Some(CursorPos {
+            row,
+            col: visible_width(&lines[row][..marker]),
+        });
+    }
+    None
 }
 
 /// Line difference between the terminal cursor's screen row and a target row.

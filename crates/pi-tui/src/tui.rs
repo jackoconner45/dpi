@@ -1859,18 +1859,50 @@ impl<S: Screen + 'static> TuiBase<S> {
     pub fn resolve_fake_cursors_in_place(&self, lines: &mut [String]) {
         let show_hardware = self.show_hardware_cursor.get();
         for line in lines.iter_mut() {
-            if !line.contains(FAKE_CURSOR_START) {
-                continue;
-            }
-            let resolved = if show_hardware {
-                drop_focused_fake_cursor(line)
-            } else {
-                line.clone()
-            };
-            *line = resolved
-                .replace(FAKE_CURSOR_START, "\x1b[7m")
-                .replace(FAKE_CURSOR_END, "\x1b[27m");
+            resolve_fake_cursors_line(line, show_hardware);
         }
+    }
+
+    /// Prepare freshly rendered lines for painting: drop OSC 133 zone markers, then resolve fake
+    /// cursors.
+    ///
+    /// Both are per-line rewrites of the same buffer and every frame needs both before anything is
+    /// painted, so one pass does them together instead of walking the transcript twice.
+    pub fn prepare_lines_in_place(&self, lines: &mut [String]) {
+        let show_hardware = self.show_hardware_cursor.get();
+        for line in lines.iter_mut() {
+            crate::layout::strip_osc133_zone_prefix_in_place(line);
+            resolve_fake_cursors_line(line, show_hardware);
+        }
+    }
+
+    /// Turn one freshly rendered line into the line the terminal is given, and report whether it was
+    /// an image line.
+    ///
+    /// This is the whole per-line pipeline: drop OSC 133 zone markers, resolve fake cursors, then
+    /// remove cursor markers, normalize text and append the segment reset. A renderer that kept last
+    /// frame's prepared lines can run it for just the lines that changed.
+    #[must_use]
+    pub fn prepare_line(&self, line: &str, show_hardware: bool) -> (String, bool) {
+        let mut prepared = String::with_capacity(line.len() + SEGMENT_RESET.len());
+        prepared.push_str(line);
+        crate::layout::strip_osc133_zone_prefix_in_place(&mut prepared);
+        resolve_fake_cursors_line(&mut prepared, show_hardware);
+        if is_image_line(&prepared) {
+            return (prepared, true);
+        }
+        if line_needs_rewrite(&prepared) {
+            prepared = rewrite_line(&prepared);
+        } else {
+            prepared.push_str(SEGMENT_RESET);
+        }
+        (prepared, false)
+    }
+
+    /// The fake-cursor setting prepared lines depend on.
+    #[must_use]
+    pub fn show_hardware_cursor_setting(&self) -> bool {
+        self.show_hardware_cursor.get()
     }
 
     /// Append the segment reset to every non-image line after removing cursor markers.
@@ -1904,22 +1936,32 @@ impl<S: Screen + 'static> TuiBase<S> {
         saw_image
     }
 
-    /// Find the cursor marker in the visible viewport, strip it, and record its position.
-    pub fn extract_cursor_position(
-        &self,
-        lines: &mut [String],
-        height: usize,
-    ) -> Option<CursorPos> {
+    /// Find the cursor marker in the visible viewport without changing the lines.
+    ///
+    /// The marker and the fake-cursor markers around it are all zero-width, so the column is the
+    /// same whether it is measured before or after they are resolved.
+    pub fn cursor_position(&self, lines: &[String], height: usize) -> Option<CursorPos> {
         let viewport_top = lines.len().saturating_sub(height);
         for row in (viewport_top..lines.len()).rev() {
             let Some(marker) = lines[row].find(CURSOR_MARKER) else {
                 continue;
             };
             let col = visible_width(&lines[row][..marker]);
-            lines[row] = lines[row].replace(CURSOR_MARKER, "");
             return Some(CursorPos { row, col });
         }
         None
+    }
+
+    /// Find the cursor marker in the visible viewport, strip it, and record its position.
+    pub fn extract_cursor_position(
+        &self,
+        lines: &mut [String],
+        height: usize,
+    ) -> Option<CursorPos> {
+        let position = self.cursor_position(lines, height)?;
+        let row = position.row;
+        lines[row] = lines[row].replace(CURSOR_MARKER, "");
+        Some(position)
     }
 
     /// Write to the terminal directly.
@@ -2060,6 +2102,21 @@ fn hide_images_under_overlay(lines: &mut [String], overlay: Bounds, viewport_sta
             *line = strip_image_sequences(line);
         }
     }
+}
+
+/// Resolve one line's fake-cursor markers into reverse-video runs.
+fn resolve_fake_cursors_line(line: &mut String, show_hardware: bool) {
+    if !line.contains(FAKE_CURSOR_START) {
+        return;
+    }
+    let resolved = if show_hardware {
+        drop_focused_fake_cursor(line)
+    } else {
+        line.clone()
+    };
+    *line = resolved
+        .replace(FAKE_CURSOR_START, "\x1b[7m")
+        .replace(FAKE_CURSOR_END, "\x1b[27m");
 }
 
 /// Strip the fake cursor that duplicates the real cursor drawn at the same cell.
