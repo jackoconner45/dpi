@@ -461,45 +461,97 @@ fn editor_component() -> Rc<RefCell<Editor>> {
 // ---------------------------------------------------------------------------
 
 struct Measured {
-    /// Fastest frame in the run: the estimate that survives background load on a shared machine.
+    /// Fastest frame in the run, in microseconds.
     min_us: f64,
     /// Median frame: reported as a monitor, not used for the score.
     median_us: f64,
+    /// Fastest frame relative to the calibration workload measured just before it. This is the
+    /// scored value: the host runs other builds, so a wall-clock microsecond count is not comparable
+    /// between runs, while the ratio to a fixed workload in the same process is.
+    rel: f64,
     allocs_per_frame: f64,
     bytes_per_frame: f64,
     digest: u64,
 }
 
-/// Run `frame` `iterations` times after `warmup` warm-up frames, and report the median frame time
-/// plus the allocation and byte cost of one frame.
+/// Round count and frames per round for a scenario (and for the calibration workload).
+const ROUNDS: usize = 10;
+const FRAMES_PER_ROUND: usize = 20;
+/// Frames and calibration iterations run before anything is timed.
+const WARMUP: usize = 8;
+/// Frames used to account allocations and bytes, after the timing rounds.
+const ACCOUNTING_FRAMES: usize = 20;
+
+/// Time `rounds` pairs of (calibration block, frame block).
+///
+/// Each round times a block of frames and a block of calibration iterations back to back, so a
+/// burst of background load, or a slower clock, moves both. The score is the smallest ratio the run
+/// produced, which is the round where neither block was interrupted.
 fn measure(
-    warmup: usize,
-    iterations: usize,
     mut frame: impl FnMut(usize),
+    mut calibrate: impl FnMut(usize),
     bytes: impl Fn() -> u64,
     digest: impl Fn() -> u64,
 ) -> Measured {
-    for index in 0..warmup {
+    for index in 0..WARMUP {
         frame(index);
+        calibrate(index);
     }
+
+    let mut samples = Vec::with_capacity(ROUNDS * FRAMES_PER_ROUND);
+    let mut best_ratio = f64::INFINITY;
+    for round in 0..ROUNDS {
+        let mut calibration = f64::INFINITY;
+        for index in 0..FRAMES_PER_ROUND {
+            let start = Instant::now();
+            calibrate(round * FRAMES_PER_ROUND + index);
+            calibration = calibration.min(start.elapsed().as_secs_f64() * 1_000_000.0);
+        }
+        let mut round_frame = f64::INFINITY;
+        for index in 0..FRAMES_PER_ROUND {
+            let start = Instant::now();
+            frame(round * FRAMES_PER_ROUND + index);
+            let elapsed = start.elapsed().as_secs_f64() * 1_000_000.0;
+            samples.push(elapsed);
+            round_frame = round_frame.min(elapsed);
+        }
+        if calibration > 0.0 {
+            best_ratio = best_ratio.min(round_frame / calibration);
+        }
+    }
+
     let before_bytes = bytes();
     reset_allocations();
-    let mut samples = Vec::with_capacity(iterations);
-    for index in 0..iterations {
-        let start = Instant::now();
-        frame(index);
-        samples.push(start.elapsed().as_secs_f64() * 1_000_000.0);
+    for index in 0..ACCOUNTING_FRAMES {
+        frame(10_000 + index);
     }
     let (allocs, _) = take_allocations();
     let after_bytes = bytes();
+
     samples.sort_by(|a, b| a.partial_cmp(b).expect("no NaN samples"));
     Measured {
         min_us: samples[0],
         median_us: samples[samples.len() / 2],
-        allocs_per_frame: allocs as f64 / iterations as f64,
-        bytes_per_frame: (after_bytes - before_bytes) as f64 / iterations as f64,
+        rel: best_ratio,
+        allocs_per_frame: allocs as f64 / ACCOUNTING_FRAMES as f64,
+        bytes_per_frame: (after_bytes - before_bytes) as f64 / ACCOUNTING_FRAMES as f64,
         digest: digest(),
     }
+}
+
+/// The calibration workload: a fixed workload with the shape of the renderer's dominant cost,
+/// cloning a few thousand short styled strings. It touches nothing the renderer owns, so it keeps
+/// measuring the machine and not the code under test.
+fn calibration_source() -> Vec<String> {
+    (0..2740)
+        .map(|index| format!("\x1b[38;5;75mline {index} with some styled text in it\x1b[0m"))
+        .collect()
+}
+
+fn calibration_frame(source: &[String], mut checksum: impl FnMut(usize)) {
+    let copy = source.to_vec();
+    checksum(copy.len());
+    std::hint::black_box(&copy);
 }
 
 // ---------------------------------------------------------------------------
@@ -509,9 +561,6 @@ fn measure(
 const WIDTH: usize = 120;
 const HEIGHT: usize = 40;
 const MESSAGES: usize = 60;
-const WARMUP: usize = 8;
-/// Enough samples that a frame which ran while another process had the core cannot set the floor.
-const ITERATIONS: usize = 200;
 
 fn main_main_steady() -> Measured {
     let terminal: SharedCountingTerminal =
@@ -526,12 +575,11 @@ fn main_main_steady() -> Measured {
     base.borrow().add_child(Rc::clone(&status) as SharedComponent);
 
     measure(
-        WARMUP,
-        ITERATIONS,
         |index| {
             status.borrow_mut().set_text(status_line(index));
             base.borrow().render_now(false);
         },
+        calibration_closure(),
         || terminal.borrow().bytes,
         || terminal.borrow().digest,
     )
@@ -551,14 +599,13 @@ fn main_main_append() -> Measured {
     base.borrow().render_now(false);
 
     measure(
-        WARMUP,
-        ITERATIONS,
         |_index| {
             // One frame per paragraph, always from the same document size.
             transcript.reset_stream();
             transcript.append_paragraph();
             base.borrow().render_now(false);
         },
+        calibration_closure(),
         || terminal.borrow().bytes,
         || terminal.borrow().digest,
     )
@@ -649,8 +696,6 @@ fn main_alt_scroll() -> Measured {
     let (base, terminal, _transcript, scroll_view, _status) = alt_scene();
     let mut frame = 0usize;
     measure(
-        WARMUP,
-        ITERATIONS,
         |index| {
             // A wheel tick moves the scroll offset: the layout walk reuses component output.
             let offset = 40.0 + ((index % 2) as f64) * 3.0;
@@ -660,6 +705,7 @@ fn main_alt_scroll() -> Measured {
             base.borrow_mut().tick(status_clock(&mut frame));
             base.borrow().draw();
         },
+        calibration_closure(),
         || terminal.borrow().bytes,
         || terminal.borrow().digest,
     )
@@ -669,8 +715,6 @@ fn main_alt_content() -> Measured {
     let (base, terminal, mut transcript, _scroll_view, status) = alt_scene();
     let mut frame = 0usize;
     measure(
-        WARMUP,
-        ITERATIONS,
         |index| {
             transcript.reset_stream();
             transcript.append_paragraph();
@@ -678,6 +722,7 @@ fn main_alt_content() -> Measured {
             base.borrow_mut().tick(status_clock(&mut frame));
             base.borrow().render_now(false);
         },
+        calibration_closure(),
         || terminal.borrow().bytes,
         || terminal.borrow().digest,
     )
@@ -689,11 +734,19 @@ fn status_clock(frame: &mut usize) -> u64 {
     (*frame as u64) * 16
 }
 
+/// A calibration closure for [`measure`].
+fn calibration_closure() -> impl FnMut(usize) {
+    let source = calibration_source();
+    let mut checksum = 0usize;
+    move |_index| calibration_frame(&source, |len| checksum += len)
+}
+
 /// Report one scenario as `METRIC` lines.
 ///
 /// Each scenario runs in its own process (see `measure.sh`), so one scenario's allocations and
 /// `visible_width` cache cannot change the next one's cost.
 fn report(name: &str, measured: Measured, lines: usize) {
+    println!("METRIC {name}_rel={:.4}", measured.rel);
     println!("METRIC {name}_us={:.1}", measured.min_us);
     println!("METRIC {name}_med_us={:.1}", measured.median_us);
     println!("METRIC {name}_allocs={:.1}", measured.allocs_per_frame);
