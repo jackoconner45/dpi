@@ -16,3 +16,7 @@ serde_json = "1.0"
 
 [features]
 default = []
+
+[[bench]]
+name = "render_bench"
+harness = false
