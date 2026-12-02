@@ -682,15 +682,14 @@ fn replace_scrollbar_cell(
         // replacement replays the background they set, exactly as the column slices do.
         let (cell_start, target_prefix) = ansi_code_run_before(line, start_byte);
         // Every code the target cell started inside must be replayed before the glyph, so the
-        // scrollbar keeps the background the row already had.
-        let target_style = if preserve_target_background {
+        // scrollbar keeps the background the row already had. Without that, the constant is enough
+        // and no string is built for it.
+        let target_style = preserve_target_background.then(|| {
             format!(
                 "{SCROLLBAR_CELL_RESET}{}",
                 get_active_background_ansi(target_prefix)
             )
-        } else {
-            SCROLLBAR_CELL_RESET.to_string()
-        };
+        });
         let before = &line[..cell_start];
         let before_padding = start_col.saturating_sub(visible_width(before));
         let cell_padding_before = column.saturating_sub(start_col);
@@ -700,7 +699,7 @@ fn replace_scrollbar_cell(
         );
         result.push_str(before);
         result.extend(std::iter::repeat_n(' ', before_padding));
-        result.push_str(&target_style);
+        result.push_str(target_style.as_deref().unwrap_or(SCROLLBAR_CELL_RESET));
         result.extend(std::iter::repeat_n(' ', cell_padding_before));
         result.push_str(replacement);
         result.extend(std::iter::repeat_n(' ', cell_padding_after));
@@ -877,6 +876,10 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
         return;
     };
 
+    // The two glyphs are styled once: a track row must not re-run the painter and allocate again.
+    let thumb_glyph = thumb_style(if active { "█" } else { "┃" });
+    let track_glyph = track_style("│");
+
     for offset in 0..geometry.track_height {
         let row = geometry.track_top + offset as isize;
         if row < box_.clip.y
@@ -888,17 +891,13 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
         }
         let is_thumb =
             row >= geometry.thumb_top && row < geometry.thumb_top + geometry.thumb_height as isize;
-        let replacement = if is_thumb {
-            thumb_style(if active { "█" } else { "┃" })
-        } else {
-            track_style("│")
-        };
+        let replacement = if is_thumb { &thumb_glyph } else { &track_glyph };
         let index = row as usize;
         screen[index] = replace_scrollbar_cell(
             &screen[index],
             geometry.column.max(0) as usize,
             total_width,
-            &replacement,
+            replacement,
             mode != ScrollViewScrollbar::Always,
         );
     }
