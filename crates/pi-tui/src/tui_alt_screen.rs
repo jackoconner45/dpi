@@ -33,6 +33,7 @@
 
 use std::any::Any;
 use std::cell::RefCell;
+use std::fmt::Write;
 use std::rc::{Rc, Weak};
 
 use crate::alt_screen_search::{
@@ -3212,7 +3213,8 @@ impl Screen for AltScreen {
 
         // Resolve fake cursors before highlighting and compositing, which only track SGR codes. The
         // layout's lines stay owned by the frame, so this copies them once and rewrites in place.
-        let mut screen = next_layout.lines.clone();
+        // The frame's painted rows are only read here, so the screen takes them instead of copying.
+        let mut screen = std::mem::take(&mut next_layout.lines);
         for line in &mut screen {
             strip_osc133_zone_prefix_in_place(line);
         }
@@ -3262,12 +3264,13 @@ impl Screen for AltScreen {
         let images_need_redraw = image_anchors_need_redraw || image_cells_need_redraw;
         let redraw_images = full_redraw || images_need_redraw;
         let had_uploaded_kitty_images = !self.uploaded_kitty_images.is_empty();
-        let (prepared_lines, evicted_image_deletion) =
-            if redraw_images && self.image_protocol == Some(ImageProtocol::Kitty) {
-                self.prepare_kitty_screen(&screen)
-            } else {
-                (screen.clone(), String::new())
-            };
+        // Only a Kitty redraw rewrites the rows; otherwise the screen is painted as it is.
+        let kitty_screen = (redraw_images && self.image_protocol == Some(ImageProtocol::Kitty))
+            .then(|| self.prepare_kitty_screen(&screen));
+        let (prepared_lines, evicted_image_deletion): (&[String], &str) = match &kitty_screen {
+            Some((lines, evicted)) => (lines, evicted),
+            None => (&screen, ""),
+        };
 
         let mut buffer = String::from(BEGIN_SYNCHRONIZED_OUTPUT);
         if full_redraw {
@@ -3287,7 +3290,7 @@ impl Screen for AltScreen {
                 buffer.push_str(&delete_all_kitty_placements());
             }
         }
-        buffer.push_str(&evicted_image_deletion);
+        buffer.push_str(evicted_image_deletion);
 
         // Some terminals store Kitty images in the cells they cover, so clearing or writing a covered
         // row erases that part of the image. Draw placements after every clear and text write.
@@ -3299,26 +3302,26 @@ impl Screen for AltScreen {
         };
         if draw_kitty_images_last {
             for row in (0..height).filter(|row| row_needs_paint(*row)) {
-                buffer.push_str(&format!("\x1b[{};1H\x1b[2K", row + 1));
+                let _ = write!(buffer, "\x1b[{};1H\x1b[2K", row + 1);
             }
             for row in (0..height).filter(|row| row_needs_paint(*row)) {
                 let line = prepared_lines.get(row).map(String::as_str).unwrap_or("");
                 if is_image_line(line) {
                     continue;
                 }
-                buffer.push_str(&format!("\x1b[{};1H{line}", row + 1));
+                let _ = write!(buffer, "\x1b[{};1H{line}", row + 1);
             }
             for row in (0..height).filter(|row| row_needs_paint(*row)) {
                 let line = prepared_lines.get(row).map(String::as_str).unwrap_or("");
                 if !is_image_line(line) {
                     continue;
                 }
-                buffer.push_str(&format!("\x1b[{};1H{line}", row + 1));
+                let _ = write!(buffer, "\x1b[{};1H{line}", row + 1);
             }
         } else {
             for row in (0..height).filter(|row| row_needs_paint(*row)) {
                 let line = prepared_lines.get(row).map(String::as_str).unwrap_or("");
-                buffer.push_str(&format!("\x1b[{};1H\x1b[2K{line}", row + 1));
+                let _ = write!(buffer, "\x1b[{};1H\x1b[2K{line}", row + 1);
             }
         }
 
