@@ -13,7 +13,7 @@
 
 use std::collections::BTreeMap;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::contract::Contract;
 use crate::contracts::declare::DeclarationError;

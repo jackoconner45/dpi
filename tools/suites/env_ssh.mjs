@@ -6,7 +6,7 @@
 // every invocation, which is what the fixture's `ssh_invocations` holds; `ssh-keygen` is the real
 // one, so the fingerprints are those of the fixed key the scan writes.
 //
-// Run: node tools/suites/env_ssh.mjs crates/pi-env/tests/fixtures/env_ssh.json
+// Run: node tools/suites/env_ssh.mjs crates/dpi-env/tests/fixtures/env_ssh.json
 
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

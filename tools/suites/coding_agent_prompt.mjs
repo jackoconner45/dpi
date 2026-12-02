@@ -4,7 +4,7 @@
 // digest, and the ordered section list beside it. The sections are what a mid-conversation update
 // patches, so their order and their diff are recorded too.
 //
-//   node tools/gen-golden.mjs coding_agent_prompt crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json
+//   node tools/gen-golden.mjs coding_agent_prompt crates/dpi-coding-agent/tests/fixtures/coding_agent_prompt.json
 
 import { registerHooks } from "node:module";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";

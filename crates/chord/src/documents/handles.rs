@@ -12,7 +12,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::delta::Draft;
@@ -317,7 +317,7 @@ mod tests {
     use crate::delta::Seg;
     use crate::documents::definition::{StateOptions, define_state};
     use crate::documents::documents::Documents;
-    use pi_schema::Value as JsonValue;
+    use dpi_schema::Value as JsonValue;
 
     fn counter() -> Rc<crate::documents::definition::StateDefinition> {
         define_state(
@@ -343,7 +343,7 @@ mod tests {
         assert_eq!(handle.version(), 1);
         assert!(!handle.token().sealed());
         assert_eq!(
-            pi_schema::json::stringify(&handle.value(&documents).expect("value")),
+            dpi_schema::json::stringify(&handle.value(&documents).expect("value")),
             "{\"count\":0}"
         );
         handle
@@ -354,13 +354,13 @@ mod tests {
             })
             .expect("change");
         assert_eq!(
-            pi_schema::json::stringify(&handle.value(&documents).expect("value")),
+            dpi_schema::json::stringify(&handle.value(&documents).expect("value")),
             "{\"count\":2}"
         );
         // Retiring it reads `initial()` again.
         handle.retire(&mut documents, &context).expect("retire");
         assert_eq!(
-            pi_schema::json::stringify(&handle.value(&documents).expect("value")),
+            dpi_schema::json::stringify(&handle.value(&documents).expect("value")),
             "{\"count\":0}"
         );
     }

@@ -13,7 +13,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::contracts::DeclarationError;
@@ -393,7 +393,7 @@ mod tests {
         assert!(definition.initial(&context).is_ok());
         // The second is not checked, so it comes back as it is.
         assert_eq!(
-            pi_schema::json::stringify(&definition.initial(&context).expect("unchecked")),
+            dpi_schema::json::stringify(&definition.initial(&context).expect("unchecked")),
             "\"wrong\""
         );
     }
@@ -434,7 +434,7 @@ mod tests {
         .expect("declared");
         let old = JsonValue::object([(Rc::from("n"), JsonValue::number(3.0))]);
         assert_eq!(
-            pi_schema::json::stringify(
+            dpi_schema::json::stringify(
                 &migrated.migrate_value(&old, 1, &context).expect("migrated")
             ),
             r#"{"count":3}"#

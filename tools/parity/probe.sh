@@ -16,7 +16,7 @@ WHICH=${1:?usage: probe.sh <ts|rs> <scenario>}
 SC=${2:?usage: probe.sh <ts|rs> <scenario>}
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/dpi}
 SOCKET=${PARITY_SOCKET:-parity}
 
 DIR=$PARITY_DIR/probe-$WHICH-$SC
@@ -28,7 +28,7 @@ tmux -L "$SOCKET" kill-session -t "$S" 2>/dev/null
 if [ "$WHICH" = ts ]; then BIN="node $PI_TS_ENTRY"; else BIN=$PI_RS_BIN; fi
 
 tmux -L "$SOCKET" new-session -d -s "$S" -x 110 -y 36 \
-  "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$DIR TERM=xterm-256color $BIN --offline --model mock/mock-echo-1 \
+  "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$DIR DPI_CODING_AGENT_DIR=$DIR TERM=xterm-256color $BIN --offline --model mock/mock-echo-1 \
    --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files --no-session"
 
 cap() { tmux -L "$SOCKET" capture-pane -p -t "$S" > "$PARITY_DIR/probe-$WHICH-$SC-$1.txt"; }

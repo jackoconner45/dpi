@@ -13,7 +13,7 @@
 // reasoned about.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_semver \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_semver.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_semver.json
 
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";

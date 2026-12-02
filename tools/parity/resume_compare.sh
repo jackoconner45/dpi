@@ -10,7 +10,7 @@ set -u
 
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/dpi}
 SOCKET=${PARITY_SOCKET:-parity-resume}
 
 run() {
@@ -22,7 +22,7 @@ run() {
   local s=resume-$which-a
   tmux -L "$SOCKET" kill-session -t "$s" 2>/dev/null
   tmux -L "$SOCKET" new-session -d -s "$s" -x 110 -y 36 \
-    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-echo-1 \
+    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-echo-1 \
      --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files"
   sleep "${PARITY_STARTUP:-7}"
   tmux -L "$SOCKET" send-keys -l -t "$s" "hi"
@@ -38,7 +38,7 @@ run() {
   local r=resume-$which-b
   tmux -L "$SOCKET" kill-session -t "$r" 2>/dev/null
   tmux -L "$SOCKET" new-session -d -s "$r" -x 110 -y 36 \
-    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-echo-1 \
+    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-echo-1 \
      --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files --continue"
   sleep "${PARITY_STARTUP:-7}"
   tmux -L "$SOCKET" capture-pane -p -t "$r" > "$PARITY_DIR/resume-$which.txt"

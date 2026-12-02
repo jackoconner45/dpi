@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::DeclarationError;
 use crate::contracts::schema::Schema;
@@ -113,12 +113,12 @@ impl ParamsData {
     }
 
     /// The validator of the closed object, compiled on first use.
-    pub fn validator(&self, context: &crate::context::Context) -> Rc<pi_schema::Validator> {
+    pub fn validator(&self, context: &crate::context::Context) -> Rc<dpi_schema::Validator> {
         self.validator.get(&self.schema_json(), context)
     }
 
-    fn schema_json(&self) -> pi_schema::JsonSchema {
-        pi_schema::JsonSchema::from_value(self.schema.schema.clone())
+    fn schema_json(&self) -> dpi_schema::JsonSchema {
+        dpi_schema::JsonSchema::from_value(self.schema.schema.clone())
     }
 
     /// The params' normal form: the `[field, normal]` pairs in identity order.
@@ -203,11 +203,11 @@ mod tests {
         .unwrap();
         assert_eq!(params.fields, vec!["session", "count"]);
         assert_eq!(
-            pi_schema::json::stringify(&params.schema.schema),
+            dpi_schema::json::stringify(&params.schema.schema),
             r#"{"type":"object","properties":{"session":{"type":"string"},"count":{"type":"integer"}},"required":["session","count"],"additionalProperties":false}"#
         );
         assert_eq!(
-            pi_schema::json::stringify(&params.normal),
+            dpi_schema::json::stringify(&params.normal),
             r#"[["session",{"type":"string"}],["count",{"type":"integer"}]]"#
         );
     }

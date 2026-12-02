@@ -198,7 +198,7 @@ pub(crate) fn append(pieces: &mut Vec<Piece>, piece: Piece) {
 /// rather than a split, a rebuild and a merge.
 pub(crate) fn replace_range(
     pieces: &mut Vec<Piece>,
-    sources: &mut [Vec<pi_schema::Value>],
+    sources: &mut [Vec<dpi_schema::Value>],
     index: i64,
     remove: i64,
     inserted: Vec<Piece>,
@@ -216,7 +216,7 @@ pub(crate) fn replace_range(
                     && tail.next_start() == sources[tail_source].len() as i64
                     && addition_source < sources.len()
                 {
-                    let additions: Vec<pi_schema::Value> = (0..addition.length)
+                    let additions: Vec<dpi_schema::Value> = (0..addition.length)
                         .map(|offset| {
                             let at = (addition.start + addition.step * offset) as usize;
                             sources[addition_source][at].clone()
@@ -432,11 +432,11 @@ mod tests {
     #[test]
     fn an_append_to_the_tail_grows_its_insert_source() {
         let mut sources = vec![vec![
-            pi_schema::Value::number(1.0),
-            pi_schema::Value::number(2.0),
+            dpi_schema::Value::number(1.0),
+            dpi_schema::Value::number(2.0),
         ]];
         let mut pieces = vec![piece(PieceKind::Insert(0), 0, 2, FORWARD)];
-        sources.push(vec![pi_schema::Value::number(3.0)]);
+        sources.push(vec![dpi_schema::Value::number(3.0)]);
         replace_range(
             &mut pieces,
             &mut sources,

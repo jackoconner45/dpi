@@ -15,7 +15,7 @@
 //     tracking is cumulative context rather than the sum of what was sent.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_branch_summary \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_branch_summary.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_branch_summary.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

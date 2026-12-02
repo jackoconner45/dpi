@@ -15,7 +15,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::fingerprint::ContractKind;
 use crate::contracts::host_kind::{Address, HostKind};

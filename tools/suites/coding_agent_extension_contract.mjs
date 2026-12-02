@@ -10,7 +10,7 @@
 // new event upstream shows up here without anyone editing this file.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_extension_contract \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_extension_contract.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_contract.json
 
 const SOURCE = "/home/malachi/pi/packages/coding-agent/src/core/extensions/types.ts";
 

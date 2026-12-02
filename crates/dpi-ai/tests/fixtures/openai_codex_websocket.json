@@ -1,0 +1,6815 @@
+{
+	"fixedNow": 1731000000000,
+	"token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+	"model": {
+		"id": "gpt-5.1-codex",
+		"name": "GPT-5.1 Codex",
+		"api": "openai-codex-responses",
+		"provider": "openai-codex",
+		"baseUrl": "https://chatgpt.com/backend-api",
+		"reasoning": false,
+		"input": [
+			"text",
+			"image"
+		],
+		"cost": {
+			"input": 1,
+			"output": 2,
+			"cacheRead": 0.1,
+			"cacheWrite": 0
+		},
+		"contextWindow": 400000,
+		"maxTokens": 128000
+	},
+	"scenarios": {
+		"websocket_request": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-ws"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_ws"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "Hi",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hi"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_ws"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "Hi",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hi",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_ws\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_ws"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Hi",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_ws\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_ws",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Hi",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_ws\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_ws",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-ws",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-ws"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-ws\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_ws\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_ws\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Hi\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_ws\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Hi\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_ws\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_binary_frame": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-bin"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_bin"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "Bin",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bin"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_bin"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "Bin",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bin",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_bin\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_bin"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Bin",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_bin\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_bin",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Bin",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_bin\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_bin",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-bin",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-bin"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-bin\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"binary": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_bin\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"binary": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_bin\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"binary": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Bin\"}"
+								},
+								{
+									"binary": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_bin\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Bin\",\"annotations\":[]}]}}"
+								},
+								{
+									"binary": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_bin\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_continuation": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-cont",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-cont",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-cont",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-cont"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-cont\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-cont\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"previous_response_id\":\"resp_1\"}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 1,
+				"connectionsReused": 1,
+				"cachedContextRequests": 2,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 1,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0,
+				"lastDeltaInputItems": 1,
+				"lastPreviousResponseId": "resp_1"
+			}
+		},
+		"websocket_continuation_mismatch": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-mismatch",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_m1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex-mini",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-mismatch",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex-mini",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex-mini",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex-mini",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex-mini",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex-mini",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_m1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_m1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex-mini",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_m1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-mismatch",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-mismatch"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-mismatch\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex-mini\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}],\"status\":\"completed\",\"id\":\"msg_pi_1\"},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-mismatch\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_m1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_m1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_m1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_m1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 1,
+				"connectionsReused": 1,
+				"cachedContextRequests": 2,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 2,
+				"deltaRequests": 0,
+				"lastInputItems": 3,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_no_transport_option": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-default"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_d1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_d1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_d1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_d1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-default"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_d1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d2"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "Second",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d2"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "Second",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_d2\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d2"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_d2\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_d2",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Second",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_d2\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_d2",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-default",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-default"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-default\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}],\"status\":\"completed\",\"id\":\"msg_resp_d1\"},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-default\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_d1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_d1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_d1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_d1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_d2\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_d2\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Second\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_d2\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Second\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_d2\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 1,
+				"connectionsReused": 1,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 2,
+				"deltaRequests": 0,
+				"lastInputItems": 3,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_cached_transport": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-cached",
+						"transport": "websocket-cached"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_c1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_c1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_c1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_c1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-cached",
+						"transport": "websocket-cached"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_c1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c2"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "Second",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c2"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "Second",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_c2\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c2"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "Second",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_c2\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_c2",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "Second",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_c2\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_c2",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-cached",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-cached"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-cached\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-cached\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"previous_response_id\":\"resp_c1\"}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_c1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_c1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_c1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_c1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_c2\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_c2\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Second\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_c2\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Second\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_c2\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 1,
+				"connectionsReused": 1,
+				"cachedContextRequests": 2,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 1,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0,
+				"lastDeltaInputItems": 1,
+				"lastPreviousResponseId": "resp_c1"
+			}
+		},
+		"websocket_transport_plain": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-plain",
+						"transport": "websocket"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_p1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-plain",
+						"transport": "websocket"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_p1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_p1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_p1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-plain",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-plain"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-plain\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}],\"status\":\"completed\",\"id\":\"msg_resp_p1\"},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-plain\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_p1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_p1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_p1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_p1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 1,
+				"connectionsReused": 1,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 2,
+				"deltaRequests": 0,
+				"lastInputItems": 3,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_error_event": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-err"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "error",
+							"reason": "error",
+							"error": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "error",
+								"timestamp": 1731000000000,
+								"errorMessage": "Codex error: ws boom",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"error"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"errorMessage": "Codex error: ws boom",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-err",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-err"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-err\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"error\",\"code\":\"server_error\",\"message\":\"ws boom\"}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_close_before_start": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-close"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 277
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 277
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "WebSocketCloseError",
+									"message": "WebSocket closed 1006",
+									"code": 1006
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"fallbackTransport": "sse",
+									"eventsEmitted": false,
+									"phase": "before_message_stream_start",
+									"requestBytes": 277
+								}
+							}
+						],
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-close",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-close"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-close",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-close"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-close\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"close": {
+										"code": 1006,
+										"reason": ""
+									}
+								}
+							]
+						]
+					},
+					"serverClosed": true
+				}
+			],
+			"timers": [
+				15000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 1,
+				"sseFallbacks": 1,
+				"lastWebSocketError": "WebSocket closed 1006",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_fallback_remembers": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-remember"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 280
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 280
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "WebSocketCloseError",
+									"message": "WebSocket closed 1006",
+									"code": 1006
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"fallbackTransport": "sse",
+									"eventsEmitted": false,
+									"phase": "before_message_stream_start",
+									"requestBytes": 280
+								}
+							}
+						],
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-remember"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 280
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-remember",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-remember"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				},
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-remember",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-remember"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-remember",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-remember"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-remember\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"close": {
+										"code": 1006,
+										"reason": ""
+									}
+								}
+							]
+						]
+					},
+					"serverClosed": true
+				}
+			],
+			"timers": [
+				15000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 1,
+				"sseFallbacks": 2,
+				"lastWebSocketError": "WebSocket closed 1006",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_close_after_start": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-half"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_half"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "half",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "half"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_half"
+							}
+						},
+						{
+							"type": "error",
+							"reason": "error",
+							"error": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "half"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "error",
+								"timestamp": 1731000000000,
+								"responseId": "resp_half",
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1006",
+											"code": 1006
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"eventsEmitted": true,
+											"phase": "after_message_stream_start",
+											"requestBytes": 276
+										}
+									}
+								],
+								"errorMessage": "WebSocket closed 1006",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"error"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "half"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0
+							}
+						},
+						"stopReason": "error",
+						"timestamp": 1731000000000,
+						"responseId": "resp_half",
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "WebSocketCloseError",
+									"message": "WebSocket closed 1006",
+									"code": 1006
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"eventsEmitted": true,
+									"phase": "after_message_stream_start",
+									"requestBytes": 276
+								}
+							}
+						],
+						"errorMessage": "WebSocket closed 1006",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-half",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-half"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-half\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_half\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_half\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"half\"}"
+								},
+								{
+									"close": {
+										"code": 1006,
+										"reason": ""
+									}
+								}
+							]
+						]
+					},
+					"serverClosed": true
+				}
+			],
+			"timers": [
+				15000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 1,
+				"sseFallbacks": 0,
+				"lastWebSocketError": "WebSocket closed 1006",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_connection_limit": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-limit"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_limit"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "After retry",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "After retry"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_limit"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "After retry",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "After retry",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_limit\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_limit"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "After retry",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_limit\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_limit",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "After retry",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_limit\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_limit",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-limit",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-limit"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-limit\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"error\",\"code\":\"websocket_connection_limit_reached\",\"message\":\"too many\"}"
+								}
+							]
+						]
+					}
+				},
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-limit",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-limit"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-limit\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_limit\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_limit\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"After retry\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_limit\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"After retry\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_limit\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				15000,
+				300000
+			],
+			"stats": {
+				"requests": 2,
+				"connectionsCreated": 2,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 2,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_previous_response_not_found": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-found",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_found1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				},
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-found",
+						"transport": "auto"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							},
+							{
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							},
+							{
+								"role": "user",
+								"content": "Again",
+								"timestamp": 1700000000003
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "text_start",
+							"contentIndex": 0,
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": ""
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "text_delta",
+							"contentIndex": 0,
+							"delta": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "text_end",
+							"contentIndex": 0,
+							"content": "First",
+							"partial": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1"
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [
+									{
+										"type": "text",
+										"text": "First",
+										"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+									}
+								],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_found1",
+								"endTurn": true,
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"text_start",
+						"text_delta",
+						"text_end",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "First",
+								"textSignature": "{\"v\":1,\"id\":\"msg_resp_found1\"}"
+							}
+						],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_found1",
+						"endTurn": true,
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-found",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-found"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-found\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}",
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-found\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"previous_response_id\":\"resp_found1\"}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_found1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_found1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"error\",\"code\":\"previous_response_not_found\",\"message\":\"gone\"}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_found2\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found2\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Second\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found2\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Second\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_found2\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				},
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-found",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-found"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]},{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}],\"status\":\"completed\",\"id\":\"msg_resp_found1\"},{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Again\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-found\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_found1\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found1\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"First\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"First\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_found1\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"error\",\"code\":\"previous_response_not_found\",\"message\":\"gone\"}"
+								}
+							],
+							[
+								{
+									"text": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_found2\",\"status\":\"in_progress\"}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found2\",\"role\":\"assistant\",\"content\":[]}}"
+								},
+								{
+									"text": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Second\"}"
+								},
+								{
+									"text": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_resp_found2\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"Second\",\"annotations\":[]}]}}"
+								},
+								{
+									"text": "{\"type\":\"response.done\",\"response\":{\"id\":\"resp_found2\",\"status\":\"completed\",\"end_turn\":true}}"
+								}
+							]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				300000,
+				15000,
+				300000
+			],
+			"stats": {
+				"requests": 3,
+				"connectionsCreated": 2,
+				"connectionsReused": 1,
+				"cachedContextRequests": 3,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 2,
+				"deltaRequests": 1,
+				"lastInputItems": 3,
+				"websocketFailures": 0,
+				"sseFallbacks": 0
+			}
+		},
+		"websocket_connect_timeout": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-timeout",
+						"websocketConnectTimeoutMs": 5
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "Error",
+											"message": "WebSocket connect timeout after 5ms"
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 279
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "Error",
+											"message": "WebSocket connect timeout after 5ms"
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 279
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "Error",
+									"message": "WebSocket connect timeout after 5ms"
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"fallbackTransport": "sse",
+									"eventsEmitted": false,
+									"phase": "before_message_stream_start",
+									"requestBytes": 279
+								}
+							}
+						],
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-timeout",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-timeout"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-timeout",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-timeout"
+					},
+					"frames": [],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "connect_timeout"
+						}
+					],
+					"opened": false,
+					"script": {
+						"opens": false,
+						"replies": [
+							[]
+						]
+					}
+				}
+			],
+			"timers": [
+				5
+			],
+			"stats": {
+				"requests": 0,
+				"connectionsCreated": 0,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 0,
+				"deltaRequests": 0,
+				"lastInputItems": 0,
+				"websocketFailures": 1,
+				"sseFallbacks": 1,
+				"lastWebSocketError": "WebSocket connect timeout after 5ms",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_message_too_big": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-big"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1009 message too big",
+											"code": 1009
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 275
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "WebSocketCloseError",
+											"message": "WebSocket closed 1009 message too big",
+											"code": 1009
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 275
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "WebSocketCloseError",
+									"message": "WebSocket closed 1009 message too big",
+									"code": 1009
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"fallbackTransport": "sse",
+									"eventsEmitted": false,
+									"phase": "before_message_stream_start",
+									"requestBytes": 275
+								}
+							}
+						],
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-big",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-big"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-big",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-big"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-big\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[
+								{
+									"close": {
+										"code": 1009,
+										"reason": ""
+									}
+								}
+							]
+						]
+					},
+					"serverClosed": true
+				}
+			],
+			"timers": [
+				15000
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 1,
+				"sseFallbacks": 1,
+				"lastWebSocketError": "WebSocket closed 1009 message too big",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_idle_timeout": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-idle",
+						"timeoutMs": 5
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "Error",
+											"message": "WebSocket idle timeout after 5ms"
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 276
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"diagnostics": [
+									{
+										"type": "provider_transport_failure",
+										"timestamp": 1731000000000,
+										"error": {
+											"name": "Error",
+											"message": "WebSocket idle timeout after 5ms"
+										},
+										"details": {
+											"configuredTransport": "auto",
+											"fallbackTransport": "sse",
+											"eventsEmitted": false,
+											"phase": "before_message_stream_start",
+											"requestBytes": 276
+										}
+									}
+								],
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"diagnostics": [
+							{
+								"type": "provider_transport_failure",
+								"timestamp": 1731000000000,
+								"error": {
+									"name": "Error",
+									"message": "WebSocket idle timeout after 5ms"
+								},
+								"details": {
+									"configuredTransport": "auto",
+									"fallbackTransport": "sse",
+									"eventsEmitted": false,
+									"phase": "before_message_stream_start",
+									"requestBytes": 276
+								}
+							}
+						],
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-idle",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-idle"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [
+				{
+					"url": "wss://chatgpt.com/backend-api/codex/responses",
+					"headers": {
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"openai-beta": "responses_websockets=2026-02-06",
+						"originator": "dpi",
+						"session-id": "sess-idle",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-idle"
+					},
+					"frames": [
+						"{\"type\":\"response.create\",\"model\":\"gpt-5.1-codex\",\"store\":false,\"stream\":true,\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Hello\"}]}],\"text\":{\"verbosity\":\"low\"},\"include\":[\"reasoning.encrypted_content\"],\"prompt_cache_key\":\"sess-idle\",\"tool_choice\":\"auto\",\"parallel_tool_calls\":true}"
+					],
+					"closes": [
+						{
+							"code": 1000,
+							"reason": "idle_timeout"
+						},
+						{
+							"code": 1000,
+							"reason": "done"
+						}
+					],
+					"opened": true,
+					"script": {
+						"opens": true,
+						"replies": [
+							[]
+						]
+					}
+				}
+			],
+			"timers": [
+				15000,
+				5
+			],
+			"stats": {
+				"requests": 1,
+				"connectionsCreated": 1,
+				"connectionsReused": 0,
+				"cachedContextRequests": 0,
+				"storeTrueRequests": 0,
+				"fullContextRequests": 1,
+				"deltaRequests": 0,
+				"lastInputItems": 1,
+				"websocketFailures": 1,
+				"sseFallbacks": 1,
+				"lastWebSocketError": "WebSocket idle timeout after 5ms",
+				"websocketFallbackActive": true
+			}
+		},
+		"websocket_not_used_for_sse": {
+			"turns": [
+				{
+					"model": {
+						"id": "gpt-5.1-codex",
+						"name": "GPT-5.1 Codex",
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"baseUrl": "https://chatgpt.com/backend-api",
+						"reasoning": false,
+						"input": [
+							"text",
+							"image"
+						],
+						"cost": {
+							"input": 1,
+							"output": 2,
+							"cacheRead": 0.1,
+							"cacheWrite": 0
+						},
+						"contextWindow": 400000,
+						"maxTokens": 128000
+					},
+					"options": {
+						"sessionId": "sess-sse",
+						"transport": "sse"
+					},
+					"context": {
+						"messages": [
+							{
+								"role": "user",
+								"content": "Hello",
+								"timestamp": 1700000000000
+							}
+						]
+					},
+					"events": [
+						{
+							"type": "start",
+							"partial": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0
+									}
+								},
+								"stopReason": "pending",
+								"timestamp": 1731000000000
+							}
+						},
+						{
+							"type": "done",
+							"reason": "stop",
+							"message": {
+								"role": "assistant",
+								"content": [],
+								"api": "openai-codex-responses",
+								"provider": "openai-codex",
+								"model": "gpt-5.1-codex",
+								"usage": {
+									"input": 0,
+									"output": 0,
+									"cacheRead": 0,
+									"cacheWrite": 0,
+									"totalTokens": 0,
+									"cost": {
+										"input": 0,
+										"output": 0,
+										"cacheRead": 0,
+										"cacheWrite": 0,
+										"total": 0,
+										"totalFromProvider": false
+									}
+								},
+								"stopReason": "stop",
+								"timestamp": 1731000000000,
+								"responseId": "resp_sse",
+								"rawStopReason": "completed",
+								"durationMs": 0
+							}
+						}
+					],
+					"eventTypes": [
+						"start",
+						"done"
+					],
+					"result": {
+						"role": "assistant",
+						"content": [],
+						"api": "openai-codex-responses",
+						"provider": "openai-codex",
+						"model": "gpt-5.1-codex",
+						"usage": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"totalTokens": 0,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "stop",
+						"timestamp": 1731000000000,
+						"responseId": "resp_sse",
+						"rawStopReason": "completed",
+						"durationMs": 0
+					}
+				}
+			],
+			"sseRequests": [
+				{
+					"url": "https://chatgpt.com/backend-api/codex/responses",
+					"method": "POST",
+					"headers": {
+						"accept": "text/event-stream",
+						"authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0=.eyJodHRwczovL2FwaS5vcGVuYWkuY29tL2F1dGgiOnsiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjdF93cyJ9fQ==.signature",
+						"chatgpt-account-id": "acct_ws",
+						"content-encoding": "zstd",
+						"content-type": "application/json",
+						"openai-beta": "responses=experimental",
+						"originator": "dpi",
+						"session-id": "sess-sse",
+						"user-agent": "dpi/1.6.1 (linux; node/v26.7.0; x64)",
+						"x-client-request-id": "sess-sse"
+					},
+					"headerNames": [
+						"accept",
+						"authorization",
+						"chatgpt-account-id",
+						"content-encoding",
+						"content-type",
+						"openai-beta",
+						"originator",
+						"session-id",
+						"user-agent",
+						"x-client-request-id"
+					],
+					"bodyText": null,
+					"compressed": true,
+					"responseHeaders": {},
+					"responseChunks": [
+						"ZGF0YTogeyJ0eXBlIjoicmVzcG9uc2UuY29tcGxldGVkIiwicmVzcG9uc2UiOnsiaWQiOiJyZXNwX3NzZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9fQoK"
+					]
+				}
+			],
+			"sockets": [],
+			"timers": [],
+			"stats": null
+		}
+	}
+}

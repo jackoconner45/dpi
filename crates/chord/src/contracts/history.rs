@@ -58,10 +58,10 @@ impl Change {
     }
 
     /// The change as the original's `[member, side]` tuple.
-    pub fn to_json(&self) -> pi_schema::Value {
-        pi_schema::Value::array([
-            pi_schema::Value::string(self.member.as_str()),
-            pi_schema::Value::string(self.side.as_str()),
+    pub fn to_json(&self) -> dpi_schema::Value {
+        dpi_schema::Value::array([
+            dpi_schema::Value::string(self.member.as_str()),
+            dpi_schema::Value::string(self.side.as_str()),
         ])
     }
 }

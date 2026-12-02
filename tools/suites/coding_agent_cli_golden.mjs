@@ -3,7 +3,7 @@
 // Every value here is what the original TypeScript prints, recorded by running it: this suite spawns
 // `packages/coding-agent/src/cli.ts` (Node strips the types, no build step) once per scenario and
 // records stdout, stderr and the exit code unchanged. The Rust test
-// (`crates/pi-coding-agent/tests/coding_agent_cli_golden.rs`) runs the ported binary with the same
+// (`crates/dpi-coding-agent/tests/coding_agent_cli_golden.rs`) runs the ported binary with the same
 // arguments, cwd and environment and compares all three.
 //
 // What is covered, and why each scenario is deterministic:
@@ -31,12 +31,14 @@
 //
 // Usage:
 //   node tools/suites/coding_agent_cli_golden.mjs > \
-//     crates/pi-coding-agent/tests/fixtures/coding_agent_cli_golden.json
+//     crates/dpi-coding-agent/tests/fixtures/coding_agent_cli_golden.json
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+import { brandText } from "../brand.mjs";
 
 const REPOSITORY_ROOT = "/home/malachi/pi";
 const CLI = `${REPOSITORY_ROOT}/packages/coding-agent/src/cli.ts`;
@@ -70,6 +72,8 @@ write(
 	`import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";
 
+import { registerBrandedAppConstants } from "./brand-harness.mjs";
+
 const PACKAGES = ${JSON.stringify(PACKAGES)};
 
 function resolveSource(specifier) {
@@ -97,7 +101,21 @@ registerHooks({
 		return nextResolve(specifier, context);
 	},
 });
+
+// The recording names the product: render the original with dpi's app constants, so the help page's
+// column padding comes out right instead of being substituted afterwards.
+registerBrandedAppConstants();
 `,
+);
+// The child runs `hooks.mjs` from this scratch directory, so the shared helper and the rule set it
+// imports are copied beside it.
+write("brand.mjs", readFileSync(new URL("../brand.mjs", import.meta.url), "utf8"));
+write(
+	"brand-harness.mjs",
+	readFileSync(new URL("./brand-harness.mjs", import.meta.url), "utf8").replace(
+		'from "../brand.mjs"',
+		'from "./brand.mjs"',
+	),
 );
 
 // Two providers with an inline key, so the model table and `auth print-*` have something to list.
@@ -155,7 +173,7 @@ const SESSION = [
 		version: 3,
 		id: "01a223c8-0000-7000-8000-000000000000",
 		timestamp: "2026-01-01T00:00:00.000Z",
-		cwd: "/pi-golden/project",
+		cwd: "/session-golden/project",
 	},
 	{
 		type: "model_change",
@@ -218,7 +236,10 @@ function strip(text) {
 const BASE_ENV = {
 	PATH: process.env.PATH,
 	HOME,
+	// Both spellings: the recording renders with dpi's app constants, so the original reads the
+	// `DPI_` variable, while the harness writes the agent directory for either.
 	PI_OFFLINE: "1",
+	DPI_OFFLINE: "1",
 };
 
 /** Runs the CLI once and records what it wrote. */
@@ -237,7 +258,7 @@ function run(argv, agent) {
 				],
 				{
 					cwd: PROJECT,
-					env: { ...BASE_ENV, PI_CODING_AGENT_DIR: agent },
+					env: { ...BASE_ENV, PI_CODING_AGENT_DIR: agent, DPI_CODING_AGENT_DIR: agent },
 					encoding: "utf8",
 					stdio: ["ignore", "pipe", "pipe"],
 				},
@@ -319,7 +340,7 @@ const exportRun = (() => {
 			],
 			{
 				cwd: EXPORT_DIR,
-				env: { ...BASE_ENV, PI_CODING_AGENT_DIR: AGENT },
+				env: { ...BASE_ENV, PI_CODING_AGENT_DIR: AGENT, DPI_CODING_AGENT_DIR: AGENT },
 				encoding: "utf8",
 				stdio: ["ignore", "pipe", "pipe"],
 			},
@@ -334,7 +355,8 @@ const exportRun = (() => {
 	}
 })();
 
-const exportedName = "pi-session-session.html";
+// The export names its file after the session, and the session after the app: `dpi-session-session`.
+const exportedName = "dpi-session-session.html";
 const exportedPath = join(EXPORT_DIR, exportedName);
 const exportedHtml = existsSync(exportedPath) ? readFileSync(exportedPath, "utf8") : undefined;
 
@@ -355,7 +377,7 @@ const exportExplicitRun = (() => {
 			],
 			{
 				cwd: EXPORT_DIR,
-				env: { ...BASE_ENV, PI_CODING_AGENT_DIR: AGENT },
+				env: { ...BASE_ENV, PI_CODING_AGENT_DIR: AGENT, DPI_CODING_AGENT_DIR: AGENT },
 				encoding: "utf8",
 				stdio: ["ignore", "pipe", "pipe"],
 			},
@@ -401,5 +423,16 @@ const fixture = {
 	},
 };
 
+// The rendered text is branded word by word; the exported document is left byte for byte as the
+// original wrote it, because it embeds vendored sources (highlight.js grammars contain `pi` as a
+// language's function name) and base64 session data that a text substitution would corrupt.
+for (const scenario of fixture.scenarios) {
+	scenario.stdout = brandText(scenario.stdout, ["words"]);
+	scenario.stderr = brandText(scenario.stderr, ["words"]);
+}
+fixture.export.stdout = brandText(fixture.export.stdout, ["words"]);
+fixture.export.stderr = brandText(fixture.export.stderr, ["words"]);
+fixture.export.explicit.stdout = brandText(fixture.export.explicit.stdout, ["words"]);
+fixture.export.explicit.stderr = brandText(fixture.export.explicit.stderr, ["words"]);
 process.stdout.write(`${JSON.stringify(fixture)}\n`);
 rmSync(ROOT, { recursive: true, force: true });

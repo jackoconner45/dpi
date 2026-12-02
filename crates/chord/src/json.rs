@@ -1,7 +1,7 @@
 // Strict JSON: the value type Chord hands around, copying it, and checking that a value is one.
 //
 // Chord's values are JSON plus `Uint8Array` leaves (design §3, "Values"). The value type is
-// [`pi_schema::Value`], the same type the schema validator reads: an object keeps JavaScript property
+// [`dpi_schema::Value`], the same type the schema validator reads: an object keeps JavaScript property
 // order, a number prints as `Number.prototype.toString` prints it, and `stringify` writes what
 // `JSON.stringify` writes. That is not a convenience: a contract's fingerprint is a hash of that text
 // (design §27), so the text has to be JavaScript's.
@@ -18,8 +18,8 @@
 
 use std::fmt;
 
-pub use pi_schema::Object as JsonObject;
-pub use pi_schema::Value as JsonValue;
+pub use dpi_schema::Object as JsonObject;
+pub use dpi_schema::Value as JsonValue;
 
 /// Why a value is not strict JSON.
 ///
@@ -84,7 +84,7 @@ pub fn to_json(value: &JsonValue) -> Result<JsonValue, NotJson> {
 
 /// `value`'s entries when it is an object.
 ///
-/// `pi_schema::Value` keeps its accessors narrow (`get`, `items`, `as_str`), so this is the one shape
+/// `dpi_schema::Value` keeps its accessors narrow (`get`, `items`, `as_str`), so this is the one shape
 /// test the contract layer needs.
 pub fn as_object(value: &JsonValue) -> Option<&std::rc::Rc<JsonObject>> {
     match value {
@@ -156,7 +156,7 @@ mod tests {
         let value = JsonValue::object([("a", JsonValue::array([JsonValue::Bool(false)]))]);
         assert_eq!(to_json(&value).unwrap().clone(), value);
         assert_eq!(
-            pi_schema::json::stringify(&to_json(&value).unwrap()),
+            dpi_schema::json::stringify(&to_json(&value).unwrap()),
             r#"{"a":[false]}"#
         );
     }

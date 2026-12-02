@@ -19,7 +19,7 @@ EXT=${EXT:-apiprobe.js}
 CMD=${CMD:-/apiprobe}
 PARITY_SOCKET=${PARITY_SOCKET:-parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/dpi}
 export PARITY_DIR PARITY_SOCKET
 
 mkdir -p "$PARITY_DIR/work" "$PARITY_DIR/agent"
@@ -46,7 +46,7 @@ run_probe() { # <which>
   if [ "$which" = ts ]; then bin="node $PI_TS_ENTRY"; else bin=$PI_RS_BIN; fi
   tmux -L "$socket" kill-session -t "$session" 2>/dev/null
   tmux -L "$socket" new-session -d -s "$session" -x 110 -y 40 \
-    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline \
+    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline \
      --model mock/mock-echo-1 --no-mcp --no-skills --no-prompt-templates --no-context-files --no-session"
   sleep "${PARITY_STARTUP:-10}"
   # An empty command captures the startup frame instead: an extension that installs its component

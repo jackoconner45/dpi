@@ -17,7 +17,7 @@
 // `image-models.ts` is not recorded: it reads `models.generated.ts`, whose `providers/data/*.json`
 // inputs are gitignored and absent from this checkout, so the module cannot even be imported.
 //
-// Usage: node tools/gen-golden.mjs ai_images crates/pi-ai/tests/fixtures/images.json
+// Usage: node tools/gen-golden.mjs ai_images crates/dpi-ai/tests/fixtures/images.json
 
 import { registerHooks } from "node:module";
 

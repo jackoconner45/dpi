@@ -9,7 +9,7 @@
 // a rendering, and leaves out anything the run mints (ids, timestamps of the harness).
 //
 // Usage: node tools/gen-golden.mjs coding_agent_extension_runner \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_extension_runner.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_runner.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

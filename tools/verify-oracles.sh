@@ -270,28 +270,28 @@ W_AGENT='targets = ([(case["record"], "events") for group in ("loops", "continua
 	+ [(case["record"], "result") for case in data["proxies"] if case["record"].get("result")]
 	+ [(data["defaultIdentity"], "attribution"), (data["clock"], "epochMs")])'
 
-check "codemode_oracle"         crates/pi-codemode/tests/fixtures/codemode.json   "$W_CODEMODE"     -p pi-codemode --test codemode_oracle
-check "width_oracle"             crates/pi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
-check "transform_oracle"         crates/pi-tui/tests/fixtures/transform.json        "$W_TRANSFORM"    -p pi-tui --test transform_oracle
-check "keys_oracle"              crates/pi-tui/tests/fixtures/keys.json             "$W_KEYS"         -p pi-tui --test keys_oracle
-check "colors_oracle"            crates/pi-tui/tests/fixtures/colors.json           "$W_COLORS"       -p pi-tui --test colors_oracle
-check "fuzzy_oracle"             crates/pi-tui/tests/fixtures/fuzzy.json            "$W_FUZZY"        -p pi-tui --test fuzzy_oracle
-check "latex_oracle"             crates/pi-tui/tests/fixtures/latex.json            "$W_LATEX"        -p pi-tui --test latex_oracle
-check "editor_oracle"            crates/pi-tui/tests/fixtures/editor.json           "$W_EDITOR"       -p pi-tui --test editor_oracle
-check "components_oracle"        crates/pi-tui/tests/fixtures/components.json       "$W_COMPONENTS"   -p pi-tui --test components_oracle
-check "render_oracle"            crates/pi-tui/tests/fixtures/render.json           "$W_RENDER"       -p pi-tui --test render_oracle
-check "stdin_buffer_oracle"      crates/pi-tui/tests/fixtures/stdin_buffer.json     "$W_STDIN_BUFFER" -p pi-tui --test stdin_buffer_oracle
-check "autocomplete_oracle"      crates/pi-tui/tests/fixtures/autocomplete.json     "$W_AUTOCOMPLETE" -p pi-tui --test autocomplete_oracle
-check "markdown_oracle"          crates/pi-tui-marked/tests/fixtures/markdown.json  "$W_MARKDOWN"     -p pi-tui-marked --test markdown_oracle
-check "terminal_image_oracle"    crates/pi-tui/tests/fixtures/terminal_image.json   "$W_IMAGE"        -p pi-tui --test terminal_image_oracle
-check "terminal_oracle"          crates/pi-tui/tests/fixtures/terminal.json         "$W_TERMINAL"     -p pi-tui --test terminal_oracle
-check "markdown_render_oracle"   crates/pi-tui/tests/fixtures/markdown_render.json  "$W_MDRENDER"     -p pi-tui --test markdown_render_oracle
-check "alt_screen_search_oracle" crates/pi-tui/tests/fixtures/alt_screen_search.json "$W_SEARCH"      -p pi-tui --test alt_screen_search_oracle
-check "wheel_scroll_oracle"      crates/pi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
-check "nfc_oracle"              crates/pi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
-check "ai_retry_oracle"          crates/pi-ai/tests/fixtures/ai_retry.json         "$W_AIRETRY"      -p pi-ai --test ai_retry_oracle
-check "ai_types_oracle"          crates/pi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
-check "ai_providers_oracle"      crates/pi-ai/tests/fixtures/providers.json         "$W_PROVIDERS"    -p pi-ai --test providers_all_oracle
+check "codemode_oracle"         crates/dpi-codemode/tests/fixtures/codemode.json   "$W_CODEMODE"     -p pi-codemode --test codemode_oracle
+check "width_oracle"             crates/dpi-tui/tests/fixtures/width.json            "$W_WIDTH"        -p pi-tui --test width_oracle
+check "transform_oracle"         crates/dpi-tui/tests/fixtures/transform.json        "$W_TRANSFORM"    -p pi-tui --test transform_oracle
+check "keys_oracle"              crates/dpi-tui/tests/fixtures/keys.json             "$W_KEYS"         -p pi-tui --test keys_oracle
+check "colors_oracle"            crates/dpi-tui/tests/fixtures/colors.json           "$W_COLORS"       -p pi-tui --test colors_oracle
+check "fuzzy_oracle"             crates/dpi-tui/tests/fixtures/fuzzy.json            "$W_FUZZY"        -p pi-tui --test fuzzy_oracle
+check "latex_oracle"             crates/dpi-tui/tests/fixtures/latex.json            "$W_LATEX"        -p pi-tui --test latex_oracle
+check "editor_oracle"            crates/dpi-tui/tests/fixtures/editor.json           "$W_EDITOR"       -p pi-tui --test editor_oracle
+check "components_oracle"        crates/dpi-tui/tests/fixtures/components.json       "$W_COMPONENTS"   -p pi-tui --test components_oracle
+check "render_oracle"            crates/dpi-tui/tests/fixtures/render.json           "$W_RENDER"       -p pi-tui --test render_oracle
+check "stdin_buffer_oracle"      crates/dpi-tui/tests/fixtures/stdin_buffer.json     "$W_STDIN_BUFFER" -p pi-tui --test stdin_buffer_oracle
+check "autocomplete_oracle"      crates/dpi-tui/tests/fixtures/autocomplete.json     "$W_AUTOCOMPLETE" -p pi-tui --test autocomplete_oracle
+check "markdown_oracle"          crates/dpi-tui-marked/tests/fixtures/markdown.json  "$W_MARKDOWN"     -p pi-tui-marked --test markdown_oracle
+check "terminal_image_oracle"    crates/dpi-tui/tests/fixtures/terminal_image.json   "$W_IMAGE"        -p pi-tui --test terminal_image_oracle
+check "terminal_oracle"          crates/dpi-tui/tests/fixtures/terminal.json         "$W_TERMINAL"     -p pi-tui --test terminal_oracle
+check "markdown_render_oracle"   crates/dpi-tui/tests/fixtures/markdown_render.json  "$W_MDRENDER"     -p pi-tui --test markdown_render_oracle
+check "alt_screen_search_oracle" crates/dpi-tui/tests/fixtures/alt_screen_search.json "$W_SEARCH"      -p pi-tui --test alt_screen_search_oracle
+check "wheel_scroll_oracle"      crates/dpi-tui/tests/fixtures/wheel_scroll.json      "$W_WHEEL"        -p pi-tui --test wheel_scroll_oracle
+check "nfc_oracle"              crates/dpi-schema/tests/fixtures/nfc.json         "$W_NFC"          -p pi-schema --test nfc_oracle
+check "ai_retry_oracle"          crates/dpi-ai/tests/fixtures/ai_retry.json         "$W_AIRETRY"      -p pi-ai --test ai_retry_oracle
+check "ai_types_oracle"          crates/dpi-ai-core/tests/fixtures/ai_types.json      "$W_AITYPES"      -p pi-ai-core --test ai_types_oracle
+check "ai_providers_oracle"      crates/dpi-ai/tests/fixtures/providers.json         "$W_PROVIDERS"    -p pi-ai --test providers_all_oracle
 # The cache-warming policy: the refresh delay per lifetime, the prompt-cache lifetime per retention
 # tier, each replayability verdict, every spread option, and every warm-or-stop decision with its four
 # monetary figures. A decision is where a wrong rate or a swapped probability shows, so each figure is
@@ -306,25 +306,25 @@ W_CACHE_WARMING='targets = (
   + [(case["decision"], "action") for case in data["decisions"]]
   + [(case["decision"], "economicsAvailable") for case in data["decisions"]]
   + [(data["requestOptions"]["refreshed"], "maxTokens")])'
-check "ai_cache_warming"         crates/pi-ai/tests/fixtures/cache_warming.json        "$W_CACHE_WARMING" -p pi-ai --test cache_warming
-check "ai_utils_oracle"          crates/pi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
-check "mistral_oracle"          crates/pi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
-check "google_generative_ai_oracle" crates/pi-ai/tests/fixtures/google_generative_ai.json "$W_GOOGLE" -p pi-ai --test google_generative_ai_oracle
-check "google_vertex_oracle"     crates/pi-ai/tests/fixtures/google_vertex.json     "$W_GOOGLE" -p pi-ai --test google_vertex_oracle
-check "ai_pi_messages_oracle"    crates/pi-ai/tests/fixtures/pi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
-check "openai_completions_oracle" crates/pi-ai/tests/fixtures/openai_completions.json "$W_OPENAI_COMPLETIONS" -p pi-ai --test openai_completions_oracle
-check "openai_responses_oracle"  crates/pi-ai/tests/fixtures/openai_responses.json  "$W_OPENAI_RESPONSES"  -p pi-ai --test openai_responses_oracle
-check "anthropic_oracle"       crates/pi-ai/tests/fixtures/anthropic.json     "$W_ANTHROPIC"    -p pi-ai --test anthropic_oracle
+check "ai_cache_warming"         crates/dpi-ai/tests/fixtures/cache_warming.json        "$W_CACHE_WARMING" -p pi-ai --test cache_warming
+check "ai_utils_oracle"          crates/dpi-ai-core/tests/fixtures/ai_utils.json      "$W_AIUTILS"      -p pi-ai-core --test ai_utils_oracle
+check "mistral_oracle"          crates/dpi-ai/tests/fixtures/mistral.json         "$W_MISTRAL"      -p pi-ai --test mistral_oracle
+check "google_generative_ai_oracle" crates/dpi-ai/tests/fixtures/google_generative_ai.json "$W_GOOGLE" -p pi-ai --test google_generative_ai_oracle
+check "google_vertex_oracle"     crates/dpi-ai/tests/fixtures/google_vertex.json     "$W_GOOGLE" -p pi-ai --test google_vertex_oracle
+check "ai_pi_messages_oracle"    crates/dpi-ai/tests/fixtures/dpi_messages.json       "$W_AIPI"         -p pi-ai --test pi_messages_oracle
+check "openai_completions_oracle" crates/dpi-ai/tests/fixtures/openai_completions.json "$W_OPENAI_COMPLETIONS" -p pi-ai --test openai_completions_oracle
+check "openai_responses_oracle"  crates/dpi-ai/tests/fixtures/openai_responses.json  "$W_OPENAI_RESPONSES"  -p pi-ai --test openai_responses_oracle
+check "anthropic_oracle"       crates/dpi-ai/tests/fixtures/anthropic.json     "$W_ANTHROPIC"    -p pi-ai --test anthropic_oracle
 # The streaming-JSON fixture: every case carries one `expected`-shaped field per comparison. The
 # per-piece steps are what discriminate, so corrupt a step (not only the final snapshot).
 W_STREAMING='targets = [(case, "final") for case in data["snapshots"]] + [(case, "steps") for case in data["snapshots"]] + [(case, "results") for case in data["streams"]] + [(case, "repaired") for case in data["jsonParse"]["repaired"]]'
-check "streaming_json_oracle"   crates/pi-ai-core/tests/fixtures/streaming_json.json "$W_STREAMING"   -p pi-ai-core --test streaming_json_oracle
-check "mcp_oracle"               crates/pi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
-check "telemetry_oracle"         crates/pi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
+check "streaming_json_oracle"   crates/dpi-ai-core/tests/fixtures/streaming_json.json "$W_STREAMING"   -p pi-ai-core --test streaming_json_oracle
+check "mcp_oracle"               crates/dpi-mcp/tests/fixtures/mcp.json              "$W_MCP"          -p pi-mcp --test mcp_oracle
+check "telemetry_oracle"         crates/dpi-telemetry/tests/fixtures/telemetry.json  "$W_TELEMETRY"    -p pi-telemetry --test telemetry_oracle
 check "chord_oracle"           crates/chord/tests/fixtures/chord_foundation.json   "$W_CHORD"    -p chord --test chord_foundation
 check "chord_tracker"        crates/chord/tests/fixtures/chord_tracker.json      "$W_TRACKER"     -p chord --test chord_tracker
 check "chord_documents"      crates/chord/tests/fixtures/chord_documents.json    "$W_DOCUMENTS"   -p chord --test chord_documents
-check "agent_oracle"             crates/pi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
+check "agent_oracle"             crates/dpi-agent/tests/fixtures/agent.json          "$W_AGENT"        -p pi-agent --test agent_oracle
 # The coding agent's transcript entries and conversion. The expected values are the recorded entry
 # objects, the rendered texts and the converted message list; the inputs are the case names.
 W_CODING_AGENT_MESSAGES='targets = [(case["message"], "content") for case in data["bash"] if "content" in case["message"]] + [(case, "text") for case in data["bash"]] + [(case, "truncationNote") for case in data["bash"]] + [(case, "message") for case in data["custom"]] + [(data["convert"], "converted") for _ in [0]]'
@@ -359,7 +359,7 @@ W_CODING_AGENT_MCP='targets = ([(case, "error") for case in data["validation"]]
 	+ [(case, "issue") for case in data["sessionCwd"] if case["issue"] is not None]
 	+ [(case, "error") for case in data["sessionCwd"] if case["error"] is not None]
 	+ [(case, "options") for case in data["sessionCwd"] if case["options"] is not None])'
-check "coding_agent_messages"   crates/pi-coding-agent/tests/fixtures/coding_agent_messages.json "$W_CODING_AGENT_MESSAGES" -p pi-coding-agent --test coding_agent_messages
+check "coding_agent_messages"   crates/dpi-coding-agent/tests/fixtures/coding_agent_messages.json "$W_CODING_AGENT_MESSAGES" -p pi-coding-agent --test coding_agent_messages
 # The coding agent's leaf utilities. The expected values live in seven groups, each a different
 # shape: the conversion results, the decoded entities, the rebuilt links, the comparison results and
 # the parsed git sources. Every group's output field is a target, so no group can pass vacuously.
@@ -386,14 +386,14 @@ W_CODING_AGENT_LEAF='targets = (
   + [(case, "calls") for case in data["managementHttp"]["retryable"]]
   + [(case, "calls") for case in data["managementHttp"]["retryCounts"]]
   + [(case, "calls") for case in data["managementHttp"]["transportFailureCounts"]])'
-check "coding_agent_leaf"   crates/pi-coding-agent/tests/fixtures/coding_agent_leaf.json "$W_CODING_AGENT_LEAF" -p pi-coding-agent --test coding_agent_leaf
-check "coding_agent_mcp"        crates/pi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP" -p pi-coding-agent --test coding_agent_mcp
+check "coding_agent_leaf"   crates/dpi-coding-agent/tests/fixtures/coding_agent_leaf.json "$W_CODING_AGENT_LEAF" -p pi-coding-agent --test coding_agent_leaf
+check "coding_agent_mcp"        crates/dpi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP" -p pi-coding-agent --test coding_agent_mcp
 
 # The file-tools fixture: every group is a list of cases and every case records its answer as JSON
 # text under `expected`, so one walker covers truncation, the ANSI scanner, the JSON stripper, the
 # signature sniffing, the paths, the shell configuration, the output files and the accumulator.
 W_CODING_AGENT_TOOLS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
-check "coding_agent_tools"    crates/pi-coding-agent/tests/fixtures/coding_agent_tools.json "$W_CODING_AGENT_TOOLS" -p pi-coding-agent --test coding_agent_tools
+check "coding_agent_tools"    crates/dpi-coding-agent/tests/fixtures/coding_agent_tools.json "$W_CODING_AGENT_TOOLS" -p pi-coding-agent --test coding_agent_tools
 # The edit-diff fixture: every group is a list of cases recording its answer as JSON text, except
 # `applyEditsToNormalizedContent`, whose answer is an `ok` envelope around a value.
 W_CODING_AGENT_EDIT_TOOLS='targets = ([(case, "expected") for case in data["normalizeToLF"]]
@@ -402,18 +402,18 @@ W_CODING_AGENT_EDIT_TOOLS='targets = ([(case, "expected") for case in data["norm
   + [(case, "expected") for case in data["applyEditsToNormalizedContent"]]
   + [(case, "expected") for case in data["applyReplacementsToOriginal"]]
   + [(case, "expected") for group in ("generateDiffString", "generateUnifiedPatch", "generateEditDiff", "computeEditsDiff") for case in data[group]])'
-check "coding_agent_edit_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_edit_tools.json "$W_CODING_AGENT_EDIT_TOOLS" -p pi-coding-agent --test coding_agent_edit_tools
+check "coding_agent_edit_tools" crates/dpi-coding-agent/tests/fixtures/coding_agent_edit_tools.json "$W_CODING_AGENT_EDIT_TOOLS" -p pi-coding-agent --test coding_agent_edit_tools
 # The built-in tools fixture: the definitions group carries an answer per case, and each execution
 # group records `{ok, value}` or `{ok:false, error}`. The wrappers below are the envelopes, so the
 # corruption has to reach the recorded `expected` text itself.
 W_CODING_AGENT_BUILTIN_TOOLS='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
-check "coding_agent_builtin_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_builtin_tools.json "$W_CODING_AGENT_BUILTIN_TOOLS" -p pi-coding-agent --test coding_agent_builtin_tools
+check "coding_agent_builtin_tools" crates/dpi-coding-agent/tests/fixtures/coding_agent_builtin_tools.json "$W_CODING_AGENT_BUILTIN_TOOLS" -p pi-coding-agent --test coding_agent_builtin_tools
 W_CODING_AGENT_TOOL_SEARCH='targets = [(case, "expected") for group in data.values() if isinstance(group, list) for case in group if isinstance(case, dict) and "expected" in case]'
-check "coding_agent_tool_search" crates/pi-coding-agent/tests/fixtures/coding_agent_tool_search.json "$W_CODING_AGENT_TOOL_SEARCH" -p pi-coding-agent --test coding_agent_tool_search
+check "coding_agent_tool_search" crates/dpi-coding-agent/tests/fixtures/coding_agent_tool_search.json "$W_CODING_AGENT_TOOL_SEARCH" -p pi-coding-agent --test coding_agent_tool_search
 # The Rust extension contract. Its expected values are the event tags the original's union declares,
 # so the corruption is a missing or renamed event rather than a byte.
 W_CODING_AGENT_EXTENSION='targets = [(data, "eventTags")] + [(data, "uiTags")]'
-check "coding_agent_extension" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION" -p pi-coding-agent --test coding_agent_extension_contract
+check "coding_agent_extension" crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION" -p pi-coding-agent --test coding_agent_extension_contract
 # The llama client: the recorded `formatBytes` renderings, the normalized and inference URLs, and the
 # messages a refused URL throws. Every one of those is an expected value.
 W_CODING_AGENT_LLAMA='targets = (
@@ -421,7 +421,7 @@ W_CODING_AGENT_LLAMA='targets = (
   + [(case, "normalized") for case in data["urlCases"]]
   + [(case, "inference") for case in data["urlCases"] if case["inference"] is not None]
   + [(case, "throws") for case in data["refused"] if case["throws"] is not None])'
-check "coding_agent_llama"    crates/pi-coding-agent/tests/fixtures/coding_agent_llama.json "$W_CODING_AGENT_LLAMA" -p pi-coding-agent --test coding_agent_llama
+check "coding_agent_llama"    crates/dpi-coding-agent/tests/fixtures/coding_agent_llama.json "$W_CODING_AGENT_LLAMA" -p pi-coding-agent --test coding_agent_llama
 # The session layer: the recorded event sequences of a plain turn and a tool turn, the per-message
 # token estimates, and the retry classification. Those are what a wrong port gets wrong first.
 W_CODING_AGENT_AGENT_SESSION='targets = (
@@ -429,14 +429,14 @@ W_CODING_AGENT_AGENT_SESSION='targets = (
   + [(data["groups"]["toolTurn"], "events")]
   + [(data["groups"]["compaction"], "messageTokens")]
   + [(case, "expected") for case in data["groups"]["retryClassification"] if "expected" in case])'
-check "coding_agent_agent_session" crates/pi-coding-agent/tests/fixtures/coding_agent_agent_session.json "$W_CODING_AGENT_AGENT_SESSION" -p pi-coding-agent --test coding_agent_agent_session
+check "coding_agent_agent_session" crates/dpi-coding-agent/tests/fixtures/coding_agent_agent_session.json "$W_CODING_AGENT_AGENT_SESSION" -p pi-coding-agent --test coding_agent_agent_session
 # The runtime chain: every initial-model choice, the tool-list corpus, and the service member list.
 W_CODING_AGENT_RUNTIME_CHAIN='targets = (
   [(case, "model") for case in data["find_initial_model"] if case.get("model") is not None]
   + [(case, "thinking_level") for case in data["find_initial_model"] if case.get("thinking_level") is not None]
   + [(case, "applied_to_defaults") for case in data["tool_lists"]]
   + [(data["services"], "members")])'
-check "coding_agent_runtime_chain" crates/pi-coding-agent/tests/fixtures/coding_agent_runtime_chain.json "$W_CODING_AGENT_RUNTIME_CHAIN" -p pi-coding-agent --test coding_agent_runtime_chain
+check "coding_agent_runtime_chain" crates/dpi-coding-agent/tests/fixtures/coding_agent_runtime_chain.json "$W_CODING_AGENT_RUNTIME_CHAIN" -p pi-coding-agent --test coding_agent_runtime_chain
 # The session store: what a model is shown per case, the conversions per entry kind, the parser's
 # skip rules, the id verdicts, and the exact file lines a real store wrote. Every one is an expected
 # value; the file lines are corrupted inside a message so the member-order walk is exercised.
@@ -454,7 +454,7 @@ W_CODING_AGENT_NESTED_CALLS='targets = (
   + [(case, "recordedCalls") for case in data["cases"] if "recordedCalls" in case]
   + [(case, "text") for case in data["exports"]]
   + [(data["written"], "text")])'
-check "coding_agent_session_manager" crates/pi-coding-agent/tests/fixtures/coding_agent_session_manager.json "$W_CODING_AGENT_SESSION_MANAGER" -p pi-coding-agent --test coding_agent_session_manager
+check "coding_agent_session_manager" crates/dpi-coding-agent/tests/fixtures/coding_agent_session_manager.json "$W_CODING_AGENT_SESSION_MANAGER" -p pi-coding-agent --test coding_agent_session_manager
 # The expected values here are lists of `{level, message}` objects. Corrupting the list itself hits the
 # corruptor's list branch, which appends a marker; corrupting an entry's "message" is what a test reads,
 # so the walker targets the message STRING of a non-empty entry rather than the list.
@@ -462,7 +462,7 @@ W_CODING_AGENT_SETTINGS_DIAGNOSTICS='targets = (
   [(entry, "message") for case in data["collect"] for entry in case["diagnostics"]]
   + [(entry, "message") for case in data["deduplicate"] for entry in case["output"]]
   + [(entry, "level") for case in data["collect"] for entry in case["diagnostics"]])'
-check "coding_agent_nested_calls" crates/pi-coding-agent/tests/fixtures/coding_agent_nested_calls.json "$W_CODING_AGENT_NESTED_CALLS" -p pi-coding-agent --test coding_agent_nested_calls
+check "coding_agent_nested_calls" crates/dpi-coding-agent/tests/fixtures/coding_agent_nested_calls.json "$W_CODING_AGENT_NESTED_CALLS" -p pi-coding-agent --test coding_agent_nested_calls
 W_CODING_AGENT_COMPACTION='targets = (
   [(case, "result") for case in data["threshold"]]
   + [(case, "computed") for case in data["contextTokens"]]
@@ -471,7 +471,7 @@ W_CODING_AGENT_COMPACTION='targets = (
   + [(case, "result") for case in data["turnStarts"] if isinstance(case["result"], int)]
   + [(case, "result") for case in data["failures"] if isinstance(case["result"], str)]
   + [(case, "contextText") for case in data["prompts"]])'
-check "coding_agent_settings_diagnostics" crates/pi-coding-agent/tests/fixtures/coding_agent_settings_diagnostics.json "$W_CODING_AGENT_SETTINGS_DIAGNOSTICS" -p pi-coding-agent --test coding_agent_settings_diagnostics
+check "coding_agent_settings_diagnostics" crates/dpi-coding-agent/tests/fixtures/coding_agent_settings_diagnostics.json "$W_CODING_AGENT_SETTINGS_DIAGNOSTICS" -p pi-coding-agent --test coding_agent_settings_diagnostics
 W_CODING_AGENT_BRANCH_SUMMARY='targets = (
   [(case, "commonAncestorId") for case in data["collection"] if case["commonAncestorId"] is not None]
   + [(case["messages"][0], "text") for case in data["preparation"] if case["messages"]]
@@ -479,15 +479,15 @@ W_CODING_AGENT_BRANCH_SUMMARY='targets = (
   + [(case, "contextText") for case in data["prompts"]]
   + [(case, "error") for case in data["results"] if case["error"] is not None]
   + [(data, "emptySummary")])'
-check "coding_agent_compaction" crates/pi-coding-agent/tests/fixtures/coding_agent_compaction.json "$W_CODING_AGENT_COMPACTION" -p pi-coding-agent --test coding_agent_compaction
+check "coding_agent_compaction" crates/dpi-coding-agent/tests/fixtures/coding_agent_compaction.json "$W_CODING_AGENT_COMPACTION" -p pi-coding-agent --test coding_agent_compaction
 W_CODING_AGENT_SEMVER='targets = (
   [(case, "result") for case in data["valid"] if case["result"] is not None]
   + [(case, "result") for case in data["validRange"] if case["result"] is not None]
   + [(case["row"], 0) for case in data["satisfies"]]
   + [(case, "result") for case in data["gt"]]
   + [(case, "result") for case in data["maxSatisfying"] if case["result"] is not None])'
-check "coding_agent_branch_summary" crates/pi-coding-agent/tests/fixtures/coding_agent_branch_summary.json "$W_CODING_AGENT_BRANCH_SUMMARY" -p pi-coding-agent --test coding_agent_branch_summary
-check "coding_agent_semver" crates/pi-coding-agent/tests/fixtures/coding_agent_semver.json "$W_CODING_AGENT_SEMVER" -p pi-coding-agent --test coding_agent_semver
+check "coding_agent_branch_summary" crates/dpi-coding-agent/tests/fixtures/coding_agent_branch_summary.json "$W_CODING_AGENT_BRANCH_SUMMARY" -p pi-coding-agent --test coding_agent_branch_summary
+check "coding_agent_semver" crates/dpi-coding-agent/tests/fixtures/coding_agent_semver.json "$W_CODING_AGENT_SEMVER" -p pi-coding-agent --test coding_agent_semver
 # The data layer: each composed provider's merged catalog and auth shape, each refusal's text, each
 # configured auth status, each resolved header map, the virtual catalog rule, each branch selection,
 # each store's persisted text, and each cache miss. All of those are expected values.
@@ -511,7 +511,7 @@ W_CODING_AGENT_DATA_LAYER='targets = (
   + [(case, "totals") for case in data["cache"]]
   + [(case, "misses") for case in data["cache"]]
   + [(case, "detected") for case in data["cache"] if case.get("detected") is not None])'
-check "coding_agent_data_layer" crates/pi-coding-agent/tests/fixtures/coding_agent_data_layer.json "$W_CODING_AGENT_DATA_LAYER" -p pi-coding-agent --test coding_agent_data_layer
+check "coding_agent_data_layer" crates/dpi-coding-agent/tests/fixtures/coding_agent_data_layer.json "$W_CODING_AGENT_DATA_LAYER" -p pi-coding-agent --test coding_agent_data_layer
 
 # The events fixture: the projected JSON text of every agent event, the two throwing inputs' messages,
 # each severity's rendered line in both colour modes, each transcript's file-operation sets and tags,
@@ -526,19 +526,19 @@ W_CODING_AGENT_EVENTS='targets = (
   + [(data, "summarizationSystemPrompt")]
   + [(data["schemas"], name) for name in data["schemas"]]
   + [(case, "valid") for case in data["schemaCases"]])'
-check "coding_agent_events"  crates/pi-coding-agent/tests/fixtures/coding_agent_events.json "$W_CODING_AGENT_EVENTS" -p pi-coding-agent --test coding_agent_events
+check "coding_agent_events"  crates/dpi-coding-agent/tests/fixtures/coding_agent_events.json "$W_CODING_AGENT_EVENTS" -p pi-coding-agent --test coding_agent_events
 
 # The session-event wire fixture: every projected object and both throwing inputs.
 W_CODING_AGENT_MODES='targets = (
   [(case, "projected") for case in data["jsonEvents"] if "projected" in case]
   + [(case, "threw") for case in data["jsonEvents"] if "threw" in case])'
-check "coding_agent_modes" crates/pi-coding-agent/tests/fixtures/coding_agent_modes.json "$W_CODING_AGENT_MODES" -p pi-coding-agent --test coding_agent_modes
+check "coding_agent_modes" crates/dpi-coding-agent/tests/fixtures/coding_agent_modes.json "$W_CODING_AGENT_MODES" -p pi-coding-agent --test coding_agent_modes
 
 # The extension runner's decisions and the errors it reports, over real scripted extensions.
 W_CODING_AGENT_EXTENSION_RUNNER='targets = (
   [(case, "expected") for case in data["cases"]]
   + [(case, "errors") for case in data["cases"] if case["errors"]])'
-check "coding_agent_extension_runner" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_runner.json "$W_CODING_AGENT_EXTENSION_RUNNER" -p pi-coding-agent --test coding_agent_extension_runner
+check "coding_agent_extension_runner" crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_runner.json "$W_CODING_AGENT_EXTENSION_RUNNER" -p pi-coding-agent --test coding_agent_extension_runner
 
 # The configuration fixture: the two schema texts, every settings verdict, every models.json error,
 # every config-value resolution and header map, every provider match and sort order, the gateway
@@ -565,7 +565,7 @@ W_CODING_AGENT_CONFIG='targets = (
   + [(data["install"], "updateInstruction"), (data["install"], "shareViewerUrl")]
   + [(case, "expanded") for case in data["install"]["tildeCases"]]
   + [(case["step"], "display") for case in data["install"]["stepCases"]])'
-check "coding_agent_config"   crates/pi-coding-agent/tests/fixtures/coding_agent_config.json "$W_CODING_AGENT_CONFIG" -p pi-coding-agent --test coding_agent_config_oracle
+check "coding_agent_config"   crates/dpi-coding-agent/tests/fixtures/coding_agent_config.json "$W_CODING_AGENT_CONFIG" -p pi-coding-agent --test coding_agent_config_oracle
 # The runtime fixture: the identity JSON, every StringEnum schema, every resolver verdict (the path
 # a specifier resolved to, or the message it was refused with), the recorded /proc/self/environ text
 # and every recovered environment. The resolved paths and the sandbox pairs are the expected values.
@@ -576,7 +576,7 @@ W_CODING_AGENT_RUNTIME='targets = (
   + [(case, "error") for case in data["sourceResolver"]["cases"] if case["error"] is not None]
   + [(data["sandboxEnv"], "environ")]
   + [(case, "pairs") for case in data["sandboxEnv"]["cases"]])'
-check "coding_agent_runtime"  crates/pi-coding-agent/tests/fixtures/coding_agent_runtime.json "$W_CODING_AGENT_RUNTIME" -p pi-coding-agent --test coding_agent_runtime
+check "coding_agent_runtime"  crates/dpi-coding-agent/tests/fixtures/coding_agent_runtime.json "$W_CODING_AGENT_RUNTIME" -p pi-coding-agent --test coding_agent_runtime
 # The OS/helper utilities. Expected values live in nine shapes: the two platform spellings of every
 # comparison key, the containment and shortening answers, the local-path and shell-path verdicts, the
 # normalized and resolved paths, the parsed frontmatter documents, the serialized records, the
@@ -608,7 +608,7 @@ W_CODING_AGENT_UTIL='targets = (
   + [(case, "version") for case in data["versions"] if case["version"] is not None]
   + [(case, "threw") for case in data["versions"] if case["threw"] is not None]
   + [(case, "result") for case in data["wsl"]])'
-check "coding_agent_util"     crates/pi-coding-agent/tests/fixtures/coding_agent_util.json "$W_CODING_AGENT_UTIL" -p pi-coding-agent --test coding_agent_util
+check "coding_agent_util"     crates/dpi-coding-agent/tests/fixtures/coding_agent_util.json "$W_CODING_AGENT_UTIL" -p pi-coding-agent --test coding_agent_util
 
 # The theme fixture: the token table's own fields, the two schema texts, every validation case's
 # verdict and failure list, the token check templates, and the Hugging Face client's recorded answers
@@ -635,7 +635,7 @@ W_CODING_AGENT_THEME='targets = (
   + [(case, "models") for case in data["huggingFace"]["searchCases"] if case["models"]]
   + [(case, "url") for case in data["huggingFace"]["requestCases"] if case["url"]]
   + [(data["huggingFace"], "orderedQuantizations")])'
-check "coding_agent_theme"   crates/pi-coding-agent/tests/fixtures/coding_agent_theme.json "$W_CODING_AGENT_THEME" -p pi-coding-agent --test coding_agent_theme
+check "coding_agent_theme"   crates/dpi-coding-agent/tests/fixtures/coding_agent_theme.json "$W_CODING_AGENT_THEME" -p pi-coding-agent --test coding_agent_theme
 
 # The cache warmer: every observation of every scripted run (the status object, its rendering, the
 # refresh requests, the decision events, the usage entries and the armed timers), plus the status and
@@ -649,7 +649,7 @@ W_CODING_AGENT_CACHE_WARMER='targets = (
   + [(observation, "armed") for scenario in data["scenarios"] for observation in scenario["observations"]]
   + [(case, "rendered") for case in data["statuses"]]
   + [(case, "rendered") for case in data["usage"]])'
-check "coding_agent_cache_warmer" crates/pi-coding-agent/tests/fixtures/coding_agent_cache_warmer.json "$W_CODING_AGENT_CACHE_WARMER" -p pi-coding-agent --test coding_agent_cache_warmer
+check "coding_agent_cache_warmer" crates/dpi-coding-agent/tests/fixtures/coding_agent_cache_warmer.json "$W_CODING_AGENT_CACHE_WARMER" -p pi-coding-agent --test coding_agent_cache_warmer
 
 # The prompt layer fixture holds three modules' answers. Source info: each synthetic path's source
 # and synthetic verdict, both platform spellings of each resource key, each package key, and each
@@ -671,9 +671,9 @@ W_CODING_AGENT_SYSTEM_PROMPT='targets = ([(case, "prompt") for case in data["sys
   + [(case, "error") for case in data["systemPrompt"]["invalid"]]
   + [(case, "patch") for case in data["systemPrompt"]["diffs"] if case["patch"] is not None]
   + [(case, "text") for case in data["systemPrompt"]["skillPrompt"]])'
-check "coding_agent_source_info" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SOURCE_INFO" -p pi-coding-agent --test coding_agent_source_info
-check "coding_agent_slash_commands" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SLASH_COMMANDS" -p pi-coding-agent --test coding_agent_slash_commands
-check "coding_agent_system_prompt" crates/pi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SYSTEM_PROMPT" -p pi-coding-agent --test coding_agent_system_prompt
+check "coding_agent_source_info" crates/dpi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SOURCE_INFO" -p pi-coding-agent --test coding_agent_source_info
+check "coding_agent_slash_commands" crates/dpi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SLASH_COMMANDS" -p pi-coding-agent --test coding_agent_slash_commands
+check "coding_agent_system_prompt" crates/dpi-coding-agent/tests/fixtures/coding_agent_prompt.json "$W_CODING_AGENT_SYSTEM_PROMPT" -p pi-coding-agent --test coding_agent_system_prompt
 # The keybindings fixture: the schema's verdict on every key id and binding value, the whole resolved
 # table per host, the migration's reordered config and flag, and each config file's loaded bindings,
 # resolved table and conflicts.
@@ -684,7 +684,7 @@ W_CODING_AGENT_KEYBINDINGS='targets = ([(case, "valid") for case in data["keyId"
   + [(case, "migrated") for case in data["migrations"]]
   + [(case, "effective") for case in data["files"]]
   + [(case, "conflicts") for case in data["files"]])'
-check "coding_agent_keybindings" crates/pi-coding-agent/tests/fixtures/coding_agent_keybindings.json "$W_CODING_AGENT_KEYBINDINGS" -p pi-coding-agent --test coding_agent_keybindings
+check "coding_agent_keybindings" crates/dpi-coding-agent/tests/fixtures/coding_agent_keybindings.json "$W_CODING_AGENT_KEYBINDINGS" -p pi-coding-agent --test coding_agent_keybindings
 # The startup migrations: the lines the original prints, the providers it moved, the warnings it
 # collected, and every file it left behind with its text and its permission bits. A recorded file's
 # path is an input only in the sense that it names the tree; the text and mode are what is compared.
@@ -695,7 +695,7 @@ W_CODING_AGENT_MIGRATIONS='targets = (
   + [(entry, "text") for case in data["cases"] for entry in case["agentTree"] if "text" in entry]
   + [(entry, "text") for case in data["cases"] for entry in case["projectTree"] if "text" in entry]
   + [(entry, "mode") for case in data["cases"] for entry in case["agentTree"]])'
-check "coding_agent_migrations" crates/pi-coding-agent/tests/fixtures/coding_agent_migrations.json "$W_CODING_AGENT_MIGRATIONS" -p pi-coding-agent --test coding_agent_migrations
+check "coding_agent_migrations" crates/dpi-coding-agent/tests/fixtures/coding_agent_migrations.json "$W_CODING_AGENT_MIGRATIONS" -p pi-coding-agent --test coding_agent_migrations
 # The HTML session export: the document's hash (the whole template, CSS, bundles and payload), the
 # theme declarations by name, the sorted-block hash, and the decoded payload. The declarations are
 # compared by name because this port's theme colours are sorted.
@@ -709,7 +709,7 @@ W_CODING_AGENT_EXPORT_HTML='targets = (
 # the pre-bind flag rules and the runtime member list.
 W_CODING_AGENT_EXTENSION_TYPES='targets = (
   [(case, "kind") for case in data["typeExports"]])'
-check "coding_agent_extension_types" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION_TYPES" -p pi-coding-agent --test coding_agent_extension_types
+check "coding_agent_extension_types" crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_contract.json "$W_CODING_AGENT_EXTENSION_TYPES" -p pi-coding-agent --test coding_agent_extension_types
 W_CODING_AGENT_EXTENSION_LOADER='targets = (
   [(case, "tier") for case in data["discovery"]["extensions"]]
   + [(case, "handlers") for case in data["discovery"]["extensions"] if case["handlers"]]
@@ -720,7 +720,7 @@ W_CODING_AGENT_EXTENSION_LOADER='targets = (
   + [(data["refusals"], "emptyCommandName")]
   + [(data["refusals"], "toolWithArrayParameters")]
   + [(data["flagBeforeBind"], "registered")])'
-check "coding_agent_extension_loader" crates/pi-coding-agent/tests/fixtures/coding_agent_extension_loader.json "$W_CODING_AGENT_EXTENSION_LOADER" -p pi-coding-agent --test coding_agent_extension_loader
+check "coding_agent_extension_loader" crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_loader.json "$W_CODING_AGENT_EXTENSION_LOADER" -p pi-coding-agent --test coding_agent_extension_loader
 
 # The MCP extension's tools and resources: the tool definitions (raw `$ref`-bearing schemas emitted
 # verbatim), the result conversion, the resource calls and the servers section.
@@ -731,8 +731,8 @@ W_CODING_AGENT_MCP_TOOLS='targets = (
   + [(case, "result") for case in data["convertResult"] if "result" in case]
   + [(case, "result") for case in data["resourceCalls"] if "result" in case]
   + [(case, "section") for case in data["serversSection"] if "section" in case])'
-check "coding_agent_mcp_tools" crates/pi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP_TOOLS" -p pi-coding-agent --test coding_agent_mcp_tools
-check "coding_agent_export_html" crates/pi-coding-agent/tests/fixtures/coding_agent_export_html.json "$W_CODING_AGENT_EXPORT_HTML" -p pi-coding-agent --test coding_agent_export_html
+check "coding_agent_mcp_tools" crates/dpi-coding-agent/tests/fixtures/coding_agent_mcp.json "$W_CODING_AGENT_MCP_TOOLS" -p pi-coding-agent --test coding_agent_mcp_tools
+check "coding_agent_export_html" crates/dpi-coding-agent/tests/fixtures/coding_agent_export_html.json "$W_CODING_AGENT_EXPORT_HTML" -p pi-coding-agent --test coding_agent_export_html
 # The CLI parse: every recorded argv's parsed `Args`, the unknown-flag map, the diagnostics, and the
 # help page in both colour levels. The walker targets the expected halves only: a recorded `argv` is an
 # input, and flipping one would leave the port self-consistent.
@@ -744,12 +744,12 @@ W_CODING_AGENT_CLI_ARGS='targets = (
   + [(data["help"], "colored")]
   + [(case, "valid") for case in data["thinkingLevels"]]
   + [(case, "normalized") for case in data["sessionNames"] if case["normalized"] is not None])'
-check "coding_agent_cli_args" crates/pi-coding-agent/tests/fixtures/coding_agent_cli_args.json "$W_CODING_AGENT_CLI_ARGS" -p pi-coding-agent --test coding_agent_cli_args
+check "coding_agent_cli_args" crates/dpi-coding-agent/tests/fixtures/coding_agent_cli_args.json "$W_CODING_AGENT_CLI_ARGS" -p pi-coding-agent --test coding_agent_cli_args
 # The web-URL pair: each case's normalized `href` and its display fallback. The input is an input.
 W_CODING_AGENT_WEB_URL='targets = (
   [(case, "webUrl") for case in data["cases"] if case["webUrl"] is not None]
   + [(case, "displayUrl") for case in data["cases"] if case["webUrl"] is None])'
-check "coding_agent_web_url" crates/pi-coding-agent/tests/fixtures/coding_agent_web_url.json "$W_CODING_AGENT_WEB_URL" -p pi-coding-agent --test coding_agent_web_url
+check "coding_agent_web_url" crates/dpi-coding-agent/tests/fixtures/coding_agent_web_url.json "$W_CODING_AGENT_WEB_URL" -p pi-coding-agent --test coding_agent_web_url
 # The resource loaders: every recorded skill and template member (the tree is the input, so it is not a
 # target), each diagnostic's message, and each collision's winner. The text functions' results are
 # expected values too.
@@ -764,7 +764,7 @@ W_CODING_AGENT_RESOURCES='targets = (
   + [(case, "args") for case in data["templates"]["parseCommandArgs"] if case["args"]]
   + [(case, "result") for case in data["templates"]["expand"]]
   + [(case, "text") for case in data["skills"]["prompts"]] )'
-check "coding_agent_resources" crates/pi-coding-agent/tests/fixtures/coding_agent_resources.json "$W_CODING_AGENT_RESOURCES" -p pi-coding-agent --test coding_agent_resources
+check "coding_agent_resources" crates/dpi-coding-agent/tests/fixtures/coding_agent_resources.json "$W_CODING_AGENT_RESOURCES" -p pi-coding-agent --test coding_agent_resources
 # The model resolver: each reference's resolution, the scoped-model lists and their diagnostics, each
 # CLI answer's model and message, and each initial-model choice. `usable` and the catalog are inputs.
 W_CODING_AGENT_MODEL_RESOLVER='targets = (
@@ -777,13 +777,13 @@ W_CODING_AGENT_MODEL_RESOLVER='targets = (
   + [(case, "warning") for case in data["cli"] if case["warning"] is not None]
   + [(case, "model") for case in data["initial"] if case["model"] is not None]
   + [(case, "thinkingLevel") for case in data["initial"]])'
-check "coding_agent_model_resolver" crates/pi-coding-agent/tests/fixtures/coding_agent_model_resolver.json "$W_CODING_AGENT_MODEL_RESOLVER" -p pi-coding-agent --test coding_agent_model_resolver
+check "coding_agent_model_resolver" crates/dpi-coding-agent/tests/fixtures/coding_agent_model_resolver.json "$W_CODING_AGENT_MODEL_RESOLVER" -p pi-coding-agent --test coding_agent_model_resolver
 # The bash execution component: every recorded frame is an expected value (a list of rendered lines,
 # ANSI included), and the raw output a case held is the transcript message's text.
 W_CODING_AGENT_BASH_EXECUTION='targets = (
   [(case["frames"], stage) for case in data["cases"] for stage in case["frames"]]
   + [(case, "output") for case in data["cases"] if "output" in case])'
-check "coding_agent_bash_execution" crates/pi-coding-agent/tests/fixtures/coding_agent_bash_execution.json "$W_CODING_AGENT_BASH_EXECUTION" -p pi-coding-agent --test coding_agent_bash_execution
+check "coding_agent_bash_execution" crates/dpi-coding-agent/tests/fixtures/coding_agent_bash_execution.json "$W_CODING_AGENT_BASH_EXECUTION" -p pi-coding-agent --test coding_agent_bash_execution
 
 printf '\n%s\n' "$([ "$status" -eq 0 ] && echo 'every oracle compares' || echo 'at least one oracle is vacuous')"
 exit "$status"

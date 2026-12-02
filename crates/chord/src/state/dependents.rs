@@ -166,6 +166,22 @@ impl Dependents {
         {
             storage.only = None;
         }
+        // A list that is down to one collapses back to the single slot, which is the state `add`
+        // starts from. While a tell is in flight the list keeps its length (the visit is index-based
+        // and a removed entry stays as `None` until it finishes), so the collapse waits for the end.
+        if !telling {
+            let remaining = storage
+                .several
+                .as_ref()
+                .map(|several| several.iter().flatten().count());
+            if remaining == Some(1) {
+                if let Some(several) = storage.several.take() {
+                    storage.only = several.into_iter().flatten().next();
+                }
+            } else if remaining == Some(0) {
+                storage.several = None;
+            }
+        }
     }
 
     /// Removes every dependent.

@@ -18,7 +18,7 @@
 // every case has exactly one `expected`: the JSON text of the value, or the plain string when the
 // expected value is a string.
 //
-// Usage: node tools/gen-golden.mjs ai_utils crates/pi-ai-core/tests/fixtures/ai_utils.json
+// Usage: node tools/gen-golden.mjs ai_utils crates/dpi-ai-core/tests/fixtures/ai_utils.json
 
 import { registerHooks } from "node:module";
 

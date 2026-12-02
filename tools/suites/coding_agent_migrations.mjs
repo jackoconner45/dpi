@@ -16,7 +16,7 @@
 // is a branch of its own.
 //
 // Usage: node --conditions=source tools/suites/coding_agent_migrations.mjs \
-//   > crates/pi-coding-agent/tests/fixtures/coding_agent_migrations.json
+//   > crates/dpi-coding-agent/tests/fixtures/coding_agent_migrations.json
 
 import { registerHooks } from "node:module";
 import {

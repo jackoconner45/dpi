@@ -5,7 +5,7 @@
 // repetition. Both are pure, so the fixture is their exact answer and their exact `TypeError`
 // messages.
 //
-// Run: node tools/suites/evals_plan.mjs crates/pi-evals/tests/fixtures/evals_plan.json
+// Run: node tools/suites/evals_plan.mjs crates/dpi-evals/tests/fixtures/evals_plan.json
 
 import { pathToFileURL } from "node:url";
 

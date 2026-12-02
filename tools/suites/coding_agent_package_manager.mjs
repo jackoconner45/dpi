@@ -33,10 +33,10 @@
 // in the original and so cannot be recorded here.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_package_manager \
-//   crates/pi-coding-agent/tests/repro/fixtures/coding_agent_package_manager.json
+//   crates/dpi-coding-agent/tests/repro/fixtures/coding_agent_package_manager.json
 // or, since this suite is not registered in tools/gen-golden.mjs:
 //   node tools/suites/coding_agent_package_manager.mjs > \
-//     crates/pi-coding-agent/tests/fixtures/coding_agent_package_manager.json
+//     crates/dpi-coding-agent/tests/fixtures/coding_agent_package_manager.json
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

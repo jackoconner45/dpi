@@ -16,7 +16,7 @@
 // depends on a clock, a network or the filesystem.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_leaf \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_leaf.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_leaf.json
 
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

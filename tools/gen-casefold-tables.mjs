@@ -12,7 +12,7 @@
 // classes are reduced to one fold key each (their smallest code point), which is what the matcher
 // compares: two characters match case-insensitively exactly when their keys are equal.
 //
-// Usage: node tools/gen-casefold-tables.mjs > crates/pi-tui/src/unicode/casefold.rs
+// Usage: node tools/gen-casefold-tables.mjs > crates/dpi-tui/src/unicode/casefold.rs
 
 const MAX_CP = 0x10ffff;
 

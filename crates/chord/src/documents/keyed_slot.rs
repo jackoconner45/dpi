@@ -13,7 +13,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::data::{ChordError, InvalidReason};
@@ -509,7 +509,7 @@ mod tests {
             {
                 recorded.borrow_mut().push(format!(
                     "{}|{}|{retired}",
-                    pi_schema::json::stringify(value),
+                    dpi_schema::json::stringify(value),
                     ops.len()
                 ));
             }

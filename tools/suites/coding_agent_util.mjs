@@ -20,7 +20,7 @@
 // the readers are driven by byte scripts.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_util \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_util.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_util.json
 
 import { registerHooks } from "node:module";
 

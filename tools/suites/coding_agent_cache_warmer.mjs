@@ -25,7 +25,7 @@
 // costs and notes.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_cache_warmer \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_cache_warmer.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_cache_warmer.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

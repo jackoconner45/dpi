@@ -23,7 +23,7 @@
 // `https://api.synth.invalid`, which never resolves.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_runtime_chain \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_runtime_chain.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_runtime_chain.json
 
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

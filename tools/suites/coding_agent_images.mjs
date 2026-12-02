@@ -31,7 +31,7 @@
 // Those are resampled pixels and the port's encoder, not photon's, and no oracle may compare them.
 //
 // Usage (the suite is not registered in `tools/gen-golden.mjs`, which this port may not edit):
-//   node tools/suites/coding_agent_images.mjs crates/pi-coding-agent/tests/fixtures/coding_agent_images.json
+//   node tools/suites/coding_agent_images.mjs crates/dpi-coding-agent/tests/fixtures/coding_agent_images.json
 
 import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";

@@ -13,7 +13,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::data::{ChordError, ChordErrorKind};
@@ -63,8 +63,11 @@ pub struct FramedSource {
     /// The value its watches had before the current batch; `None` while the batch did not list it,
     /// `Some(None)` when they had none (a failed source).
     framed: RefCell<Option<Option<JsonValue>>>,
-    /// Set from a failure until the next value: a failure episode is reported once.
+    /// Set by `quiet`: the next failure is not reported (whoever awaits the first value reports it).
     failing: Cell<bool>,
+    /// The commit whose failure episode was reported. A second failure in the same commit is the same
+    /// episode; a failure in a later one is a new episode, which its owner hears of.
+    reported_at: Cell<u64>,
     /// How many frames it delivered, for a test that pins "one delivery per batch".
     deliveries: Cell<usize>,
 }
@@ -78,6 +81,7 @@ impl FramedSource {
             state: RefCell::new(FramedState::Loading),
             framed: RefCell::new(None),
             failing: Cell::new(false),
+            reported_at: Cell::new(u64::MAX),
             deliveries: Cell::new(0),
         })
     }
@@ -172,6 +176,8 @@ impl FramedSource {
             return;
         }
         self.failing.set(false);
+        // A value ends the episode: the next failure reports even inside this commit.
+        self.reported_at.set(u64::MAX);
         self.change(this, FramedState::Value(value));
     }
 
@@ -181,11 +187,16 @@ impl FramedSource {
         if matches!(state, FramedState::Detached(_)) {
             return;
         }
-        if !self.failing.get() {
+        let serial = self.source.batch().commit_serial();
+        if self.failing.get() {
+            // The quiet flag is spent: this failure is not reported, but it still starts the episode.
+            self.failing.set(false);
+            self.reported_at.set(serial);
+        } else if self.reported_at.get() != serial {
             let mut report = self.owner.report.borrow_mut();
             report(Rc::clone(&error));
+            self.reported_at.set(serial);
         }
-        self.failing.set(true);
         let last = match state {
             FramedState::Value(value) => Some(value),
             FramedState::Failed { last, .. } => last,

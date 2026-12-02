@@ -13,7 +13,7 @@
 //   4. **`loadRadiusGatewayConfig`**: a good answer, a non-2xx whose body is reported (trimmed, cut at
 //      512 characters), and a body that is not a config.
 //
-// Usage: node tools/gen-golden.mjs ai_radius_config crates/pi-ai/tests/fixtures/radius_config.json
+// Usage: node tools/gen-golden.mjs ai_radius_config crates/dpi-ai/tests/fixtures/radius_config.json
 // (not registered in `tools/gen-golden.mjs`; see the report for the direct command)
 
 const SOURCE = "/home/malachi/pi/packages/ai/src";

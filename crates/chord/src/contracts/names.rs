@@ -23,7 +23,7 @@ pub fn check_name(name: &str, what: &str) -> Result<(), DeclarationError> {
     }
     Err(DeclarationError::new(format!(
         "{what} {}: expected lowercase [a-z0-9@/._~-]",
-        pi_schema::json::stringify(&pi_schema::Value::string(name))
+        dpi_schema::json::stringify(&dpi_schema::Value::string(name))
     )))
 }
 

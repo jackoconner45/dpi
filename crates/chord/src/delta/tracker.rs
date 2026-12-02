@@ -26,7 +26,7 @@
 //   unpaired surrogate and such a pair of writes lands as one append of the combined tail or a set. A
 //   trim count is still counted in code units, as the original counts it, and `op.rs`'s applier lands on
 //   whole code points the same way.
-// * A container is compared by pointer where the original compares by `===`: `pi_schema::Value` is
+// * A container is compared by pointer where the original compares by `===`: `dpi_schema::Value` is
 //   immutable and `Rc`-shared, so a clone that shares its nodes is the same value, and a rebuilt one is
 //   a different value, exactly as `===` decides in JavaScript.
 // * Writes *through* an object key the same change assigned (the original's "placement") are refused with
@@ -46,7 +46,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::data::js::{code_units, slice_units};
 use crate::data::plain_json::same_json;
@@ -115,7 +115,7 @@ impl TrackerError {
 }
 
 fn show_path(path: &[Seg]) -> String {
-    pi_schema::json::stringify(&JsonValue::array(
+    dpi_schema::json::stringify(&JsonValue::array(
         path.iter().map(Seg::to_json).collect::<Vec<_>>(),
     ))
 }
@@ -656,7 +656,7 @@ fn piece_holds(piece: &Piece, source: i64) -> bool {
 }
 
 /// Whether two values are the same container, which is JavaScript's `===` for the two objects a tracker
-/// hands out: `pi_schema::Value` shares its containers by `Rc`, so the pointer decides.
+/// hands out: `dpi_schema::Value` shares its containers by `Rc`, so the pointer decides.
 fn same_container(left: &JsonValue, right: &JsonValue) -> bool {
     match (left, right) {
         (JsonValue::Array(left), JsonValue::Array(right)) => Rc::ptr_eq(left, right),
@@ -1451,7 +1451,7 @@ mod tests {
     }
 
     fn text(value: &JsonValue) -> String {
-        pi_schema::json::stringify(value)
+        dpi_schema::json::stringify(value)
     }
 
     /// Opens a change, runs `write`, and returns the prepared change.

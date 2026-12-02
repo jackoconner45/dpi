@@ -15,7 +15,7 @@
 //      recorded text is a controlled input rather than this machine's.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_runtime \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_runtime.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_runtime.json
 
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";

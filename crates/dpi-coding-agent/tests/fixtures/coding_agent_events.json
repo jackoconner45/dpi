@@ -1,0 +1,2496 @@
+{
+	"at": 1731000000000,
+	"events": [
+		{
+			"name": "update_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "start",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"start\"}}"
+		},
+		{
+			"name": "update_text_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "text_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"text_start\",\"contentIndex\":0}}"
+		},
+		{
+			"name": "update_text_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"hi\"}}"
+		},
+		{
+			"name": "update_text_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "text_end",
+					"contentIndex": 0,
+					"content": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"text_end\",\"contentIndex\":0,\"content\":\"hi\"}}"
+		},
+		{
+			"name": "update_thinking_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"thinking_start\",\"contentIndex\":0}}"
+		},
+		{
+			"name": "update_thinking_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_delta",
+					"contentIndex": 0,
+					"delta": "hmm",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"thinking_delta\",\"contentIndex\":0,\"delta\":\"hmm\"}}"
+		},
+		{
+			"name": "update_thinking_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "thinking_end",
+					"contentIndex": 0,
+					"content": "hmm",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"thinking_end\",\"contentIndex\":0,\"content\":\"hmm\"}}"
+		},
+		{
+			"name": "update_toolcall_start",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_start",
+					"contentIndex": 1,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"toolcall_start\",\"contentIndex\":1,\"id\":\"call_1\",\"toolName\":\"read\"}}"
+		},
+		{
+			"name": "update_toolcall_delta",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_delta",
+					"contentIndex": 1,
+					"delta": "{\"path\":",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"toolcall_delta\",\"contentIndex\":1,\"delta\":\"{\\\"path\\\":\"}}"
+		},
+		{
+			"name": "update_toolcall_end",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_end",
+					"contentIndex": 1,
+					"toolCall": {
+						"type": "toolCall",
+						"id": "call_1",
+						"name": "read",
+						"arguments": {
+							"path": "a.txt"
+						}
+					},
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"toolcall_end\",\"contentIndex\":1,\"toolCall\":{\"type\":\"toolCall\",\"id\":\"call_1\",\"name\":\"read\",\"arguments\":{\"path\":\"a.txt\"}}}}"
+		},
+		{
+			"name": "update_done",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "done",
+					"reason": "toolUse",
+					"message": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "toolUse",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"done\",\"reason\":\"toolUse\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"},{\"type\":\"toolCall\",\"id\":\"call_1\",\"name\":\"read\",\"arguments\":{\"path\":\"a.txt\"}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"toolUse\",\"timestamp\":1731000000000}}}"
+		},
+		{
+			"name": "update_error",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "error",
+					"reason": "error",
+					"error": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "error",
+						"errorMessage": "upstream exploded",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"assistantMessageEvent\":{\"type\":\"error\",\"reason\":\"error\",\"error\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"},{\"type\":\"toolCall\",\"id\":\"call_1\",\"name\":\"read\",\"arguments\":{\"path\":\"a.txt\"}}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"error\",\"errorMessage\":\"upstream exploded\",\"timestamp\":1731000000000}}}"
+		},
+		{
+			"name": "agent_start",
+			"kind": "agent_start",
+			"event": {
+				"type": "agent_start"
+			},
+			"projected": "{\"type\":\"agent_start\"}"
+		},
+		{
+			"name": "agent_end",
+			"kind": "agent_end",
+			"event": {
+				"type": "agent_end",
+				"messages": [
+					{
+						"role": "user",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"timestamp": 1731000000000
+					},
+					{
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					},
+					{
+						"role": "toolResult",
+						"toolCallId": "call_1",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "contents"
+							}
+						],
+						"isError": false,
+						"timestamp": 1731000000000
+					}
+				]
+			},
+			"projected": "{\"type\":\"agent_end\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"timestamp\":1731000000000},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"pending\",\"timestamp\":1731000000000},{\"role\":\"toolResult\",\"toolCallId\":\"call_1\",\"toolName\":\"read\",\"content\":[{\"type\":\"text\",\"text\":\"contents\"}],\"isError\":false,\"timestamp\":1731000000000}]}"
+		},
+		{
+			"name": "turn_start",
+			"kind": "turn_start",
+			"event": {
+				"type": "turn_start"
+			},
+			"projected": "{\"type\":\"turn_start\"}"
+		},
+		{
+			"name": "turn_end",
+			"kind": "turn_end",
+			"event": {
+				"type": "turn_end",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"toolResults": [
+					{
+						"role": "toolResult",
+						"toolCallId": "call_1",
+						"toolName": "read",
+						"content": [
+							{
+								"type": "text",
+								"text": "contents"
+							}
+						],
+						"isError": false,
+						"timestamp": 1731000000000
+					}
+				]
+			},
+			"projected": "{\"type\":\"turn_end\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"pending\",\"timestamp\":1731000000000},\"toolResults\":[{\"role\":\"toolResult\",\"toolCallId\":\"call_1\",\"toolName\":\"read\",\"content\":[{\"type\":\"text\",\"text\":\"contents\"}],\"isError\":false,\"timestamp\":1731000000000}]}"
+		},
+		{
+			"name": "message_start",
+			"kind": "message_start",
+			"event": {
+				"type": "message_start",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			},
+			"projected": "{\"type\":\"message_start\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "message_end",
+			"kind": "message_end",
+			"event": {
+				"type": "message_end",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			},
+			"projected": "{\"type\":\"message_end\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"hi\"}],\"api\":\"anthropic-messages\",\"provider\":\"anthropic\",\"model\":\"claude-x\",\"usage\":{\"input\":12,\"output\":7,\"cacheRead\":4,\"cacheWrite\":0,\"totalTokens\":23,\"cost\":{\"input\":0.000024,\"output\":0.000042,\"cacheRead\":8e-7,\"cacheWrite\":0,\"total\":0.0000668}},\"stopReason\":\"pending\",\"timestamp\":1731000000000}}"
+		},
+		{
+			"name": "tool_execution_start",
+			"kind": "tool_execution_start",
+			"event": {
+				"type": "tool_execution_start",
+				"toolCallId": "call_1",
+				"toolName": "read",
+				"args": {
+					"path": "a.txt",
+					"limit": 5
+				}
+			},
+			"argsJson": "{\"path\":\"a.txt\",\"limit\":5}",
+			"projected": "{\"type\":\"tool_execution_start\",\"toolCallId\":\"call_1\",\"toolName\":\"read\",\"args\":{\"path\":\"a.txt\",\"limit\":5}}"
+		},
+		{
+			"name": "tool_execution_update",
+			"kind": "tool_execution_update",
+			"event": {
+				"type": "tool_execution_update",
+				"toolCallId": "call_1",
+				"toolName": "read",
+				"args": {
+					"path": "a.txt"
+				},
+				"partialResult": {
+					"content": [
+						{
+							"type": "text",
+							"text": "half"
+						}
+					]
+				}
+			},
+			"argsJson": "{\"path\":\"a.txt\"}",
+			"projected": "{\"type\":\"tool_execution_update\",\"toolCallId\":\"call_1\",\"toolName\":\"read\",\"args\":{\"path\":\"a.txt\"},\"partialResult\":{\"content\":[{\"type\":\"text\",\"text\":\"half\"}]}}"
+		},
+		{
+			"name": "tool_execution_end",
+			"kind": "tool_execution_end",
+			"event": {
+				"type": "tool_execution_end",
+				"toolCallId": "call_1",
+				"toolName": "read",
+				"result": {
+					"content": [
+						{
+							"type": "text",
+							"text": "contents"
+						}
+					]
+				},
+				"isError": false,
+				"durationMs": 0
+			},
+			"projected": "{\"type\":\"tool_execution_end\",\"toolCallId\":\"call_1\",\"toolName\":\"read\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"contents\"}]},\"isError\":false,\"durationMs\":0}"
+		},
+		{
+			"name": "tool_execution_end_without_duration",
+			"kind": "tool_execution_end",
+			"event": {
+				"type": "tool_execution_end",
+				"toolCallId": "call_2",
+				"toolName": "grep",
+				"result": {
+					"content": [
+						{
+							"type": "text",
+							"text": "no match"
+						}
+					]
+				},
+				"isError": true
+			},
+			"projected": "{\"type\":\"tool_execution_end\",\"toolCallId\":\"call_2\",\"toolName\":\"grep\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"no match\"}]},\"isError\":true}"
+		},
+		{
+			"name": "update_with_a_user_message",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "user",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"threw": "message_update message is not an assistant message"
+		},
+		{
+			"name": "toolcall_start_at_a_text_block",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "toolcall_start",
+					"contentIndex": 0,
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 7,
+							"cacheRead": 4,
+							"cacheWrite": 0,
+							"totalTokens": 23,
+							"cost": {
+								"input": 0.000024,
+								"output": 0.000042,
+								"cacheRead": 8e-7,
+								"cacheWrite": 0,
+								"total": 0.0000668
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"threw": "toolcall_start content at index 0 is not a tool call"
+		},
+		{
+			"name": "update_with_a_provider_reported_usage",
+			"kind": "message_update",
+			"event": {
+				"type": "message_update",
+				"message": {
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 5,
+						"cacheRead": 0,
+						"cacheWrite": 0,
+						"reasoning": 0,
+						"totalTokens": 17,
+						"cost": {
+							"input": 0,
+							"output": 0,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"total": 0,
+							"totalFromProvider": false
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				"assistantMessageEvent": {
+					"type": "text_delta",
+					"contentIndex": 0,
+					"delta": "hi",
+					"partial": {
+						"role": "assistant",
+						"content": [
+							{
+								"type": "text",
+								"text": "hi"
+							},
+							{
+								"type": "toolCall",
+								"id": "call_1",
+								"name": "read",
+								"arguments": {
+									"path": "a.txt"
+								}
+							}
+						],
+						"api": "anthropic-messages",
+						"provider": "anthropic",
+						"model": "claude-x",
+						"usage": {
+							"input": 12,
+							"output": 5,
+							"cacheRead": 0,
+							"cacheWrite": 0,
+							"reasoning": 0,
+							"totalTokens": 17,
+							"cost": {
+								"input": 0,
+								"output": 0,
+								"cacheRead": 0,
+								"cacheWrite": 0,
+								"total": 0,
+								"totalFromProvider": false
+							}
+						},
+						"stopReason": "pending",
+						"timestamp": 1731000000000
+					}
+				}
+			},
+			"projected": "{\"type\":\"message_update\",\"usage\":{\"input\":12,\"output\":5,\"cacheRead\":0,\"cacheWrite\":0,\"reasoning\":0,\"totalTokens\":17,\"cost\":{\"input\":0,\"output\":0,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0,\"totalFromProvider\":false}},\"assistantMessageEvent\":{\"type\":\"text_delta\",\"contentIndex\":0,\"delta\":\"hi\"}}"
+		}
+	],
+	"diagnostics": [
+		{
+			"type": "info",
+			"message": "the info message",
+			"plain": "the info message",
+			"colored": "\u001b[2mthe info message\u001b[22m"
+		},
+		{
+			"type": "warning",
+			"message": "the warning message",
+			"plain": "Warning: the warning message",
+			"colored": "\u001b[33mWarning: the warning message\u001b[39m"
+		},
+		{
+			"type": "error",
+			"message": "the error message",
+			"plain": "Error: the error message",
+			"colored": "\u001b[31mError: the error message\u001b[39m"
+		}
+	],
+	"fileOps": [
+		{
+			"name": "reads_writes_and_edits",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": "b.txt"
+							}
+						},
+						{
+							"type": "toolCall",
+							"id": "call_write",
+							"name": "write",
+							"arguments": {
+								"path": "a.txt"
+							}
+						},
+						{
+							"type": "toolCall",
+							"id": "call_edit",
+							"name": "edit",
+							"arguments": {
+								"path": "c.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [
+					"b.txt"
+				],
+				"written": [
+					"a.txt"
+				],
+				"edited": [
+					"c.txt"
+				]
+			},
+			"readFiles": [
+				"b.txt"
+			],
+			"modifiedFiles": [
+				"a.txt",
+				"c.txt"
+			],
+			"formatted": "\n\n<read-files>\nb.txt\n</read-files>\n\n<modified-files>\na.txt\nc.txt\n</modified-files>"
+		},
+		{
+			"name": "a_read_of_a_modified_file_is_modified",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [
+					"a.txt"
+				],
+				"written": [],
+				"edited": []
+			},
+			"readFiles": [
+				"a.txt"
+			],
+			"modifiedFiles": [],
+			"formatted": "\n\n<read-files>\na.txt\n</read-files>"
+		},
+		{
+			"name": "a_foreign_tool_with_a_path_is_ignored",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_bash",
+							"name": "bash",
+							"arguments": {
+								"path": "a.txt",
+								"command": "ls"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [],
+				"written": [],
+				"edited": []
+			},
+			"readFiles": [],
+			"modifiedFiles": [],
+			"formatted": ""
+		},
+		{
+			"name": "a_non_string_path_is_ignored",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": 5
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [],
+				"written": [],
+				"edited": []
+			},
+			"readFiles": [],
+			"modifiedFiles": [],
+			"formatted": ""
+		},
+		{
+			"name": "a_missing_path_is_ignored",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"file": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [],
+				"written": [],
+				"edited": []
+			},
+			"readFiles": [],
+			"modifiedFiles": [],
+			"formatted": ""
+		},
+		{
+			"name": "nested_calls_on_a_tool_result_are_recorded",
+			"messages": [
+				{
+					"role": "toolResult",
+					"toolCallId": "call_script",
+					"toolName": "codemode",
+					"content": [
+						{
+							"type": "text",
+							"text": "done"
+						}
+					],
+					"nestedCalls": {
+						"calls": [
+							{
+								"id": "call_1",
+								"name": "write",
+								"arguments": {
+									"path": "n1.txt"
+								},
+								"status": "ok"
+							},
+							{
+								"id": "call_2",
+								"name": "read",
+								"arguments": {
+									"path": "n2.txt"
+								},
+								"status": "ok"
+							}
+						],
+						"complete": true
+					},
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [
+					"n2.txt"
+				],
+				"written": [
+					"n1.txt"
+				],
+				"edited": []
+			},
+			"readFiles": [
+				"n2.txt"
+			],
+			"modifiedFiles": [
+				"n1.txt"
+			],
+			"formatted": "\n\n<read-files>\nn2.txt\n</read-files>\n\n<modified-files>\nn1.txt\n</modified-files>"
+		},
+		{
+			"name": "an_assistant_turn_is_read_before_its_results",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_edit",
+							"name": "edit",
+							"arguments": {
+								"path": "z.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				},
+				{
+					"role": "toolResult",
+					"toolCallId": "call_edit",
+					"toolName": "edit",
+					"content": [],
+					"nestedCalls": {
+						"calls": [
+							{
+								"id": "call_3",
+								"name": "read",
+								"arguments": {
+									"path": "y.txt"
+								},
+								"status": "ok"
+							}
+						],
+						"complete": true
+					},
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [
+					"y.txt"
+				],
+				"written": [],
+				"edited": [
+					"z.txt"
+				]
+			},
+			"readFiles": [
+				"y.txt"
+			],
+			"modifiedFiles": [
+				"z.txt"
+			],
+			"formatted": "\n\n<read-files>\ny.txt\n</read-files>\n\n<modified-files>\nz.txt\n</modified-files>"
+		},
+		{
+			"name": "the_lists_are_sorted_by_utf16_unit",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": "😀.txt"
+							}
+						},
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": "Z.txt"
+							}
+						},
+						{
+							"type": "toolCall",
+							"id": "call_read",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "pending",
+					"timestamp": 1731000000000
+				}
+			],
+			"ops": {
+				"read": [
+					"Z.txt",
+					"a.txt",
+					"😀.txt"
+				],
+				"written": [],
+				"edited": []
+			},
+			"readFiles": [
+				"Z.txt",
+				"a.txt",
+				"😀.txt"
+			],
+			"modifiedFiles": [],
+			"formatted": "\n\n<read-files>\nZ.txt\na.txt\n😀.txt\n</read-files>"
+		}
+	],
+	"conversations": [
+		{
+			"name": "one_user_turn",
+			"messages": [
+				{
+					"role": "user",
+					"content": "hi",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[User]: hi"
+		},
+		{
+			"name": "block_body_keeps_its_text",
+			"messages": [
+				{
+					"role": "user",
+					"content": [
+						{
+							"type": "text",
+							"text": "hi"
+						},
+						{
+							"type": "image",
+							"data": "aGk=",
+							"mimeType": "image/png"
+						},
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[User]: hihi"
+		},
+		{
+			"name": "an_empty_text_contributes_nothing",
+			"messages": [
+				{
+					"role": "user",
+					"content": "",
+					"timestamp": 1731000000000
+				},
+				{
+					"role": "user",
+					"content": [],
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": ""
+		},
+		{
+			"name": "tool_call_arguments_are_json",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "toolUse",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Assistant tool calls]: read(path=\"a.txt\")"
+		},
+		{
+			"name": "two_tool_calls_are_semicolon_separated",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "text",
+							"text": "looking"
+						},
+						{
+							"type": "toolCall",
+							"id": "call_1",
+							"name": "read",
+							"arguments": {
+								"path": "a.txt"
+							}
+						},
+						{
+							"type": "toolCall",
+							"id": "call_2",
+							"name": "grep",
+							"arguments": {
+								"2": 1,
+								"pattern": "x"
+							}
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "toolUse",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Assistant]: looking\n\n[Assistant tool calls]: read(path=\"a.txt\"); grep(2=1, pattern=\"x\")"
+		},
+		{
+			"name": "thinking_is_omitted",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "thinking",
+							"thinking": "hmm"
+						},
+						{
+							"type": "text",
+							"text": "hi"
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "toolUse",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Assistant]: hi"
+		},
+		{
+			"name": "a_thinking_only_turn_contributes_nothing",
+			"messages": [
+				{
+					"role": "assistant",
+					"content": [
+						{
+							"type": "thinking",
+							"thinking": "hmm"
+						}
+					],
+					"api": "anthropic-messages",
+					"provider": "anthropic",
+					"model": "claude-x",
+					"usage": {
+						"input": 12,
+						"output": 7,
+						"cacheRead": 4,
+						"cacheWrite": 0,
+						"totalTokens": 23,
+						"cost": {
+							"input": 0.000024,
+							"output": 0.000042,
+							"cacheRead": 8e-7,
+							"cacheWrite": 0,
+							"total": 0.0000668
+						}
+					},
+					"stopReason": "toolUse",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": ""
+		},
+		{
+			"name": "a_tool_result_is_labelled_and_kept",
+			"messages": [
+				{
+					"role": "toolResult",
+					"toolCallId": "call_1",
+					"toolName": "read",
+					"content": [
+						{
+							"type": "text",
+							"text": "contents"
+						}
+					],
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Tool result]: contents"
+		},
+		{
+			"name": "an_empty_tool_result_contributes_nothing",
+			"messages": [
+				{
+					"role": "toolResult",
+					"toolCallId": "call_1",
+					"toolName": "read",
+					"content": [],
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": ""
+		},
+		{
+			"name": "a_long_tool_result_is_truncated_at_2000_units",
+			"messages": [
+				{
+					"role": "toolResult",
+					"toolCallId": "call_1",
+					"toolName": "read",
+					"content": [
+						{
+							"type": "text",
+							"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+						}
+					],
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Tool result]: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\n[... 10 more characters truncated]"
+		},
+		{
+			"name": "the_cut_does_not_split_an_astral_character",
+			"messages": [
+				{
+					"role": "toolResult",
+					"toolCallId": "call_1",
+					"toolName": "read",
+					"content": [
+						{
+							"type": "text",
+							"text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+						}
+					],
+					"isError": false,
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[Tool result]: 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+		},
+		{
+			"name": "a_system_message_contributes_nothing",
+			"messages": [
+				{
+					"role": "system",
+					"content": "prompt",
+					"timestamp": 1731000000000
+				},
+				{
+					"role": "user",
+					"content": "hi",
+					"timestamp": 1731000000000
+				}
+			],
+			"serialized": "[User]: hi"
+		}
+	],
+	"summarizationSystemPrompt": "You are a context summarization assistant. Your task is to read a conversation between a user and an AI assistant, then produce a structured summary following the exact format specified.\n\nDo NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+	"schemas": {
+		"ModelCostSchema": "{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"},\"tiers\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"inputTokensAbove\":{\"type\":\"number\",\"description\":\"Use this tier when total request input exceeds this token count.\"},\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"}},\"required\":[\"inputTokensAbove\",\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]},\"description\":\"Request-wide pricing tiers. The highest matching input threshold applies to the full request.\"}},\"required\":[\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]}",
+		"PartialModelCostSchema": "{\"type\":\"object\",\"properties\":{\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"},\"tiers\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"inputTokensAbove\":{\"type\":\"number\",\"description\":\"Use this tier when total request input exceeds this token count.\"},\"input\":{\"type\":\"number\",\"description\":\"Input cost in USD per million tokens.\"},\"output\":{\"type\":\"number\",\"description\":\"Output cost in USD per million tokens.\"},\"cacheRead\":{\"type\":\"number\",\"description\":\"Cache-read cost in USD per million tokens.\"},\"cacheWrite\":{\"type\":\"number\",\"description\":\"Cache-write cost in USD per million tokens.\"}},\"required\":[\"inputTokensAbove\",\"input\",\"output\",\"cacheRead\",\"cacheWrite\"]},\"description\":\"Request-wide pricing tiers. The highest matching input threshold applies to the full request.\"}}}",
+		"ModelInputLimitsSchema": "{\"type\":\"object\",\"properties\":{\"maxRequestBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum serialized provider request size in bytes.\"},\"images\":{\"type\":\"object\",\"properties\":{\"resize\":{\"type\":\"object\",\"properties\":{\"maxWidth\":{\"type\":\"integer\",\"minimum\":1},\"maxHeight\":{\"type\":\"integer\",\"minimum\":1},\"maxBytes\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum base64-encoded payload size in bytes.\"},\"jpegQuality\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}},\"description\":\"Cache-safe resize profile applied before a new image enters conversation history.\"},\"maxPerMessage\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted in one provider message.\"},\"maxPerRequest\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Maximum images accepted across one provider request.\"}}}}}",
+		"ModelInputModalitySchema": "{\"enum\":[\"text\",\"image\"]}",
+		"ModelPromptCacheSchema": "{\"type\":\"object\",\"properties\":{\"short\":{\"type\":\"number\",\"exclusiveMinimum\":0},\"long\":{\"type\":\"number\",\"exclusiveMinimum\":0}},\"description\":\"Best-effort prompt cache lifetime in seconds for the short and long retention tiers. dpi warms only tiers with a known lifetime.\"}",
+		"ModelThinkingLevelSchema": "{\"enum\":[\"off\",\"minimal\",\"low\",\"medium\",\"high\",\"xhigh\",\"max\"]}",
+		"ThinkingLevelMapSchema": "{\"type\":\"object\",\"properties\":{\"off\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"minimal\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"low\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"medium\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"high\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"xhigh\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"max\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]}},\"description\":\"Provider value sent for each thinking level. A string is sent to the provider; null hides the level. Levels left out use the provider's default value for off through high; xhigh and max are opt-in and only offered when mapped to a string.\"}",
+		"ProviderCompatSchema": "{\"type\":\"object\",\"additionalProperties\":true}"
+	},
+	"schemaCases": [
+		{
+			"schema": "ModelCostSchema",
+			"json": "{\"input\":1,\"output\":2,\"cacheRead\":0,\"cacheWrite\":0}",
+			"valid": true
+		},
+		{
+			"schema": "ModelCostSchema",
+			"json": "{\"input\":1,\"output\":2,\"cacheRead\":0}",
+			"valid": false
+		},
+		{
+			"schema": "ModelCostSchema",
+			"json": "{\"input\":1,\"output\":2,\"cacheRead\":0,\"cacheWrite\":0,\"tiers\":[{\"inputTokensAbove\":3,\"input\":1,\"output\":2,\"cacheRead\":0,\"cacheWrite\":0}]}",
+			"valid": true
+		},
+		{
+			"schema": "ModelCostSchema",
+			"json": "{\"input\":1,\"output\":2,\"cacheRead\":0,\"cacheWrite\":0,\"tiers\":[{\"input\":1,\"output\":2,\"cacheRead\":0,\"cacheWrite\":0}]}",
+			"valid": false
+		},
+		{
+			"schema": "ModelCostSchema",
+			"json": "[]",
+			"valid": false
+		},
+		{
+			"schema": "PartialModelCostSchema",
+			"json": "{\"input\":3}",
+			"valid": true
+		},
+		{
+			"schema": "PartialModelCostSchema",
+			"json": "{}",
+			"valid": true
+		},
+		{
+			"schema": "PartialModelCostSchema",
+			"json": "{\"input\":\"3\"}",
+			"valid": false
+		},
+		{
+			"schema": "PartialModelCostSchema",
+			"json": "{\"tiers\":[]}",
+			"valid": true
+		},
+		{
+			"schema": "ModelInputLimitsSchema",
+			"json": "{\"maxRequestBytes\":1024}",
+			"valid": true
+		},
+		{
+			"schema": "ModelInputLimitsSchema",
+			"json": "{\"maxRequestBytes\":1.5}",
+			"valid": false
+		},
+		{
+			"schema": "ModelInputLimitsSchema",
+			"json": "{\"maxRequestBytes\":0}",
+			"valid": false
+		},
+		{
+			"schema": "ModelInputLimitsSchema",
+			"json": "{\"images\":{\"resize\":{\"maxWidth\":100,\"maxHeight\":100,\"maxBytes\":1024,\"jpegQuality\":80},\"maxPerMessage\":2,\"maxPerRequest\":4}}",
+			"valid": true
+		},
+		{
+			"schema": "ModelInputLimitsSchema",
+			"json": "{\"images\":{\"resize\":{\"jpegQuality\":101}}}",
+			"valid": false
+		},
+		{
+			"schema": "ModelInputModalitySchema",
+			"json": "\"text\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelInputModalitySchema",
+			"json": "\"image\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelInputModalitySchema",
+			"json": "\"audio\"",
+			"valid": false
+		},
+		{
+			"schema": "ModelInputModalitySchema",
+			"json": "3",
+			"valid": false
+		},
+		{
+			"schema": "ModelPromptCacheSchema",
+			"json": "{\"short\":300}",
+			"valid": true
+		},
+		{
+			"schema": "ModelPromptCacheSchema",
+			"json": "{\"short\":0}",
+			"valid": false
+		},
+		{
+			"schema": "ModelPromptCacheSchema",
+			"json": "{\"short\":-1}",
+			"valid": false
+		},
+		{
+			"schema": "ModelPromptCacheSchema",
+			"json": "{}",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"off\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"minimal\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"low\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"medium\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"high\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"xhigh\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"max\"",
+			"valid": true
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "\"none\"",
+			"valid": false
+		},
+		{
+			"schema": "ModelThinkingLevelSchema",
+			"json": "3",
+			"valid": false
+		},
+		{
+			"schema": "ThinkingLevelMapSchema",
+			"json": "{\"off\":\"none\",\"minimal\":null,\"max\":\"max\"}",
+			"valid": true
+		},
+		{
+			"schema": "ThinkingLevelMapSchema",
+			"json": "{\"off\":3}",
+			"valid": false
+		},
+		{
+			"schema": "ThinkingLevelMapSchema",
+			"json": "{}",
+			"valid": true
+		}
+	]
+}

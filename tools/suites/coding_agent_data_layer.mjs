@@ -25,7 +25,7 @@
 //   9. **`computeCacheWaste` / `collectCacheMisses` / `detectCacheMiss`** over recorded messages.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_data_layer \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_data_layer.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_data_layer.json
 
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

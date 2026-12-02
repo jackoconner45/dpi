@@ -13,7 +13,7 @@
 // Timestamps are pinned, because the original's helpers take a string and call `new Date(...)`.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_messages \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_messages.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_messages.json
 
 /** Marks `undefined`, which JSON cannot hold and the entry shape distinguishes from `null`. */
 const UNDEFINED = "<undefined>";

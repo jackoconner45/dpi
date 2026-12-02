@@ -8,6 +8,8 @@
 
 import { writeFileSync } from "node:fs";
 
+import { brandValue, profileFor } from "./brand.mjs";
+
 const SUITES = {
 	width: () => import("./suites/width.mjs"),
 	autocomplete: () => import("./suites/autocomplete.mjs"),
@@ -109,6 +111,8 @@ if (SOURCE_CONDITIONS.has(name) && !process.execArgv.some((arg) => arg.includes(
 }
 
 const suite = await SUITES[name]();
-const result = await suite.generate();
+// The recording names the original; the port names itself. Substitution belongs here, in the
+// harness, so a fixture is never hand-edited to say `dpi`.
+const result = brandValue(await suite.generate(), profileFor(name));
 writeFileSync(process.argv[3] ?? `/dev/stdout`, JSON.stringify(result, null, "\t"));
 console.error(`${name}: ${JSON.stringify(result).length} bytes`);

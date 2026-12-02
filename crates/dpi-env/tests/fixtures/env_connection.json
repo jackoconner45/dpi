@@ -1,0 +1,873 @@
+{
+	"handshake": {
+		"info": {
+			"protocol": 1,
+			"version": "0.0.0-oracle",
+			"os": "linux",
+			"arch": "x86_64",
+			"home": "/home/oracle",
+			"tmpdir": "/tmp",
+			"separator": "/",
+			"cwd": "/work",
+			"driveCwds": {},
+			"pid": 4242,
+			"features": [
+				"process",
+				"pty",
+				"listFiles"
+			]
+		},
+		"session": 1,
+		"reply": {
+			"json": {},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"logs": [
+			"login banner\nbash: no job control"
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "echo hi",
+					"cwd": "/work",
+					"env": {
+						"A": "b"
+					},
+					"inheritEnv": true,
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 90
+			}
+		]
+	},
+	"sync_noise": {
+		"reply": {
+			"json": {},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"logs": [
+			"motd line"
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"op": "noop"
+				},
+				"payloadHex": "",
+				"length": 22
+			}
+		]
+	},
+	"split_reads": {
+		"events": [
+			{
+				"json": {
+					"kind": "output",
+					"stream": "stdout"
+				},
+				"payloadBase64": "b25lCg=="
+			},
+			{
+				"json": {
+					"kind": "output",
+					"stream": "stderr"
+				},
+				"payloadBase64": "dHdvCg=="
+			}
+		],
+		"reply": {
+			"json": {
+				"exitCode": 0
+			},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "x",
+					"cwd": "/work",
+					"env": {},
+					"inheritEnv": true,
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 77
+			}
+		]
+	},
+	"out_of_order_replies": {
+		"fast": {
+			"json": {
+				"which": "fast"
+			},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"events": [
+			{
+				"kind": "output",
+				"stream": "stdout"
+			}
+		],
+		"slowSettled": "pending",
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"op": "slow"
+				},
+				"payloadHex": "",
+				"length": 22
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"op": "eventOnly"
+				},
+				"payloadHex": "",
+				"length": 27
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"op": "fast"
+				},
+				"payloadHex": "",
+				"length": 22
+			}
+		]
+	},
+	"error_mapping": {
+		"withPath": {
+			"name": "RemoteError",
+			"message": "no such file",
+			"code": "ENOENT",
+			"path": "/x",
+			"fields": {
+				"code": "ENOENT",
+				"message": "no such file",
+				"path": "/x"
+			}
+		},
+		"noCode": {
+			"name": "RemoteError",
+			"message": "plain failure",
+			"code": "unknown",
+			"fields": {
+				"message": "plain failure"
+			}
+		},
+		"noMessage": {
+			"name": "RemoteError",
+			"message": "Remote operation failed",
+			"code": "EACCES",
+			"fields": {
+				"code": "EACCES"
+			}
+		},
+		"withExtras": {
+			"name": "RemoteError",
+			"message": "aborted",
+			"code": "aborted",
+			"fields": {
+				"code": "aborted",
+				"message": "aborted",
+				"spillPath": "/s"
+			}
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"op": "withPath"
+				},
+				"payloadHex": "",
+				"length": 26
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"op": "noCode"
+				},
+				"payloadHex": "",
+				"length": 24
+			},
+			{
+				"type": 1,
+				"id": 4,
+				"json": {
+					"op": "noMessage"
+				},
+				"payloadHex": "",
+				"length": 27
+			},
+			{
+				"type": 1,
+				"id": 5,
+				"json": {
+					"op": "withExtras"
+				},
+				"payloadHex": "",
+				"length": 28
+			}
+		]
+	},
+	"exit_before_ready": {
+		"name": "RemoteError",
+		"message": "dpi-env exited with code 3 before it was ready\nremote stderr:\nboom",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "dpi-env exited with code 3 before it was ready\nremote stderr:\nboom",
+			"lost": true
+		},
+		"logs": [
+			"boom\n"
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"exit_with_terminal_escapes": {
+		"name": "RemoteError",
+		"message": "dpi-env exited with code 2 before it was ready\nremote stderr:\nred\nsecond\tline",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "dpi-env exited with code 2 before it was ready\nremote stderr:\nred\nsecond\tline",
+			"lost": true
+		},
+		"logs": [
+			"\u001b[31mred\u001b[0m\r\nsecond\tline\r\n\u0007\n\n"
+		],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"protocol_mismatch": {
+		"name": "RemoteError",
+		"message": "Unsupported protocol 2",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "Unsupported protocol 2",
+			"lost": true
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"corrupt_length": {
+		"name": "RemoteError",
+		"message": "Corrupt frame from dpi-env",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "Corrupt frame from dpi-env",
+			"lost": true
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"corrupt_oversized": {
+		"name": "RemoteError",
+		"message": "Corrupt frame from dpi-env",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "Corrupt frame from dpi-env",
+			"lost": true
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"corrupt_json_array": {
+		"name": "RemoteError",
+		"message": "Corrupt frame from dpi-env",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "Corrupt frame from dpi-env",
+			"lost": true
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"corrupt_json_length": {
+		"name": "RemoteError",
+		"message": "Corrupt frame from dpi-env",
+		"code": "unknown",
+		"fields": {
+			"code": "unknown",
+			"message": "Corrupt frame from dpi-env",
+			"lost": true
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			}
+		]
+	},
+	"kill_and_abort": {
+		"started": {
+			"id": 2,
+			"session": 1
+		},
+		"settled": {
+			"name": "RemoteError",
+			"message": "aborted",
+			"code": "aborted",
+			"fields": {
+				"code": "aborted",
+				"message": "aborted"
+			}
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "sleep 5",
+					"cwd": "/work",
+					"env": {},
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 65
+			},
+			{
+				"type": 5,
+				"id": 2,
+				"json": {
+					"mode": "kill"
+				},
+				"payloadHex": "",
+				"length": 24
+			},
+			{
+				"type": 5,
+				"id": 2,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			}
+		]
+	},
+	"abort_without_answer": {
+		"settled": {
+			"name": "RemoteError",
+			"message": "aborted",
+			"code": "aborted",
+			"fields": {
+				"code": "aborted",
+				"message": "aborted"
+			}
+		},
+		"elapsedMs": 1051,
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "sleep 5",
+					"cwd": "/work",
+					"env": {},
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 65
+			},
+			{
+				"type": 5,
+				"id": 2,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			}
+		]
+	},
+	"abort_after_answer": {
+		"settled": {
+			"json": {
+				"exitCode": 0
+			},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "true",
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 39
+			}
+		]
+	},
+	"pinned_session_lost": {
+		"session": 1,
+		"first": {
+			"json": {
+				"exitCode": 0
+			},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"duringLoss": {
+			"name": "RemoteError",
+			"message": "dpi-env connection lost",
+			"code": "unknown",
+			"fields": {
+				"code": "unknown",
+				"message": "dpi-env connection lost",
+				"lost": true
+			}
+		},
+		"afterLoss": {
+			"name": "RemoteError",
+			"message": "dpi-env connection lost",
+			"code": "unknown",
+			"fields": {
+				"code": "unknown",
+				"message": "dpi-env connection lost",
+				"lost": true
+			}
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 22
+			},
+			{
+				"type": 1,
+				"id": 3,
+				"json": {
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 22
+			}
+		]
+	},
+	"close_settles_pending": {
+		"settled": {
+			"name": "RemoteError",
+			"message": "Connection closed",
+			"code": "unknown",
+			"fields": {
+				"code": "unknown",
+				"message": "Connection closed"
+			}
+		},
+		"afterClose": {
+			"name": "RemoteError",
+			"message": "Connection closed",
+			"code": "unknown",
+			"fields": {
+				"code": "unknown",
+				"message": "Connection closed"
+			}
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "sleep 5",
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 42
+			}
+		]
+	},
+	"exec_error_with_spill": {
+		"settled": {
+			"name": "RemoteError",
+			"message": "timeout:5",
+			"code": "timeout",
+			"fields": {
+				"code": "timeout",
+				"message": "timeout:5",
+				"spillPath": "/tmp/spill.1"
+			}
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "sleep 5",
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 42
+			}
+		]
+	},
+	"keepalive": {
+		"reply": {
+			"json": {},
+			"payloadBase64": "",
+			"session": 1
+		},
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36,
+				"t": 4
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11,
+				"t": 4962
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11,
+				"t": 9967
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"op": "noop"
+				},
+				"payloadHex": "",
+				"length": 22,
+				"t": 10507
+			}
+		]
+	},
+	"silence_timeout": {
+		"settled": {
+			"name": "RemoteError",
+			"message": "dpi-env connection timed out",
+			"code": "unknown",
+			"fields": {
+				"code": "unknown",
+				"message": "dpi-env connection timed out",
+				"lost": true
+			}
+		},
+		"elapsedMs": 34973,
+		"logs": [],
+		"clientFrames": [
+			{
+				"type": 1,
+				"id": 1,
+				"json": {
+					"protocol": 1,
+					"op": "hello"
+				},
+				"payloadHex": "",
+				"length": 36
+			},
+			{
+				"type": 1,
+				"id": 2,
+				"json": {
+					"command": "sleep 60",
+					"op": "exec"
+				},
+				"payloadHex": "",
+				"length": 43
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			},
+			{
+				"type": 6,
+				"id": 0,
+				"json": {},
+				"payloadHex": "",
+				"length": 11
+			}
+		]
+	},
+	"no_daemon_command": {
+		"name": "RemoteError",
+		"message": "No daemon command",
+		"code": "spawn_error",
+		"fields": {
+			"code": "spawn_error",
+			"message": "No daemon command"
+		}
+	},
+	"async_command_failure": {
+		"name": "RemoteError",
+		"message": "no dpi-env daemon for this host",
+		"code": "spawn_error",
+		"fields": {
+			"code": "spawn_error",
+			"message": "no dpi-env daemon for this host",
+			"lost": true
+		}
+	},
+	"spawn_failure": {
+		"name": "RemoteError",
+		"message": "spawn /nonexistent/dpi-env-oracle ENOENT",
+		"code": "spawn_error",
+		"fields": {
+			"code": "spawn_error",
+			"message": "spawn /nonexistent/dpi-env-oracle ENOENT",
+			"lost": true
+		}
+	}
+}

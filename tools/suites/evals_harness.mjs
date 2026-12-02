@@ -5,9 +5,9 @@
 // importing it here would need a built `pi-ai`/`pi-coding-agent` `dist/`. What can be recorded from
 // the real code without a build is the `vitest-evals` half the harness hands its results to:
 // `normalizeRecord`, `toJsonValue`, `normalizeMetadata` and `normalizeHarnessRun`, which the Rust
-// port mirrors in `crates/pi-evals/src/harness.rs`.
+// port mirrors in `crates/dpi-evals/src/harness.rs`.
 //
-// Run: node tools/suites/evals_harness.mjs crates/pi-evals/tests/fixtures/evals_harness.json
+// Run: node tools/suites/evals_harness.mjs crates/dpi-evals/tests/fixtures/evals_harness.json
 
 import { pathToFileURL } from "node:url";
 

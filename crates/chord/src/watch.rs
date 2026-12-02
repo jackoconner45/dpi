@@ -37,7 +37,7 @@
 use std::collections::VecDeque;
 use std::rc::Rc;
 
-pub use pi_schema::Value as JsonValue;
+pub use dpi_schema::Value as JsonValue;
 
 use crate::context::{AbortSignal, Context, without_abort_signal};
 use crate::delta::{Op, PendingOps, PendingTake};

@@ -20,7 +20,7 @@ import { PassThrough } from "node:stream";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const TREE = path.resolve(HERE, "../../crates/pi-tui/tests/fixtures/autocomplete-tree");
+const TREE = path.resolve(HERE, "../../crates/dpi-tui/tests/fixtures/autocomplete-tree");
 
 /** A deterministic generator, so the random corpus is identical on every run. */
 function mulberry32(seed) {

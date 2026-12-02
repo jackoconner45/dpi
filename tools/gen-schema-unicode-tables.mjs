@@ -11,14 +11,14 @@
 //
 //   node tools/gen-schema-unicode-tables.mjs
 //
-// The output is `crates/pi-schema/src/unicode/tables.rs`.
+// The output is `crates/dpi-schema/src/unicode/tables.rs`.
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
-const OUT = join(ROOT, "crates/pi-schema/src/unicode/tables.rs");
+const OUT = join(ROOT, "crates/dpi-schema/src/unicode/tables.rs");
 
 // The property escapes a JSON Schema pattern may use. `\p{Letter}` and `\p{digit}` are the two the
 // official suite writes; the rest are what V8 accepts that a schema plausibly reaches for.

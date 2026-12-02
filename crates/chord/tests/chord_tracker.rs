@@ -10,8 +10,8 @@
 //
 // Regenerate (from `packages/chord`, whose `node_modules` resolves `@earendil-works/pi-schema`):
 //
-//   node --conditions=source /home/malachi/rust-pi/tools/suites/chord_tracker.mjs \
-//     > /home/malachi/rust-pi/crates/chord/tests/fixtures/chord_tracker.json
+//   node --conditions=source /home/malachi/rust-dpi/tools/suites/chord_tracker.mjs \
+//     > /home/malachi/rust-dpi/crates/chord/tests/fixtures/chord_tracker.json
 
 use chord::delta::{Draft, Op, Prepared, Seg, Tracker, TrackerError};
 use chord::json::JsonValue;
@@ -38,7 +38,7 @@ fn value(json: &Json) -> JsonValue {
         Json::String(text) => text.clone(),
         other => serde_json::to_string(other).expect("the fixture is JSON"),
     };
-    pi_schema::json::parse(&text).unwrap_or_else(|error| panic!("parse {text:?}: {error}"))
+    dpi_schema::json::parse(&text).unwrap_or_else(|error| panic!("parse {text:?}: {error}"))
 }
 
 /// A step's write value: a `set` value, or one item of a `push` or a `splice`.
@@ -48,7 +48,7 @@ fn step_value(json: &Json) -> JsonValue {
 
 /// A JSON value as text, so a difference names both sides in one line.
 fn text(value: &JsonValue) -> String {
-    pi_schema::json::stringify(value)
+    dpi_schema::json::stringify(value)
 }
 
 fn path_of(json: &Json) -> Vec<Seg> {
@@ -75,11 +75,11 @@ fn items(json: &Json) -> Vec<JsonValue> {
 
 /// The fixture's ops text as Chord's ops, so a recorded op is compared by value.
 ///
-/// The text is parsed by `pi_schema`, not `serde_json`, so an op payload's object keys keep JavaScript's
+/// The text is parsed by `dpi_schema`, not `serde_json`, so an op payload's object keys keep JavaScript's
 /// order: a `["s", [...], {"b":1,"a":2}]` set must compare equal to the port's, not to a reordered copy.
 fn ops(json: &Json) -> Vec<Op> {
     let text = json.as_str().expect("the recorded ops are JSON text");
-    let parsed = pi_schema::json::parse(text)
+    let parsed = dpi_schema::json::parse(text)
         .unwrap_or_else(|error| panic!("parse recorded ops {text:?}: {error}"));
     parsed.items().iter().map(op).collect()
 }

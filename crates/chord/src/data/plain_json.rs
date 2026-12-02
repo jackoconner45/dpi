@@ -8,7 +8,7 @@
 // that is missing other than one that is `undefined`. Everything a canonical text cannot tell apart is
 // equal here, and nothing else is.
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 /// Whether `value` is the plain JSON `kept` is (a value read before).
 ///

@@ -11,8 +11,8 @@
 //
 // Regenerate (from `packages/chord`, whose `node_modules` resolves `@earendil-works/pi-schema`):
 //
-//   node --conditions=source /home/malachi/rust-pi/tools/suites/chord_documents.mjs \
-//     > /home/malachi/rust-pi/crates/chord/tests/fixtures/chord_documents.json
+//   node --conditions=source /home/malachi/rust-dpi/tools/suites/chord_documents.mjs \
+//     > /home/malachi/rust-dpi/crates/chord/tests/fixtures/chord_documents.json
 
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -50,17 +50,17 @@ fn value(json: &Json) -> JsonValue {
         Json::String(text) => text.clone(),
         other => serde_json::to_string(other).expect("the fixture is JSON"),
     };
-    pi_schema::json::parse(&text).unwrap_or_else(|error| panic!("parse {text:?}: {error}"))
+    dpi_schema::json::parse(&text).unwrap_or_else(|error| panic!("parse {text:?}: {error}"))
 }
 
 /// A JSON value as text, so a difference names both sides in one line.
 fn text(value: &JsonValue) -> String {
-    pi_schema::json::stringify(value)
+    dpi_schema::json::stringify(value)
 }
 
 /// A plain JSON value from the fixture: keys are JSON values, not `JSON.stringify` text.
 fn plain(json: &Json) -> JsonValue {
-    pi_schema::json::parse(&serde_json::to_string(json).expect("the fixture is JSON"))
+    dpi_schema::json::parse(&serde_json::to_string(json).expect("the fixture is JSON"))
         .unwrap_or_else(|error| panic!("parse {json}: {error}"))
 }
 

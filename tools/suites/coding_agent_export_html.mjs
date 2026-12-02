@@ -16,7 +16,7 @@
 // state and a custom tool renderer (the `/export` path), which is what exercises `preRenderCustomTools`.
 //
 // Usage: node --conditions=source tools/suites/coding_agent_export_html.mjs \
-//   > crates/pi-coding-agent/tests/fixtures/coding_agent_export_html.json
+//   > crates/dpi-coding-agent/tests/fixtures/coding_agent_export_html.json
 
 import { registerHooks } from "node:module";
 import { createHash } from "node:crypto";

@@ -1,4 +1,4 @@
-// Schema helpers: Chord's short constructors over pi-schema's builders, and the declarations of a
+// Schema helpers: Chord's short constructors over dpi-schema's builders, and the declarations of a
 // method, a keyed member, an event member and a grantable member.
 //
 // The builders keep the shapes contracts were fingerprinted with: a literal carries its `type`, `oneOf`
@@ -13,7 +13,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::host_kind::HostKind;
 use crate::contracts::message::MessageData;
@@ -255,7 +255,7 @@ pub fn unknown() -> Schema {
 
 /// A `Uint8Array` leaf, checked by its type and length, never enumerated.
 ///
-/// pi-schema's extension of JSON Schema, for values that never pass through JSON: a method's argument
+/// dpi-schema's extension of JSON Schema, for values that never pass through JSON: a method's argument
 /// or result, never state.
 pub fn bytes(bounds: Bounds) -> Schema {
     let mut keywords: Vec<(Rc<str>, JsonValue)> =
@@ -392,7 +392,7 @@ mod tests {
     use super::*;
 
     fn text(schema: &Schema) -> String {
-        pi_schema::json::stringify(schema.as_value())
+        dpi_schema::json::stringify(schema.as_value())
     }
 
     #[test]

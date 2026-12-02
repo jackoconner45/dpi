@@ -20,7 +20,7 @@
 // the comparison is of structure and content, never of a random value.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_session_manager \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_session_manager.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_session_manager.json
 
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

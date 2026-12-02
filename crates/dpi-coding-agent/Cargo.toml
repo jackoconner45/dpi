@@ -1,0 +1,88 @@
+[package]
+name = "dpi-coding-agent"
+description = "Pi's coding agent, ported from @earendil-works/dpi-coding-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The message model, the transcript helpers and the event stream. The ported slices of this crate are
+# the ones that reach a model through these types rather than through a provider adapter directly.
+dpi-ai-core = { path = "../dpi-ai-core" }
+# The agent loop and its hooks, which `core/agent-session.ts` and `core/messages.ts` build on.
+dpi-agent = { path = "../dpi-agent" }
+# The terminal UI framework, for the interactive mode. This is the dependency the crate's module list
+# excluded 93 modules over: it was absent until `src/bin/dpi-tui-agent.rs` gave the agent something to
+# render into. Modules outside the bin still do not reach it, so its exclusion reason narrows rather
+# than disappears.
+dpi-tui = { path = "../dpi-tui" }
+# The server-sent-event decoder, which the original imports from `@earendil-works/dpi-ai/utils/sse`
+# rather than writing its own. The port reaches it from the same crate for the same reason.
+dpi-ai = { path = "../dpi-ai" }
+# The JavaScript extension engine. Dynamic extensions run in QuickJS, as Pi's do; `dpi-codemode`
+# already builds the same engine for codemode, so the C toolchain cost is shared and not new.
+# The `loader` feature is what makes `import` a real statement: it exposes `Runtime::set_loader`,
+# so an extension is compiled as an ES module and its `import`s are linked by
+# `extensions/js/module_loader.rs` rather than rewritten into CommonJS text.
+rquickjs = { version = "0.14", features = ["loader"] }
+# Type erasure for `.ts` extensions (`extensions/js/type_erasure.rs`). The original hands a `.ts` file
+# to jiti, which compiles it; QuickJS parses JavaScript only, so the port parses the TypeScript, erases
+# the type-only syntax, and prints JavaScript. oxc is the parser and printer for that pass. Pinned
+# exactly because the printer's output is input to the line-based `import`/`export` rewriter: a codegen
+# change that moves a statement's first token to the previous line would silently break it.
+oxc_allocator = "=0.95.0"
+oxc_ast = "=0.95.0"
+oxc_ast_visit = "=0.95.0"
+oxc_codegen = "=0.95.0"
+oxc_diagnostics = "=0.95.0"
+oxc_parser = "=0.95.0"
+oxc_span = "=0.95.0"
+# `VisitMut::visit_function` takes its `ScopeFlags`.
+oxc_syntax = "=0.95.0"
+# An MCP client, for `core/mcp-servers.ts` and `extensions/mcp`.
+dpi-mcp = { path = "../dpi-mcp" }
+# The codemode sandbox, for `extensions/codemode` and the tool-search tool: the JavaScript runs in the
+# same QuickJS engine the `dpi-codemode` crate already builds, so the extension is a binding rather than
+# a second sandbox.
+dpi-codemode = { path = "../dpi-codemode" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Subprocesses (`utils/child-process.ts`, `utils/shell.ts`) and the async halves of the tools. The
+# crate starts no runtime; the host supplies one, as `docs/PLAN.md` requires.
+tokio = { workspace = true, features = ["signal"] }
+# The tool and extension contracts are dyn-dispatched, so their async methods cannot use RPITIT.
+async-trait = { workspace = true }
+# `Path` comparison and normalization mirror `node:path`'s platform rules; doing that by hand would
+# be a second implementation of a documented algorithm.
+url = { workspace = true }
+# SHA-256 and base64 for `utils/git.ts`'s object names and `utils/photon.ts`'s data URLs.
+sha2 = { workspace = true }
+base64 = { workspace = true }
+# `edit-diff.ts`'s fuzzy matcher normalizes with `String.prototype.normalize("NFKC")`. Compatibility
+# decomposition (fullwidth forms, ligatures, circled letters) is not what `dpi-schema`'s canonical
+# tables carry, so this is one real dependency rather than a partial table that would silently fail
+# to match an oldText a model wrote with a fullwidth character in it.
+unicode-normalization = "=0.1.26"
+# Case-insensitive `re:<pattern>` queries in `session_selector_search` and extensions.
+regex-lite = "0.1"
+# `core/package-manager.ts` imports the npm packages `ignore` (gitignore matching) and `minimatch`
+# (brace and `**` glob matching). Both are documented matching grammars, so a hand-written matcher
+# would be a second implementation of them and the oracle would find every divergence one at a time.
+# `ignore`'s `GitignoreBuilder` is the gitignore half and `globset`'s `Glob` is the minimatch half,
+# configured per call site to the options `minimatch` defaults to.
+ignore = "=0.4.34"
+globset = "=0.4.21"
+# The image backend `utils/photon.ts` loads as `@silvia-odwyer/photon-node`, which is photon-rs built
+# on this crate. The port calls it directly instead of through a WASM module, so the ports of
+# `utils/photon.ts`, `utils/image-resize-core.ts` and `utils/image-convert.ts` need the same decoders
+# and encoders photon's wasm build carries. `bmp` is not optional: the original decodes BMP (its own
+# `utils/image-process.test.ts` converts a BMP attachment to PNG) and `bmp` is off by default here.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["full"] }
+
+[[bench]]
+name = "extensions"
+harness = false

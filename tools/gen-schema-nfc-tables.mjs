@@ -17,14 +17,14 @@
 //
 //   node tools/gen-schema-nfc-tables.mjs
 //
-// The output is `crates/pi-schema/src/unicode/nfc_tables.rs`.
+// The output is `crates/dpi-schema/src/unicode/nfc_tables.rs`.
 
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
-const OUT = join(ROOT, "crates/pi-schema/src/unicode/nfc_tables.rs");
+const OUT = join(ROOT, "crates/dpi-schema/src/unicode/nfc_tables.rs");
 const MAX = 0x10ffff;
 const isSurrogate = (cp) => cp >= 0xd800 && cp <= 0xdfff;
 const HANGUL_FIRST = 0xac00;

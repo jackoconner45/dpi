@@ -10,7 +10,7 @@
 // Two scenarios need real time: `PING_INTERVAL_MS` is 5000 and `SILENCE_LIMIT_MS` is 30000 in the
 // original, so `keepalive` observes two pings and `silence_timeout` waits the limit out.
 //
-// Run: node tools/suites/env_connection.mjs crates/pi-env/tests/fixtures/env_connection.json
+// Run: node tools/suites/env_connection.mjs crates/dpi-env/tests/fixtures/env_connection.json
 
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -23,7 +23,7 @@ use std::cell::{Cell, RefCell};
 use std::fmt;
 use std::rc::Rc;
 
-use pi_telemetry::{SpanHandle, noop_context, noop_metrics};
+use dpi_telemetry::{SpanHandle, noop_context, noop_metrics};
 
 /// A typed identity for one value carried by a [`Context`].
 ///
@@ -137,8 +137,8 @@ impl Context {
     /// The metrics of the current span's adapter, or the shared no-op instruments.
     ///
     /// What the cost counters (`chord.data.walks`, `chord.data.validations`) record through.
-    pub fn metrics(&self) -> Rc<dyn pi_telemetry::TelemetryMetrics> {
-        pi_telemetry::TelemetryContext::metrics(&self.telemetry()).unwrap_or_else(noop_metrics)
+    pub fn metrics(&self) -> Rc<dyn dpi_telemetry::TelemetryMetrics> {
+        dpi_telemetry::TelemetryContext::metrics(&self.telemetry()).unwrap_or_else(noop_metrics)
     }
 
     /// The context's description: its own name, then the keys derived on top of it.

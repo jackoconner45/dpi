@@ -21,7 +21,7 @@ use chord::data::{
     identity_key, join_key, principal_json, principal_key,
 };
 use chord::json::JsonValue;
-use pi_schema::Value;
+use dpi_schema::Value;
 use serde_json::Value as Json;
 
 fn fixture() -> Json {
@@ -37,7 +37,7 @@ fn fixture() -> Json {
 /// The fixture's JSON as Chord's value type, which the ports read.
 fn value(json: &Json) -> JsonValue {
     let text = serde_json::to_string(json).expect("the fixture is JSON");
-    pi_schema::json::parse(&text).expect("the fixture parses")
+    dpi_schema::json::parse(&text).expect("the fixture parses")
 }
 
 /// A host kind the fixture's contracts place their objects on.
@@ -455,8 +455,8 @@ fn an_error_envelope_round_trips_as_the_original_writes_it() {
         assert!(
             same_fields(&ours, &theirs),
             "envelope for {code}: ours {} theirs {}",
-            pi_schema::json::stringify(&ours),
-            pi_schema::json::stringify(&theirs)
+            dpi_schema::json::stringify(&ours),
+            dpi_schema::json::stringify(&theirs)
         );
         // And what rebuilding it from the wire gives: the same code, reason and message.
         let rebuilt = ChordError::from_json(&expected).expect("its own envelope");
@@ -490,7 +490,7 @@ fn same_fields(left: &JsonValue, right: &JsonValue) -> bool {
 }
 
 fn raw_string(value: &JsonValue) -> String {
-    pi_schema::json::stringify(value)
+    dpi_schema::json::stringify(value)
 }
 
 #[test]

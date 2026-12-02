@@ -10,7 +10,7 @@
 // so its shape is the port's decision and is asserted in `tests/coding_agent_llama.rs` instead.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_llama \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_llama.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_llama.json
 
 const SOURCE = "/home/malachi/pi/packages/coding-agent/src/extensions/llama/client.ts";
 

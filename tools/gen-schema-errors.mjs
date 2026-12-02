@@ -2,18 +2,18 @@
 //
 // A consumer displays these strings, so `ValidationError` must agree word for word. Rather than hand-write
 // expected messages, this runs `@earendil-works/pi-schema` over the same suite the Rust conformance test
-// reads and records what it produced. `crates/pi-schema/tests/errors.rs` asserts the port matches.
+// reads and records what it produced. `crates/dpi-schema/tests/errors.rs` asserts the port matches.
 //
 //   node tools/gen-schema-errors.mjs
 //
-// Output: crates/pi-schema/tests/fixtures/errors.json
+// Output: crates/dpi-schema/tests/fixtures/errors.json
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const PKG = "/home/malachi/pi/packages/schema";
-const OUT = join(ROOT, "crates/pi-schema/tests/fixtures/errors.json");
+const OUT = join(ROOT, "crates/dpi-schema/tests/fixtures/errors.json");
 
 const { compile } = await import(`${PKG}/src/index.ts`);
 const { formats } = await import(`${PKG}/src/formats/index.ts`);

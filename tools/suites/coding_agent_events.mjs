@@ -17,7 +17,7 @@
 //      body a generated artifact would carry.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_events \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_events.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_events.json
 
 import { registerHooks } from "node:module";
 

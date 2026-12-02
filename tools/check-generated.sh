@@ -24,21 +24,21 @@ check() {
 }
 
 status=0
-check "unicode/tables.rs" crates/pi-tui/src/unicode/tables.rs \
+check "unicode/tables.rs" crates/dpi-tui/src/unicode/tables.rs \
 	bash -c 'node tools/gen-unicode-tables.mjs && node tools/gen-script-tables.mjs' || status=1
-check "latex/tables.rs" crates/pi-tui/src/latex/tables.rs \
+check "latex/tables.rs" crates/dpi-tui/src/latex/tables.rs \
 	node tools/gen-latex-tables.mjs || status=1
-check "unicode/casefold.rs" crates/pi-tui/src/unicode/casefold.rs \
+check "unicode/casefold.rs" crates/dpi-tui/src/unicode/casefold.rs \
 	node tools/gen-casefold-tables.mjs || status=1
-check "marked/char_tables.rs" crates/pi-tui-marked/src/char_tables.rs \
+check "marked/char_tables.rs" crates/dpi-tui-marked/src/char_tables.rs \
 	node tools/gen-marked-char-tables.mjs || status=1
 
 # The ported packages generate their own tables from the original. These emit the table on stdout
 # through rustfmt, so a clean regeneration is a byte-for-byte no-op; a fixture generator writes its
 # file directly and only needs to leave the tree unchanged.
-check "schema/unicode/tables.rs" crates/pi-schema/src/unicode/tables.rs \
+check "schema/unicode/tables.rs" crates/dpi-schema/src/unicode/tables.rs \
 	node tools/gen-schema-unicode-tables.mjs || status=1
-check "schema/unicode/nfc_tables.rs" crates/pi-schema/src/unicode/nfc_tables.rs \
+check "schema/unicode/nfc_tables.rs" crates/dpi-schema/src/unicode/nfc_tables.rs \
 	node tools/gen-schema-nfc-tables.mjs || status=1
 # The built-in provider catalog: the table plus one JSON file per provider. The generator emits the
 # table through rustfmt, so a clean regeneration is a byte-for-byte no-op, and it rewrites the data
@@ -51,7 +51,7 @@ else
 fi
 
 for fixture in builders coerce errors; do
-	path="crates/pi-schema/tests/fixtures/$fixture.json"
+	path="crates/dpi-schema/tests/fixtures/$fixture.json"
 	before=$(sha256sum "$path" | cut -d' ' -f1)
 	VERBOSE=1 node "tools/gen-schema-$fixture.mjs" >/dev/null || { printf 'FAIL  %s - generator errored\n' "$fixture"; status=1; continue; }
 	after=$(sha256sum "$path" | cut -d' ' -f1)

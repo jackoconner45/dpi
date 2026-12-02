@@ -7,8 +7,8 @@
 //
 // What this writes:
 //
-//   crates/pi-ai/src/providers_data/<id>.json   one provider's models, in `getAllBuiltinModels` order
-//   crates/pi-ai/src/providers_all_generated.rs the provider table, by `builtinProviders()` order
+//   crates/dpi-ai/src/providers_data/<id>.json   one provider's models, in `getAllBuiltinModels` order
+//   crates/dpi-ai/src/providers_all_generated.rs the provider table, by `builtinProviders()` order
 //
 // The table carries everything `createProvider` is called with: id, name, base URL, header defaults,
 // api-key auth (its display name and the environment variables `env-api-keys.ts` maps to it), the
@@ -31,8 +31,8 @@ import { dirname, join } from "node:path";
 
 const ORIGINAL = "/home/malachi/pi";
 const REPO = join(dirname(new URL(import.meta.url).pathname), "..");
-const DATA_DIR = join(REPO, "crates/pi-ai/src/providers_data");
-const TABLE = join(REPO, "crates/pi-ai/src/providers_all_generated.rs");
+const DATA_DIR = join(REPO, "crates/dpi-ai/src/providers_data");
+const TABLE = join(REPO, "crates/dpi-ai/src/providers_all_generated.rs");
 
 const { builtinProviders, getAllBuiltinModels, getBuiltinModelDataGeneratedAt } = await import(
 	`${ORIGINAL}/packages/ai/src/providers/all.ts`

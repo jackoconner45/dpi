@@ -50,7 +50,7 @@
 // message `formatPackageInstallWarning` builds, is recorded for all three scopes.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_resource_loader \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_resource_loader.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_resource_loader.json
 //
 // The suite is not registered in `tools/gen-golden.mjs` (another agent owns that file), so it is run
 // directly: `node tools/suites/coding_agent_resource_loader.mjs > <fixture>` prints the same JSON.

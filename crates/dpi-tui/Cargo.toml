@@ -1,0 +1,22 @@
+[package]
+name = "dpi-tui"
+description = "Terminal UI framework with differential rendering, ported from @earendil-works/dpi-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+unicode-segmentation = { workspace = true }
+unicode-width = { workspace = true }
+dpi-tui-marked = { path = "../dpi-tui-marked" }
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[features]
+default = []
+
+[[bench]]
+name = "render_bench"
+harness = false

@@ -20,9 +20,9 @@ use crate::data::validator::{CheckReason, check};
 /// each escaped, joined with `|`.
 pub fn check_params(
     contract: &ContractData,
-    raw: &pi_schema::Value,
+    raw: &dpi_schema::Value,
     context: &Context,
-) -> Result<(pi_schema::Value, String), crate::data::errors::ChordError> {
+) -> Result<(dpi_schema::Value, String), crate::data::errors::ChordError> {
     let params = &contract.params;
     check(
         &params.validator(context),
@@ -38,7 +38,7 @@ pub fn check_params(
 ///
 /// A caller that already checked the params (a `hostAddress` receives them checked) does not pay for a
 /// second check.
-pub fn params_key(params: &ParamsData, raw: &pi_schema::Value) -> String {
+pub fn params_key(params: &ParamsData, raw: &dpi_schema::Value) -> String {
     let parts = params
         .fields
         .iter()
@@ -48,10 +48,10 @@ pub fn params_key(params: &ParamsData, raw: &pi_schema::Value) -> String {
 }
 
 /// A field value as `String(value)` writes it: a string as it is, a number and a boolean in their text.
-fn field_value(value: Option<&pi_schema::Value>) -> String {
+fn field_value(value: Option<&dpi_schema::Value>) -> String {
     match value {
-        Some(pi_schema::Value::String(text)) => (**text).to_string(),
-        Some(other) => pi_schema::jsnum::value_to_string(other),
+        Some(dpi_schema::Value::String(text)) => (**text).to_string(),
+        Some(other) => dpi_schema::jsnum::value_to_string(other),
         // A checked params object has every declared field, so this arm is unreachable from a checked
         // value; an unchecked one reads as an absent field's text, which `String(undefined)` is.
         None => "undefined".to_string(),
@@ -80,7 +80,7 @@ pub fn identity_key(contract: &ContractData, key: &str, principal_key: Option<&s
 pub fn check_address(
     kind: &str,
     params: &ParamsData,
-    raw: &pi_schema::Value,
+    raw: &dpi_schema::Value,
     context: &Context,
 ) -> Result<crate::contracts::host_kind::Address, crate::data::errors::ChordError> {
     check(

@@ -19,7 +19,7 @@
 //      provider error texts.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_agent_session \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_agent_session.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_agent_session.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

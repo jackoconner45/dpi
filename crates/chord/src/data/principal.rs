@@ -15,8 +15,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 
-use pi_schema::Object as JsonObject;
-use pi_schema::Value as JsonValue;
+use dpi_schema::Object as JsonObject;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::data::errors::{ChordError, InvalidReason};
@@ -219,7 +219,7 @@ pub fn principal_json(principal: &Principal, context: &Context) -> Rc<str> {
             return Rc::clone(text);
         }
         crate::metrics::count_walk(context, 1);
-        let text: Rc<str> = Rc::from(pi_schema::json::stringify(&principal.as_json()));
+        let text: Rc<str> = Rc::from(dpi_schema::json::stringify(&principal.as_json()));
         entries.retain(|(owner, _)| owner.strong_count() > 0);
         entries.push((Rc::downgrade(&principal.0), Rc::clone(&text)));
         text

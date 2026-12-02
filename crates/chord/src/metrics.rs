@@ -24,7 +24,7 @@
 use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
-use pi_telemetry::{InstrumentOptions, SpanAttributes, TelemetryCounter, TelemetryMetrics};
+use dpi_telemetry::{InstrumentOptions, SpanAttributes, TelemetryCounter, TelemetryMetrics};
 
 use crate::context::Context;
 
@@ -146,12 +146,12 @@ pub fn prune_instruments() -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pi_telemetry::InMemoryTelemetryContext;
+    use dpi_telemetry::InMemoryTelemetryContext;
 
     #[test]
     fn a_counted_walk_reaches_the_adapter() {
         let adapter = InMemoryTelemetryContext::new();
-        let span = adapter.span(pi_telemetry::SpanOptions::new("test"), |span| span.clone());
+        let span = adapter.span(dpi_telemetry::SpanOptions::new("test"), |span| span.clone());
         let context = crate::context::with_telemetry(span, &crate::context::background_context());
         count_walk(&context, 3);
         let recorded = adapter.get_metrics();
@@ -184,7 +184,7 @@ mod tests {
     fn counting_again_makes_no_second_instrument_or_entry() {
         let adapter = InMemoryTelemetryContext::new();
         let context = crate::context::with_telemetry(
-            adapter.span(pi_telemetry::SpanOptions::new("test"), |span| span.clone()),
+            adapter.span(dpi_telemetry::SpanOptions::new("test"), |span| span.clone()),
             &crate::context::background_context(),
         );
         let before = instrument_entries();

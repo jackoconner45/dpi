@@ -12,7 +12,7 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::DeclarationError;
 use crate::contracts::names::check_name;
@@ -181,7 +181,7 @@ impl HostKind {
         if name != &self.kind || values.len() != self.fields.len() {
             return Err(DeclarationError::new(format!(
                 "{}: not an address key of {}",
-                pi_schema::json::stringify(&JsonValue::string(key)),
+                dpi_schema::json::stringify(&JsonValue::string(key)),
                 self.kind
             )));
         }
@@ -227,7 +227,7 @@ pub fn address_key(kind: &str, params: &ParamsData, values: &JsonValue) -> Addre
     let parts: Vec<String> = std::iter::once(kind.to_string())
         .chain(params.fields.iter().map(|field| match values.get(field) {
             Some(JsonValue::String(text)) => (**text).to_string(),
-            Some(other) => pi_schema::jsnum::value_to_string(other),
+            Some(other) => dpi_schema::jsnum::value_to_string(other),
             None => "undefined".to_string(),
         }))
         .collect();

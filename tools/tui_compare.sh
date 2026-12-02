@@ -13,14 +13,14 @@
 # Frames land in $OUT (default /tmp/tui-compare): one directory per binary and
 # scenario, plus a normalised copy and a unified diff per checkpoint.
 #
-# Requires: tmux, python3 (for the mock provider), a built target/debug/pi, and
+# Requires: tmux, python3 (for the mock provider), a built target/debug/dpi, and
 # the pi source tree for the original.
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PI_SRC=${PI_SRC:-/home/malachi/pi}
 TS_CMD=${TS_CMD:-node $PI_SRC/packages/coding-agent/src/cli.ts}
-RS_BIN=${RS_BIN:-$ROOT/target/debug/pi}
+RS_BIN=${RS_BIN:-$ROOT/target/debug/dpi}
 W=${W:-110}
 H=${H:-36}
 OUT=${OUT:-/tmp/tui-compare}
@@ -377,7 +377,7 @@ start_pane() { # scenario, extra args...
   local bin_cmd
   if [ "$BIN" = ts ]; then bin_cmd="$TS_CMD"; else bin_cmd="$RS_BIN"; fi
   tmux -L "$SOCK" new-session -d -s "$sess" -x "$W" -y "$H" \
-    "cd $WORKDIR && PI_CODING_AGENT_DIR=$AGENT_DIR TERM=xterm-256color $bin_cmd ${extra_args[*]} $* 2>$OUT/$BIN/$scenario.stderr; echo __EXIT:\$?; sleep 600"
+    "cd $WORKDIR && PI_CODING_AGENT_DIR=$AGENT_DIR DPI_CODING_AGENT_DIR=$AGENT_DIR TERM=xterm-256color $bin_cmd ${extra_args[*]} $* 2>$OUT/$BIN/$scenario.stderr; echo __EXIT:\$?; sleep 600"
   local waited=0
   while [ "$waited" -lt 450 ]; do
     if pane_ready "$sess"; then

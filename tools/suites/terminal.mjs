@@ -6,7 +6,7 @@
 // replayed against the port.
 //
 // The reader thread and the reassembly buffer are not pure and have no place in a fixture: those
-// are covered by cargo tests in `crates/pi-tui/src/terminal.rs`.
+// are covered by cargo tests in `crates/dpi-tui/src/terminal.rs`.
 
 const ROOT = "/home/malachi/pi/packages/tui/src";
 const { parseKeyboardProtocolNegotiationSequence, resolveEscapeTimeoutMs } = await import(

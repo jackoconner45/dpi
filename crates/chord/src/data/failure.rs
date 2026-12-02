@@ -59,11 +59,11 @@ impl FailureCause {
     }
 
     /// The wire form: `{ kind, error }`, the error as [`ChordError::to_json`] writes it.
-    pub fn to_json(&self) -> pi_schema::Value {
-        pi_schema::Value::object([
+    pub fn to_json(&self) -> dpi_schema::Value {
+        dpi_schema::Value::object([
             (
                 std::rc::Rc::from("kind"),
-                pi_schema::Value::string(self.kind()),
+                dpi_schema::Value::string(self.kind()),
             ),
             (std::rc::Rc::from("error"), self.error().to_json()),
         ])
@@ -189,7 +189,7 @@ pub fn same_cause(a: &FailureCause, b: &FailureCause) -> bool {
 }
 
 /// Details are rare and small (JSON): compared only when there are some, and never by hashing text.
-fn same_details(left: Option<&pi_schema::Value>, right: Option<&pi_schema::Value>) -> bool {
+fn same_details(left: Option<&dpi_schema::Value>, right: Option<&dpi_schema::Value>) -> bool {
     match (left, right) {
         (None, None) => true,
         (Some(left), Some(right)) => left == right,
@@ -281,7 +281,7 @@ mod tests {
             cause
                 .to_json()
                 .get("kind")
-                .and_then(pi_schema::Value::as_str),
+                .and_then(dpi_schema::Value::as_str),
             Some("transient")
         );
         let reason = UnavailableReason::Version.as_str();

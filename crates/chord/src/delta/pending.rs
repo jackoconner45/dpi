@@ -15,7 +15,7 @@
 
 use std::collections::HashMap;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::delta::op::{Op, Path, Seg};
 

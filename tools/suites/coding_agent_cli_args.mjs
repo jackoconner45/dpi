@@ -24,11 +24,13 @@
 // is captured in a child process, since `chalk` decides its level when it is imported.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_cli_args \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_cli_args.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_cli_args.json
 
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
+
+import { registerBrandedAppConstants } from "./brand-harness.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -71,6 +73,8 @@ function resolveSource(specifier) {
 	}
 	return undefined;
 }
+
+registerBrandedAppConstants();
 
 registerHooks({
 	resolve(specifier, context, nextResolve) {
@@ -289,6 +293,8 @@ function captureScript() {
 import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";
 
+import { registerBrandedAppConstants } from ${JSON.stringify(join(import.meta.dirname, "brand-harness.mjs"))};
+
 const REPOSITORY_ROOT = ${JSON.stringify(REPOSITORY_ROOT)};
 const PACKAGES = ${JSON.stringify(PACKAGES)};
 
@@ -309,6 +315,8 @@ function resolveSource(specifier) {
 	}
 	return undefined;
 }
+
+registerBrandedAppConstants();
 
 registerHooks({
 	resolve(specifier, context, nextResolve) {

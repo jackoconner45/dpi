@@ -5,7 +5,7 @@
 // 「日本語」 arrives as three words instead of one. Regrouping by script recovers ICU's behaviour
 // for the script-run cases.
 //
-// Usage: node tools/gen-script-tables.mjs >> crates/pi-tui/src/unicode/tables.rs
+// Usage: node tools/gen-script-tables.mjs >> crates/dpi-tui/src/unicode/tables.rs
 
 const MAX_CP = 0x10ffff;
 

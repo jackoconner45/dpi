@@ -1,7 +1,7 @@
 // Golden values for the coding agent's file tools and shared leaf utilities.
 //
 // The suite imports the real TypeScript modules from `packages/coding-agent/src` (Node 26 strips the
-// types) and records what they return. Every expectation in `crates/pi-coding-agent/tests/
+// types) and records what they return. Every expectation in `crates/dpi-coding-agent/tests/
 // coding_agent_tools.rs` comes from here, so the Rust assertions are about the original's behaviour
 // rather than about a reading of it.
 //

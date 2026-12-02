@@ -12,7 +12,7 @@ set -u
 
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/dpi}
 SOCKET=${PARITY_SOCKET:-parity-warm}
 
 models() {
@@ -36,7 +36,7 @@ run() {
   local s=warm-$which
   tmux -L "$SOCKET" kill-session -t "$s" 2>/dev/null
   tmux -L "$SOCKET" new-session -d -s "$s" -x 110 -y 36 \
-    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-cached-1 \
+    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir TERM=xterm-256color $bin --offline --model mock/mock-cached-1 \
      --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files"
   sleep 8
   tmux -L "$SOCKET" send-keys -l -t "$s" "hi"

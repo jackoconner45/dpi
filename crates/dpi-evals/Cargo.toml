@@ -1,0 +1,17 @@
+[package]
+name = "dpi-evals"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dpi-ai = { path = "../dpi-ai" }
+dpi-ai-core = { path = "../dpi-ai-core" }
+dpi-agent = { path = "../dpi-agent" }
+dpi-coding-agent = { path = "../dpi-coding-agent" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+sha2 = { workspace = true }
+libc = { workspace = true }

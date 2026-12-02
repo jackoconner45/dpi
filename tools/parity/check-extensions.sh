@@ -19,7 +19,7 @@ cd "$(dirname "$0")/../.." || exit 1
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PARITY_SOCKET=${PARITY_SOCKET:-parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/dpi}
 EXT_DIR=${EXT_DIR:-$HOME/.pi/agent/extensions}
 export PARITY_DIR PARITY_SOCKET
 
@@ -60,7 +60,7 @@ run_turn() { # <which> <prompt> [command]
   HOOK_LOG=$PARITY_DIR/hook-$which.log
   : > "$HOOK_LOG"
   tmux -L "$socket" new-session -d -s "$session" -x 110 -y 40 \
-    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir HOOK_LOG=$HOOK_LOG TERM=xterm-256color $bin --offline \
+    "cd $PARITY_DIR/work && PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir HOOK_LOG=$HOOK_LOG TERM=xterm-256color $bin --offline \
      --model mock/mock-echo-1 --no-mcp --no-skills --no-prompt-templates --no-context-files --no-session"
   sleep "${PARITY_STARTUP:-8}"
   tmux -L "$socket" send-keys -l -t "$session" "$prompt"; sleep 0.6
@@ -81,7 +81,7 @@ if [ "$MODE" = installed ]; then
     if [ "$which" = ts ]; then bin="node $PI_TS_ENTRY"; else bin=$PI_RS_BIN; fi
     # `$bin` is a command line ("node <entry>"), so it must word-split here: quoting it would look
     # for a binary literally named "node /path/cli.ts".
-    (cd "$PARITY_DIR/work" && PI_CODING_AGENT_DIR=$PARITY_DIR/ext-$which $bin --offline \
+    (cd "$PARITY_DIR/work" && PI_CODING_AGENT_DIR=$PARITY_DIR/ext-$which DPI_CODING_AGENT_DIR=$PARITY_DIR/ext-$which $bin --offline \
       --model mock/mock-echo-1 --no-mcp --no-skills --no-prompt-templates --no-context-files \
       --no-session --print "hi" > /dev/null 2>&1)
   done

@@ -17,7 +17,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::contract::{MemberKindTag, MembersData, VersionData};
 use crate::contracts::history::Change;
@@ -112,7 +112,7 @@ pub fn materialize(
 
 /// `hash64` of `JSON.stringify({ normalFormVersion, value: normal })`: the fingerprint of a normal form.
 pub fn fingerprint_of(normal: &JsonValue) -> String {
-    let text = pi_schema::json::stringify(&JsonValue::object([
+    let text = dpi_schema::json::stringify(&JsonValue::object([
         (
             Rc::from("normalFormVersion"),
             JsonValue::number(NORMAL_FORM_VERSION as f64),

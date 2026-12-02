@@ -21,9 +21,9 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
-use pi_schema::jsnum::number_to_string;
-use pi_schema::json::stringify;
+use dpi_schema::Value as JsonValue;
+use dpi_schema::jsnum::number_to_string;
+use dpi_schema::json::stringify;
 
 use crate::context::Context;
 use crate::data::errors::{ChordError, InvalidReason};
@@ -138,7 +138,7 @@ fn write_canonical(value: &JsonValue, text: &mut String) {
 
 /// A JSON string as `JSON.stringify` writes it.
 ///
-/// `pi_schema::json::stringify` is the one implementation of that; this writes it into the caller's
+/// `dpi_schema::json::stringify` is the one implementation of that; this writes it into the caller's
 /// buffer through a temporary so the escaping rules cannot drift between the two.
 fn write_string(text: &str, out: &mut String) {
     out.push_str(&stringify(&JsonValue::string(text)));

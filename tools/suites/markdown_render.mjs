@@ -2,7 +2,7 @@
 //
 // This suite loads the real `Markdown` from packages/tui/src/components/markdown.ts and records the
 // exact lines it produces for a corpus that covers every block and inline token type at several
-// widths. The theme is a set of deterministic painters; `crates/pi-tui/tests/markdown_render_oracle.rs`
+// widths. The theme is a set of deterministic painters; `crates/dpi-tui/tests/markdown_render_oracle.rs`
 // builds byte-identical painters, so any difference in styling shows up as a difference in the
 // fixture.
 //
@@ -12,7 +12,7 @@
 // hyperlinks on and another each image protocol, because those are different code paths.
 //
 // `imageId` is always passed where a protocol draws, since the component otherwise allocates a
-// random Kitty ID; `crates/pi-tui/src/components/image.rs` covers the allocation with a cargo test.
+// random Kitty ID; `crates/dpi-tui/src/components/image.rs` covers the allocation with a cargo test.
 
 import { homedir } from "node:os";
 

@@ -4,7 +4,7 @@
 // that V8 evaluates against its own ICU build. Deriving the same sets from a Rust crate would
 // follow that crate's Unicode version and silently drift, so every range here is evaluated by Node.
 //
-// Usage: node tools/gen-marked-char-tables.mjs > crates/pi-tui-marked/src/char_tables.rs
+// Usage: node tools/gen-marked-char-tables.mjs > crates/dpi-tui-marked/src/char_tables.rs
 
 const MAX_CP = 0x10ffff;
 

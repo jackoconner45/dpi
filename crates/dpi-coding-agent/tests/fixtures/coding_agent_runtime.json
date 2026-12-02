@@ -1,0 +1,394 @@
+{
+	"clientIdentity": {
+		"version": "1.6.1",
+		"identity": {
+			"userAgent": "detailed",
+			"version": "1.6.1",
+			"attribution": {
+				"name": "dpi",
+				"url": "https://github.com/jackoconner45/dpi",
+				"categories": [
+					"cli-agent"
+				]
+			}
+		}
+	},
+	"stringEnum": [
+		{
+			"values": [
+				"a",
+				"b"
+			],
+			"options": null,
+			"schema": {
+				"type": "string",
+				"enum": [
+					"a",
+					"b"
+				]
+			}
+		},
+		{
+			"values": [
+				"x",
+				"y"
+			],
+			"options": {
+				"description": "pick",
+				"default": "y"
+			},
+			"schema": {
+				"type": "string",
+				"enum": [
+					"x",
+					"y"
+				],
+				"description": "pick",
+				"default": "y"
+			}
+		},
+		{
+			"values": [
+				"x"
+			],
+			"options": {
+				"description": ""
+			},
+			"schema": {
+				"type": "string",
+				"enum": [
+					"x"
+				]
+			}
+		},
+		{
+			"values": [],
+			"options": null,
+			"schema": {
+				"type": "string",
+				"enum": []
+			}
+		},
+		{
+			"values": [
+				"x"
+			],
+			"options": {
+				"default": "x"
+			},
+			"schema": {
+				"type": "string",
+				"enum": [
+					"x"
+				],
+				"default": "x"
+			}
+		}
+	],
+	"sourceResolver": {
+		"paths": {
+			"@earendil-works/chord": [
+				"./packages/chord/src/index.ts"
+			],
+			"@earendil-works/chord/context": [
+				"./packages/chord/src/context/index.ts"
+			],
+			"@earendil-works/chord/delta": [
+				"./packages/chord/src/delta/index.ts"
+			],
+			"@earendil-works/chord/json": [
+				"./packages/chord/src/json.ts"
+			],
+			"@earendil-works/chord/watch": [
+				"./packages/chord/src/watch.ts"
+			],
+			"@earendil-works/chord/output": [
+				"./packages/chord/src/output.ts"
+			],
+			"@earendil-works/chord/sqlite": [
+				"./packages/chord/src/sqlite/index.ts"
+			],
+			"@earendil-works/chord/sqlite/node": [
+				"./packages/chord/src/sqlite/node.ts"
+			],
+			"@earendil-works/chord/sqlite/cloudflare": [
+				"./packages/chord/src/sqlite/cloudflare.ts"
+			],
+			"@earendil-works/chord/telemetry-sqlite": [
+				"./packages/chord/src/telemetry-sqlite/index.ts"
+			],
+			"@earendil-works/chord/telemetry-sqlite/node": [
+				"./packages/chord/src/telemetry-sqlite/node.ts"
+			],
+			"@earendil-works/chord/telemetry-ingest": [
+				"./packages/chord/src/telemetry-ingest/index.ts"
+			],
+			"@earendil-works/chord/http": [
+				"./packages/chord/src/node/http/index.ts"
+			],
+			"@earendil-works/chord/workers": [
+				"./packages/chord/src/node/workers/index.ts"
+			],
+			"@earendil-works/chord/compression": [
+				"./packages/chord/src/node/compression.ts"
+			],
+			"@earendil-works/chord/workers/child": [
+				"./packages/chord/src/node/workers/child.ts"
+			],
+			"@earendil-works/chord/plugins": [
+				"./packages/chord/src/node/plugins/index.ts"
+			],
+			"@earendil-works/chord/plugins/runtime": [
+				"./packages/chord/src/node/plugins/runtime.ts"
+			],
+			"@earendil-works/chord/app": [
+				"./packages/chord/src/node/app/index.ts"
+			],
+			"@earendil-works/chord/app/files": [
+				"./packages/chord/src/node/app/files-entry.ts"
+			],
+			"@earendil-works/chord/web": [
+				"./packages/chord/src/web/index.ts"
+			],
+			"@earendil-works/chord/surfaces": [
+				"./packages/chord/src/node/surfaces/index.ts"
+			],
+			"@earendil-works/chord/react": [
+				"./packages/chord/src/react/index.ts"
+			],
+			"@earendil-works/chord/tui": [
+				"./packages/chord/src/tui/index.ts"
+			],
+			"@earendil-works/chord/tui/launcher": [
+				"./packages/chord/src/node/tui/index.ts"
+			],
+			"@earendil-works/chord/sync": [
+				"./packages/chord/src/sync/index.ts"
+			],
+			"@acme/app/*": [
+				"./packages/chord/test/examples/49-plugin-api/app/*.ts"
+			],
+			"@notes/app/*": [
+				"./packages/chord/test/examples/53-app/app/*.ts"
+			],
+			"@board/app/*": [
+				"./packages/chord/test/examples/56-web/app/*.ts"
+			],
+			"@chat/app/*": [
+				"./packages/chord/test/examples/59-chat/app/*.ts"
+			],
+			"@tally/app/*": [
+				"./packages/chord/test/examples/62-telemetry/app/*.ts"
+			],
+			"@dpi/telemetry": [
+				"./packages/telemetry/src/index.ts"
+			],
+			"@dpi/telemetry/testing": [
+				"./packages/telemetry/src/testing/index.ts"
+			],
+			"@dpi/telemetry/render": [
+				"./packages/telemetry/src/render.ts"
+			],
+			"@dpi/codemode": [
+				"./packages/codemode/src/index.ts"
+			],
+			"@dpi/codemode/cloudflare": [
+				"./packages/codemode/src/cloudflare.ts"
+			],
+			"@dpi/codemode/declarations": [
+				"./packages/codemode/src/declarations.ts"
+			],
+			"@dpi/codemode/portable": [
+				"./packages/codemode/src/portable.ts"
+			],
+			"@dpi/codemode/source": [
+				"./packages/codemode/src/source.ts"
+			],
+			"@dpi/codemode/worker": [
+				"./packages/codemode/src/runtime/worker.ts"
+			],
+			"@dpi/schema": [
+				"./packages/schema/src/index.ts"
+			],
+			"@dpi/schema/formats": [
+				"./packages/schema/src/formats/index.ts"
+			],
+			"@dpi/mcp": [
+				"./packages/mcp/src/index.ts"
+			],
+			"@dpi/mcp/oauth": [
+				"./packages/mcp/src/oauth/index.ts"
+			],
+			"@dpi/mcp/testing": [
+				"./packages/mcp/src/testing/index.ts"
+			],
+			"@dpi/ai": [
+				"./packages/ai/src/index.ts"
+			],
+			"@dpi/ai/oauth": [
+				"./packages/ai/src/oauth.ts"
+			],
+			"@dpi/ai/*": [
+				"./packages/ai/src/*.ts",
+				"./packages/ai/src/providers/*.ts"
+			],
+			"@dpi/ai/dist/*": [
+				"./packages/ai/src/*"
+			],
+			"@dpi/durable": [
+				"./packages/durable/src/index.ts"
+			],
+			"@dpi/durable/testing": [
+				"./packages/durable/src/testing/index.ts"
+			],
+			"@dpi/durable/*": [
+				"./packages/durable/src/*.ts",
+				"./packages/durable/src/*/index.ts",
+				"./packages/durable/src/*"
+			],
+			"@dpi/env": [
+				"./packages/env/src/index.ts"
+			],
+			"@dpi/agent-core": [
+				"./packages/agent/src/index.ts"
+			],
+			"@dpi/coding-agent": [
+				"./packages/coding-agent/src/index.ts"
+			],
+			"@dpi/coding-agent/hooks": [
+				"./packages/coding-agent/src/core/hooks/index.ts"
+			],
+			"@dpi/coding-agent/*": [
+				"./packages/coding-agent/src/*"
+			],
+			"typebox": [
+				"./node_modules/typebox"
+			],
+			"@dpi/tui": [
+				"./packages/tui/src/index.ts"
+			],
+			"@dpi/tui/*": [
+				"./packages/tui/src/*"
+			],
+			"@dpi/agent-old": [
+				"./packages/agent-old/src/index.ts"
+			],
+			"@dpi/agent-old/*": [
+				"./packages/agent-old/src/*"
+			]
+		},
+		"cases": [
+			{
+				"specifier": "@dpi/ai",
+				"resolved": "packages/ai/src/index.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/ai/utils/sse",
+				"resolved": "packages/ai/src/utils/sse.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/ai/dist/utils/sse",
+				"resolved": "packages/ai/src/utils/sse.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/ai/providers/model-schema",
+				"resolved": "packages/ai/src/providers/model-schema.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/coding-agent",
+				"resolved": "packages/coding-agent/src/index.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/coding-agent/core/event-bus",
+				"resolved": "packages/coding-agent/src/core/event-bus.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/coding-agent/hooks",
+				"resolved": null,
+				"error": "Source runtime could not resolve @dpi/coding-agent/hooks through tsconfig path @dpi/coding-agent/hooks"
+			},
+			{
+				"specifier": "@dpi/durable/testing",
+				"resolved": "packages/durable/src/testing/index.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/tui",
+				"resolved": "packages/tui/src/index.ts",
+				"error": null
+			},
+			{
+				"specifier": "@dpi/ai/nope-module",
+				"resolved": null,
+				"error": "Source runtime could not resolve @dpi/ai/nope-module through tsconfig path @dpi/ai/*"
+			},
+			{
+				"specifier": "@dpi/coding-agent/nope/module",
+				"resolved": null,
+				"error": "Source runtime could not resolve @dpi/coding-agent/nope/module through tsconfig path @dpi/coding-agent/*"
+			},
+			{
+				"specifier": "typebox",
+				"resolved": null,
+				"error": "Cannot find package 'typebox' imported from /home/malachi/rust-dpi/tools/suites/coding_agent_runtime.mjs"
+			},
+			{
+				"specifier": "node:fs",
+				"resolved": "node:fs",
+				"error": null
+			}
+		]
+	},
+	"sandboxEnv": {
+		"environ": "ALPHA=1\u0000EMPTY=\u0000FOO=a=b\u0000SPACED=a b\u0000ZZ_LAST=z\u0000",
+		"cases": [
+			{
+				"name": "bun-empty",
+				"mode": "bun",
+				"pairs": [
+					[
+						"ALPHA",
+						"1"
+					],
+					[
+						"EMPTY",
+						""
+					],
+					[
+						"FOO",
+						"a=b"
+					],
+					[
+						"SPACED",
+						"a b"
+					],
+					[
+						"ZZ_LAST",
+						"z"
+					]
+				]
+			},
+			{
+				"name": "not-bun",
+				"mode": "plain",
+				"pairs": []
+			},
+			{
+				"name": "bun-already-set",
+				"mode": "already-set",
+				"pairs": [
+					[
+						"KEPT",
+						"yes"
+					]
+				]
+			}
+		]
+	}
+}

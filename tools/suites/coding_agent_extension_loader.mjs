@@ -31,7 +31,7 @@
 // Usage (the suite is not registered in `tools/gen-golden.mjs`):
 //   node --input-type=module -e "const {writeFileSync}=await import('node:fs'); \
 //     const suite=await import('./tools/suites/coding_agent_extension_loader.mjs'); \
-//     writeFileSync('crates/pi-coding-agent/tests/fixtures/coding_agent_extension_loader.json', \
+//     writeFileSync('crates/dpi-coding-agent/tests/fixtures/coding_agent_extension_loader.json', \
 //       JSON.stringify(await suite.generate(), null, '\t'))"
 
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";

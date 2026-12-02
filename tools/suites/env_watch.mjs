@@ -5,7 +5,7 @@
 // and in which order, the mode it reports, and what it does when the connection is lost (it starts
 // the daemon again and reports `overflow` for the changes it could not see).
 //
-// Run: node tools/suites/env_watch.mjs crates/pi-env/tests/fixtures/env_watch.json
+// Run: node tools/suites/env_watch.mjs crates/dpi-env/tests/fixtures/env_watch.json
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

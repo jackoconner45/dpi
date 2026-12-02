@@ -19,7 +19,7 @@
 // fixture already covers; the usage split is `parseClassifierUsage`, covered by the cases below because
 // it is priced from the classifier's own catalog entry.
 //
-// Usage: node tools/gen-golden.mjs ai_system_one_transports crates/pi-ai/tests/fixtures/system_one_transports.json
+// Usage: node tools/gen-golden.mjs ai_system_one_transports crates/dpi-ai/tests/fixtures/system_one_transports.json
 // (the suite is not registered in `tools/gen-golden.mjs`; run it with the command in the report)
 
 const SOURCE = "/home/malachi/pi/packages/ai/src";

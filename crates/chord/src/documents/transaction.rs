@@ -120,7 +120,7 @@ impl<'a> Transaction<'a> {
     pub fn draft_keyed(
         &mut self,
         handle: &KeyedHandle,
-        key: &pi_schema::Value,
+        key: &dpi_schema::Value,
     ) -> Result<&mut Draft, DocumentError> {
         let stored = self.resolve_key(handle.name(), handle.version(), key)?;
         self.draft_at(handle.name(), &stored, handle.version(), handle.core())
@@ -135,7 +135,7 @@ impl<'a> Transaction<'a> {
     pub fn retire_keyed(
         &mut self,
         handle: &KeyedHandle,
-        key: &pi_schema::Value,
+        key: &dpi_schema::Value,
     ) -> Result<(), DocumentError> {
         let stored = self.resolve_key(handle.name(), handle.version(), key)?;
         self.retire_at(handle.name(), &stored, handle.version(), handle.core())
@@ -335,7 +335,7 @@ impl<'a> Transaction<'a> {
         &self,
         name: &str,
         version: u32,
-        key: &pi_schema::Value,
+        key: &dpi_schema::Value,
     ) -> Result<String, DocumentError> {
         let slot = self.documents.need(name)?;
         slot.definition().assert_version(version)?;
@@ -384,10 +384,10 @@ mod tests {
     use crate::documents::error::DocumentError;
     use crate::documents::fence::SealToken;
     use crate::documents::handles::Handle;
-    use pi_schema::Value as JsonValue;
+    use dpi_schema::Value as JsonValue;
 
     fn text(value: &JsonValue) -> String {
-        pi_schema::json::stringify(value)
+        dpi_schema::json::stringify(value)
     }
 
     fn counter(version: u32) -> Rc<crate::documents::definition::StateDefinition> {

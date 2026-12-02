@@ -24,7 +24,7 @@
 // with `String(number)`, which is the same rule the port applies when it writes a JSON number, so
 // comparing text also pins `Number.MAX_SAFE_INTEGER` and the caps exactly.
 //
-// Usage: node tools/gen-golden.mjs ai_retry crates/pi-ai/tests/fixtures/ai_retry.json
+// Usage: node tools/gen-golden.mjs ai_retry crates/dpi-ai/tests/fixtures/ai_retry.json
 
 const UUID_SOURCE = "file:///home/malachi/pi/packages/ai/src/utils/uuid.ts";
 

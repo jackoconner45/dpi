@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::data::{ChordError, ChordErrorKind, ReleasedReason};
@@ -540,7 +540,7 @@ mod tests {
             panic!("a singleton");
         };
         assert_eq!(
-            pi_schema::json::stringify(&slot.value().expect("value")),
+            dpi_schema::json::stringify(&slot.value().expect("value")),
             "{\"count\":0}"
         );
         assert!(!slot.has_current());

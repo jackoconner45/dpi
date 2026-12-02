@@ -19,7 +19,7 @@ set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/dpi}
 SOCKET=${PARITY_SOCKET:-parity-export}
 SESSION=${1:-}
 

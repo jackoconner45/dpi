@@ -17,7 +17,7 @@
 // context, its tools, its scripted stream turns, and its hooks, and the *record* is what the original
 // produced. Every recorded field is an expected value; nothing below writes an expectation by hand.
 //
-// Usage: node tools/gen-golden.mjs agent crates/pi-agent/tests/fixtures/agent.json
+// Usage: node tools/gen-golden.mjs agent crates/dpi-agent/tests/fixtures/agent.json
 
 import { registerHooks } from "node:module";
 

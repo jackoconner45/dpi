@@ -1,0 +1,3420 @@
+{
+	"tree": {
+		"home/.agents/skills/home-agent-skill/SKILL.md": "---\nname: home-agent-skill\ndescription: Discovered from the home .agents dir\n---\n\n# home-agent-skill\n",
+		"agent/AGENTS.md": "# Global context\n\nGlobal agent instructions.\n",
+		"agent/SYSTEM.md": "Global system prompt.\n",
+		"agent/APPEND_SYSTEM.md": "Global append.\n",
+		"agent/skills/global-alpha/SKILL.md": "---\nname: alpha\ndescription: Global alpha\n---\n\n# alpha\n",
+		"agent/skills/global-beta/SKILL.md": "---\nname: beta\ndescription: Global beta\n---\n\n# beta\n",
+		"agent/prompts/global-review.md": "---\ndescription: Global review\n---\n\nBody of the prompt.\n",
+		"agent/prompts/global-triage.md": "---\ndescription: Global triage\nargument-hint: <issue>\n---\n\nBody of the prompt.\n",
+		"agent/themes/action.json": "{\n  \"name\": \"action\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#ff0000\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#0000ff\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"agent/themes/broken.json": "{ not json at all\n",
+		"agent/themes/notes.txt": "Not a .json file, so auto-discovery never sees it.\n",
+		"project/.dpi/settings.json": "{\n  \"packages\": [\n    \"../../pkg\"\n  ]\n}\n",
+		"project/.dpi/SYSTEM.md": "Project system prompt.\n",
+		"project/.dpi/APPEND_SYSTEM.md": "Project append.\n",
+		"project/.dpi/skills/alpha/SKILL.md": "---\nname: alpha\ndescription: Project alpha\n---\n\n# alpha\n",
+		"project/.dpi/skills/project-only/SKILL.md": "---\nname: project-only\ndescription: Project only\n---\n\n# project-only\n",
+		"project/.dpi/prompts/review.md": "---\ndescription: Project review\n---\n\nBody of the prompt.\n",
+		"project/.dpi/themes/action.json": "{\n  \"name\": \"action\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#0000ff\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#0000ff\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"project/.dpi/themes/project-only.json": "{\n  \"name\": \"project-only\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#ff0000\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"project/themes-not-json/readme.md": "A directory, not a theme file.\n",
+		"project/AGENTS.override.md": "# Override\n\nThe override wins over AGENTS.md.\n",
+		"project/AGENTS.md": "# Project context\n\nShadowed by the override.\n",
+		"pkg/package.json": "{\n  \"name\": \"fixture-pkg\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"@dpi/tui\": \"*\",\n    \"@dpi/ai\": \"*\"\n  },\n  \"peerDependencies\": {\n    \"@dpi/tui\": \"*\"\n  }\n}\n",
+		"pkg/skills/pkg-skill/SKILL.md": "---\nname: pkg-skill\ndescription: From the package\n---\n\n# pkg-skill\n",
+		"pkg/prompts/pkg-prompt.md": "---\ndescription: Package prompt\n---\n\nBody of the prompt.\n",
+		"pkg/themes/pkg-theme.json": "{\n  \"name\": \"pkg-theme\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#ff0000\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#ff0000\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"pkg/extensions/good.js": "module.exports = function (dpi) {\n\tdpi.registerFlag('pkg-flag', { type: 'boolean', default: false });\n\tdpi.registerCommand('pkg-command', { description: 'From the package', handler: async () => {} });\n};\n",
+		"pkg/extensions/no-factory.js": "// Nothing exported on purpose.\n",
+		"extra/extra-skill/SKILL.md": "---\nname: extra-skill\ndescription: Passed on the command line\n---\n\n# extra-skill\n",
+		"extra/extra-prompt.md": "---\ndescription: Extra prompt\n---\n\nBody of the prompt.\n",
+		"extra/extra-theme.json": "{\n  \"name\": \"extra-theme\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#ff0000\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#ff0000\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"extra/not-a.json": "{\"name\": \"not-a-theme\"}",
+		"project-disabled/.dpi/settings.json": "{\n  \"extensions\": [\n    \"-builtin:demo\"\n  ],\n  \"skills\": [\n    \"-skills/project-only\"\n  ],\n  \"prompts\": [\n    \"-prompts/review.md\"\n  ],\n  \"themes\": [\n    \"-themes/project-only.json\"\n  ]\n}\n",
+		"project-disabled/.dpi/skills/project-only/SKILL.md": "---\nname: project-only\ndescription: Disabled by the settings\n---\n\n# project-only\n",
+		"project-disabled/.dpi/skills/kept/SKILL.md": "---\nname: kept\ndescription: Not matched by the pattern\n---\n\n# kept\n",
+		"project-disabled/.dpi/prompts/review.md": "---\ndescription: Disabled project review\n---\n\nBody of the prompt.\n",
+		"project-disabled/.dpi/prompts/kept.md": "---\ndescription: Kept project prompt\n---\n\nBody of the prompt.\n",
+		"project-disabled/.dpi/themes/project-only.json": "{\n  \"name\": \"project-only\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#ff0000\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#ff0000\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"project-disabled/.dpi/themes/kept.json": "{\n  \"name\": \"kept-theme\",\n  \"colors\": {\n    \"accent\": \"#ff0000\",\n    \"border\": \"#ff0000\",\n    \"borderAccent\": \"#ff0000\",\n    \"borderMuted\": \"#ff0000\",\n    \"success\": \"#ff0000\",\n    \"error\": \"#ff0000\",\n    \"warning\": \"#ff0000\",\n    \"muted\": \"#ff0000\",\n    \"dim\": \"#ff0000\",\n    \"text\": \"#ff0000\",\n    \"thinkingText\": \"#ff0000\",\n    \"scrollbarTrack\": \"#ff0000\",\n    \"scrollbarThumb\": \"#ff0000\",\n    \"selectedBg\": \"#ff0000\",\n    \"searchMatchBg\": \"#ff0000\",\n    \"searchMatchText\": \"#ff0000\",\n    \"userMessageBg\": \"#ff0000\",\n    \"userMessageText\": \"#ff0000\",\n    \"customMessageBg\": \"#ff0000\",\n    \"customMessageText\": \"#ff0000\",\n    \"customMessageLabel\": \"#ff0000\",\n    \"toolPendingBg\": \"#ff0000\",\n    \"toolSuccessBg\": \"#ff0000\",\n    \"toolErrorBg\": \"#ff0000\",\n    \"toolTitle\": \"#ff0000\",\n    \"toolOutput\": \"#ff0000\",\n    \"mdHeading\": \"#ff0000\",\n    \"mdLink\": \"#ff0000\",\n    \"mdLinkUrl\": \"#ff0000\",\n    \"mdCode\": \"#ff0000\",\n    \"mdCodeBlock\": \"#ff0000\",\n    \"mdCodeBlockBorder\": \"#ff0000\",\n    \"mdQuote\": \"#ff0000\",\n    \"mdQuoteBorder\": \"#ff0000\",\n    \"mdHr\": \"#ff0000\",\n    \"mdListBullet\": \"#ff0000\",\n    \"toolDiffAdded\": \"#ff0000\",\n    \"toolDiffRemoved\": \"#ff0000\",\n    \"toolDiffContext\": \"#ff0000\",\n    \"syntaxComment\": \"#ff0000\",\n    \"syntaxKeyword\": \"#ff0000\",\n    \"syntaxFunction\": \"#ff0000\",\n    \"syntaxVariable\": \"#ff0000\",\n    \"syntaxString\": \"#ff0000\",\n    \"syntaxNumber\": \"#ff0000\",\n    \"syntaxType\": \"#ff0000\",\n    \"syntaxOperator\": \"#ff0000\",\n    \"syntaxPunctuation\": \"#ff0000\",\n    \"thinkingOff\": \"#ff0000\",\n    \"thinkingMinimal\": \"#ff0000\",\n    \"thinkingLow\": \"#ff0000\",\n    \"thinkingMedium\": \"#ff0000\",\n    \"thinkingHigh\": \"#ff0000\",\n    \"thinkingXhigh\": \"#ff0000\",\n    \"thinkingMax\": \"#ff0000\",\n    \"bashMode\": \"#ff0000\"\n  }\n}\n",
+		"worktree/main/.git/HEAD": "ref: refs/heads/main\n",
+		"worktree/main/.git/worktrees/feat/HEAD": "ref: refs/heads/feat\n",
+		"worktree/main/.git/worktrees/feat/commondir": "../..\n",
+		"worktree/main/AGENTS.md": "# Main repo context\n\nShadowed by the worktree's own copy.\n",
+		"worktree/main/feature/.git": "gitdir: ROOT/worktree/main/.git/worktrees/feat\n",
+		"worktree/main/feature/AGENTS.md": "# Worktree context\n\nThe worktree's own copy.\n",
+		"worktree/main/feature/.dpi/settings.json": "{}\n",
+		"worktree/main/feature/src/AGENTS.md": "# Nested context\n\nDeeper than the worktree root.\n",
+		"ctx/agent/AGENTS.md": "# Agent context\n",
+		"ctx/repo/AGENTS.md": "# Repo context\n",
+		"ctx/repo/AGENTS.override.md": "# Repo override\n",
+		"ctx/repo/CLAUDE.md": "# Repo Claude context\n\nLoses to AGENTS.override.md.\n",
+		"ctx/repo/sub/AGENTS.md": "# Sub context\n",
+		"ctx/repo/sub/.dpi/settings.json": "{}\n"
+	},
+	"plain": {
+		"extensions": {
+			"extensions": [
+				{
+					"path": "ROOT/pkg/extensions/good.js",
+					"resolvedPath": "ROOT/pkg/extensions/good.js",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/extensions/good.js",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "pkg-command",
+							"description": "From the package",
+							"sourceInfo": {
+								"path": "ROOT/pkg/extensions/good.js",
+								"source": "../../pkg",
+								"scope": "project",
+								"origin": "package",
+								"baseDir": "ROOT/pkg",
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [
+						{
+							"name": "pkg-flag",
+							"type": "boolean",
+							"default": false,
+							"extensionPath": "ROOT/pkg/extensions/good.js"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:3>",
+					"resolvedPath": "<inline:3>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:3>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:4>",
+					"resolvedPath": "<inline:4>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:4>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"resolvedPath": "<inline:flag-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:flag-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "boolean",
+							"default": null,
+							"extensionPath": "<inline:flag-extension>"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:hidden-extension>",
+					"resolvedPath": "<inline:hidden-extension>",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:hidden-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"hidden-tool"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:mcp-extension>",
+					"resolvedPath": "<inline:mcp-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:mcp-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "mcp",
+							"description": "A third-party MCP command",
+							"sourceInfo": {
+								"path": "<inline:mcp-extension>",
+								"source": "inline",
+								"scope": "temporary",
+								"origin": "top-level",
+								"baseDir": null,
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "builtin:second",
+					"resolvedPath": "builtin:second",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "builtin:second",
+						"source": "builtin",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "string",
+							"default": "on",
+							"extensionPath": "builtin:second"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				}
+			],
+			"errors": [
+				{
+					"path": "ROOT/missing/extension.js",
+					"error": "Extension path does not exist: ROOT/missing/extension.js"
+				},
+				{
+					"path": "ROOT/pkg/extensions/no-factory.js",
+					"error": "Extension does not export a valid factory function: ROOT/pkg/extensions/no-factory.js"
+				},
+				{
+					"path": "<inline:2>",
+					"error": "fixture factory refused"
+				},
+				{
+					"path": "<inline:4>",
+					"error": "Tool \"shared\" conflicts with <inline:3>"
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"error": "Flag \"--second-flag\" conflicts with builtin:second"
+				},
+				{
+					"path": "builtin:ghost",
+					"error": "Unknown built-in extension: builtin:ghost"
+				}
+			],
+			"warnings": [
+				{
+					"path": "ROOT/pkg/package.json",
+					"warning": "Host-provided extension packages must be declared in peerDependencies with a \"*\" range, not dependencies: @dpi/ai, @dpi/tui. Installed copies can bypass the extension loader and create duplicate runtime modules."
+				},
+				{
+					"path": "builtin:demo",
+					"warning": "Extension <inline:mcp-extension> registers command `/mcp`, so built-in extension `demo` was not loaded. To use `demo`, run `dpi config` and make sure it is enabled under Built-in extensions, then disable or remove the existing extension. We recommend only having one or the other loaded at a time."
+				}
+			],
+			"flagValues": [
+				{
+					"name": "pkg-flag",
+					"value": false
+				},
+				{
+					"name": "second-flag",
+					"value": "on"
+				}
+			]
+		},
+		"skills": {
+			"skills": [
+				{
+					"name": "alpha",
+					"description": "Project alpha",
+					"filePath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "extra-skill",
+					"description": "Passed on the command line",
+					"filePath": "ROOT/extra/extra-skill/SKILL.md",
+					"baseDir": "ROOT/extra/extra-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-skill/SKILL.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra/extra-skill",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-skill",
+					"description": "From the package",
+					"filePath": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+					"baseDir": "ROOT/pkg/skills/pkg-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/project-only",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"loserPath": "ROOT/agent/skills/global-alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "skill path does not exist",
+					"path": "ROOT/missing/skill",
+					"collision": null
+				}
+			]
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "extra-prompt",
+					"description": "Extra prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-prompt",
+					"description": "Package prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/pkg/prompts/pkg-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/pkg/prompts/pkg-prompt.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Project review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/project/.dpi/prompts/review.md",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/prompts/review.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "error",
+					"message": "Prompt template path does not exist",
+					"path": "ROOT/missing/prompt.md",
+					"collision": null
+				}
+			]
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "action",
+					"sourcePath": "ROOT/project/.dpi/themes/action.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/action.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#0000ff",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#0000ff",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "extra-theme",
+					"sourcePath": "ROOT/extra/extra-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-theme.json",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "pkg-theme",
+					"sourcePath": "ROOT/pkg/themes/pkg-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/pkg/themes/pkg-theme.json",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "project-only",
+					"sourcePath": "ROOT/project/.dpi/themes/project-only.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/project-only.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#c0c0c0",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"action\" collision",
+					"path": "ROOT/agent/themes/action.json",
+					"collision": {
+						"resourceType": "theme",
+						"name": "action",
+						"winnerPath": "ROOT/project/.dpi/themes/action.json",
+						"loserPath": "ROOT/agent/themes/action.json"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "Failed to parse theme ROOT/agent/themes/broken.json: SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+					"path": "ROOT/agent/themes/broken.json",
+					"collision": null
+				},
+				{
+					"type": "warning",
+					"message": "Invalid theme \"ROOT/extra/not-a.json\": expected an object with a \"colors\" map.",
+					"path": "ROOT/extra/not-a.json",
+					"collision": null
+				},
+				{
+					"type": "warning",
+					"message": "theme path does not exist",
+					"path": "ROOT/missing/theme.json",
+					"collision": null
+				}
+			]
+		},
+		"agentsFiles": {
+			"agentsFiles": [
+				{
+					"path": "ROOT/agent/AGENTS.md",
+					"content": "# Global context\n\nGlobal agent instructions.\n"
+				},
+				{
+					"path": "ROOT/project/AGENTS.override.md",
+					"content": "# Override\n\nThe override wins over AGENTS.md.\n"
+				}
+			]
+		},
+		"systemPrompt": {
+			"content": "Project system prompt.\n",
+			"source": {
+				"path": "ROOT/project/.dpi/SYSTEM.md"
+			}
+		},
+		"appendSystemPrompt": {
+			"lines": [
+				"Project append.\n"
+			],
+			"sources": [
+				{
+					"path": "ROOT/project/.dpi/APPEND_SYSTEM.md"
+				}
+			]
+		}
+	},
+	"extended": {
+		"skills": {
+			"skills": [
+				{
+					"name": "alpha",
+					"description": "Project alpha",
+					"filePath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "extra",
+					"description": "Extra prompt",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"baseDir": "ROOT/extra",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "sdk",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "extra-skill",
+					"description": "Passed on the command line",
+					"filePath": "ROOT/extra/extra-skill/SKILL.md",
+					"baseDir": "ROOT/extra/extra-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-skill/SKILL.md",
+						"source": "sdk",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-skill",
+					"description": "From the package",
+					"filePath": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+					"baseDir": "ROOT/pkg/skills/pkg-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/project-only",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"loserPath": "ROOT/agent/skills/global-alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "skill path does not exist",
+					"path": "ROOT/missing/skill",
+					"collision": null
+				}
+			]
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "extra-prompt",
+					"description": "Extra prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "sdk",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-prompt",
+					"description": "Package prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/pkg/prompts/pkg-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/pkg/prompts/pkg-prompt.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Project review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/project/.dpi/prompts/review.md",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/prompts/review.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "action",
+					"sourcePath": "ROOT/project/.dpi/themes/action.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/action.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#0000ff",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#0000ff",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "extra-theme",
+					"sourcePath": "ROOT/extra/extra-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-theme.json",
+						"source": "sdk",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/extra",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "pkg-theme",
+					"sourcePath": "ROOT/pkg/themes/pkg-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/pkg/themes/pkg-theme.json",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "project-only",
+					"sourcePath": "ROOT/project/.dpi/themes/project-only.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/project-only.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#c0c0c0",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"action\" collision",
+					"path": "ROOT/agent/themes/action.json",
+					"collision": {
+						"resourceType": "theme",
+						"name": "action",
+						"winnerPath": "ROOT/project/.dpi/themes/action.json",
+						"loserPath": "ROOT/agent/themes/action.json"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "Failed to parse theme ROOT/agent/themes/broken.json: SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+					"path": "ROOT/agent/themes/broken.json",
+					"collision": null
+				},
+				{
+					"type": "warning",
+					"message": "Invalid theme \"ROOT/extra/not-a.json\": expected an object with a \"colors\" map.",
+					"path": "ROOT/extra/not-a.json",
+					"collision": null
+				},
+				{
+					"type": "warning",
+					"message": "theme path does not exist",
+					"path": "ROOT/missing/theme.json",
+					"collision": null
+				}
+			]
+		}
+	},
+	"reloaded": {
+		"skills": {
+			"skills": [
+				{
+					"name": "added",
+					"description": "Written after the first reload",
+					"filePath": "ROOT/project/.dpi/skills/added/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/added",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/added/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "alpha",
+					"description": "Project alpha",
+					"filePath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "extra-skill",
+					"description": "Passed on the command line",
+					"filePath": "ROOT/extra/extra-skill/SKILL.md",
+					"baseDir": "ROOT/extra/extra-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-skill/SKILL.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra/extra-skill",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-skill",
+					"description": "From the package",
+					"filePath": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+					"baseDir": "ROOT/pkg/skills/pkg-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/project-only",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"loserPath": "ROOT/agent/skills/global-alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "skill path does not exist",
+					"path": "ROOT/missing/skill",
+					"collision": null
+				}
+			]
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "extra-prompt",
+					"description": "Extra prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-prompt",
+					"description": "Package prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/pkg/prompts/pkg-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/pkg/prompts/pkg-prompt.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Project review, edited",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/project/.dpi/prompts/review.md",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/prompts/review.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "error",
+					"message": "Prompt template path does not exist",
+					"path": "ROOT/missing/prompt.md",
+					"collision": null
+				}
+			]
+		}
+	},
+	"untrusted": {
+		"extensions": {
+			"extensions": [
+				{
+					"path": "<inline:3>",
+					"resolvedPath": "<inline:3>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:3>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:4>",
+					"resolvedPath": "<inline:4>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:4>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"resolvedPath": "<inline:flag-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:flag-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "boolean",
+							"default": null,
+							"extensionPath": "<inline:flag-extension>"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:hidden-extension>",
+					"resolvedPath": "<inline:hidden-extension>",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:hidden-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"hidden-tool"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:mcp-extension>",
+					"resolvedPath": "<inline:mcp-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:mcp-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "mcp",
+							"description": "A third-party MCP command",
+							"sourceInfo": {
+								"path": "<inline:mcp-extension>",
+								"source": "inline",
+								"scope": "temporary",
+								"origin": "top-level",
+								"baseDir": null,
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "builtin:second",
+					"resolvedPath": "builtin:second",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "builtin:second",
+						"source": "builtin",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "string",
+							"default": "on",
+							"extensionPath": "builtin:second"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				}
+			],
+			"errors": [
+				{
+					"path": "<inline:2>",
+					"error": "fixture factory refused"
+				},
+				{
+					"path": "<inline:4>",
+					"error": "Tool \"shared\" conflicts with <inline:3>"
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"error": "Flag \"--second-flag\" conflicts with builtin:second"
+				}
+			],
+			"warnings": [
+				{
+					"path": "builtin:demo",
+					"warning": "Extension <inline:mcp-extension> registers command `/mcp`, so built-in extension `demo` was not loaded. To use `demo`, run `dpi config` and make sure it is enabled under Built-in extensions, then disable or remove the existing extension. We recommend only having one or the other loaded at a time."
+				}
+			],
+			"flagValues": [
+				{
+					"name": "second-flag",
+					"value": "on"
+				}
+			]
+		},
+		"skills": {
+			"skills": [
+				{
+					"name": "alpha",
+					"description": "Global alpha",
+					"filePath": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "action",
+					"sourcePath": "ROOT/agent/themes/action.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/agent/themes/action.json",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#0000ff",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "Failed to parse theme ROOT/agent/themes/broken.json: SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+					"path": "ROOT/agent/themes/broken.json",
+					"collision": null
+				}
+			]
+		},
+		"agentsFiles": {
+			"agentsFiles": [
+				{
+					"path": "ROOT/agent/AGENTS.md",
+					"content": "# Global context\n\nGlobal agent instructions.\n"
+				},
+				{
+					"path": "ROOT/project/AGENTS.override.md",
+					"content": "# Override\n\nThe override wins over AGENTS.md.\n"
+				}
+			]
+		},
+		"systemPrompt": {
+			"content": "Global system prompt.\n",
+			"source": {
+				"path": "ROOT/agent/SYSTEM.md"
+			}
+		},
+		"appendSystemPrompt": {
+			"lines": [
+				"Global append.\n"
+			],
+			"sources": [
+				{
+					"path": "ROOT/agent/APPEND_SYSTEM.md"
+				}
+			]
+		}
+	},
+	"settingsDisabled": {
+		"extensions": {
+			"extensions": [
+				{
+					"path": "<inline:3>",
+					"resolvedPath": "<inline:3>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:3>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:4>",
+					"resolvedPath": "<inline:4>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:4>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"resolvedPath": "<inline:flag-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:flag-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "boolean",
+							"default": null,
+							"extensionPath": "<inline:flag-extension>"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:hidden-extension>",
+					"resolvedPath": "<inline:hidden-extension>",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:hidden-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"hidden-tool"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:mcp-extension>",
+					"resolvedPath": "<inline:mcp-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:mcp-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "mcp",
+							"description": "A third-party MCP command",
+							"sourceInfo": {
+								"path": "<inline:mcp-extension>",
+								"source": "inline",
+								"scope": "temporary",
+								"origin": "top-level",
+								"baseDir": null,
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "builtin:second",
+					"resolvedPath": "builtin:second",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "builtin:second",
+						"source": "builtin",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "string",
+							"default": "on",
+							"extensionPath": "builtin:second"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				}
+			],
+			"errors": [
+				{
+					"path": "<inline:2>",
+					"error": "fixture factory refused"
+				},
+				{
+					"path": "<inline:4>",
+					"error": "Tool \"shared\" conflicts with <inline:3>"
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"error": "Flag \"--second-flag\" conflicts with builtin:second"
+				}
+			],
+			"warnings": [],
+			"flagValues": [
+				{
+					"name": "second-flag",
+					"value": "on"
+				}
+			]
+		},
+		"skills": {
+			"skills": [
+				{
+					"name": "alpha",
+					"description": "Global alpha",
+					"filePath": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "extra-skill",
+					"description": "Passed on the command line",
+					"filePath": "ROOT/extra/extra-skill/SKILL.md",
+					"baseDir": "ROOT/extra/extra-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-skill/SKILL.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra/extra-skill",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "kept",
+					"description": "Not matched by the pattern",
+					"filePath": "ROOT/project-disabled/.dpi/skills/kept/SKILL.md",
+					"baseDir": "ROOT/project-disabled/.dpi/skills/kept",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project-disabled/.dpi/skills/kept/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project-disabled/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "extra-prompt",
+					"description": "Extra prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "kept",
+					"description": "Kept project prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/project-disabled/.dpi/prompts/kept.md",
+					"sourceInfo": {
+						"path": "ROOT/project-disabled/.dpi/prompts/kept.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project-disabled/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "action",
+					"sourcePath": "ROOT/agent/themes/action.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/agent/themes/action.json",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#0000ff",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "extra-theme",
+					"sourcePath": "ROOT/extra/extra-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-theme.json",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "kept-theme",
+					"sourcePath": "ROOT/project-disabled/.dpi/themes/kept.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project-disabled/.dpi/themes/kept.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project-disabled/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "Failed to parse theme ROOT/agent/themes/broken.json: SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+					"path": "ROOT/agent/themes/broken.json",
+					"collision": null
+				}
+			]
+		},
+		"agentsFiles": {
+			"agentsFiles": [
+				{
+					"path": "ROOT/agent/AGENTS.md",
+					"content": "# Global context\n\nGlobal agent instructions.\n"
+				}
+			]
+		},
+		"systemPrompt": {
+			"content": "Global system prompt.\n",
+			"source": {
+				"path": "ROOT/agent/SYSTEM.md"
+			}
+		},
+		"appendSystemPrompt": {
+			"lines": [
+				"Global append.\n"
+			],
+			"sources": [
+				{
+					"path": "ROOT/agent/APPEND_SYSTEM.md"
+				}
+			]
+		}
+	},
+	"flags": {
+		"extensions": {
+			"extensions": [
+				{
+					"path": "<inline:3>",
+					"resolvedPath": "<inline:3>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:3>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:4>",
+					"resolvedPath": "<inline:4>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:4>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"shared"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:flag-extension>",
+					"resolvedPath": "<inline:flag-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:flag-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [],
+					"flags": [
+						{
+							"name": "second-flag",
+							"type": "boolean",
+							"default": null,
+							"extensionPath": "<inline:flag-extension>"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:hidden-extension>",
+					"resolvedPath": "<inline:hidden-extension>",
+					"hidden": true,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:hidden-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [
+						"hidden-tool"
+					],
+					"commands": [],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				},
+				{
+					"path": "<inline:mcp-extension>",
+					"resolvedPath": "<inline:mcp-extension>",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "<inline:mcp-extension>",
+						"source": "inline",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": null,
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "mcp",
+							"description": "A third-party MCP command",
+							"sourceInfo": {
+								"path": "<inline:mcp-extension>",
+								"source": "inline",
+								"scope": "temporary",
+								"origin": "top-level",
+								"baseDir": null,
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [],
+					"shortcuts": [],
+					"handlerTags": []
+				}
+			],
+			"errors": [
+				{
+					"path": "<inline:2>",
+					"error": "fixture factory refused"
+				},
+				{
+					"path": "<inline:4>",
+					"error": "Tool \"shared\" conflicts with <inline:3>"
+				}
+			],
+			"warnings": [],
+			"flagValues": []
+		},
+		"skills": {
+			"skills": [
+				{
+					"name": "extra-skill",
+					"description": "Passed on the command line",
+					"filePath": "ROOT/extra/extra-skill/SKILL.md",
+					"baseDir": "ROOT/extra/extra-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-skill/SKILL.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra/extra-skill",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "extra-prompt",
+					"description": "Extra prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/extra/extra-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-prompt.md",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "extra-theme",
+					"sourcePath": "ROOT/extra/extra-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/extra/extra-theme.json",
+						"source": "local",
+						"scope": "temporary",
+						"origin": "top-level",
+						"baseDir": "ROOT/extra",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": []
+		},
+		"agentsFiles": {
+			"agentsFiles": []
+		},
+		"systemPrompt": {
+			"content": "Global system prompt.\n",
+			"source": {
+				"path": "ROOT/agent/SYSTEM.md"
+			}
+		},
+		"appendSystemPrompt": {
+			"lines": [
+				"Global append.\n"
+			],
+			"sources": [
+				{
+					"path": "ROOT/agent/APPEND_SYSTEM.md"
+				}
+			]
+		}
+	},
+	"noExtensions": {
+		"extensions": [
+			{
+				"path": "ROOT/pkg/extensions/good.js",
+				"resolvedPath": "ROOT/pkg/extensions/good.js",
+				"hidden": false,
+				"replaceable": false,
+				"sourceInfo": {
+					"path": "ROOT/pkg/extensions/good.js",
+					"source": "../../pkg",
+					"scope": "project",
+					"origin": "package",
+					"baseDir": "ROOT/pkg",
+					"changelogPath": null
+				},
+				"tools": [],
+				"commands": [
+					{
+						"name": "pkg-command",
+						"description": "From the package",
+						"sourceInfo": {
+							"path": "ROOT/pkg/extensions/good.js",
+							"source": "../../pkg",
+							"scope": "project",
+							"origin": "package",
+							"baseDir": "ROOT/pkg",
+							"changelogPath": null
+						}
+					}
+				],
+				"flags": [
+					{
+						"name": "pkg-flag",
+						"type": "boolean",
+						"default": false,
+						"extensionPath": "ROOT/pkg/extensions/good.js"
+					}
+				],
+				"shortcuts": [],
+				"handlerTags": []
+			}
+		],
+		"errors": [],
+		"warnings": [
+			{
+				"path": "ROOT/pkg/package.json",
+				"warning": "Host-provided extension packages must be declared in peerDependencies with a \"*\" range, not dependencies: @dpi/ai, @dpi/tui. Installed copies can bypass the extension loader and create duplicate runtime modules."
+			}
+		],
+		"flagValues": [
+			{
+				"name": "pkg-flag",
+				"value": false
+			}
+		]
+	},
+	"overrides": {
+		"extensions": {
+			"extensions": [
+				{
+					"path": "ROOT/pkg/extensions/good.js",
+					"resolvedPath": "ROOT/pkg/extensions/good.js",
+					"hidden": false,
+					"replaceable": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/extensions/good.js",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					},
+					"tools": [],
+					"commands": [
+						{
+							"name": "pkg-command",
+							"description": "From the package",
+							"sourceInfo": {
+								"path": "ROOT/pkg/extensions/good.js",
+								"source": "../../pkg",
+								"scope": "project",
+								"origin": "package",
+								"baseDir": "ROOT/pkg",
+								"changelogPath": null
+							}
+						}
+					],
+					"flags": [
+						{
+							"name": "pkg-flag",
+							"type": "boolean",
+							"default": false,
+							"extensionPath": "ROOT/pkg/extensions/good.js"
+						}
+					],
+					"shortcuts": [],
+					"handlerTags": []
+				}
+			],
+			"errors": [
+				{
+					"path": "ROOT/pkg/extensions/no-factory.js",
+					"error": "Extension does not export a valid factory function: ROOT/pkg/extensions/no-factory.js"
+				}
+			],
+			"warnings": [
+				{
+					"path": "ROOT/pkg/package.json",
+					"warning": "Host-provided extension packages must be declared in peerDependencies with a \"*\" range, not dependencies: @dpi/ai, @dpi/tui. Installed copies can bypass the extension loader and create duplicate runtime modules."
+				},
+				{
+					"path": "<overridden>",
+					"warning": "extensions override ran"
+				}
+			],
+			"flagValues": [
+				{
+					"name": "pkg-flag",
+					"value": false
+				}
+			]
+		},
+		"skills": {
+			"skills": [
+				{
+					"name": "added",
+					"description": "Written after the first reload",
+					"filePath": "ROOT/project/.dpi/skills/added/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/added",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/added/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "alpha",
+					"description": "Project alpha",
+					"filePath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/alpha",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "beta",
+					"description": "Global beta",
+					"filePath": "ROOT/agent/skills/global-beta/SKILL.md",
+					"baseDir": "ROOT/agent/skills/global-beta",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/agent/skills/global-beta/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "home-agent-skill",
+					"description": "Discovered from the home .agents dir",
+					"filePath": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+					"baseDir": "ROOT/home/.agents/skills/home-agent-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/home/.agents/skills/home-agent-skill/SKILL.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/home/.agents",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-skill",
+					"description": "From the package",
+					"filePath": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+					"baseDir": "ROOT/pkg/skills/pkg-skill",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/pkg/skills/pkg-skill/SKILL.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "project-only",
+					"description": "Project only",
+					"filePath": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+					"baseDir": "ROOT/project/.dpi/skills/project-only",
+					"disableModelInvocation": false,
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/skills/project-only/SKILL.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"alpha\" collision",
+					"path": "ROOT/agent/skills/global-alpha/SKILL.md",
+					"collision": {
+						"resourceType": "skill",
+						"name": "alpha",
+						"winnerPath": "ROOT/project/.dpi/skills/alpha/SKILL.md",
+						"loserPath": "ROOT/agent/skills/global-alpha/SKILL.md"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "skills override ran",
+					"path": "<overridden>",
+					"collision": null
+				}
+			]
+		},
+		"prompts": {
+			"prompts": [
+				{
+					"name": "global-review",
+					"description": "Global review",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-review.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-review.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "global-triage",
+					"description": "Global triage",
+					"argumentHint": "<issue>",
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/agent/prompts/global-triage.md",
+					"sourceInfo": {
+						"path": "ROOT/agent/prompts/global-triage.md",
+						"source": "auto",
+						"scope": "user",
+						"origin": "top-level",
+						"baseDir": "ROOT/agent",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "pkg-prompt",
+					"description": "Package prompt",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/pkg/prompts/pkg-prompt.md",
+					"sourceInfo": {
+						"path": "ROOT/pkg/prompts/pkg-prompt.md",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					}
+				},
+				{
+					"name": "review",
+					"description": "Project review, edited",
+					"argumentHint": null,
+					"content": "Body of the prompt.",
+					"filePath": "ROOT/project/.dpi/prompts/review.md",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/prompts/review.md",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "warning",
+					"message": "prompts override ran",
+					"path": "<overridden>",
+					"collision": null
+				}
+			]
+		},
+		"themes": {
+			"themes": [
+				{
+					"name": "action",
+					"sourcePath": "ROOT/project/.dpi/themes/action.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/action.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#0000ff",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#0000ff",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "pkg-theme",
+					"sourcePath": "ROOT/pkg/themes/pkg-theme.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/pkg/themes/pkg-theme.json",
+						"source": "../../pkg",
+						"scope": "project",
+						"origin": "package",
+						"baseDir": "ROOT/pkg",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#ff0000",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				},
+				{
+					"name": "project-only",
+					"sourcePath": "ROOT/project/.dpi/themes/project-only.json",
+					"appearance": "light",
+					"sourceInfo": {
+						"path": "ROOT/project/.dpi/themes/project-only.json",
+						"source": "auto",
+						"scope": "project",
+						"origin": "top-level",
+						"baseDir": "ROOT/project/.dpi",
+						"changelogPath": null
+					},
+					"colors": {
+						"accent": "#ff0000",
+						"bashMode": "#ff0000",
+						"border": "#ff0000",
+						"borderAccent": "#ff0000",
+						"borderMuted": "#ff0000",
+						"customMessageBg": "#ff0000",
+						"customMessageLabel": "#ff0000",
+						"customMessageText": "#ff0000",
+						"dim": "#ff0000",
+						"error": "#ff0000",
+						"mdCode": "#ff0000",
+						"mdCodeBlock": "#ff0000",
+						"mdCodeBlockBorder": "#ff0000",
+						"mdHeading": "#ff0000",
+						"mdHr": "#ff0000",
+						"mdLink": "#ff0000",
+						"mdLinkUrl": "#ff0000",
+						"mdListBullet": "#ff0000",
+						"mdQuote": "#ff0000",
+						"mdQuoteBorder": "#ff0000",
+						"muted": "#ff0000",
+						"scrollbarThumb": "#ff0000",
+						"scrollbarTrack": "#ff0000",
+						"searchMatchBg": "#ff0000",
+						"searchMatchText": "#ff0000",
+						"selectedBg": "#ff0000",
+						"success": "#ff0000",
+						"syntaxComment": "#ff0000",
+						"syntaxFunction": "#ff0000",
+						"syntaxKeyword": "#ff0000",
+						"syntaxNumber": "#ff0000",
+						"syntaxOperator": "#ff0000",
+						"syntaxPunctuation": "#ff0000",
+						"syntaxString": "#ff0000",
+						"syntaxType": "#ff0000",
+						"syntaxVariable": "#ff0000",
+						"text": "#c0c0c0",
+						"thinkingHigh": "#ff0000",
+						"thinkingLow": "#ff0000",
+						"thinkingMax": "#ff0000",
+						"thinkingMedium": "#ff0000",
+						"thinkingMinimal": "#ff0000",
+						"thinkingOff": "#ff0000",
+						"thinkingText": "#ff0000",
+						"thinkingXhigh": "#ff0000",
+						"toolDiffAdded": "#ff0000",
+						"toolDiffContext": "#ff0000",
+						"toolDiffRemoved": "#ff0000",
+						"toolErrorBg": "#ff0000",
+						"toolOutput": "#ff0000",
+						"toolPendingBg": "#ff0000",
+						"toolSuccessBg": "#ff0000",
+						"toolTitle": "#ff0000",
+						"userMessageBg": "#ff0000",
+						"userMessageText": "#ff0000",
+						"warning": "#ff0000"
+					}
+				}
+			],
+			"diagnostics": [
+				{
+					"type": "collision",
+					"message": "name \"action\" collision",
+					"path": "ROOT/agent/themes/action.json",
+					"collision": {
+						"resourceType": "theme",
+						"name": "action",
+						"winnerPath": "ROOT/project/.dpi/themes/action.json",
+						"loserPath": "ROOT/agent/themes/action.json"
+					}
+				},
+				{
+					"type": "warning",
+					"message": "Failed to parse theme ROOT/agent/themes/broken.json: SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+					"path": "ROOT/agent/themes/broken.json",
+					"collision": null
+				},
+				{
+					"type": "warning",
+					"message": "themes override ran",
+					"path": "<overridden>",
+					"collision": null
+				}
+			]
+		},
+		"agentsFiles": {
+			"agentsFiles": [
+				{
+					"path": "ROOT/agent/AGENTS.md",
+					"content": "# Global context\n\nGlobal agent instructions.\n"
+				},
+				{
+					"path": "ROOT/project/AGENTS.override.md",
+					"content": "# Override\n\nThe override wins over AGENTS.md.\n"
+				},
+				{
+					"path": "<overridden>",
+					"content": "agents files override ran\n"
+				}
+			]
+		},
+		"systemPrompt": {
+			"content": "Explicit system prompt.\nsystem prompt override ran\n",
+			"source": null
+		},
+		"appendSystemPrompt": {
+			"lines": [
+				"Explicit append.\n",
+				"append system prompt override ran\n"
+			],
+			"sources": []
+		}
+	},
+	"contextFiles": [
+		{
+			"path": "ROOT/ctx/agent/AGENTS.md",
+			"content": "# Agent context\n"
+		},
+		{
+			"path": "ROOT/ctx/repo/AGENTS.override.md",
+			"content": "# Repo override\n"
+		},
+		{
+			"path": "ROOT/ctx/repo/sub/AGENTS.md",
+			"content": "# Sub context\n"
+		}
+	],
+	"worktreeFiles": [
+		{
+			"path": "ROOT/ctx/agent/AGENTS.md",
+			"content": "# Agent context\n"
+		},
+		{
+			"path": "ROOT/worktree/main/feature/AGENTS.md",
+			"content": "# Worktree context\n\nThe worktree's own copy.\n"
+		},
+		{
+			"path": "ROOT/worktree/main/feature/src/AGENTS.md",
+			"content": "# Nested context\n\nDeeper than the worktree root.\n"
+		}
+	],
+	"installWarnings": [
+		"Extension package \"npm:missing\": failed to install (npm exited with code 1). Run \"dpi remove npm:missing\" to remove it from settings.json.",
+		"Extension package \"npm:missing\": failed to install (npm exited with code 1). Run \"dpi remove npm:missing --local\" to remove it from settings.json.",
+		"Extension package \"git:example/missing\": failed to install (git clone failed). Check the source and try again."
+	],
+	"builtinChecks": [
+		true,
+		false,
+		false
+	]
+}

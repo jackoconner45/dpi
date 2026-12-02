@@ -25,7 +25,7 @@
 // the same text.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_model_resolver \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_model_resolver.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_model_resolver.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

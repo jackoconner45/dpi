@@ -10,7 +10,7 @@
 // an append's text are measured that way, so the three helpers below are what the tracker slices with.
 //
 // The rest of the original's string semantics that Chord leans on are not here: `JSON.stringify`'s
-// escaping and `Number.prototype.toString` live in `pi_schema`, which is where the schema package's
+// escaping and `Number.prototype.toString` live in `dpi_schema`, which is where the schema package's
 // messages needed them.
 
 use std::cmp::Ordering;

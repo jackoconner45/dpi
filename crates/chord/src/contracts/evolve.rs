@@ -12,7 +12,7 @@
 
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::contract::{
     AdmissionData, Contract, ContractData, KeyedSnapshot, MemberKind, MembersData, MethodData,

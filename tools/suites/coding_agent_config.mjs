@@ -29,7 +29,7 @@
 //      share viewer rule, and the self-update command each install method produces for a package
 //      this install does not match (so the uninstall step is included).
 //
-// Usage: node tools/gen-golden.mjs coding_agent_config crates/pi-coding-agent/tests/fixtures/coding_agent_config.json
+// Usage: node tools/gen-golden.mjs coding_agent_config crates/dpi-coding-agent/tests/fixtures/coding_agent_config.json
 
 import { registerHooks } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";

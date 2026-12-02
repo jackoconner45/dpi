@@ -9,7 +9,7 @@ set -u
 
 PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
-PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/pi}
+PI_RS_BIN=${PI_RS_BIN:-$(cd "$(dirname "$0")/../.." && pwd)/target/debug/dpi}
 
 run() {
   local which=$1 bin=$2
@@ -18,7 +18,7 @@ run() {
   cp "$PARITY_DIR/agent/models.json" "$dir/models.json"
   ( cd "$PARITY_DIR/work" && \
     printf '%s\n' '{"id":"1","type":"prompt","message":"say hi"}' \
-    | PI_CODING_AGENT_DIR=$dir TERM=xterm-256color timeout 60 $bin \
+    | PI_CODING_AGENT_DIR=$dir DPI_CODING_AGENT_DIR=$dir TERM=xterm-256color timeout 60 $bin \
         --offline --model mock/mock-echo-1 \
         --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files \
         --no-session --mode rpc > "$dir/stdout.txt" 2> "$dir/stderr.txt"; echo $? > "$dir/code.txt" )

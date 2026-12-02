@@ -11,7 +11,7 @@
 //     parsed provider, model and repetition count), `protocol.json` and its digest,
 //     `expected-runs.json`, `observations.jsonl`, `report.json`, `report.txt` and the exit code.
 //
-// Run: node tools/suites/evals_cli.mjs crates/pi-evals/tests/fixtures/evals_cli.json
+// Run: node tools/suites/evals_cli.mjs crates/dpi-evals/tests/fixtures/evals_cli.json
 
 import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

@@ -10,7 +10,7 @@
 //      root; copying the live session's parent links would reference entries the export does not hold.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_nested_calls \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_nested_calls.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_nested_calls.json
 
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

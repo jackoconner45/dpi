@@ -3,18 +3,18 @@
 // Coercion is where the port is most likely to drift, because its rules are long and interlock. Rather
 // than hand-write expected values, this runs the original's coercer over a generated matrix - every
 // `type`, every conversion's inputs, the optional-null rules, the pass ordering where passes disagree,
-// and the recursive cases - and records its answer. `crates/pi-schema/tests/coerce.rs` runs the same
+// and the recursive cases - and records its answer. `crates/dpi-schema/tests/coerce.rs` runs the same
 // matrix and compares.
 //
 //   node tools/gen-schema-coerce.mjs
 //
-// Output: crates/pi-schema/tests/fixtures/coerce.json
+// Output: crates/dpi-schema/tests/fixtures/coerce.json
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const PKG = "/home/malachi/pi/packages/schema";
-const OUT = join(import.meta.dirname, "..", "crates/pi-schema/tests/fixtures/coerce.json");
+const OUT = join(import.meta.dirname, "..", "crates/dpi-schema/tests/fixtures/coerce.json");
 
 const { compile } = await import(`${PKG}/src/index.ts`);
 const { Coercer } = await import(`${PKG}/src/coerce.ts`);

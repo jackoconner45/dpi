@@ -5,7 +5,7 @@
 // into the text a run prints. Both are recorded byte for byte, including the numbers, which follow
 // JS `Number` formatting (`toFixed`, `toPrecision(15)`).
 //
-// Run: node tools/suites/evals_report.mjs crates/pi-evals/tests/fixtures/evals_report.json
+// Run: node tools/suites/evals_report.mjs crates/dpi-evals/tests/fixtures/evals_report.json
 
 import { pathToFileURL } from "node:url";
 

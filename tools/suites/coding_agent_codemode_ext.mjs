@@ -18,7 +18,7 @@
 //
 // Usage: node --experimental-strip-types tools/suites/coding_agent_codemode_ext.mjs
 //   (the suite is not registered in tools/gen-golden.mjs; run it as a module and redirect stdout)
-//   node tools/suites/coding_agent_codemode_ext.mjs > crates/pi-coding-agent/tests/fixtures/coding_agent_codemode_ext.json
+//   node tools/suites/coding_agent_codemode_ext.mjs > crates/dpi-coding-agent/tests/fixtures/coding_agent_codemode_ext.json
 
 const SRC = "/home/malachi/pi/packages/coding-agent/src";
 

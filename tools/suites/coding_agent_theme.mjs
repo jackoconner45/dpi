@@ -26,7 +26,7 @@
 // handling is exercised against the recorded shapes by stubbing `fetch`. Nothing here reaches the
 // network.
 //
-// Usage: node tools/gen-golden.mjs coding_agent_theme crates/pi-coding-agent/tests/fixtures/coding_agent_theme.json
+// Usage: node tools/gen-golden.mjs coding_agent_theme crates/dpi-coding-agent/tests/fixtures/coding_agent_theme.json
 
 import { registerHooks } from "node:module";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";

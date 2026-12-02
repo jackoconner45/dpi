@@ -3,7 +3,7 @@
 // The builders' value is the schema text they emit - the `required` list, `additionalProperties: false`,
 // `prefixItems` with `items: false`, the `anyOf` of a nullable, the `$id`/`$ref` pair of a recursive schema.
 // Rather than hand-write expected strings, this runs the original's builders and records their output;
-// `crates/pi-schema/tests/builders.rs` builds the same schemas and compares the JSON, key order included.
+// `crates/dpi-schema/tests/builders.rs` builds the same schemas and compares the JSON, key order included.
 //
 //   node tools/gen-schema-builders.mjs
 
@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const PKG = "/home/malachi/pi/packages/schema";
-const OUT = join(import.meta.dirname, "..", "crates/pi-schema/tests/fixtures/builders.json");
+const OUT = join(import.meta.dirname, "..", "crates/dpi-schema/tests/fixtures/builders.json");
 
 const m = await import(`${PKG}/src/index.ts`);
 const { arr, bigint, bool, bytes, int, lit, map, nul, nullable, num, obj, oneOf, opt, recursive, str, tuple, union, unknown, unsafe } = m;

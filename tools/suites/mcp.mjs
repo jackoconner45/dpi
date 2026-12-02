@@ -12,7 +12,7 @@
 // carries the whole experiment and the port's oracle test replays it without a second copy of the
 // scenario. The two sides cannot drift.
 //
-// Usage: node tools/gen-golden.mjs mcp crates/pi-mcp/tests/fixtures/mcp.json
+// Usage: node tools/gen-golden.mjs mcp crates/dpi-mcp/tests/fixtures/mcp.json
 
 import {
 	McpClient,

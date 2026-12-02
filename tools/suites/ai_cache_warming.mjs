@@ -19,7 +19,7 @@
 //      with a tier that only applies above its own token count.
 //
 // Usage: node tools/gen-golden.mjs ai_cache_warming \
-//   crates/pi-ai/tests/fixtures/cache_warming.json
+//   crates/dpi-ai/tests/fixtures/cache_warming.json
 
 import { writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

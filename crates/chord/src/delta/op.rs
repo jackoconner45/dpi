@@ -24,7 +24,7 @@
 
 use std::collections::BTreeSet;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 /// A path segment: an object key, or an array index.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -188,7 +188,7 @@ impl std::fmt::Display for OpError {
                 write!(
                     formatter,
                     "unresolvable path: {}",
-                    pi_schema::json::stringify(&text)
+                    dpi_schema::json::stringify(&text)
                 )
             }
             OpError::Shape(problem) => formatter.write_str(problem),
@@ -492,7 +492,7 @@ mod tests {
         ];
         let applied = apply(&root, &ops).unwrap();
         assert_eq!(
-            pi_schema::json::stringify(&applied),
+            dpi_schema::json::stringify(&applied),
             r#"{"a":{"x":1,"deep":true},"b":"x"}"#
         );
     }
@@ -569,7 +569,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            pi_schema::json::stringify(&patched),
+            dpi_schema::json::stringify(&patched),
             r#"{"list":["a","c","d"]}"#
         );
         let moved = apply(
@@ -581,7 +581,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            pi_schema::json::stringify(&moved),
+            dpi_schema::json::stringify(&moved),
             r#"{"list":["d","a","c"]}"#
         );
     }
@@ -621,7 +621,7 @@ mod tests {
         ];
         assert!(is_base(&ops));
         let applied = apply(&root, &ops).unwrap();
-        assert_eq!(pi_schema::json::stringify(&applied), r#"["xy"]"#);
+        assert_eq!(dpi_schema::json::stringify(&applied), r#"["xy"]"#);
     }
 
     #[test]
@@ -656,7 +656,7 @@ mod tests {
         let op = Op::Set(vec![key("a"), index(2)], JsonValue::number(1.0));
         assert_eq!(op.verb(), "s");
         assert_eq!(
-            pi_schema::json::stringify(&op.to_json()),
+            dpi_schema::json::stringify(&op.to_json()),
             r#"["s",["a",2],1]"#
         );
     }

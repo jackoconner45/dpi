@@ -27,7 +27,7 @@
 // change the answer. Every path recorded here contains `<root>`, never the machine's own path.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_mcp \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_mcp.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_mcp.json
 
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { registerHooks } from "node:module";

@@ -19,8 +19,8 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
-use pi_telemetry::{InstrumentOptions, SpanAttributes, TelemetryCounter, TelemetryMetrics};
+use dpi_schema::Value as JsonValue;
+use dpi_telemetry::{InstrumentOptions, SpanAttributes, TelemetryCounter, TelemetryMetrics};
 
 use crate::context::Context;
 use crate::data::{ChordError, InvalidReason};
@@ -127,6 +127,12 @@ pub struct Batch {
     counters: RefCell<Vec<(&'static str, Rc<dyn TelemetryCounter>)>>,
     /// How many sources the current commit delivered, for a test that pins "one frame per batch".
     delivered: Cell<usize>,
+    /// How many sources the last commit delivered: the list itself is cleared when the commit ends,
+    /// and a test that pins "one delivery per batch" asks after it.
+    last_delivered: Cell<usize>,
+    /// Which commit is running. A framed source reports one failure per commit, so it asks this to
+    /// tell "another failure in this commit" from "a new episode" (`framed.rs`).
+    commit_serial: Cell<u64>,
 }
 
 impl Default for Batch {
@@ -148,6 +154,8 @@ impl Batch {
             metrics: RefCell::new(None),
             counters: RefCell::new(Vec::new()),
             delivered: Cell::new(0),
+            last_delivered: Cell::new(0),
+            commit_serial: Cell::new(0),
         }
     }
 
@@ -235,11 +243,14 @@ impl Batch {
     /// One commit: `adopt` runs first, then one frame for every source it listed, then the flushes those
     /// deliveries listed, then whatever the flushes deferred, as the next commit.
     pub fn commit(&self, context: &Context, adopt: impl FnOnce()) {
+        // A commit inside a pure compute is allowed: the compute reads sources, and an adoption that
+        // needs one lands in a commit of its own without becoming a write inside the compute.
+        let computing = self.computing.replace(false);
         self.run_commit(context, adopt);
         loop {
             let later = std::mem::take(&mut *self.later.borrow_mut());
             if later.is_empty() {
-                return;
+                break;
             }
             self.run_commit(context, || {
                 for defer in later {
@@ -247,14 +258,17 @@ impl Batch {
                 }
             });
         }
+        self.computing.set(computing);
     }
 
     /// The adoptions, the deliveries and the flushes of one commit, without the deferred changes.
     fn run_commit(&self, context: &Context, adopt: impl FnOnce()) {
+        self.commit_serial.set(self.commit_serial.get() + 1);
         let outer = self.running.replace(true);
         self.commit.borrow_mut().sending = false;
         adopt();
         let changed = std::mem::take(&mut self.commit.borrow_mut().changed);
+        self.last_delivered.set(changed.len());
         for source in changed {
             self.delivered.set(self.delivered.get() + 1);
             source.deliver(context);
@@ -363,8 +377,14 @@ impl Batch {
     }
 
     /// How many sources the current commit listed and delivered.
+    /// Which commit is running; it changes with every commit, including one a flush defers.
+    #[must_use]
+    pub fn commit_serial(&self) -> u64 {
+        self.commit_serial.get()
+    }
+
     pub fn delivered_count(&self) -> usize {
-        self.commit.borrow().changed.len()
+        self.last_delivered.get()
     }
 
     /// How many sources every commit so far delivered.
@@ -568,7 +588,7 @@ mod tests {
 
     #[test]
     fn a_reported_error_reaches_the_host_and_a_listener_error_is_tagged() {
-        let adapter = pi_telemetry::InMemoryTelemetryContext::new();
+        let adapter = dpi_telemetry::InMemoryTelemetryContext::new();
         let batch = Batch::with_metrics(adapter.metrics_capability());
         let seen = Rc::new(RefCell::new(Vec::new()));
         let recorded = Rc::clone(&seen);
@@ -587,7 +607,7 @@ mod tests {
 
     #[test]
     fn a_counted_derive_reaches_the_adapters_metrics_once_per_instrument() {
-        let adapter = pi_telemetry::InMemoryTelemetryContext::new();
+        let adapter = dpi_telemetry::InMemoryTelemetryContext::new();
         let batch = Batch::with_metrics(adapter.metrics_capability());
         for _ in 0..3 {
             batch.count("chord.derive.computes");

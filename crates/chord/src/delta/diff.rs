@@ -6,7 +6,7 @@
 //
 // * Identity first. `lhs === rhs` short-circuits every comparison, so an unchanged shared subtree
 //   costs one pointer test and a container's width is walked only when something inside it changed.
-//   A Rust `pi_schema::Value` is `Rc`-shared, which is the same guarantee; [`same_value`] is the
+//   A Rust `dpi_schema::Value` is `Rc`-shared, which is the same guarantee; [`same_value`] is the
 //   original's `left === right || equalJson(left, right)`.
 // * Bounded work, then a snapshot. Past 4,096 ops, or when the ops would cost more than the value
 //   they build, the result is one `r` with the new revision: a snapshot is never wrong, only bigger.
@@ -14,7 +14,7 @@
 // Every string offset and length here is in UTF-16 code units (`crate::data::js`), because the
 // original slices with `String.prototype.slice` and the tracker's trim counts are in code units.
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::data::js::{code_units, slice_units};
 use crate::delta::op::{Op, RESERVED_SEGMENTS, Seg};
@@ -492,8 +492,8 @@ fn overlap(a: &str, b: &str, scan: usize) -> usize {
 
 /// The diff of two objects at `path`: each key of the new one, then each key the old one lost.
 fn diff_object(
-    before: &pi_schema::value::Object,
-    after: &pi_schema::value::Object,
+    before: &dpi_schema::value::Object,
+    after: &dpi_schema::value::Object,
     path: &mut Vec<Seg>,
     batch: &mut Batch,
 ) {
@@ -780,7 +780,7 @@ fn json_cost(value: &JsonValue) -> usize {
                 5
             }
         }
-        JsonValue::Number(number) => pi_schema::jsnum::number_to_string(*number).len(),
+        JsonValue::Number(number) => dpi_schema::jsnum::number_to_string(*number).len(),
         JsonValue::String(text) => code_units(text) + 2,
         JsonValue::BigInt(value) => format!("{value:?}").len(),
         JsonValue::Bytes(bytes) => bytes.len() + 2,
@@ -863,8 +863,8 @@ mod tests {
         let ops = diff_revisions(&before, &after);
         let applied = apply(&before, &ops).expect("the diff applies");
         assert_eq!(
-            pi_schema::json::stringify(&applied),
-            pi_schema::json::stringify(&after),
+            dpi_schema::json::stringify(&applied),
+            dpi_schema::json::stringify(&after),
             "ops {ops:?}"
         );
         ops

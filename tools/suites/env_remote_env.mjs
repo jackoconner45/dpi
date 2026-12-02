@@ -10,7 +10,7 @@
 // Payloads larger than a request's first chunk are recorded by length, not by bytes, so the fixture
 // stays readable; a payload under 32 bytes is recorded verbatim.
 //
-// Run: node tools/suites/env_remote_env.mjs crates/pi-env/tests/fixtures/env_remote_env.json
+// Run: node tools/suites/env_remote_env.mjs crates/dpi-env/tests/fixtures/env_remote_env.json
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

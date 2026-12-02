@@ -20,9 +20,11 @@
 // The loader is stopped after each render: the original owns a `setInterval`, and leaving one live
 // per case would keep the process alive. Its frame is recorded at frame 0, which is deterministic.
 //
-// Usage: node tools/gen-golden.mjs coding_agent_bash_execution crates/pi-coding-agent/tests/fixtures/coding_agent_bash_execution.json
+// Usage: node tools/gen-golden.mjs coding_agent_bash_execution crates/dpi-coding-agent/tests/fixtures/coding_agent_bash_execution.json
 
 import { registerHooks } from "node:module";
+
+import { registerBrandedAppConstants } from "./brand-harness.mjs";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -86,6 +88,8 @@ registerHooks({
 	},
 });
 
+// The frame is rendered by the original, and its padding comes from the app name.
+registerBrandedAppConstants();
 const CODING_AGENT = `${ROOT}/packages/coding-agent/src`;
 const COMPONENT_PATH = `${CODING_AGENT}/modes/interactive/components/bash-execution.ts`;
 
@@ -246,7 +250,7 @@ export async function generate() {
 			complete: {
 				exitCode: 0,
 				truncation: { truncated: true, content: "two\n" },
-				fullOutputPath: "/tmp/pi-bash-123.log",
+				fullOutputPath: "/tmp/agent-bash-123.log",
 			},
 		}),
 		record("missing_full_output", {

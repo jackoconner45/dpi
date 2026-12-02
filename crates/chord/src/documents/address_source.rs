@@ -16,7 +16,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
+use dpi_schema::Value as JsonValue;
 
 use crate::context::Context;
 use crate::delta::{Op, Prepared};
@@ -156,7 +156,7 @@ struct FrameOps {
 /// Whether two document values are the same base object, which is the original's `prepared.base ===
 /// before`.
 ///
-/// A `pi_schema::Value` container is `Rc`-shared, so a value that was not rebuilt is the same object; a
+/// A `dpi_schema::Value` container is `Rc`-shared, so a value that was not rebuilt is the same object; a
 /// scalar is compared by value because `===` does. Documents are objects, so the container case is the
 /// one that decides a frame.
 pub fn same_base(left: &JsonValue, right: &JsonValue) -> bool {
@@ -194,7 +194,7 @@ mod tests {
             {
                 recorded.borrow_mut().push(format!(
                     "{}|{:?}|{}",
-                    pi_schema::json::stringify(value),
+                    dpi_schema::json::stringify(value),
                     ops.iter().map(Op::verb).collect::<Vec<_>>(),
                     retired
                 ));

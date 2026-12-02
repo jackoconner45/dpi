@@ -4,7 +4,7 @@
 // only show up as a wrong glyph in a rendered formula. Parsing them out of latex.ts keeps the Rust
 // side identical to the original by construction.
 //
-// Usage: node tools/gen-latex-tables.mjs > crates/pi-tui/src/latex/tables.rs
+// Usage: node tools/gen-latex-tables.mjs > crates/dpi-tui/src/latex/tables.rs
 
 import { readFileSync } from "node:fs";
 

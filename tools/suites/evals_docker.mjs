@@ -8,7 +8,7 @@
 //
 // The uid/gid the original forwards are the machine's; those two arguments are masked.
 //
-// Run: node tools/suites/evals_docker.mjs crates/pi-evals/tests/fixtures/evals_docker.json
+// Run: node tools/suites/evals_docker.mjs crates/dpi-evals/tests/fixtures/evals_docker.json
 
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

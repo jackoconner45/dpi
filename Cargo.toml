@@ -1,19 +1,19 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/pi-tui",
-    "crates/pi-tui-marked",
-    "crates/pi-mcp",
-    "crates/pi-telemetry",
-    "crates/pi-schema",
-    "crates/pi-ai-core",
-    "crates/pi-ai",
-    "crates/pi-codemode",
-    "crates/pi-agent",
+    "crates/dpi-tui",
+    "crates/dpi-tui-marked",
+    "crates/dpi-mcp",
+    "crates/dpi-telemetry",
+    "crates/dpi-schema",
+    "crates/dpi-ai-core",
+    "crates/dpi-ai",
+    "crates/dpi-codemode",
+    "crates/dpi-agent",
     "crates/chord",
-    "crates/pi-coding-agent",
-    "crates/pi-env",
-    "crates/pi-evals",
+    "crates/dpi-coding-agent",
+    "crates/dpi-env",
+    "crates/dpi-evals",
 ]
 
 [workspace.package]
@@ -59,7 +59,7 @@ async-trait = "0.1"
 url = "2"
 
 # `kill(2)` for shutting a stdio server's process group down. One call, and the only `unsafe` in
-# `pi-mcp`; tokio's `Child::kill` signals one process and cannot reach a wrapper's children.
+# `dpi-mcp`; tokio's `Child::kill` signals one process and cannot reach a wrapper's children.
 libc = "0.2"
 
 # Base64 (standard and url-safe, unpadded) for resource blobs and the PKCE challenge, and SHA-256 for
@@ -85,7 +85,7 @@ futures-util = "0.3"
 # OS entropy for the PKCE verifier and state that `auth/oauth/*.ts` draws from `crypto.randomBytes`.
 rand = "0.10"
 
-# HTTP/1.1 and HTTP/2 with rustls, behind the `http` feature of `pi-mcp` only. TLS roots come from
+# HTTP/1.1 and HTTP/2 with rustls, behind the `http` feature of `dpi-mcp` only. TLS roots come from
 # the platform store, so no CA bundle is compiled in.
 reqwest = { version = "0.12", default-features = false, features = [
     "rustls-tls",

@@ -5,7 +5,7 @@
 // `useWindowsKeybindings()`, so each host variant is a separate module instance: the suite sets the
 // platform and the WSL variables, then imports the module with a distinct query string.
 //
-//   node tools/gen-golden.mjs coding_agent_keybindings crates/pi-coding-agent/tests/fixtures/coding_agent_keybindings.json
+//   node tools/gen-golden.mjs coding_agent_keybindings crates/dpi-coding-agent/tests/fixtures/coding_agent_keybindings.json
 
 import { registerHooks } from "node:module";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";

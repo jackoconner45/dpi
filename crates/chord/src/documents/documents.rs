@@ -178,7 +178,7 @@ impl Documents {
             .ok_or_else(|| {
                 DocumentError::declaration(format!(
                     "{label}: no document named {} was declared",
-                    pi_schema::json::stringify(&pi_schema::Value::string(name))
+                    dpi_schema::json::stringify(&dpi_schema::Value::string(name))
                 ))
             })
     }
@@ -426,7 +426,7 @@ impl Documents {
         DocumentError::declaration(format!(
             "{}: no document named {} was declared",
             self.core.label(),
-            pi_schema::json::stringify(&pi_schema::Value::string(name))
+            dpi_schema::json::stringify(&dpi_schema::Value::string(name))
         ))
     }
 
@@ -462,7 +462,7 @@ mod tests {
     use crate::documents::definition::{StateOptions, define_state};
     use crate::documents::transaction::CommitCounts;
     use crate::watch::WatchCall;
-    use pi_schema::Value as JsonValue;
+    use dpi_schema::Value as JsonValue;
     use std::cell::RefCell;
 
     fn counter_def(version: u32) -> Rc<StateDefinition> {
@@ -487,7 +487,7 @@ mod tests {
     }
 
     fn text(value: &JsonValue) -> String {
-        pi_schema::json::stringify(value)
+        dpi_schema::json::stringify(value)
     }
 
     /// An object with `counter` and `notes` declared and hydrated.
@@ -557,7 +557,7 @@ mod tests {
             if let WatchCall::Value { value, ops, .. } = call {
                 recorded.borrow_mut().push(format!(
                     "{}:{}",
-                    pi_schema::json::stringify(value),
+                    dpi_schema::json::stringify(value),
                     ops.len()
                 ));
             }

@@ -17,8 +17,8 @@
 
 use std::rc::Rc;
 
-use pi_schema::Object as JsonObject;
-use pi_schema::Value as JsonValue;
+use dpi_schema::Object as JsonObject;
+use dpi_schema::Value as JsonValue;
 
 use crate::contracts::DeclarationError;
 use crate::data::js::compare_strings;
@@ -54,12 +54,12 @@ impl Snapshot {
     }
 
     /// The validator of this snapshot, compiled on first use.
-    pub fn validator(&self, context: &crate::context::Context) -> Rc<pi_schema::Validator> {
+    pub fn validator(&self, context: &crate::context::Context) -> Rc<dpi_schema::Validator> {
         self.validator.get(&self.schema_json(), context)
     }
 
-    fn schema_json(&self) -> pi_schema::JsonSchema {
-        pi_schema::JsonSchema::from_value(self.schema.clone())
+    fn schema_json(&self) -> dpi_schema::JsonSchema {
+        dpi_schema::JsonSchema::from_value(self.schema.clone())
     }
 }
 
@@ -135,7 +135,7 @@ fn keyword(name: &str) -> Option<Keyword> {
     })
 }
 
-/// The types a schema may declare. `bytes` is pi-schema's extension of JSON Schema.
+/// The types a schema may declare. `bytes` is dpi-schema's extension of JSON Schema.
 fn is_type(name: &str) -> bool {
     matches!(
         name,
@@ -268,7 +268,7 @@ fn walk_keyword(
             }),
             _ => Err(DeclarationError::new(format!(
                 "{path}: unsupported type {}",
-                pi_schema::json::stringify(value)
+                dpi_schema::json::stringify(value)
             ))),
         },
         Keyword::Required => {
@@ -429,8 +429,8 @@ fn check_bytes_bounds(node: &JsonValue, path: &str) -> Result<(), DeclarationErr
 fn sort_by_text(values: &mut [JsonValue]) {
     values.sort_by(|left, right| {
         compare_strings(
-            &pi_schema::json::stringify(left),
-            &pi_schema::json::stringify(right),
+            &dpi_schema::json::stringify(left),
+            &dpi_schema::json::stringify(right),
         )
     });
 }
@@ -438,7 +438,7 @@ fn sort_by_text(values: &mut [JsonValue]) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pi_schema::Value;
+    use dpi_schema::Value;
 
     fn string_schema() -> JsonValue {
         Value::object([("type", Value::string("string"))])
@@ -464,7 +464,7 @@ mod tests {
         ]);
         let snapshot = snapshot_schema(&annotated, "n.state.s").unwrap();
         assert_eq!(
-            pi_schema::json::stringify(&snapshot.normal),
+            dpi_schema::json::stringify(&snapshot.normal),
             r#"{"additionalProperties":false,"properties":{"a":{"type":"string"}},"required":["a"],"type":"object"}"#
         );
         // The copy keeps the annotations, because the schema Chord validates with must accept what the
@@ -503,7 +503,7 @@ mod tests {
         ]);
         let snapshot = snapshot_schema(&schema, "n").unwrap();
         assert_eq!(
-            pi_schema::json::stringify(&snapshot.normal),
+            dpi_schema::json::stringify(&snapshot.normal),
             r#"{"properties":{"a":{"enum":["x","y"],"type":"string"},"b":{"type":"string"}},"required":["a","b"],"type":"object"}"#
         );
     }

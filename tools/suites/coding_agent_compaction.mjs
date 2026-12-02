@@ -12,7 +12,7 @@
 //     would under-count after every edit and compact too late.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_compaction \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_compaction.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_compaction.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

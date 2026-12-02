@@ -15,7 +15,7 @@
 //      two structured payloads; `rpcCommandTypes` is the command tag list.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_modes \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_modes.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_modes.json
 
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

@@ -5,7 +5,7 @@
 // carrying the exit code. The fixture records the request JSON, the events the client turned into
 // callbacks, the writes it sends afterwards (with their chunking) and how `close()` ends them.
 //
-// Run: node tools/suites/env_process_terminal.mjs crates/pi-env/tests/fixtures/env_process_terminal.json
+// Run: node tools/suites/env_process_terminal.mjs crates/dpi-env/tests/fixtures/env_process_terminal.json
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

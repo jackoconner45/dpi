@@ -4,7 +4,7 @@
 // code point range, so the Rust tables encode exactly what V8's ICU does. Deriving them from a
 // Rust crate instead would follow that crate's Unicode version and silently drift.
 //
-// Usage: node tools/gen-unicode-tables.mjs > crates/pi-tui/src/unicode/tables.rs
+// Usage: node tools/gen-unicode-tables.mjs > crates/dpi-tui/src/unicode/tables.rs
 
 import { readFileSync } from "node:fs";
 import { eastAsianWidth } from "/home/malachi/pi/node_modules/get-east-asian-width/index.js";
@@ -55,9 +55,22 @@ function emitRanges(name, docs, table) {
 	return lines.join("\n");
 }
 
+/** The vendored Unicode 16 emoji data, so a regeneration never needs the network. */
+const EMOJI_DATA = new URL("./data/emoji-16/", import.meta.url);
+
+/** Reads one data file, naming the path when it is missing. */
+function emojiData(file) {
+	const path = new URL(file, EMOJI_DATA);
+	try {
+		return readFileSync(path, "utf8");
+	} catch (error) {
+		throw new Error(`cannot read ${path.pathname}: ${error.message} (see tools/data/emoji-16/)`);
+	}
+}
+
 function* emojiCandidates() {
 	// emoji-test.txt lists every fully-qualified RGI emoji (status field "fully-qualified").
-	const test = readFileSync("/home/malachi/.hermes/cache/scratch/emoji-test-16.txt", "utf8");
+	const test = emojiData("emoji-test-16.txt");
 	for (const line of test.split("\n")) {
 		const match = /^([0-9A-F ]+)\s*;\s*([a-z-]+)\s*#/.exec(line);
 		if (!match) continue;
@@ -68,7 +81,7 @@ function* emojiCandidates() {
 	// Sequence files add the RGI sequences that emoji-test.txt also covers; the RGI filter below
 	// keeps only what this engine treats as RGI_Emoji, so duplicates and version drift are handled.
 	for (const file of ["emoji-sequences-16.txt", "emoji-zwj-sequences-16.txt"]) {
-		const text = readFileSync(`/home/malachi/.hermes/cache/scratch/${file}`, "utf8");
+		const text = emojiData(file);
 		for (const line of text.split("\n")) {
 			const match = /^([0-9A-F ]+)\s*;\s*(RGI_[A-Za-z_]+)\s*;/.exec(line);
 			if (!match) continue;

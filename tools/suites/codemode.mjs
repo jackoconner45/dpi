@@ -10,7 +10,7 @@
 // interrupt budget so a runaway script ends quickly. Results are recorded with durations dropped
 // (they vary per run) and `undefined` marked, so the Rust side can assert on them.
 //
-// Usage: node tools/gen-golden.mjs codemode crates/pi-codemode/tests/fixtures/codemode.json
+// Usage: node tools/gen-golden.mjs codemode crates/dpi-codemode/tests/fixtures/codemode.json
 
 import { createHash } from "node:crypto";
 import {

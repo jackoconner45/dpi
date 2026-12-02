@@ -34,7 +34,7 @@
 // not the filesystem's - is recorded as it came.
 //
 // Usage: node tools/gen-golden.mjs coding_agent_resources \
-//   crates/pi-coding-agent/tests/fixtures/coding_agent_resources.json
+//   crates/dpi-coding-agent/tests/fixtures/coding_agent_resources.json
 
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";

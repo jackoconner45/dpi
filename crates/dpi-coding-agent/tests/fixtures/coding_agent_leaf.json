@@ -1,0 +1,1754 @@
+{
+	"ansi": [
+		{
+			"input": "",
+			"html": "",
+			"stripped": ""
+		},
+		{
+			"input": "plain text",
+			"html": "plain text",
+			"stripped": "plain text"
+		},
+		{
+			"input": "a < b & c > d \"quoted\" 'single'",
+			"html": "a &lt; b &amp; c &gt; d &quot;quoted&quot; &#039;single&#039;",
+			"stripped": "a < b & c > d \"quoted\" 'single'"
+		},
+		{
+			"input": "\u001b[31mred\u001b[0m plain",
+			"html": "<span style=\"color:#800000\">red</span> plain",
+			"stripped": "red plain"
+		},
+		{
+			"input": "\u001b[1;4mheading\u001b[0m",
+			"html": "<span style=\"font-weight:bold;text-decoration:underline\">heading</span>",
+			"stripped": "heading"
+		},
+		{
+			"input": "\u001b[38;5;196mextended\u001b[0m",
+			"html": "<span style=\"color:#ff0000\">extended</span>",
+			"stripped": "extended"
+		},
+		{
+			"input": "\u001b[38;5;16mcube\u001b[0m",
+			"html": "<span style=\"color:#000000\">cube</span>",
+			"stripped": "cube"
+		},
+		{
+			"input": "\u001b[38;5;232mdark\u001b[0m",
+			"html": "<span style=\"color:#080808\">dark</span>",
+			"stripped": "dark"
+		},
+		{
+			"input": "\u001b[38;5;255mlight\u001b[0m",
+			"html": "<span style=\"color:#eeeeee\">light</span>",
+			"stripped": "light"
+		},
+		{
+			"input": "\u001b[38;2;12;34;56mrgb\u001b[0m",
+			"html": "<span style=\"color:rgb(12,34,56)\">rgb</span>",
+			"stripped": "rgb"
+		},
+		{
+			"input": "\u001b[48;5;21;97mbright on blue\u001b[0m",
+			"html": "<span style=\"color:#ffffff;background-color:#0000ff\">bright on blue</span>",
+			"stripped": "bright on blue"
+		},
+		{
+			"input": "\u001b[90mgray\u001b[0m\u001b[107mbright bg\u001b[0m",
+			"html": "<span style=\"color:#808080\">gray</span><span style=\"background-color:#ffffff\">bright bg</span>",
+			"stripped": "graybright bg"
+		},
+		{
+			"input": "\u001b[2mdim\u001b[22m normal\u001b[3m italic\u001b[23m plain\u001b[4m underline\u001b[24m",
+			"html": "<span style=\"opacity:0.6\">dim</span> normal<span style=\"font-style:italic\"> italic</span> plain<span style=\"text-decoration:underline\"> underline</span>",
+			"stripped": "dim normal italic plain underline"
+		},
+		{
+			"input": "\u001b[39mdefault fg\u001b[49m default bg",
+			"html": "default fg default bg",
+			"stripped": "default fg default bg"
+		},
+		{
+			"input": "\u001b[31mouter\u001b[32minner\u001b[39mouter again\u001b[0m",
+			"html": "<span style=\"color:#800000\">outer</span><span style=\"color:#008000\">inner</span>outer again",
+			"stripped": "outerinnerouter again"
+		},
+		{
+			"input": "before\u001b[2Kmiddle\u001b[1;1Hafter",
+			"html": "beforemiddleafter",
+			"stripped": "beforemiddleafter"
+		},
+		{
+			"input": "a\u001b]0;title\u0007b",
+			"html": "ab",
+			"stripped": "ab"
+		},
+		{
+			"input": "link: \u001b]8;;https://example.com\u001b\\text\u001b]8;;\u001b\\ end",
+			"html": "link: <a href=\"https://example.com\">text</a> end",
+			"stripped": "link: text end"
+		},
+		{
+			"input": "osc8 with params: \u001b]8;id=1;https://example.com/x?q=1\u0007click\u001b]8;;\u0007",
+			"html": "osc8 with params: <a href=\"https://example.com/x?q=1\">click</a>",
+			"stripped": "osc8 with params: click"
+		},
+		{
+			"input": "unsafe: \u001b]8;;javascript:alert(1)\u0007no\u001b]8;;\u0007",
+			"html": "unsafe: no",
+			"stripped": "unsafe: no"
+		},
+		{
+			"input": "mailto: \u001b]8;;mailto:a@b.c\u0007mail\u001b]8;;\u0007",
+			"html": "mailto: <a href=\"mailto:a@b.c\">mail</a>",
+			"stripped": "mailto: mail"
+		},
+		{
+			"input": "stray \u001b escape and \u001b[ incomplete",
+			"html": "stray  escape and ncomplete",
+			"stripped": "stray  escape and ncomplete"
+		},
+		{
+			"input": "apc \u001b_some payload\u0007 done",
+			"html": "apc  done",
+			"stripped": "apc  done"
+		},
+		{
+			"input": "unterminated osc \u001b]8;;https://example.com",
+			"html": "unterminated osc ]8;;https://example.com",
+			"stripped": "unterminated osc ]8;;https://example.com"
+		},
+		{
+			"input": "\u001b[m reset at start",
+			"html": " reset at start",
+			"stripped": " reset at start"
+		},
+		{
+			"input": "\u001b[31;1mred then \u001b[0;32mgreen\u001b[0m",
+			"html": "<span style=\"color:#800000;font-weight:bold\">red then </span><span style=\"color:#008000\">green</span>",
+			"stripped": "red then green"
+		},
+		{
+			"input": "\u001b[38;5;999 odd palette index\u001b[0m",
+			"html": "dd palette index",
+			"stripped": "dd palette index"
+		},
+		{
+			"input": "tab\tand newline\nhere",
+			"html": "tab\tand newline\nhere",
+			"stripped": "tab\tand newline\nhere"
+		},
+		{
+			"input": "\u001b[31m",
+			"html": "<span style=\"color:#800000\"></span>",
+			"stripped": ""
+		},
+		{
+			"input": "\u001b[31munterminated span",
+			"html": "<span style=\"color:#800000\">unterminated span</span>",
+			"stripped": "unterminated span"
+		}
+	],
+	"ansiLines": [
+		"",
+		"<div class=\"ansi-line\">&nbsp;</div><div class=\"ansi-line\">plain</div><div class=\"ansi-line\"><span style=\"color:#800000\">red</span></div>"
+	],
+	"html": {
+		"entities": [
+			{
+				"entity": "amp",
+				"decoded": "&"
+			},
+			{
+				"entity": "lt",
+				"decoded": "<"
+			},
+			{
+				"entity": "gt",
+				"decoded": ">"
+			},
+			{
+				"entity": "quot",
+				"decoded": "\""
+			},
+			{
+				"entity": "apos",
+				"decoded": "'"
+			},
+			{
+				"entity": "nbsp",
+				"decoded": null
+			},
+			{
+				"entity": "AMP",
+				"decoded": null
+			},
+			{
+				"entity": "#65",
+				"decoded": "A"
+			},
+			{
+				"entity": "#x41",
+				"decoded": "A"
+			},
+			{
+				"entity": "#X41",
+				"decoded": "A"
+			},
+			{
+				"entity": "#x1F600",
+				"decoded": "😀"
+			},
+			{
+				"entity": "#0",
+				"decoded": "\u0000"
+			},
+			{
+				"entity": "#xD800",
+				"decoded": "<lone-surrogate>"
+			},
+			{
+				"entity": "#x110000",
+				"decoded": null
+			},
+			{
+				"entity": "#-1",
+				"decoded": null
+			},
+			{
+				"entity": "#",
+				"decoded": null
+			},
+			{
+				"entity": "#x",
+				"decoded": null
+			},
+			{
+				"entity": "#xg",
+				"decoded": null
+			},
+			{
+				"entity": "#  65",
+				"decoded": "A"
+			},
+			{
+				"entity": "#12abc",
+				"decoded": "\f"
+			},
+			{
+				"entity": "#x41 ",
+				"decoded": "A"
+			},
+			{
+				"entity": "#999999999999999999999",
+				"decoded": null
+			}
+		],
+		"at": [
+			{
+				"input": "a&amp;b",
+				"results": [
+					null,
+					{
+						"text": "&",
+						"length": 5
+					},
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&amp;",
+				"results": [
+					{
+						"text": "&",
+						"length": 5
+					},
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&&amp;",
+				"results": [
+					null,
+					{
+						"text": "&",
+						"length": 5
+					},
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "x&#65;y",
+				"results": [
+					null,
+					{
+						"text": "A",
+						"length": 5
+					},
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&nbsp;",
+				"results": [
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&thisiswaytoolong;",
+				"results": [
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&amp",
+				"results": [
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "text with no entity",
+				"results": [
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&amp;&lt;",
+				"results": [
+					{
+						"text": "&",
+						"length": 5
+					},
+					null,
+					null,
+					null,
+					null,
+					{
+						"text": "<",
+						"length": 4
+					},
+					null,
+					null,
+					null
+				]
+			},
+			{
+				"input": "&#x1F600;",
+				"results": [
+					{
+						"text": "😀",
+						"length": 9
+					},
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null
+				]
+			}
+		]
+	},
+	"changelog": {
+		"parse": [
+			{
+				"text": "# Changelog\n\n## [1.2.3] - 2026-01-01\n\n### Added\n\n- thing\n\n## [1.2.2]\n\n### Fixed\n\n- other\n",
+				"entries": [
+					{
+						"major": 1,
+						"minor": 2,
+						"patch": 3,
+						"content": "## [1.2.3] - 2026-01-01\n\n### Added\n\n- thing"
+					},
+					{
+						"major": 1,
+						"minor": 2,
+						"patch": 2,
+						"content": "## [1.2.2]\n\n### Fixed\n\n- other"
+					}
+				]
+			},
+			{
+				"text": "## Unreleased\n\n- pending\n\n## [0.1.0]\n\n### Added\n\n- first\n",
+				"entries": [
+					{
+						"major": 0,
+						"minor": 1,
+						"patch": 0,
+						"content": "## [0.1.0]\n\n### Added\n\n- first"
+					}
+				]
+			},
+			{
+				"text": "## [1.0.0]\nno trailing newline",
+				"entries": [
+					{
+						"major": 1,
+						"minor": 0,
+						"patch": 0,
+						"content": "## [1.0.0]\nno trailing newline"
+					}
+				]
+			},
+			{
+				"text": "## not a version\n## [2.0.0] - x\nbody\n## 2.1.0\n\nbody two\n",
+				"entries": [
+					{
+						"major": 2,
+						"minor": 0,
+						"patch": 0,
+						"content": "## [2.0.0] - x\nbody"
+					},
+					{
+						"major": 2,
+						"minor": 1,
+						"patch": 0,
+						"content": "## 2.1.0\n\nbody two"
+					}
+				]
+			},
+			{
+				"text": "",
+				"entries": []
+			},
+			{
+				"text": "## [1.0.0]\n\n\n\n## [1.0.1]\nnotes only\n\n\n",
+				"entries": [
+					{
+						"major": 1,
+						"minor": 0,
+						"patch": 0,
+						"content": "## [1.0.0]"
+					},
+					{
+						"major": 1,
+						"minor": 0,
+						"patch": 1,
+						"content": "## [1.0.1]\nnotes only"
+					}
+				]
+			},
+			{
+				"text": "## 10.20.30 released\n- big\n",
+				"entries": [
+					{
+						"major": 10,
+						"minor": 20,
+						"patch": 30,
+						"content": "## 10.20.30 released\n- big"
+					}
+				]
+			},
+			{
+				"text": "## [1.2]\nnot a full version\n",
+				"entries": []
+			},
+			{
+				"text": null,
+				"entries": []
+			}
+		],
+		"links": [
+			{
+				"markdown": "see [docs](docs/usage.md) for more",
+				"version": "1.2.3",
+				"result": "see [docs](https://github.com/jackoconner45/dpi/blob/v1.2.3/crates/dpi-coding-agent/docs/usage.md) for more"
+			},
+			{
+				"markdown": "[dir](docs/)",
+				"version": "1.2.3",
+				"result": "[dir](https://github.com/jackoconner45/dpi/tree/v1.2.3/crates/dpi-coding-agent/docs/)"
+			},
+			{
+				"markdown": "[x](https://github.com/jackoconner45/dpi/blob/main/README.md)",
+				"version": "1.2.3",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.2.3/README.md)"
+			},
+			{
+				"markdown": "[x](https://github.com/jackoconner45/dpi/tree/master/docs/guide.md)",
+				"version": "v2.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/tree/v2.0.0/docs/guide.md)"
+			},
+			{
+				"markdown": "[x](https://github.com/badlogic/dpi-mono/blob/main/a.md)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/a.md)"
+			},
+			{
+				"markdown": "[x](https://github.com/jackoconner45/dpi/issues/1)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/issues/1)"
+			},
+			{
+				"markdown": "[x](https://example.com/absolute)",
+				"version": "1.0.0",
+				"result": "[x](https://example.com/absolute)"
+			},
+			{
+				"markdown": "[x](//example.com/protocol-relative)",
+				"version": "1.0.0",
+				"result": "[x](//example.com/protocol-relative)"
+			},
+			{
+				"markdown": "[x](#anchor)",
+				"version": "1.0.0",
+				"result": "[x](#anchor)"
+			},
+			{
+				"markdown": "[x](../../outside.md)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/outside.md)"
+			},
+			{
+				"markdown": "[x](src/../lib/file.ts)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/lib/file.ts)"
+			},
+			{
+				"markdown": "[x](file.ts#L10)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/file.ts#L10)"
+			},
+			{
+				"markdown": "[x](file.ts?raw=1#L10)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/file.ts?raw=1#L10)"
+			},
+			{
+				"markdown": "![img](assets/logo.png)",
+				"version": "1.0.0",
+				"result": "![img](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/assets/logo.png)"
+			},
+			{
+				"markdown": "[a](one.md) and [b](two.md)",
+				"version": "1.0.0",
+				"result": "[a](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/one.md) and [b](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/two.md)"
+			},
+			{
+				"markdown": "[a](one.md \"title\")",
+				"version": "1.0.0",
+				"result": "[a](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/one.md \"title\")"
+			},
+			{
+				"markdown": "[](empty.md)",
+				"version": "1.0.0",
+				"result": "[](empty.md)"
+			},
+			{
+				"markdown": "[x]()",
+				"version": "1.0.0",
+				"result": "[x]()"
+			},
+			{
+				"markdown": "no links here",
+				"version": "1.0.0",
+				"result": "no links here"
+			},
+			{
+				"markdown": "[x](/root/relative.md)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/root/relative.md)"
+			},
+			{
+				"markdown": "[x](spaced path.md)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/tree/v1.0.0/crates/dpi-coding-agent/spaced path.md)"
+			},
+			{
+				"markdown": "[x](a.md) trailing ) paren",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/crates/dpi-coding-agent/a.md) trailing ) paren"
+			},
+			{
+				"markdown": "[x](https://github.com/jackoconner45/dpi/blob/main/README.md#section)",
+				"version": "1.0.0",
+				"result": "[x](https://github.com/jackoconner45/dpi/blob/v1.0.0/README.md#section)"
+			}
+		],
+		"compare": [
+			{
+				"left": {
+					"major": 0,
+					"minor": 10,
+					"patch": 0
+				},
+				"right": {
+					"major": 0,
+					"minor": 9,
+					"patch": 0
+				},
+				"result": 1
+			},
+			{
+				"left": {
+					"major": 1,
+					"minor": 0,
+					"patch": 0
+				},
+				"right": {
+					"major": 0,
+					"minor": 99,
+					"patch": 99
+				},
+				"result": 1
+			},
+			{
+				"left": {
+					"major": 1,
+					"minor": 2,
+					"patch": 3
+				},
+				"right": {
+					"major": 1,
+					"minor": 2,
+					"patch": 3
+				},
+				"result": 0
+			},
+			{
+				"left": {
+					"major": 1,
+					"minor": 2,
+					"patch": 2
+				},
+				"right": {
+					"major": 1,
+					"minor": 2,
+					"patch": 3
+				},
+				"result": -1
+			}
+		],
+		"newEntries": [
+			{
+				"text": "## 0.1.5\nnew\n## 0.1.4\nold",
+				"lastVersion": "0.1.4",
+				"result": [
+					"0.1.5"
+				]
+			},
+			{
+				"text": "## 0.1.5\nnew\n## 0.1.4\nold",
+				"lastVersion": "v0.1.5-20261020.7",
+				"result": []
+			},
+			{
+				"text": "## 0.1.5\nnew\n## 0.1.4\nold",
+				"lastVersion": "0.1.5",
+				"result": []
+			},
+			{
+				"text": "## 0.1.5\nnew\n## 0.1.4\nold",
+				"lastVersion": "nonsense",
+				"result": null
+			},
+			{
+				"text": "## 0.1.5\nnew\n## 1.0.0\nnewer",
+				"lastVersion": "0.1.5",
+				"result": [
+					"1.0.0"
+				]
+			}
+		]
+	},
+	"versions": {
+		"compare": [
+			{
+				"left": "1.2.3",
+				"right": "1.10.0",
+				"result": -1
+			},
+			{
+				"left": "1.2.3",
+				"right": "1.2.3",
+				"result": 0
+			},
+			{
+				"left": "2.0.0",
+				"right": "1.99.99",
+				"result": 1
+			},
+			{
+				"left": "1.2.3-rc.1",
+				"right": "1.2.3",
+				"result": -1
+			},
+			{
+				"left": "1.2.3-alpha",
+				"right": "1.2.3-beta",
+				"result": -1
+			},
+			{
+				"left": "1.2.3-alpha.1",
+				"right": "1.2.3-alpha",
+				"result": 1
+			},
+			{
+				"left": "1.2.3+build",
+				"right": "1.2.3",
+				"result": 0
+			},
+			{
+				"left": "1.2.3",
+				"right": "1.2",
+				"result": null
+			},
+			{
+				"left": "",
+				"right": "1.0.0",
+				"result": null
+			},
+			{
+				"left": "1.0.0",
+				"right": "1.0.0.0",
+				"result": null
+			},
+			{
+				"left": "01.0.0",
+				"right": "1.0.0",
+				"result": null
+			},
+			{
+				"left": "v1.0.0",
+				"right": "1.0.0",
+				"result": 0
+			},
+			{
+				"left": "1.0.0-1",
+				"right": "1.0.0-alpha",
+				"result": -1
+			},
+			{
+				"left": "1.0.0-alpha.2",
+				"right": "1.0.0-alpha.10",
+				"result": -1
+			},
+			{
+				"left": "1.0.0-a.b.c",
+				"right": "1.0.0-a.b",
+				"result": 1
+			}
+		],
+		"newer": [
+			{
+				"candidate": "2.0.0",
+				"current": "1.0.0",
+				"result": true
+			},
+			{
+				"candidate": "1.0.0",
+				"current": "1.0.0",
+				"result": false
+			},
+			{
+				"candidate": "1.0.0",
+				"current": "2.0.0",
+				"result": false
+			},
+			{
+				"candidate": "build-b",
+				"current": "build-a",
+				"result": true
+			},
+			{
+				"candidate": "nonsense",
+				"current": "nonsense",
+				"result": false
+			},
+			{
+				"candidate": "1.6.2",
+				"current": "1.6.1",
+				"result": true
+			}
+		],
+		"errorText": [
+			{
+				"message": "fetch failed",
+				"causes": [
+					{
+						"code": "ENOTFOUND",
+						"message": "getaddrinfo"
+					},
+					{
+						"code": "ENOTFOUND",
+						"message": null
+					}
+				],
+				"result": "fetch failed (ENOTFOUND)"
+			},
+			{
+				"message": "fetch failed",
+				"causes": [
+					{
+						"code": null,
+						"message": "socket hang up"
+					}
+				],
+				"result": "fetch failed (cause: socket hang up)"
+			},
+			{
+				"message": "fetch failed",
+				"causes": [
+					{
+						"code": "ECONNRESET",
+						"message": "reset"
+					},
+					{
+						"code": "ETIMEDOUT",
+						"message": "timeout"
+					}
+				],
+				"result": "fetch failed (ECONNRESET, ETIMEDOUT)"
+			},
+			{
+				"message": "fetch failed",
+				"causes": [],
+				"result": "fetch failed"
+			},
+			{
+				"message": "fetch failed",
+				"causes": null,
+				"result": "fetch failed"
+			},
+			{
+				"message": "plain message",
+				"causes": null,
+				"result": "plain message"
+			}
+		]
+	},
+	"git": [
+		{
+			"input": "https://github.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://github.com/user/repo.git",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo.git",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://github.com/user/repo/tree/main",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo/tree/main",
+				"host": "github.com",
+				"path": "user/repo",
+				"ref": "main",
+				"pinned": true
+			}
+		},
+		{
+			"input": "https://github.com/user/repo#readme",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo#readme",
+				"host": "github.com",
+				"path": "user/repo",
+				"ref": "readme",
+				"pinned": true
+			}
+		},
+		{
+			"input": "https://github.com/user/repo@v1.2.0",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"ref": "v1.2.0",
+				"pinned": true
+			}
+		},
+		{
+			"input": "https://github.com/user/repo.git@v1.2.0",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo.git",
+				"host": "github.com",
+				"path": "user/repo",
+				"ref": "v1.2.0",
+				"pinned": true
+			}
+		},
+		{
+			"input": "git+https://github.com/user/repo.git",
+			"result": null
+		},
+		{
+			"input": "git+ssh://git@github.com/user/repo.git",
+			"result": null
+		},
+		{
+			"input": "git://github.com/user/repo.git",
+			"result": {
+				"type": "git",
+				"repo": "https:////github.com/user/repo.git",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "http://github.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "http://github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "ssh://git@github.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "ssh://git@github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "git:github.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "git:user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "git:git@github.com:user/repo.git",
+			"result": {
+				"type": "git",
+				"repo": "git@github.com:user/repo.git",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "git@github.com:user/repo.git",
+			"result": null
+		},
+		{
+			"input": "git:git@github.com:user/repo@v3",
+			"result": {
+				"type": "git",
+				"repo": "git@github.com:user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"ref": "v3",
+				"pinned": true
+			}
+		},
+		{
+			"input": "https://gitlab.com/group/subgroup/project",
+			"result": {
+				"type": "git",
+				"repo": "https://gitlab.com/group/subgroup/project",
+				"host": "gitlab.com",
+				"path": "group/subgroup/project",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://gitlab.com/group/subgroup/project.git",
+			"result": {
+				"type": "git",
+				"repo": "https://gitlab.com/group/subgroup/project.git",
+				"host": "gitlab.com",
+				"path": "group/subgroup/project",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://gitlab.com/group/project/-/tree/main",
+			"result": {
+				"type": "git",
+				"repo": "https://gitlab.com/group/project/-/tree/main",
+				"host": "gitlab.com",
+				"path": "group/project/-/tree/main",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://bitbucket.org/team/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://bitbucket.org/team/repo",
+				"host": "bitbucket.org",
+				"path": "team/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://bitbucket.org/team/repo.git",
+			"result": {
+				"type": "git",
+				"repo": "https://bitbucket.org/team/repo.git",
+				"host": "bitbucket.org",
+				"path": "team/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://bitbucket.org/team/repo/get/main.tar.gz",
+			"result": {
+				"type": "git",
+				"repo": "https://bitbucket.org/team/repo/get/main.tar.gz",
+				"host": "bitbucket.org",
+				"path": "team/repo/get/main.tar.gz",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://gist.github.com/abcdef123456",
+			"result": {
+				"type": "git",
+				"repo": "https://gist.github.com/abcdef123456",
+				"host": "gist.github.com",
+				"path": "null/abcdef123456",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://gist.github.com/owner/abcdef123456",
+			"result": {
+				"type": "git",
+				"repo": "https://gist.github.com/owner/abcdef123456",
+				"host": "gist.github.com",
+				"path": "owner/abcdef123456",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://gist.github.com/owner/abcdef123456/raw",
+			"result": {
+				"type": "git",
+				"repo": "https://gist.github.com/owner/abcdef123456/raw",
+				"host": "gist.github.com",
+				"path": "owner/abcdef123456/raw",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://git.sr.ht/~user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://git.sr.ht/~user/repo",
+				"host": "git.sr.ht",
+				"path": "~user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://git.sr.ht/~user/repo/archive/main.tar.gz",
+			"result": {
+				"type": "git",
+				"repo": "https://git.sr.ht/~user/repo/archive/main.tar.gz",
+				"host": "git.sr.ht",
+				"path": "~user/repo/archive/main.tar.gz",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://example.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://example.com/user/repo",
+				"host": "example.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://example.com/user/repo.git",
+			"result": {
+				"type": "git",
+				"repo": "https://example.com/user/repo.git",
+				"host": "example.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "example.com/user/repo",
+			"result": null
+		},
+		{
+			"input": "git:example.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://example.com/user/repo",
+				"host": "example.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "user/repo",
+			"result": null
+		},
+		{
+			"input": "lodash",
+			"result": null
+		},
+		{
+			"input": "../relative/path",
+			"result": null
+		},
+		{
+			"input": "/absolute/path",
+			"result": null
+		},
+		{
+			"input": "./file.tgz",
+			"result": null
+		},
+		{
+			"input": "git:https://github.com/user/../evil",
+			"result": null
+		},
+		{
+			"input": "https://github.com/user",
+			"result": null
+		},
+		{
+			"input": "https://github.com/",
+			"result": null
+		},
+		{
+			"input": "ftp://github.com/user/repo",
+			"result": null
+		},
+		{
+			"input": "https://github.com/user/repo@",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo@",
+				"host": "github.com",
+				"path": "user/repo@",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://www.github.com/user/repo",
+			"result": {
+				"type": "git",
+				"repo": "https://www.github.com/user/repo",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "https://github.com/user/repo?tab=readme",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/user/repo?tab=readme",
+				"host": "github.com",
+				"path": "user/repo",
+				"pinned": false
+			}
+		},
+		{
+			"input": "",
+			"result": null
+		},
+		{
+			"input": "   ",
+			"result": null
+		},
+		{
+			"input": "git:   ",
+			"result": null
+		},
+		{
+			"input": "git:github.com/",
+			"result": null
+		},
+		{
+			"input": "GIT:user/repo",
+			"result": null
+		},
+		{
+			"input": "https://github.com/User/Repo.Name",
+			"result": {
+				"type": "git",
+				"repo": "https://github.com/User/Repo.Name",
+				"host": "github.com",
+				"path": "User/Repo.Name",
+				"pinned": false
+			}
+		}
+	],
+	"bugReport": {
+		"redactUrls": [
+			{
+				"input": "https://user:pw@example.com/x?api_key=abc&foo=1",
+				"result": "https://example.com/x?api_key=%3Credacted%3E&foo=1"
+			},
+			{
+				"input": "https://example.com/plain",
+				"result": "https://example.com/plain"
+			},
+			{
+				"input": "https://example.com/x?a=1&token=t&b=2",
+				"result": "https://example.com/x?a=1&token=%3Credacted%3E&b=2"
+			},
+			{
+				"input": "https://example.com/x?token=t&token=u",
+				"result": "https://example.com/x?token=%3Credacted%3E"
+			},
+			{
+				"input": "https://example.com/x?Token=upper",
+				"result": "https://example.com/x?Token=%3Credacted%3E"
+			},
+			{
+				"input": "https://example.com/a%20b?x=1&x=2",
+				"result": "https://example.com/a%20b?x=1&x=2"
+			},
+			{
+				"input": "https://example.com/path#fragment?api_key=no",
+				"result": "https://example.com/path#fragment?api_key=no"
+			},
+			{
+				"input": "proxy:https://user:pw@example.com/x",
+				"result": "proxy:https://example.com/x"
+			},
+			{
+				"input": "git+https://user:pw@example.com/r.git",
+				"result": "git+https://example.com/r.git"
+			},
+			{
+				"input": "not a url at all",
+				"result": "not a url at all"
+			},
+			{
+				"input": "",
+				"result": ""
+			},
+			{
+				"input": "mailto:user@example.com",
+				"result": "mailto:user@example.com"
+			},
+			{
+				"input": "//example.com/protocol-relative",
+				"result": "//example.com/protocol-relative"
+			},
+			{
+				"input": "https://example.com?cookie=c&authorization=a&passwd=p&secret=s&credential=c",
+				"result": "https://example.com/?cookie=%3Credacted%3E&authorization=%3Credacted%3E&passwd=%3Credacted%3E&secret=%3Credacted%3E&credential=%3Credacted%3E"
+			},
+			{
+				"input": "http://example.com:8080/x?x-api-key=k",
+				"result": "http://example.com:8080/x?x-api-key=%3Credacted%3E"
+			},
+			{
+				"input": "https://example.com/x?apiKey=camel&API_KEY=upper&apikey=lower",
+				"result": "https://example.com/x?apiKey=%3Credacted%3E&API_KEY=%3Credacted%3E&apikey=%3Credacted%3E"
+			}
+		],
+		"redactJson": [
+			{
+				"input": "{\"apiKey\":\"sk\",\"name\":\"plain\"}",
+				"result": "{\"apiKey\":\"<redacted>\",\"name\":\"plain\"}"
+			},
+			{
+				"input": "{\"settings\":{\"apiKey\":\"sk\",\"baseUrl\":\"https://alice:zzz@h/x\"},\"list\":[\"https://h/?token=t\"],\"keep\":3}",
+				"result": "{\"settings\":{\"apiKey\":\"<redacted>\",\"baseUrl\":\"https://h/x\"},\"list\":[\"https://h/?token=%3Credacted%3E\"],\"keep\":3}"
+			},
+			{
+				"input": "{\"2\":\"two\",\"1\":\"one\",\"b\":1,\"a\":\"https://h/?secret=s\"}",
+				"result": "{\"1\":\"one\",\"2\":\"two\",\"b\":1,\"a\":\"https://h/?secret=%3Credacted%3E\"}"
+			},
+			{
+				"input": "{\"nested\":[{\"password\":\"p\"},null,true]}",
+				"result": "{\"nested\":[{\"password\":\"<redacted>\"},null,true]}"
+			},
+			{
+				"input": "[\"https://h/?token=t\",\"plain\"]",
+				"result": "[\"https://h/?token=%3Credacted%3E\",\"plain\"]"
+			},
+			{
+				"input": "{\"nullish\":null}",
+				"result": "{\"nullish\":null}"
+			}
+		],
+		"files": [
+			{
+				"metadataText": "{\"schemaVersion\":1,\"id\":\"0192f0\",\"hint\":null}",
+				"diagnosticsText": "{\"schemaVersion\":1,\"assistant\":[]}",
+				"sessionJsonl": "{\"type\":\"message\"}\n",
+				"summary": "## What went wrong\n",
+				"files": [
+					{
+						"name": "report.json",
+						"contentType": "application/json",
+						"data": "{\n  \"schemaVersion\": 1,\n  \"id\": \"0192f0\",\n  \"hint\": null\n}\n"
+					},
+					{
+						"name": "diagnostics.json",
+						"contentType": "application/json",
+						"data": "{\n  \"schemaVersion\": 1,\n  \"assistant\": []\n}\n"
+					},
+					{
+						"name": "session.jsonl",
+						"contentType": "application/x-ndjson",
+						"data": "{\"type\":\"message\"}\n"
+					},
+					{
+						"name": "summary.md",
+						"contentType": "text/markdown",
+						"data": "## What went wrong\n"
+					}
+				]
+			},
+			{
+				"metadataText": "{\"schemaVersion\":1}",
+				"diagnosticsText": "{}",
+				"sessionJsonl": null,
+				"summary": "no trailing newline",
+				"files": [
+					{
+						"name": "report.json",
+						"contentType": "application/json",
+						"data": "{\n  \"schemaVersion\": 1\n}\n"
+					},
+					{
+						"name": "diagnostics.json",
+						"contentType": "application/json",
+						"data": "{}\n"
+					},
+					{
+						"name": "summary.md",
+						"contentType": "text/markdown",
+						"data": "no trailing newline\n"
+					}
+				]
+			},
+			{
+				"metadataText": "{\"schemaVersion\":1}",
+				"diagnosticsText": "{\"entries\":[]}",
+				"sessionJsonl": null,
+				"summary": null,
+				"files": [
+					{
+						"name": "report.json",
+						"contentType": "application/json",
+						"data": "{\n  \"schemaVersion\": 1\n}\n"
+					},
+					{
+						"name": "diagnostics.json",
+						"contentType": "application/json",
+						"data": "{\n  \"entries\": []\n}\n"
+					}
+				]
+			}
+		],
+		"archiveNames": [
+			{
+				"id": "0192f0",
+				"result": "dpi-bug-report-0192f0.zip"
+			},
+			{
+				"id": "abc",
+				"result": "dpi-bug-report-abc.zip"
+			},
+			{
+				"id": "x.y",
+				"result": "dpi-bug-report-x.y.zip"
+			}
+		]
+	},
+	"httpDispatcher": {
+		"parse": [
+			{
+				"input": "300000",
+				"result": 300000
+			},
+			{
+				"input": " 45000 ",
+				"result": 45000
+			},
+			{
+				"input": "disabled",
+				"result": 0
+			},
+			{
+				"input": "DISABLED",
+				"result": 0
+			},
+			{
+				"input": "",
+				"result": null
+			},
+			{
+				"input": "soon",
+				"result": null
+			},
+			{
+				"input": "0x10",
+				"result": 16
+			},
+			{
+				"input": "1e3",
+				"result": 1000
+			},
+			{
+				"input": "Infinity",
+				"result": null
+			},
+			{
+				"input": "1500.9",
+				"result": 1500
+			},
+			{
+				"input": "0",
+				"result": 0
+			},
+			{
+				"input": 60000,
+				"result": 60000
+			},
+			{
+				"input": 0,
+				"result": 0
+			},
+			{
+				"input": -1,
+				"result": null
+			},
+			{
+				"input": 1.5,
+				"result": 1
+			},
+			{
+				"input": null,
+				"result": null
+			},
+			{
+				"input": true,
+				"result": null
+			},
+			{
+				"input": {},
+				"result": null
+			},
+			{
+				"input": [],
+				"result": null
+			}
+		],
+		"format": [
+			{
+				"input": 0,
+				"result": "disabled"
+			},
+			{
+				"input": 30000,
+				"result": "30 sec"
+			},
+			{
+				"input": 45000,
+				"result": "45 sec"
+			},
+			{
+				"input": 60000,
+				"result": "1 min"
+			},
+			{
+				"input": 120000,
+				"result": "2 min"
+			},
+			{
+				"input": 300000,
+				"result": "5 min"
+			},
+			{
+				"input": 1500,
+				"result": "1.5 sec"
+			},
+			{
+				"input": 1,
+				"result": "0.001 sec"
+			},
+			{
+				"input": 123456,
+				"result": "123.456 sec"
+			}
+		]
+	},
+	"syntaxHighlight": [
+		{
+			"html": "<span class=\"hljs-keyword\">if</span> x",
+			"spec": {
+				"scopes": {
+					"keyword": "keyword"
+				}
+			},
+			"result": "[keyword]if[/keyword] x"
+		},
+		{
+			"html": "<span class=\"hljs-keyword\">if</span> <span class=\"hljs-string\">\"x\"</span> tail",
+			"spec": {
+				"scopes": {
+					"keyword": "keyword",
+					"string": "string"
+				},
+				"default": "plain"
+			},
+			"result": "[keyword]if[/keyword][plain] [/plain][string]\"x\"[/string][plain] tail[/plain]"
+		},
+		{
+			"html": "<span class=\"hljs-title function.invoke\">f</span>",
+			"spec": {
+				"scopes": {
+					"title": "title"
+				}
+			},
+			"result": "[title]f[/title]"
+		},
+		{
+			"html": "<span class=\"hljs-template-tag\">x</span>",
+			"spec": {
+				"scopes": {
+					"template": "template"
+				}
+			},
+			"result": "[template]x[/template]"
+		},
+		{
+			"html": "one\ntwo\n\nthree",
+			"spec": {
+				"scopes": {},
+				"default": "plain"
+			},
+			"result": "[plain]one[/plain]\n[plain]two[/plain]\n\n[plain]three[/plain]"
+		},
+		{
+			"html": "a &amp; b &lt;c&gt; <span class=\"hljs-number\">1</span>",
+			"spec": {
+				"scopes": {
+					"number": "number"
+				},
+				"default": null
+			},
+			"result": "a & b <c> [number]1[/number]"
+		},
+		{
+			"html": "<span class=\"hljs-keyword\"><span class=\"hljs-string\">nested</span></span> out",
+			"spec": {
+				"scopes": {
+					"keyword": "keyword",
+					"string": "string"
+				},
+				"default": "plain"
+			},
+			"result": "[string]nested[/string][plain] out[/plain]"
+		},
+		{
+			"html": "<span class=\"foo hljs-comment\">c</span>",
+			"spec": {
+				"scopes": {
+					"comment": "comment"
+				}
+			},
+			"result": "[comment]c[/comment]"
+		},
+		{
+			"html": "unterminated <span class=\"hljs-keyword\">tail",
+			"spec": {
+				"scopes": {
+					"keyword": "keyword"
+				}
+			},
+			"result": "unterminated [keyword]tail[/keyword]"
+		},
+		{
+			"html": "</span>stray close",
+			"spec": {
+				"scopes": {},
+				"default": "plain"
+			},
+			"result": "[plain]stray close[/plain]"
+		}
+	],
+	"managementHttp": {
+		"retryable": [
+			{
+				"status": 200,
+				"calls": 1
+			},
+			{
+				"status": 400,
+				"calls": 1
+			},
+			{
+				"status": 408,
+				"calls": 2
+			},
+			{
+				"status": 425,
+				"calls": 2
+			},
+			{
+				"status": 429,
+				"calls": 2
+			},
+			{
+				"status": 500,
+				"calls": 2
+			},
+			{
+				"status": 501,
+				"calls": 1
+			},
+			{
+				"status": 502,
+				"calls": 2
+			},
+			{
+				"status": 503,
+				"calls": 2
+			},
+			{
+				"status": 504,
+				"calls": 2
+			},
+			{
+				"status": 505,
+				"calls": 1
+			}
+		],
+		"retryCounts": [
+			{
+				"maxRetries": null,
+				"calls": 3
+			},
+			{
+				"maxRetries": "0",
+				"calls": 1
+			},
+			{
+				"maxRetries": "-1",
+				"calls": 1
+			},
+			{
+				"maxRetries": "2",
+				"calls": 3
+			},
+			{
+				"maxRetries": "2.9",
+				"calls": 3
+			},
+			{
+				"maxRetries": "NaN",
+				"calls": 3
+			},
+			{
+				"maxRetries": "Infinity",
+				"calls": 3
+			}
+		],
+		"transportFailureCounts": [
+			{
+				"maxRetries": null,
+				"calls": 3
+			},
+			{
+				"maxRetries": "0",
+				"calls": 1
+			},
+			{
+				"maxRetries": "1",
+				"calls": 2
+			}
+		]
+	}
+}

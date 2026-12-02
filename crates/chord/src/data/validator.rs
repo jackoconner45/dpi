@@ -13,7 +13,7 @@
 use std::cell::OnceCell;
 use std::rc::Rc;
 
-use pi_schema::{CompileOptions, JsonSchema, Validator, compile};
+use dpi_schema::{CompileOptions, JsonSchema, Validator, compile};
 
 use crate::context::Context;
 use crate::data::errors::{ChordError, InvalidReason};
@@ -94,7 +94,7 @@ impl CheckReason {
 /// original writes as an empty message prefix: `args: expected string`, not `args/: expected string`.
 pub fn check(
     validator: &Rc<Validator>,
-    value: &pi_schema::Value,
+    value: &dpi_schema::Value,
     reason: CheckReason,
     context: &Context,
 ) -> Result<(), ChordError> {
@@ -110,7 +110,7 @@ pub fn check(
 /// at `/`.
 fn failed_check(
     validator: &Rc<Validator>,
-    value: &pi_schema::Value,
+    value: &dpi_schema::Value,
     reason: CheckReason,
     context: &Context,
 ) -> ChordError {
@@ -138,9 +138,9 @@ fn failed_check(
     ChordError::invalid(
         reason.invalid_reason(),
         format!("{prefix}: {message}"),
-        Some(pi_schema::Value::object([(
+        Some(dpi_schema::Value::object([(
             Rc::from("path"),
-            pi_schema::Value::string(path),
+            dpi_schema::Value::string(path),
         )])),
     )
 }
@@ -150,7 +150,7 @@ mod tests {
     use super::*;
     use crate::context::background_context;
     use crate::contracts::schema::{obj, str};
-    use pi_schema::Value;
+    use dpi_schema::Value;
 
     fn owners() -> JsonSchema {
         // A closed object with one required string field: what a contract's params compile to.

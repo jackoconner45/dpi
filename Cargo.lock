@@ -168,8 +168,8 @@ dependencies = [
 name = "chord"
 version = "0.1.0"
 dependencies = [
- "pi-schema",
- "pi-telemetry",
+ "dpi-schema",
+ "dpi-telemetry",
  "serde_json",
 ]
 
@@ -299,6 +299,171 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "dpi-agent"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "dpi-ai-core",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "dpi-ai"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "crc32fast",
+ "dpi-ai-core",
+ "dpi-telemetry",
+ "futures-util",
+ "hmac",
+ "rand 0.10.4",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "tokio-tungstenite",
+ "url",
+ "zstd",
+]
+
+[[package]]
+name = "dpi-ai-core"
+version = "0.1.0"
+dependencies = [
+ "dpi-schema",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "dpi-codemode"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "libc",
+ "rquickjs",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "dpi-coding-agent"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "dpi-agent",
+ "dpi-ai",
+ "dpi-ai-core",
+ "dpi-codemode",
+ "dpi-mcp",
+ "dpi-tui",
+ "globset",
+ "ignore",
+ "image",
+ "oxc_allocator",
+ "oxc_ast",
+ "oxc_ast_visit",
+ "oxc_codegen",
+ "oxc_diagnostics",
+ "oxc_parser",
+ "oxc_span",
+ "oxc_syntax",
+ "regex-lite",
+ "rquickjs",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "unicode-normalization",
+ "url",
+]
+
+[[package]]
+name = "dpi-env"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "chord",
+ "libc",
+ "rand 0.9.5",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "dpi-evals"
+version = "0.1.0"
+dependencies = [
+ "dpi-agent",
+ "dpi-ai",
+ "dpi-ai-core",
+ "dpi-coding-agent",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+]
+
+[[package]]
+name = "dpi-mcp"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "libc",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "dpi-schema"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "dpi-telemetry"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "dpi-tui"
+version = "0.1.0"
+dependencies = [
+ "dpi-tui-marked",
+ "serde_json",
+ "unicode-segmentation",
+ "unicode-width",
+]
+
+[[package]]
+name = "dpi-tui-marked"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde_json",
 ]
 
 [[package]]
@@ -1379,171 +1544,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e57fef6bc5981e38c2ce2d63bfa546861309f875b8a75f092d1d54ae2d64f266"
 dependencies = [
  "siphasher",
-]
-
-[[package]]
-name = "pi-agent"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "pi-ai-core",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "pi-ai"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "crc32fast",
- "futures-util",
- "hmac",
- "pi-ai-core",
- "pi-telemetry",
- "rand 0.10.4",
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "tokio-tungstenite",
- "url",
- "zstd",
-]
-
-[[package]]
-name = "pi-ai-core"
-version = "0.1.0"
-dependencies = [
- "pi-schema",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pi-codemode"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "libc",
- "rquickjs",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "pi-coding-agent"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "globset",
- "ignore",
- "image",
- "oxc_allocator",
- "oxc_ast",
- "oxc_ast_visit",
- "oxc_codegen",
- "oxc_diagnostics",
- "oxc_parser",
- "oxc_span",
- "oxc_syntax",
- "pi-agent",
- "pi-ai",
- "pi-ai-core",
- "pi-codemode",
- "pi-mcp",
- "pi-tui",
- "regex-lite",
- "rquickjs",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "unicode-normalization",
- "url",
-]
-
-[[package]]
-name = "pi-env"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "chord",
- "libc",
- "rand 0.9.5",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "pi-evals"
-version = "0.1.0"
-dependencies = [
- "libc",
- "pi-agent",
- "pi-ai",
- "pi-ai-core",
- "pi-coding-agent",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
-]
-
-[[package]]
-name = "pi-mcp"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "libc",
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "pi-schema"
-version = "0.1.0"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "pi-telemetry"
-version = "0.1.0"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "pi-tui"
-version = "0.1.0"
-dependencies = [
- "pi-tui-marked",
- "serde_json",
- "unicode-segmentation",
- "unicode-width",
-]
-
-[[package]]
-name = "pi-tui-marked"
-version = "0.1.0"
-dependencies = [
- "regex",
- "serde_json",
 ]
 
 [[package]]

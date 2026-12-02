@@ -1,0 +1,5182 @@
+{
+ "root": "<root>",
+ "tree": [
+  {
+   "path": "agent/pkg-manifest/package.json",
+   "text": "{\"name\":\"pkg-manifest\",\"version\":\"1.0.0\",\"dpi\":{\"extensions\":[\"ext/*.ts\",\"ext/*.js\"],\"skills\":[\"skills\"],\"prompts\":[\"prompts/p.md\"],\"themes\":[\"themes/t.json\"],\"changelogPath\":\"CHANGELOG.md\"}}"
+  },
+  {
+   "path": "agent/pkg-manifest/ext/a.ts",
+   "text": "export default 1;\n"
+  },
+  {
+   "path": "agent/pkg-manifest/ext/b.js",
+   "text": "module.exports = 1;\n"
+  },
+  {
+   "path": "agent/pkg-manifest/ext/notes.md",
+   "text": "not an extension\n"
+  },
+  {
+   "path": "agent/pkg-manifest/ext/skip.tmp.ts",
+   "text": "export default 2;\n"
+  },
+  {
+   "path": "agent/pkg-manifest/skills/one/SKILL.md",
+   "text": "---\nname: one\ndescription: First skill\n---\n\n# one\n"
+  },
+  {
+   "path": "agent/pkg-manifest/skills/two/SKILL.md",
+   "text": "---\nname: two\ndescription: Second skill\n---\n\n# two\n"
+  },
+  {
+   "path": "agent/pkg-manifest/skills/loose.md",
+   "text": "---\ndescription: A root markdown file in a manifest skills dir\n---\n"
+  },
+  {
+   "path": "agent/pkg-manifest/prompts/p.md",
+   "text": "prompt p\n"
+  },
+  {
+   "path": "agent/pkg-manifest/prompts/other.md",
+   "text": "prompt other\n"
+  },
+  {
+   "path": "agent/pkg-manifest/themes/t.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/pkg-manifest/themes/other.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/pkg-manifest/CHANGELOG.md",
+   "text": "# Changelog\n"
+  },
+  {
+   "path": "agent/pkg-manifest/README.md",
+   "text": "# Readme\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/top.ts",
+   "text": "export default 1;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/top.js",
+   "text": "module.exports = 1;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/ignored.ts",
+   "text": "export default 3;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/.gitignore",
+   "text": "ignored.ts\nnested/\n*.tmp.ts\n!keep.tmp.ts\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/keep.tmp.ts",
+   "text": "export default 4;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/.hidden.ts",
+   "text": "export default 5;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/nested/deep.ts",
+   "text": "export default 6;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/.ignore",
+   "text": "*.js\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/fd/shown.ts",
+   "text": "export default 7;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/fd/.fdignore",
+   "text": "shown.ts\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/node_modules/dep/index.ts",
+   "text": "export default 8;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/pkgindex/package.json",
+   "text": "{\"dpi\":{\"extensions\":[\"./declared.ts\"]}}"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/pkgindex/declared.ts",
+   "text": "export default 9;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/pkgindex/index.ts",
+   "text": "export default 10;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/withindex/index.ts",
+   "text": "export default 11;\n"
+  },
+  {
+   "path": "agent/pkg-convention/extensions/plain/file.ts",
+   "text": "export default 12;\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/root.md",
+   "text": "---\ndescription: Root skill file\n---\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/alpha/SKILL.md",
+   "text": "---\nname: alpha\ndescription: Alpha\n---\n\n# alpha\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/alpha/extra.md",
+   "text": "---\ndescription: Sibling of a SKILL.md\n---\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/beta/SKILL.md",
+   "text": "---\nname: beta\ndescription: Beta\n---\n\n# beta\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/beta/nested/SKILL.md",
+   "text": "---\nname: nested\ndescription: Under a skill\n---\n\n# nested\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/crlf/.gitignore",
+   "text": "crlf/\r\nkept.md\r\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/crlf/crlf/SKILL.md",
+   "text": "---\nname: crlf\ndescription: Ignored by a CRLF file\n---\n\n# crlf\n"
+  },
+  {
+   "path": "agent/pkg-convention/skills/crlf/kept.md",
+   "text": "---\ndescription: Ignored by the second CRLF line\n---\n"
+  },
+  {
+   "path": "agent/pkg-convention/prompts/one.md",
+   "text": "one\n"
+  },
+  {
+   "path": "agent/pkg-convention/prompts/two.md",
+   "text": "two\n"
+  },
+  {
+   "path": "agent/pkg-convention/prompts/skip.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/pkg-convention/themes/one.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/pkg-convention/themes/skip.md",
+   "text": "not a theme\n"
+  },
+  {
+   "path": "agent/pkg-convention/CHANGELOG.md",
+   "text": "# Convention changelog\n"
+  },
+  {
+   "path": "agent/pkg-metadata-only/package.json",
+   "text": "{\"dpi\":{\"changelogPath\":\"docs/CHANGELOG.md\"}}"
+  },
+  {
+   "path": "agent/pkg-metadata-only/docs/CHANGELOG.md",
+   "text": "# Metadata only\n"
+  },
+  {
+   "path": "agent/pkg-metadata-only/extensions/e.ts",
+   "text": "export default 1;\n"
+  },
+  {
+   "path": "agent/pkg-metadata-only/themes/t.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/pkg-changelog-outside/package.json",
+   "text": "{\"dpi\":{\"themes\":[\"t.json\"],\"changelogPath\":\"../outside-changelog.md\"}}"
+  },
+  {
+   "path": "agent/pkg-changelog-outside/t.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/outside-changelog.md",
+   "text": "# Outside\n"
+  },
+  {
+   "path": "agent/pkg-glob/package.json",
+   "text": "{\"dpi\":{\"prompts\":[\"sub/*.md\",\"deep/**/*.md\",\"exact.md\",\"gone*.md\"]}}"
+  },
+  {
+   "path": "agent/pkg-glob/sub/a.md",
+   "text": "sub a\n"
+  },
+  {
+   "path": "agent/pkg-glob/sub/deeper/b.md",
+   "text": "sub deeper b\n"
+  },
+  {
+   "path": "agent/pkg-glob/deep/c.md",
+   "text": "deep c\n"
+  },
+  {
+   "path": "agent/pkg-glob/deep/more/d.md",
+   "text": "deep more d\n"
+  },
+  {
+   "path": "agent/pkg-glob/exact.md",
+   "text": "exact\n"
+  },
+  {
+   "path": "agent/pkg-glob/other.md",
+   "text": "not listed\n"
+  },
+  {
+   "path": "agent/npm/node_modules/@scope/name/package.json",
+   "text": "{\"name\":\"@scope/name\",\"version\":\"1.2.3\"}"
+  },
+  {
+   "path": "agent/npm/node_modules/@scope/filtered/package.json",
+   "text": "{\"name\":\"@scope/filtered\",\"version\":\"2.0.0\"}"
+  },
+  {
+   "path": "agent/git/github.com/user/repo/package.json",
+   "text": "{\"name\":\"repo\",\"version\":\"0.1.0\"}"
+  },
+  {
+   "path": "agent/dup-pkg/skills/dup/SKILL.md",
+   "text": "---\nname: dup\ndescription: The user's copy\n---\n\n# dup\n"
+  },
+  {
+   "path": "project/.dpi/dup-pkg/skills/dup/SKILL.md",
+   "text": "---\nname: dup\ndescription: The project's copy\n---\n\n# dup\n"
+  },
+  {
+   "path": "project/local-pkg/skills/local/SKILL.md",
+   "text": "---\nname: local\ndescription: A project-local skill\n---\n\n# local\n"
+  },
+  {
+   "path": "project/local-pkg/prompts/local.md",
+   "text": "local prompt\n"
+  },
+  {
+   "path": "agent/skills/user-root.md",
+   "text": "---\ndescription: A user skill file\n---\n"
+  },
+  {
+   "path": "agent/skills/user-skill/SKILL.md",
+   "text": "---\nname: user-skill\ndescription: A user skill\n---\n\n# user-skill\n"
+  },
+  {
+   "path": "agent/prompts/user.md",
+   "text": "user prompt\n"
+  },
+  {
+   "path": "agent/themes/user.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "agent/extensions/user.ts",
+   "text": "export default 1;\n"
+  },
+  {
+   "path": "project/.dpi/skills/project-skill/SKILL.md",
+   "text": "---\nname: project-skill\ndescription: A project skill\n---\n\n# project-skill\n"
+  },
+  {
+   "path": "project/.dpi/prompts/project.md",
+   "text": "project prompt\n"
+  },
+  {
+   "path": "project/.dpi/themes/project.json",
+   "text": "{}\n"
+  },
+  {
+   "path": "project/.dpi/extensions/project.ts",
+   "text": "export default 1;\n"
+  },
+  {
+   "path": "home/.agents/skills/home-skill/SKILL.md",
+   "text": "---\nname: home-skill\ndescription: The user's agents skill\n---\n\n# home-skill\n"
+  },
+  {
+   "path": "project/.git/HEAD",
+   "text": "ref: refs/heads/main\n"
+  },
+  {
+   "path": "project/.agents/skills/project-agents/SKILL.md",
+   "text": "---\nname: project-agents\ndescription: Project agents skill\n---\n\n# project-agents\n"
+  },
+  {
+   "path": "project/sub/.agents/skills/nested-agents/SKILL.md",
+   "text": "---\nname: nested-agents\ndescription: A nested agents skill\n---\n\n# nested-agents\n"
+  },
+  {
+   "path": "npm-stub.cjs",
+   "text": "const { appendFileSync, readFileSync } = require(\"node:fs\");\nconst { log, exit } = JSON.parse(readFileSync(process.argv[2], \"utf8\"));\nappendFileSync(log, JSON.stringify({ args: process.argv.slice(3), cwd: process.cwd() }) + \"\\n\");\nprocess.exit(exit);\n"
+  }
+ ],
+ "resolve": [
+  {
+   "name": "empty",
+   "settings": {
+    "global": {},
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "manifest-package",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-manifest"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/a.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/b.js",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/skip.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-manifest/skills/loose.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/skills/one/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/skills/two/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-manifest/prompts/p.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-manifest/themes/t.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-manifest",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "convention-package",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-convention"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/keep.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/pkgindex/declared.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/top.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/withindex/index.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-convention/skills/alpha/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/beta/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-convention/prompts/one.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/prompts/two.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-convention/themes/one.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "metadata-only-manifest",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-metadata-only"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-metadata-only/extensions/e.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-metadata-only",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-metadata-only",
+       "packageRoot": "<root>/agent/pkg-metadata-only",
+       "changelogPath": "<root>/agent/pkg-metadata-only/docs/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-metadata-only/themes/t.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-metadata-only",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-metadata-only",
+       "packageRoot": "<root>/agent/pkg-metadata-only",
+       "changelogPath": "<root>/agent/pkg-metadata-only/docs/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "changelog-outside-the-root",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-changelog-outside"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-changelog-outside/t.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-changelog-outside",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-changelog-outside",
+       "packageRoot": "<root>/agent/pkg-changelog-outside"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "manifest-globs",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-glob"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-glob/deep/c.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-glob",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-glob",
+       "packageRoot": "<root>/agent/pkg-glob"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-glob/deep/more/d.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-glob",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-glob",
+       "packageRoot": "<root>/agent/pkg-glob"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-glob/exact.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-glob",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-glob",
+       "packageRoot": "<root>/agent/pkg-glob"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-glob/sub/a.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-glob",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-glob",
+       "packageRoot": "<root>/agent/pkg-glob"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "untrusted-project",
+   "settings": {
+    "global": {},
+    "project": {
+     "packages": [
+      "../local-pkg"
+     ]
+    },
+    "trusted": false
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "project-local-package",
+   "settings": {
+    "global": {},
+    "project": {
+     "packages": [
+      "../local-pkg"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     },
+     {
+      "path": "<root>/project/local-pkg/skills/local/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../local-pkg",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/project/local-pkg",
+       "packageRoot": "<root>/project/local-pkg"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     },
+     {
+      "path": "<root>/project/local-pkg/prompts/local.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../local-pkg",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/project/local-pkg",
+       "packageRoot": "<root>/project/local-pkg"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "same-package-both-scopes",
+   "settings": {
+    "global": {
+     "packages": [
+      "./dup-pkg"
+     ]
+    },
+    "project": {
+     "packages": [
+      "./dup-pkg"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/dup-pkg/skills/dup/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./dup-pkg",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/dup-pkg",
+       "packageRoot": "<root>/agent/dup-pkg"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/dup-pkg/skills/dup/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./dup-pkg",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/project/.dpi/dup-pkg",
+       "packageRoot": "<root>/project/.dpi/dup-pkg"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "dedupe-by-source-not-by-path",
+   "settings": {
+    "global": {
+     "packages": [
+      "./pkg-manifest"
+     ]
+    },
+    "project": {
+     "packages": [
+      "../../agent/pkg-manifest"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/a.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/b.js",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/ext/skip.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-manifest/skills/loose.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/skills/one/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-manifest/skills/two/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-manifest/prompts/p.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-manifest/themes/t.json",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-manifest",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-manifest",
+       "packageRoot": "<root>/agent/pkg-manifest",
+       "changelogPath": "<root>/agent/pkg-manifest/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "filter-plain-patterns",
+   "settings": {
+    "global": {
+     "packages": [
+      {
+       "source": "./pkg-convention",
+       "extensions": [
+        "*.ts"
+       ],
+       "skills": [
+        "alpha",
+        "!beta"
+       ],
+       "prompts": [
+        "one.md"
+       ],
+       "themes": []
+      }
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/keep.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/pkgindex/declared.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/top.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/withindex/index.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-convention/skills/alpha/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/beta/SKILL.md",
+      "enabled": false,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/root.md",
+      "enabled": false,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-convention/prompts/one.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/prompts/two.md",
+      "enabled": false,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-convention/themes/one.json",
+      "enabled": false,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "filter-override-patterns",
+   "settings": {
+    "global": {
+     "packages": [
+      {
+       "source": "./pkg-convention",
+       "prompts": [
+        "!two.md",
+        "+one.md"
+       ],
+       "themes": [
+        "+th.json"
+       ]
+      }
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/keep.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/pkgindex/declared.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/top.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/withindex/index.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-convention/skills/alpha/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/beta/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-convention/prompts/one.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/prompts/two.md",
+      "enabled": false,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-convention/themes/one.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "autoload-disabled-delta",
+   "settings": {
+    "global": {
+     "packages": [
+      {
+       "source": "./pkg-convention",
+       "skills": [
+        "-skills/alpha"
+       ]
+      }
+     ]
+    },
+    "project": {
+     "packages": [
+      {
+       "source": "../../agent/pkg-convention",
+       "autoload": false,
+       "skills": [
+        "-skills/beta",
+        "+skills/alpha"
+       ]
+      }
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/keep.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/pkgindex/declared.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/top.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/withindex/index.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-convention/skills/alpha/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "../../agent/pkg-convention",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/beta/SKILL.md",
+      "enabled": false,
+      "metadata": {
+       "source": "../../agent/pkg-convention",
+       "scope": "project",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-convention/prompts/one.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/prompts/two.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-convention/themes/one.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "settings-entries-and-patterns",
+   "settings": {
+    "global": {
+     "extensions": [
+      "./extensions/user.ts",
+      "-./extensions/user.ts"
+     ],
+     "skills": [
+      "./skills"
+     ],
+     "prompts": [
+      "./prompts"
+     ],
+     "themes": [
+      "./themes"
+     ]
+    },
+    "project": {
+     "extensions": [
+      "./extensions/project.ts"
+     ],
+     "skills": [
+      "./skills",
+      "!project-skill"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": false,
+      "metadata": {
+       "source": "local",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "local",
+       "scope": "project",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "local",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "local",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": false,
+      "metadata": {
+       "source": "local",
+       "scope": "project",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "local",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "local",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "builtin-extensions",
+   "settings": {
+    "global": {},
+    "project": {},
+    "trusted": true
+   },
+   "builtinExtensions": [
+    "mcp",
+    "tool-search"
+   ],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     },
+     {
+      "path": "builtin:mcp",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "builtin:tool-search",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "builtin-extensions-disabled-by-project",
+   "settings": {
+    "global": {},
+    "project": {
+     "extensions": [
+      "-builtin:mcp"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [
+    "mcp",
+    "tool-search"
+   ],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     },
+     {
+      "path": "builtin:mcp",
+      "enabled": false,
+      "metadata": {
+       "source": "builtin",
+       "scope": "project",
+       "origin": "top-level"
+      }
+     },
+     {
+      "path": "builtin:tool-search",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "builtin-extensions-force-included",
+   "settings": {
+    "global": {
+     "extensions": [
+      "-builtin:mcp"
+     ]
+    },
+    "project": {
+     "extensions": [
+      "+builtin:mcp"
+     ]
+    },
+    "trusted": true
+   },
+   "builtinExtensions": [
+    "mcp"
+   ],
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     },
+     {
+      "path": "builtin:mcp",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "project",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  }
+ ],
+ "resolveExtensionSources": [
+  {
+   "name": "user",
+   "sources": [
+    "./local-pkg",
+    "builtin:mcp",
+    "./pkg-convention"
+   ],
+   "options": {
+    "local": false,
+    "temporary": false
+   },
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/pkg-convention/extensions/keep.tmp.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/pkgindex/declared.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/top.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/extensions/withindex/index.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "builtin:mcp",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "user",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/pkg-convention/skills/alpha/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/beta/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/skills/root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/pkg-convention/prompts/one.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     },
+     {
+      "path": "<root>/agent/pkg-convention/prompts/two.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/pkg-convention/themes/one.json",
+      "enabled": true,
+      "metadata": {
+       "source": "./pkg-convention",
+       "scope": "user",
+       "origin": "package",
+       "baseDir": "<root>/agent/pkg-convention",
+       "packageRoot": "<root>/agent/pkg-convention",
+       "changelogPath": "<root>/agent/pkg-convention/CHANGELOG.md"
+      }
+     }
+    ],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "local",
+   "sources": [
+    "./local-pkg",
+    "builtin:mcp",
+    "./pkg-convention"
+   ],
+   "options": {
+    "local": true,
+    "temporary": false
+   },
+   "expect": {
+    "extensions": [
+     {
+      "path": "builtin:mcp",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "project",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [],
+    "prompts": [],
+    "themes": [],
+    "installFailures": []
+   }
+  },
+  {
+   "name": "temporary",
+   "sources": [
+    "./local-pkg",
+    "builtin:mcp",
+    "./pkg-convention"
+   ],
+   "options": {
+    "local": false,
+    "temporary": true
+   },
+   "expect": {
+    "extensions": [
+     {
+      "path": "builtin:mcp",
+      "enabled": true,
+      "metadata": {
+       "source": "builtin",
+       "scope": "temporary",
+       "origin": "top-level"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/project/local-pkg/skills/local/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./local-pkg",
+       "scope": "temporary",
+       "origin": "package",
+       "baseDir": "<root>/project/local-pkg",
+       "packageRoot": "<root>/project/local-pkg"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/project/local-pkg/prompts/local.md",
+      "enabled": true,
+      "metadata": {
+       "source": "./local-pkg",
+       "scope": "temporary",
+       "origin": "package",
+       "baseDir": "<root>/project/local-pkg",
+       "packageRoot": "<root>/project/local-pkg"
+      }
+     }
+    ],
+    "themes": [],
+    "installFailures": []
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "configured",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/name",
+      "npm:plain@1.2.3",
+      {
+       "source": "npm:@scope/filtered",
+       "skills": [
+        "-x"
+       ]
+      },
+      "git:github.com/user/repo",
+      "https://github.com/user/other",
+      "./local-pkg",
+      "./does-not-exist"
+     ]
+    },
+    "project": {
+     "packages": [
+      "./local-pkg",
+      "npm:@scope/name"
+     ]
+    },
+    "trusted": true
+   },
+   "expect": {
+    "listConfiguredPackages": [
+     {
+      "source": "npm:@scope/name",
+      "scope": "user",
+      "filtered": false,
+      "installedPath": "<root>/agent/npm/node_modules/@scope/name"
+     },
+     {
+      "source": "npm:plain@1.2.3",
+      "scope": "user",
+      "filtered": false
+     },
+     {
+      "source": "npm:@scope/filtered",
+      "scope": "user",
+      "filtered": true,
+      "installedPath": "<root>/agent/npm/node_modules/@scope/filtered"
+     },
+     {
+      "source": "git:github.com/user/repo",
+      "scope": "user",
+      "filtered": false,
+      "installedPath": "<root>/agent/git/github.com/user/repo"
+     },
+     {
+      "source": "https://github.com/user/other",
+      "scope": "user",
+      "filtered": false
+     },
+     {
+      "source": "./local-pkg",
+      "scope": "user",
+      "filtered": false
+     },
+     {
+      "source": "./does-not-exist",
+      "scope": "user",
+      "filtered": false
+     },
+     {
+      "source": "./local-pkg",
+      "scope": "project",
+      "filtered": false
+     },
+     {
+      "source": "npm:@scope/name",
+      "scope": "project",
+      "filtered": false
+     }
+    ],
+    "installedPaths": [
+     {
+      "source": "npm:@scope/name",
+      "user": "<root>/agent/npm/node_modules/@scope/name",
+      "project": null
+     },
+     {
+      "source": "npm:missing",
+      "user": null,
+      "project": null
+     },
+     {
+      "source": "git:github.com/user/repo",
+      "user": "<root>/agent/git/github.com/user/repo",
+      "project": null
+     },
+     {
+      "source": "./local-pkg",
+      "user": null,
+      "project": null
+     },
+     {
+      "source": ".",
+      "user": "<root>/agent",
+      "project": "<root>/project/.dpi"
+     },
+     {
+      "source": "npm:@scope/filtered",
+      "user": "<root>/agent/npm/node_modules/@scope/filtered",
+      "project": null
+     }
+    ]
+   }
+  }
+ ],
+ "mutations": [
+  {
+   "name": "add-npm",
+   "settings": {
+    "global": {
+     "packages": []
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "add",
+    "source": "npm:@scope/new@1.0.0",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [
+     "npm:@scope/new@1.0.0"
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "add-existing-with-a-version",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/name"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "add",
+    "source": "npm:@scope/name@2.0.0",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [
+     "npm:@scope/name@2.0.0"
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "add-normalises-a-local-path",
+   "settings": {
+    "global": {},
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "add",
+    "source": "./pkg-manifest",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [
+     "../project/pkg-manifest"
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "add-project-local-path",
+   "settings": {
+    "global": {},
+    "project": {
+     "packages": []
+    },
+    "trusted": true
+   },
+   "operation": {
+    "kind": "add",
+    "source": "./local-pkg",
+    "local": true
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [],
+    "projectPackages": [
+     "../local-pkg"
+    ]
+   }
+  },
+  {
+   "name": "add-object-form",
+   "settings": {
+    "global": {
+     "packages": [
+      {
+       "source": "npm:@scope/filtered",
+       "skills": [
+        "-x"
+       ]
+      }
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "add",
+    "source": "npm:@scope/filtered@3.0.0",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [
+     {
+      "source": "npm:@scope/filtered@3.0.0",
+      "skills": [
+       "-x"
+      ]
+     }
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "remove-npm",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/name@1.0.0",
+      "npm:other"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "remove",
+    "source": "npm:@scope/name",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [
+     "npm:other"
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "remove-absent",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:other"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "remove",
+    "source": "npm:@scope/name",
+    "local": false
+   },
+   "expect": {
+    "changed": false,
+    "globalPackages": [
+     "npm:other"
+    ],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "remove-git-by-https",
+   "settings": {
+    "global": {
+     "packages": [
+      "git:github.com/user/repo"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "operation": {
+    "kind": "remove",
+    "source": "https://github.com/user/repo.git",
+    "local": false
+   },
+   "expect": {
+    "changed": true,
+    "globalPackages": [],
+    "projectPackages": []
+   }
+  },
+  {
+   "name": "remove-local",
+   "settings": {
+    "global": {},
+    "project": {
+     "packages": [
+      "./local-pkg"
+     ],
+     "trusted": true
+    },
+    "trusted": true
+   },
+   "operation": {
+    "kind": "remove",
+    "source": "./local-pkg",
+    "local": true
+   },
+   "expect": {
+    "changed": false,
+    "globalPackages": [],
+    "projectPackages": [
+     "./local-pkg"
+    ]
+   }
+  }
+ ],
+ "installs": [
+  {
+   "name": "npm-install-fails",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/broken@1.0.0"
+     ],
+     "npmCommand": [
+      "node",
+      "<root>/npm-stub.cjs",
+      "<root>/stub-config.json"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "offline": false,
+   "exitCode": 3,
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": [
+     {
+      "source": "npm:@scope/broken@1.0.0",
+      "scope": "user",
+      "message": "node <root>/npm-stub.cjs <root>/stub-config.json install @scope/broken@1.0.0 --prefix <root>/agent/npm --legacy-peer-deps --no-audit --no-fund failed with code 3"
+     }
+    ],
+    "events": [
+     {
+      "type": "start",
+      "action": "install",
+      "source": "npm:@scope/broken@1.0.0",
+      "message": "Installing npm:@scope/broken@1.0.0..."
+     },
+     {
+      "type": "error",
+      "action": "install",
+      "source": "npm:@scope/broken@1.0.0",
+      "message": "node <root>/npm-stub.cjs <root>/stub-config.json install @scope/broken@1.0.0 --prefix <root>/agent/npm --legacy-peer-deps --no-audit --no-fund failed with code 3"
+     }
+    ],
+    "commands": [
+     {
+      "args": [
+       "root",
+       "-g"
+      ],
+      "cwd": "<cwd>"
+     },
+     {
+      "args": [
+       "install",
+       "@scope/broken@1.0.0",
+       "--prefix",
+       "<root>/agent/npm",
+       "--legacy-peer-deps",
+       "--no-audit",
+       "--no-fund"
+      ],
+      "cwd": "<cwd>"
+     }
+    ],
+    "managedFiles": {
+     "agent/npm/package.json": "{\n  \"name\": \"dpi-extensions\",\n  \"private\": true\n}",
+     "agent/npm/.gitignore": "*\n!.gitignore\n"
+    }
+   }
+  },
+  {
+   "name": "npm-install-fails-with-pnpm-flags",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/broken"
+     ],
+     "npmCommand": [
+      "node",
+      "<root>/npm-stub.cjs",
+      "<root>/stub-config.json",
+      "--",
+      "pnpm"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "offline": false,
+   "exitCode": 1,
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": [
+     {
+      "source": "npm:@scope/broken",
+      "scope": "user",
+      "message": "node <root>/npm-stub.cjs <root>/stub-config.json -- pnpm install @scope/broken --prefix <root>/agent/npm --config.auto-install-peers=false --config.strict-peer-dependencies=false --config.strict-dep-builds=false failed with code 1"
+     }
+    ],
+    "events": [
+     {
+      "type": "start",
+      "action": "install",
+      "source": "npm:@scope/broken",
+      "message": "Installing npm:@scope/broken..."
+     },
+     {
+      "type": "error",
+      "action": "install",
+      "source": "npm:@scope/broken",
+      "message": "node <root>/npm-stub.cjs <root>/stub-config.json -- pnpm install @scope/broken --prefix <root>/agent/npm --config.auto-install-peers=false --config.strict-peer-dependencies=false --config.strict-dep-builds=false failed with code 1"
+     }
+    ],
+    "commands": [
+     {
+      "args": [
+       "--",
+       "pnpm",
+       "list",
+       "-g",
+       "--depth",
+       "0",
+       "--json"
+      ],
+      "cwd": "<cwd>"
+     },
+     {
+      "args": [
+       "--",
+       "pnpm",
+       "install",
+       "@scope/broken",
+       "--prefix",
+       "<root>/agent/npm",
+       "--config.auto-install-peers=false",
+       "--config.strict-peer-dependencies=false",
+       "--config.strict-dep-builds=false"
+      ],
+      "cwd": "<cwd>"
+     }
+    ],
+    "managedFiles": {
+     "agent/npm/package.json": "{\n  \"name\": \"dpi-extensions\",\n  \"private\": true\n}",
+     "agent/npm/.gitignore": "*\n!.gitignore\n"
+    }
+   }
+  },
+  {
+   "name": "npm-install-fails-with-bun-flags",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/broken"
+     ],
+     "npmCommand": [
+      "node",
+      "<root>/npm-stub.cjs",
+      "<root>/stub-config.json",
+      "--",
+      "bun"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "offline": false,
+   "exitCode": 0,
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": [],
+    "events": [
+     {
+      "type": "start",
+      "action": "install",
+      "source": "npm:@scope/broken",
+      "message": "Installing npm:@scope/broken..."
+     },
+     {
+      "type": "complete",
+      "action": "install",
+      "source": "npm:@scope/broken"
+     }
+    ],
+    "commands": [
+     {
+      "args": [
+       "--",
+       "bun",
+       "pm",
+       "bin",
+       "-g"
+      ],
+      "cwd": "<cwd>"
+     },
+     {
+      "args": [
+       "--",
+       "bun",
+       "install",
+       "@scope/broken",
+       "--cwd",
+       "<root>/agent/npm",
+       "--omit=peer"
+      ],
+      "cwd": "<cwd>"
+     }
+    ],
+    "managedFiles": {
+     "agent/npm/package.json": "{\n  \"name\": \"dpi-extensions\",\n  \"private\": true\n}",
+     "agent/npm/.gitignore": "*\n!.gitignore\n"
+    }
+   }
+  },
+  {
+   "name": "npm-install-offline",
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/broken"
+     ]
+    },
+    "project": {},
+    "trusted": true
+   },
+   "offline": true,
+   "exitCode": 0,
+   "expect": {
+    "extensions": [
+     {
+      "path": "<root>/agent/extensions/user.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/extensions/project.ts",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "skills": [
+     {
+      "path": "<root>/agent/skills/user-root.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/agent/skills/user-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/home/.agents/skills/home-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/home/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.agents/skills/project-agents/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.agents"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/skills/project-skill/SKILL.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "prompts": [
+     {
+      "path": "<root>/agent/prompts/user.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/prompts/project.md",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "themes": [
+     {
+      "path": "<root>/agent/themes/user.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "user",
+       "origin": "top-level",
+       "baseDir": "<root>/agent"
+      }
+     },
+     {
+      "path": "<root>/project/.dpi/themes/project.json",
+      "enabled": true,
+      "metadata": {
+       "source": "auto",
+       "scope": "project",
+       "origin": "top-level",
+       "baseDir": "<root>/project/.dpi"
+      }
+     }
+    ],
+    "installFailures": [],
+    "events": [],
+    "commands": [],
+    "managedFiles": {
+     "agent/npm/package.json": null,
+     "agent/npm/.gitignore": null
+    }
+   }
+  }
+ ],
+ "warnings": [
+  {
+   "failure": {
+    "source": "npm:@scope/broken",
+    "scope": "user",
+    "message": "npm install failed with code 1"
+   },
+   "warning": "Extension package \"npm:@scope/broken\": failed to install (npm install failed with code 1). Run \"dpi remove npm:@scope/broken\" to remove it from settings.json."
+  },
+  {
+   "failure": {
+    "source": "git:github.com/user/missing",
+    "scope": "project",
+    "message": "git clone failed with code 128"
+   },
+   "warning": "Extension package \"git:github.com/user/missing\": failed to install (git clone failed with code 128). Run \"dpi remove git:github.com/user/missing --local\" to remove it from settings.json."
+  },
+  {
+   "failure": {
+    "source": "./local",
+    "scope": "temporary",
+    "message": "Path does not exist: /tmp/x"
+   },
+   "warning": "Extension package \"./local\": failed to install (Path does not exist: /tmp/x). Check the source and try again."
+  }
+ ],
+ "cli": [
+  {
+   "name": "not-a-package-command",
+   "args": [
+    "bogus"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": false,
+    "exitCode": null,
+    "stdout": "",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "list-empty",
+   "args": [
+    "list",
+    "--approve"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "No packages installed.\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "list-both-scopes",
+   "args": [
+    "list",
+    "--approve"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/name",
+      {
+       "source": "npm:@scope/filtered",
+       "skills": [
+        "-x"
+       ]
+      }
+     ]
+    },
+    "project": {
+     "packages": [
+      "./local-pkg"
+     ]
+    }
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "User packages:\n  npm:@scope/name\n    <root>/agent/npm/node_modules/@scope/name\n  npm:@scope/filtered (filtered)\n    <root>/agent/npm/node_modules/@scope/filtered\n\nProject packages:\n  ./local-pkg\n",
+    "stderr": "",
+    "globalAfter": {
+     "packages": [
+      "npm:@scope/name",
+      {
+       "source": "npm:@scope/filtered",
+       "skills": [
+        "-x"
+       ]
+      }
+     ]
+    },
+    "projectAfter": {
+     "packages": [
+      "./local-pkg"
+     ]
+    },
+    "commands": []
+   }
+  },
+  {
+   "name": "install-help",
+   "args": [
+    "install",
+    "-h"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Usage:\n  dpi install <source> [-l] [--approve|--no-approve]\n\nInstall a package and add it to settings.\n\nOptions:\n  -l, --local       Install project-locally (.dpi/settings.json)\n  -a, --approve     Trust project-local files for this command\n  -na, --no-approve Ignore project-local files for this command\n\nExamples:\n  dpi install npm:@foo/bar\n  dpi install git:github.com/user/repo\n  dpi install git:git@github.com:user/repo\n  dpi install https://github.com/user/repo\n  dpi install ssh://git@github.com/user/repo\n  dpi install ./local/path\n\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "remove-help",
+   "args": [
+    "remove",
+    "--help"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Usage:\n  dpi remove <source> [-l] [--approve|--no-approve]\n\nRemove a package and its source from settings.\nAlias: dpi uninstall <source> [-l]\n\nOptions:\n  -l, --local       Remove from project settings (.dpi/settings.json)\n  -a, --approve     Trust project-local files for this command\n  -na, --no-approve Ignore project-local files for this command\n\nExamples:\n  dpi remove npm:@foo/bar\n  dpi uninstall npm:@foo/bar\n\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "update-help",
+   "args": [
+    "update",
+    "-h"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Usage:\n  dpi update [source|self|dpi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]\n\nUpdate dpi, installed packages, or model catalogs.\n\nOptions:\n  --self                  Update dpi only (default when no target is given)\n  --extensions            Update installed packages only\n  --models                Refresh model catalogs only\n  --all                   Update dpi and installed packages\n  --extension <source>    Update one package only\n  -a, --approve           Trust project-local files for this command\n  -na, --no-approve       Ignore project-local files for this command\n  --force                 Reinstall dpi even if the current version is latest\n\nShort forms:\n  dpi update                Update dpi only\n  dpi update --all          Update dpi and all extensions\n  dpi update --models       Refresh model catalogs only\n  dpi update <source>       Update one package\n  dpi update dpi             Update dpi only (self works as alias to dpi)\n\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "list-help",
+   "args": [
+    "list",
+    "-h"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Usage:\n  dpi list [--approve|--no-approve]\n\nList installed packages from user and project settings.\n\nOptions:\n  -a, --approve      Trust project-local files for this command\n  -na, --no-approve  Ignore project-local files for this command\n\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "install-missing-source",
+   "args": [
+    "install"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Missing install source.\nUsage: dpi install <source> [-l] [--approve|--no-approve]\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "unknown-option",
+   "args": [
+    "install",
+    "--bogus",
+    "x"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Unknown option --bogus for \"install\".\nUse \"dpi --help\" or \"dpi install <source> [-l] [--approve|--no-approve]\".\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "unexpected-argument",
+   "args": [
+    "install",
+    "a",
+    "b"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Unexpected argument b.\nUsage: dpi install <source> [-l] [--approve|--no-approve]\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "missing-option-value",
+   "args": [
+    "update",
+    "--extension"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Missing value for --extension.\nUsage: dpi update [source|self|dpi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "conflicting-options",
+   "args": [
+    "update",
+    "--all",
+    "--self"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "--all cannot be combined with --self, --extensions, --models, or --extension\nUsage: dpi update [source|self|dpi] [--self|--extensions|--models|--all] [--extension <source>] [--approve|--no-approve] [--force]\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "local-on-list",
+   "args": [
+    "list",
+    "--local"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Unknown option --local for \"list\".\nUse \"dpi --help\" or \"dpi list [--approve|--no-approve]\".\n",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "install-local",
+   "args": [
+    "install",
+    "./local-pkg",
+    "--approve"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Installing ./local-pkg...\nInstalled ./local-pkg\n",
+    "stderr": "",
+    "globalAfter": {
+     "packages": [
+      "../project/local-pkg"
+     ]
+    },
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "remove-absent",
+   "args": [
+    "remove",
+    "npm:@scope/absent",
+    "--approve"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {
+     "npmCommand": [
+      "node",
+      "<root>/npm-stub.cjs",
+      "<root>/stub-config.json"
+     ]
+    },
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": 1,
+    "stdout": "Removing npm:@scope/absent...\n",
+    "stderr": "No matching package found for npm:@scope/absent\n",
+    "globalAfter": {
+     "npmCommand": [
+      "node",
+      "<root>/npm-stub.cjs",
+      "<root>/stub-config.json"
+     ]
+    },
+    "projectAfter": {},
+    "commands": [
+     {
+      "args": [
+       "uninstall",
+       "@scope/absent",
+       "--prefix",
+       "<root>/agent/npm",
+       "--legacy-peer-deps",
+       "--no-audit",
+       "--no-fund"
+      ],
+      "cwd": "<cwd>"
+     }
+    ]
+   }
+  },
+  {
+   "name": "update-extensions-no-packages",
+   "args": [
+    "update",
+    "--extensions",
+    "--approve"
+   ],
+   "offline": false,
+   "settings": {
+    "global": {},
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Packages are already up to date\n",
+    "stderr": "",
+    "globalAfter": {},
+    "projectAfter": {},
+    "commands": []
+   }
+  },
+  {
+   "name": "update-extensions-offline",
+   "args": [
+    "update",
+    "--extensions",
+    "--approve"
+   ],
+   "offline": true,
+   "settings": {
+    "global": {
+     "packages": [
+      "npm:@scope/name"
+     ]
+    },
+    "project": {}
+   },
+   "expect": {
+    "handled": true,
+    "exitCode": null,
+    "stdout": "Skipped package updates (offline mode)\n",
+    "stderr": "",
+    "globalAfter": {
+     "packages": [
+      "npm:@scope/name"
+     ]
+    },
+    "projectAfter": {},
+    "commands": []
+   }
+  }
+ ]
+}

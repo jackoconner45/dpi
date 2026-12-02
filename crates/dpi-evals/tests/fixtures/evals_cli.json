@@ -1,0 +1,997 @@
+{
+	"parse": [
+		{
+			"name": "missing_model",
+			"args": [],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Set DPI_PROVIDER and DPI_MODEL, or pass --provider and --model."
+			}
+		},
+		{
+			"name": "only_provider",
+			"args": [],
+			"environment": {
+				"provider": "p",
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Set both DPI_PROVIDER and DPI_MODEL, or neither."
+			}
+		},
+		{
+			"name": "only_model",
+			"args": [],
+			"environment": {
+				"provider": null,
+				"model": "m",
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Set both DPI_PROVIDER and DPI_MODEL, or neither."
+			}
+		},
+		{
+			"name": "blank_env",
+			"args": [],
+			"environment": {
+				"provider": " ",
+				"model": " ",
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Set DPI_PROVIDER and DPI_MODEL, or pass --provider and --model."
+			}
+		},
+		{
+			"name": "missing_option_value",
+			"args": [
+				"--provider"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Missing value for --provider."
+			}
+		},
+		{
+			"name": "option_value_is_option",
+			"args": [
+				"--provider",
+				"--model",
+				"m"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Missing value for --provider."
+			}
+		},
+		{
+			"name": "empty_inline_value",
+			"args": [
+				"--model="
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Missing value for --model."
+			}
+		},
+		{
+			"name": "unsupported_argument",
+			"args": [
+				"--unknown"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Unsupported eval argument: --unknown"
+			}
+		},
+		{
+			"name": "missing_filter_value",
+			"args": [
+				"-t"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Missing value for -t."
+			}
+		},
+		{
+			"name": "empty_test_name_pattern",
+			"args": [
+				"--testNamePattern="
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Missing value for --testNamePattern."
+			}
+		},
+		{
+			"name": "zero_runs",
+			"args": [
+				"--provider",
+				"p",
+				"--model",
+				"m",
+				"--runs-per-variant",
+				"0"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Runs per variant must be a positive integer."
+			}
+		},
+		{
+			"name": "fractional_runs",
+			"args": [
+				"--provider",
+				"p",
+				"--model",
+				"m",
+				"--runs-per-variant",
+				"1.5"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Runs per variant must be a positive integer."
+			}
+		},
+		{
+			"name": "non_doc_selection",
+			"args": [
+				"--provider",
+				"p",
+				"--model",
+				"m",
+				"evals/smoke.eval.ts"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Unsupported eval argument: evals/smoke.eval.ts"
+			}
+		},
+		{
+			"name": "outside_package",
+			"args": [
+				"--provider",
+				"p",
+				"--model",
+				"m",
+				"../tui/src/index.ts"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Unsupported eval argument: ../tui/src/index.ts"
+			}
+		},
+		{
+			"name": "no_auth_file",
+			"args": [
+				"--provider",
+				"openai-codex",
+				"--model",
+				"gpt-5.6-sol",
+				"evals/models.docs.eval.ts"
+			],
+			"environment": {
+				"provider": null,
+				"model": null,
+				"runsPerVariant": null,
+				"agentDir": "empty"
+			},
+			"result": {
+				"exitCode": 1,
+				"error": "Eval authentication file does not exist: TMP/empty-agent/auth.json"
+			}
+		}
+	],
+	"end_to_end": {
+		"args": [
+			"evals/models.docs.eval.ts"
+		],
+		"environment": {
+			"provider": " openai-codex ",
+			"model": " gpt-5.6-sol ",
+			"runsPerVariant": " 2 ",
+			"agentDir": "authed"
+		},
+		"exitCode": 1,
+		"error": null,
+		"dockerInvocations": [
+			[
+				"build",
+				"--target",
+				"without_docs",
+				"--tag",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--file",
+				"/home/malachi/pi/packages/evals/docker/Dockerfile",
+				"/home/malachi/pi"
+			],
+			[
+				"image",
+				"inspect",
+				"--format",
+				"{{.Id}}",
+				"dpi-evals-d1092da85f01-without-docs:local"
+			],
+			[
+				"build",
+				"--target",
+				"with_docs",
+				"--tag",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--file",
+				"/home/malachi/pi/packages/evals/docker/Dockerfile",
+				"/home/malachi/pi"
+			],
+			[
+				"image",
+				"inspect",
+				"--format",
+				"{{.Id}}",
+				"dpi-evals-d1092da85f01-with-docs:local"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--discover",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--discover",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model adds the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model adds the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model adds the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model adds the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model removes the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model removes the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-with-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model removes the model$"
+			],
+			[
+				"run",
+				"--rm",
+				"--read-only",
+				"--tmpfs",
+				"/tmp:rw,exec,mode=1777",
+				"--tmpfs",
+				"/repo/node_modules/.vite-temp:rw,exec,mode=1777",
+				"--mount",
+				"type=bind,source=ARTIFACTS,target=/artifacts",
+				"--env",
+				"DPI_EVAL_ARTIFACT_DIR=/artifacts",
+				"--env",
+				"DPI_EVAL_RUNS_PER_VARIANT=2",
+				"--env",
+				"DPI_EVAL_SANDBOX_UID=65532",
+				"--env",
+				"DPI_EVAL_SANDBOX_GID=65532",
+				"--env",
+				"DPI_PROVIDER=openai-codex",
+				"--env",
+				"DPI_MODEL=gpt-5.6-sol",
+				"--env",
+				"DPI_EVAL_ARTIFACT_UID=1000",
+				"--env",
+				"DPI_EVAL_ARTIFACT_GID=1000",
+				"--mount",
+				"type=bind,source=TMP,target=/run/dpi-eval-secrets/auth.json,readonly",
+				"dpi-evals-d1092da85f01-without-docs:local",
+				"--project",
+				"docs",
+				"evals/models.docs.eval.ts",
+				"--testNamePattern",
+				"^Add model removes the model$"
+			]
+		],
+		"protocol": {
+			"schemaVersion": 1,
+			"model": "openai-codex/gpt-5.6-sol",
+			"runsPerVariant": 2,
+			"images": {
+				"without_docs": {
+					"name": "dpi-evals-d1092da85f01-without-docs:local",
+					"id": "sha256:pievalsddafwithoutdocslocal"
+				},
+				"with_docs": {
+					"name": "dpi-evals-d1092da85f01-with-docs:local",
+					"id": "sha256:pievalsddafwithdocslocal"
+				}
+			},
+			"files": [
+				"evals/models.docs.eval.ts"
+			],
+			"cases": [
+				{
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"file": "evals/models.docs.eval.ts"
+				},
+				{
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"file": "evals/models.docs.eval.ts"
+				}
+			],
+			"tasks": [
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > adds the model",
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"variant": "without_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > adds the model",
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"variant": "with_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > adds the model",
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"variant": "with_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > adds the model",
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"variant": "without_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > removes the model",
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"variant": "without_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > removes the model",
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"variant": "with_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > removes the model",
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"variant": "with_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2
+				},
+				{
+					"file": "evals/models.docs.eval.ts",
+					"fullName": "Add model > removes the model",
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"variant": "without_docs",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2
+				}
+			],
+			"protocolDigest": "42bc536d1e50db0d819b79a18dfeef6f0a8250f270c40c517c07c93683f40277"
+		},
+		"protocolText": "{\n  \"schemaVersion\": 1,\n  \"model\": \"openai-codex/gpt-5.6-sol\",\n  \"runsPerVariant\": 2,\n  \"images\": {\n    \"without_docs\": {\n      \"name\": \"dpi-evals-d1092da85f01-without-docs:local\",\n      \"id\": \"sha256:pievalsddafwithoutdocslocal\"\n    },\n    \"with_docs\": {\n      \"name\": \"dpi-evals-d1092da85f01-with-docs:local\",\n      \"id\": \"sha256:pievalsddafwithdocslocal\"\n    }\n  },\n  \"files\": [\n    \"evals/models.docs.eval.ts\"\n  ],\n  \"cases\": [\n    {\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"adds the model\",\n      \"file\": \"evals/models.docs.eval.ts\"\n    },\n    {\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"removes the model\",\n      \"file\": \"evals/models.docs.eval.ts\"\n    }\n  ],\n  \"tasks\": [\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > adds the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"adds the model\",\n      \"variant\": \"without_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 1\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > adds the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"adds the model\",\n      \"variant\": \"with_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 1\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > adds the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"adds the model\",\n      \"variant\": \"with_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 2\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > adds the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"adds the model\",\n      \"variant\": \"without_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 2\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > removes the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"removes the model\",\n      \"variant\": \"without_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 1\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > removes the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"removes the model\",\n      \"variant\": \"with_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 1\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > removes the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"removes the model\",\n      \"variant\": \"with_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 2\n    },\n    {\n      \"file\": \"evals/models.docs.eval.ts\",\n      \"fullName\": \"Add model > removes the model\",\n      \"evalSet\": \"Add model\",\n      \"caseId\": \"removes the model\",\n      \"variant\": \"without_docs\",\n      \"model\": \"openai-codex/gpt-5.6-sol\",\n      \"runNumber\": 2\n    }\n  ],\n  \"protocolDigest\": \"42bc536d1e50db0d819b79a18dfeef6f0a8250f270c40c517c07c93683f40277\"\n}\n",
+		"expectedRuns": [
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > adds the model",
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > adds the model",
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > adds the model",
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > adds the model",
+				"evalSet": "Add model",
+				"caseId": "adds the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > removes the model",
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > removes the model",
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 1
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > removes the model",
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "with_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			},
+			{
+				"file": "evals/models.docs.eval.ts",
+				"fullName": "Add model > removes the model",
+				"evalSet": "Add model",
+				"caseId": "removes the model",
+				"variant": "without_docs",
+				"model": "openai-codex/gpt-5.6-sol",
+				"runNumber": 2
+			}
+		],
+		"observations": "{\"evalSet\":\"Add model\",\"caseId\":\"adds the model\",\"variant\":\"without_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":1,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"adds the model\",\"variant\":\"with_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":1,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"adds the model\",\"variant\":\"with_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":2,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"adds the model\",\"variant\":\"without_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":2,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"removes the model\",\"variant\":\"without_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":1,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"removes the model\",\"variant\":\"with_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":1,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"removes the model\",\"variant\":\"with_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":2,\"outcome\":\"errored\"}\n{\"evalSet\":\"Add model\",\"caseId\":\"removes the model\",\"variant\":\"without_docs\",\"model\":\"openai-codex/gpt-5.6-sol\",\"runNumber\":2,\"outcome\":\"errored\"}\n",
+		"report": {
+			"schemaVersion": 3,
+			"protocolDigest": "42bc536d1e50db0d819b79a18dfeef6f0a8250f270c40c517c07c93683f40277",
+			"control": "without_docs",
+			"treatment": "with_docs",
+			"comparisons": [
+				{
+					"evalSet": "Add model",
+					"totalPairs": 4,
+					"eligiblePairs": 0,
+					"blockedPairs": 4,
+					"controlPassRate": null,
+					"treatmentPassRate": null,
+					"lift": null,
+					"flags": [],
+					"totalTokens": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"toolCalls": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"totalMs": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					},
+					"estimatedCostUsd": {
+						"eligiblePairs": 0,
+						"controlMean": null,
+						"treatmentMean": null,
+						"meanDelta": null
+					}
+				}
+			],
+			"blockedPairs": [
+				{
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"without_docs: errored",
+						"with_docs: errored"
+					]
+				},
+				{
+					"evalSet": "Add model",
+					"caseId": "adds the model",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2,
+					"reasons": [
+						"without_docs: errored",
+						"with_docs: errored"
+					]
+				},
+				{
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 1,
+					"reasons": [
+						"without_docs: errored",
+						"with_docs: errored"
+					]
+				},
+				{
+					"evalSet": "Add model",
+					"caseId": "removes the model",
+					"model": "openai-codex/gpt-5.6-sol",
+					"runNumber": 2,
+					"reasons": [
+						"without_docs: errored",
+						"with_docs: errored"
+					]
+				}
+			],
+			"operationalTotals": [
+				{
+					"variant": "without_docs",
+					"runs": 4,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				},
+				{
+					"variant": "with_docs",
+					"runs": 4,
+					"inputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"outputTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheReadTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"cacheWriteTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalTokens": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"toolCalls": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"totalMs": {
+						"availableRuns": 0,
+						"total": null
+					},
+					"estimatedCostUsd": {
+						"availableRuns": 0,
+						"total": null
+					}
+				}
+			]
+		},
+		"reportText": "\u001b[1mDocumentation Eval Comparisons\u001b[22m\n  Add model\n         Pairs  0/4 eligible\n     Pass rate  withheld because pairs are blocked\n        Tokens  unavailable\n         Tools  unavailable\n       Latency  unavailable\n     Est. cost  unavailable\n  Operational totals\n    without_docs: 4 runs, unavailable (0/4 measured), unavailable (0/4 measured), unavailable (0/4 measured), unavailable (0/4 measured)\n    with_docs: 4 runs, unavailable (0/4 measured), unavailable (0/4 measured), unavailable (0/4 measured), unavailable (0/4 measured)\n  Blocked pairs\n    Add model/adds the model/openai-codex/gpt-5.6-sol/run-1: without_docs: errored; with_docs: errored\n    Add model/adds the model/openai-codex/gpt-5.6-sol/run-2: without_docs: errored; with_docs: errored\n    Add model/removes the model/openai-codex/gpt-5.6-sol/run-1: without_docs: errored; with_docs: errored\n    Add model/removes the model/openai-codex/gpt-5.6-sol/run-2: without_docs: errored; with_docs: errored\n"
+	}
+}

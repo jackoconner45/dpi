@@ -19,8 +19,8 @@
 use std::fmt;
 use std::rc::Rc;
 
-use pi_schema::Value as JsonValue;
-use pi_schema::json::stringify;
+use dpi_schema::Value as JsonValue;
+use dpi_schema::json::stringify;
 
 /// The link protocol's version, announced in `hello` (design §22).
 ///

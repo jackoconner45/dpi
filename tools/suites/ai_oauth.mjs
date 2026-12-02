@@ -20,7 +20,7 @@
 //
 //   * `formatErrorDetails` appends `; stack=<V8 stack ...>` to the error message. The suite cuts the
 //     message at `; stack=` (`stripStack`), and the port's message must equal the recorded prefix
-//     exactly. The missing stack segment is documented in `crates/pi-ai/src/oauth/mod.rs`.
+//     exactly. The missing stack segment is documented in `crates/dpi-ai/src/oauth/mod.rs`.
 //   * `JSON.parse`'s failure text is V8's ("Unexpected token 'x', ..."). An `invalidJson` case
 //     records the message up to `; details=` and the port is required to keep that prefix and to add
 //     a non-empty detail.
@@ -32,12 +32,12 @@
 // `github-copilot.ts` imports the generated model catalog, whose JSON data file is gitignored and
 // absent in this checkout; the loader hook below supplies a two-model stub so the module loads, and
 // the fixture's `knownModelIds` are that stub's ids. The port takes the known ids from its caller for
-// exactly this reason (see `crates/pi-ai/src/oauth/github_copilot.rs`).
+// exactly this reason (see `crates/dpi-ai/src/oauth/github_copilot.rs`).
 //
 // `PI_OAUTH_CALLBACK_HOST` is read at module load, so the whole recording runs with it unset; the
 // port's env override is covered by a cargo test instead.
 //
-// Usage: node tools/suites/ai_oauth.mjs > crates/pi-ai/tests/fixtures/oauth.json
+// Usage: node tools/suites/ai_oauth.mjs > crates/dpi-ai/tests/fixtures/oauth.json
 
 import { connect } from "node:net";
 import { registerHooks } from "node:module";
