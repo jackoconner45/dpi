@@ -222,8 +222,9 @@ fn cluster_width(segment: &str) -> usize {
         return 2;
     }
 
-    // Strip leading non-printing characters to reach the base.
-    let base: String = {
+    // Strip leading non-printing characters to reach the base. A slice is enough: the width only
+    // reads the characters, so copying the cluster would allocate once per cluster measured.
+    let base: &str = {
         let mut start = 0;
         for (offset, ch) in segment.char_indices() {
             if is_leading_non_printing(u32::from(ch)) {
@@ -232,7 +233,7 @@ fn cluster_width(segment: &str) -> usize {
                 break;
             }
         }
-        segment[start..].to_string()
+        &segment[start..]
     };
     let Some(cp) = base.chars().next().map(u32::from) else {
         return 0;

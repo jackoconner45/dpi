@@ -640,14 +640,14 @@ const SCROLLBAR_CELL_RESET: &str = "\x1b[0m\x1b]8;;\x07";
 
 /// Replace one cell of a row with a scrollbar glyph, keeping the row's styling.
 fn replace_scrollbar_cell(
-    line: &str,
+    line: &mut String,
     column: usize,
     total_width: usize,
     replacement: &str,
     preserve_target_background: bool,
-) -> String {
+) {
     if is_image_line(line) {
-        return line.to_string();
+        return;
     }
 
     // A row that already fits the screen needs no rebuilding: the pieces around the cell are byte
@@ -690,21 +690,21 @@ fn replace_scrollbar_cell(
                 get_active_background_ansi(target_prefix)
             )
         });
-        let before = &line[..cell_start];
-        let before_padding = start_col.saturating_sub(visible_width(before));
+        let before_padding = start_col.saturating_sub(visible_width(&line[..cell_start]));
         let cell_padding_before = column.saturating_sub(start_col);
         let cell_padding_after = end_col.saturating_sub(column + 1);
-        let mut result = String::with_capacity(
-            line.len() + replacement.len() + before_padding + cell_padding_before + cell_padding_after + 8,
+        // The cell and its styling are replaced inside the row: moving the tail is cheaper than
+        // rebuilding the whole row for one glyph, and the row keeps its buffer.
+        let mut inserted = String::with_capacity(
+            replacement.len() + before_padding + cell_padding_before + cell_padding_after + 24,
         );
-        result.push_str(before);
-        result.extend(std::iter::repeat_n(' ', before_padding));
-        result.push_str(target_style.as_deref().unwrap_or(SCROLLBAR_CELL_RESET));
-        result.extend(std::iter::repeat_n(' ', cell_padding_before));
-        result.push_str(replacement);
-        result.extend(std::iter::repeat_n(' ', cell_padding_after));
-        result.push_str(&line[end_byte..]);
-        return result;
+        inserted.extend(std::iter::repeat_n(' ', before_padding));
+        inserted.push_str(target_style.as_deref().unwrap_or(SCROLLBAR_CELL_RESET));
+        inserted.extend(std::iter::repeat_n(' ', cell_padding_before));
+        inserted.push_str(replacement);
+        inserted.extend(std::iter::repeat_n(' ', cell_padding_after));
+        line.replace_range(cell_start..end_byte, &inserted);
+        return;
     }
 
     // A row wider than the screen has to be cut down, so it is walked column by column and only what
@@ -777,9 +777,9 @@ fn replace_scrollbar_cell(
             String::new()
         }
     );
-    format!(
+    *line = format!(
         "{before}{before_padding}{target_style}{cell_padding_before}{replacement}{cell_padding_after}{after}"
-    )
+    );
 }
 
 /// The byte index of a row's last visible ASCII cell, if the row ends in one.
@@ -893,13 +893,16 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
             row >= geometry.thumb_top && row < geometry.thumb_top + geometry.thumb_height as isize;
         let replacement = if is_thumb { &thumb_glyph } else { &track_glyph };
         let index = row as usize;
-        screen[index] = replace_scrollbar_cell(
-            &screen[index],
+        // Taken out so the row can be rewritten in place, then put back.
+        let mut line = std::mem::take(&mut screen[index]);
+        replace_scrollbar_cell(
+            &mut line,
             geometry.column.max(0) as usize,
             total_width,
             replacement,
             mode != ScrollViewScrollbar::Always,
         );
+        screen[index] = line;
     }
 }
 

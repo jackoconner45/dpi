@@ -697,8 +697,10 @@ fn main_alt_scroll() -> Measured {
     let mut frame = 0usize;
     measure(
         |index| {
-            // A wheel tick moves the scroll offset: the layout walk reuses component output.
-            let offset = 40.0 + ((index % 2) as f64) * 3.0;
+            // A wheel tick moves the scroll offset down one line, as scrolling through a transcript
+            // does: the rows are new every frame, so nothing is measured twice by accident. The
+            // offset wraps once every 200 frames, which is one jump back per run.
+            let offset = 40.0 + (index % 200) as f64;
             scroll_view
                 .borrow_mut()
                 .scroll_to(offset, Default::default());
