@@ -370,6 +370,9 @@ struct Transcript {
     /// document size instead of growing one for the whole run.
     stream_base: String,
     stream_append: String,
+    /// Text streamed since the paragraph started, and how many tokens it holds.
+    stream_tail: String,
+    stream_tokens: usize,
 }
 
 impl Transcript {
@@ -419,11 +422,20 @@ impl Transcript {
             streaming,
             stream_base,
             stream_append,
+            stream_tail: String::new(),
+            stream_tokens: 0,
         }
+    }
+
+    /// The streaming message's current text.
+    fn stream_text(&self) -> String {
+        format!("{}{}", self.stream_base, self.stream_append)
     }
 
     /// Put the streaming message back to its starting text, without rendering.
     fn reset_stream(&mut self) {
+        self.stream_tokens = 0;
+        self.stream_tail.clear();
         self.streaming
             .borrow_mut()
             .set_text(self.stream_base.clone());
@@ -434,6 +446,24 @@ impl Transcript {
         self.streaming
             .borrow_mut()
             .set_text(format!("{}{}", self.stream_base, self.stream_append));
+    }
+
+    /// Grow the streaming message by a few characters, as a token stream does.
+    ///
+    /// The text is new on every frame - that is what makes the lexer run again - and the paragraph
+    /// starts over after 200 tokens so one run cannot grow without bound.
+    fn stream_token(&mut self) {
+        if self.stream_tokens >= 200 {
+            self.stream_tokens = 0;
+            self.stream_tail.clear();
+        }
+        self.stream_tail.push_str(WORDS[self.stream_tokens % WORDS.len()]);
+        self.stream_tail.push(' ');
+        self.stream_tokens += 1;
+        self.streaming.borrow_mut().set_text(format!(
+            "{}{}",
+            self.stream_base, self.stream_tail
+        ));
     }
 }
 
@@ -600,9 +630,8 @@ fn main_main_append() -> Measured {
 
     measure(
         |_index| {
-            // One frame per paragraph, always from the same document size.
-            transcript.reset_stream();
-            transcript.append_paragraph();
+            // One frame per token: the message is new every frame, as a streamed answer is.
+            transcript.stream_token();
             base.borrow().render_now(false);
         },
         calibration_closure(),
@@ -718,8 +747,8 @@ fn main_alt_content() -> Measured {
     let mut frame = 0usize;
     measure(
         |index| {
-            transcript.reset_stream();
-            transcript.append_paragraph();
+            // A streamed token lands in the transcript, so the whole fullscreen frame is new work.
+            transcript.stream_token();
             status.borrow_mut().set_text(status_line(index));
             base.borrow_mut().tick(status_clock(&mut frame));
             base.borrow().render_now(false);
@@ -757,6 +786,51 @@ fn report(name: &str, measured: Measured, lines: usize) {
     println!("METRIC lines={lines}");
 }
 
+/// A measurement of the markdown lexer alone, so the streaming cost can be attributed.
+fn lex_bench() -> Measured {
+    let mut transcript = Transcript::new(MESSAGES);
+    transcript.reset_stream();
+    transcript.append_paragraph();
+    let text = transcript.stream_text();
+    let options = pi_tui_marked::Options::default();
+    let measure_run = || {
+        let start = Instant::now();
+        let tree = pi_tui_marked::Lexer::new(options.clone(), pi_tui_marked::Overrides::TUI, &[]).lex(&text);
+        let elapsed = start.elapsed().as_secs_f64() * 1_000_000.0;
+        std::hint::black_box(&tree);
+        elapsed
+    };
+    for _ in 0..4 {
+        measure_run();
+    }
+    // A control: the same size of plain prose with no markdown syntax at all.
+    let plain_text: String = (0..40)
+        .map(|index| format!("plain words number {index} with nothing special in them at all. "))
+        .collect();
+    let plain_measure = || {
+        let start = Instant::now();
+        let tree = pi_tui_marked::Lexer::new(options.clone(), pi_tui_marked::Overrides::TUI, &[]).lex(&plain_text);
+        let elapsed = start.elapsed().as_secs_f64() * 1_000_000.0;
+        std::hint::black_box(&tree);
+        elapsed
+    };
+    for _ in 0..2 {
+        plain_measure();
+    }
+    let plain: f64 = (0..10).map(|_| plain_measure()).fold(f64::INFINITY, f64::min);
+    eprintln!("LEXPLAIN us={plain:.1} bytes={}", plain_text.len());
+    let mut samples: Vec<f64> = (0..20).map(|_| measure_run()).collect();
+    samples.sort_by(|a, b| a.partial_cmp(b).expect("no NaN"));
+    Measured {
+        min_us: samples[0],
+        median_us: samples[samples.len() / 2],
+        rel: 1.0,
+        allocs_per_frame: 0.0,
+        bytes_per_frame: 0.0,
+        digest: 0,
+    }
+}
+
 fn render_lines() -> usize {
     let transcript = Transcript::new(MESSAGES);
     transcript.container.borrow().render(WIDTH).len()
@@ -770,6 +844,14 @@ fn main() {
         "main_append" => report("main_append", main_main_append(), lines),
         "alt_scroll" => report("alt_scroll", main_alt_scroll(), lines),
         "alt_content" => report("alt_content", main_alt_content(), lines),
+        "lex" => {
+            let measured = lex_bench();
+            println!("METRIC lex_us={:.1}", measured.min_us);
+            println!("METRIC lex_med_us={:.1}", measured.median_us);
+            println!("METRIC bytes_in={}", 0);
+            println!("METRIC digest=0");
+            println!("METRIC lines={lines}");
+        }
         // Convenience for a manual look: every scenario, in one process.
         "all" => {
             report("main_steady", main_main_steady(), lines);

@@ -255,18 +255,26 @@ fn url_prefix(src: &[char]) -> Option<(usize, bool)> {
         return Some((4, true));
     }
     for protocol in ["https", "http", "ftp"] {
-        let chars: Vec<char> = protocol.chars().collect();
-        if src.len() >= chars.len()
-            && src[..chars.len()]
-                .iter()
-                .zip(&chars)
-                .all(|(a, b)| a.eq_ignore_ascii_case(b))
-            && src[chars.len()..].starts_with(&[':', '/', '/'])
-        {
-            return Some((chars.len() + 3, false));
+        // Compared in place: collecting the protocol into a `Vec<char>` here allocated on every call,
+        // and the text scan calls this for every character it reads.
+        if protocol_at(src, 0, protocol) {
+            return Some((protocol.len() + 3, false));
         }
     }
     None
+}
+
+/// Whether `protocol`, case-insensitively, then `://` sits at `index`.
+fn protocol_at(src: &[char], index: usize, protocol: &str) -> bool {
+    let length = protocol.len();
+    if src.len() < index + length + 3 {
+        return false;
+    }
+    let matches = protocol
+        .chars()
+        .zip(&src[index..index + length])
+        .all(|(expected, &actual)| actual.eq_ignore_ascii_case(&expected));
+    matches && src[index + length..index + length + 3] == [':', '/', '/']
 }
 
 /// `_backpedal`: `(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+`.
@@ -872,7 +880,11 @@ fn stops_text(src: &[char], index: usize, breaks: bool) -> bool {
             return true;
         }
     }
-    starts_protocol(src, index) || src[index..].starts_with(&['w', 'w', 'w', '.'])
+    // The protocol and `www.` alternatives can only match where a word starts, so they are gated on
+    // the character that can begin one. Without the gate every character of every text run paid for
+    // four comparisons against "https", "http", "ftp" and "www." - most of the cost of scanning prose.
+    matches!(ch, 'h' | 'H' | 'f' | 'F' | 'w')
+        && (starts_protocol(src, index) || src[index..].starts_with(&['w', 'w', 'w', '.']))
 }
 
 /// `protocol://` at `index`, with `protocol` any case of `http`, `https`, or `ftp`.
