@@ -1880,8 +1880,19 @@ impl<S: Screen + 'static> TuiBase<S> {
     /// `replace` + `normalizeTerminalOutput` + a template; the fused pass below is the same rewrite
     /// with one allocation, and the cheap test keeps it off the fast path.
     pub fn apply_line_resets(&self, lines: &mut [String]) {
+        self.apply_line_resets_reporting_images(lines);
+    }
+
+    /// [`TuiBase::apply_line_resets`], reporting whether the frame held any image line.
+    ///
+    /// The pass has to classify every line anyway, so the renderer gets the answer for free and can
+    /// skip the kitty-image bookkeeping - which scans the whole buffer again - on a frame that has
+    /// no images in it.
+    pub fn apply_line_resets_reporting_images(&self, lines: &mut [String]) -> bool {
+        let mut saw_image = false;
         for line in lines.iter_mut() {
             if is_image_line(line) {
+                saw_image = true;
                 continue;
             }
             if line_needs_rewrite(line) {
@@ -1890,6 +1901,7 @@ impl<S: Screen + 'static> TuiBase<S> {
                 line.push_str(SEGMENT_RESET);
             }
         }
+        saw_image
     }
 
     /// Find the cursor marker in the visible viewport, strip it, and record its position.

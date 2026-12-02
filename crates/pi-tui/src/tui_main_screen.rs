@@ -167,7 +167,9 @@ impl Screen for MainScreen {
         // The cursor marker must be found before line resets normalize the line away.
         let cursor_pos = base.extract_cursor_position(&mut new_lines, height);
 
-        base.apply_line_resets(&mut new_lines);
+        // The reset pass classifies every line, so it also reports whether this frame has images:
+        // a transcript frame without any can skip the kitty bookkeeping entirely.
+        let frame_has_images = base.apply_line_resets_reporting_images(&mut new_lines);
 
         if self.previous_lines.is_empty() && !width_changed && !height_changed {
             self.full_render(base, width, height, &new_lines, false, cursor_pos);
@@ -218,7 +220,9 @@ impl Screen for MainScreen {
             }
             last_changed = new_lines.len() as isize - 1;
         }
-        if first_changed != -1 {
+        // Image blocks must not be split by a repaint, but finding them costs a scan of the whole
+        // buffer twice over, so a frame whose images are the same as the last one's skips it.
+        if first_changed != -1 && (frame_has_images || !self.previous_kitty_image_ids.is_empty()) {
             let (expanded_first, expanded_last) = self.expand_changed_range_for_kitty_images(
                 first_changed as usize,
                 last_changed as usize,
@@ -244,7 +248,9 @@ impl Screen for MainScreen {
             if self.previous_lines.len() > new_lines.len() {
                 let mut output = BoundedWriter::new(|data: &str| base.write(data));
                 output.append(BEGIN_SYNCHRONIZED_OUTPUT);
-                output.append(&self.delete_changed_kitty_images(first_changed, last_changed));
+                if frame_has_images || !self.previous_kitty_image_ids.is_empty() {
+                    output.append(&self.delete_changed_kitty_images(first_changed, last_changed));
+                }
                 // Move to the end of the new content, clamped to 0 for empty content.
                 let target_row = new_lines.len().saturating_sub(1);
                 if (target_row as isize) < prev_viewport_top as isize {
@@ -289,7 +295,11 @@ impl Screen for MainScreen {
                 self.hardware_cursor_row = target_row;
             }
             self.position_hardware_cursor(base, cursor_pos, new_lines.len());
-            self.previous_kitty_image_ids = self.collect_kitty_image_ids(&new_lines);
+            self.previous_kitty_image_ids = if frame_has_images {
+                self.collect_kitty_image_ids(&new_lines)
+            } else {
+                BTreeSet::new()
+            };
             self.previous_lines = new_lines;
             self.previous_width = width as isize;
             self.previous_height = height as isize;
@@ -306,7 +316,9 @@ impl Screen for MainScreen {
 
         let mut output = BoundedWriter::new(|data: &str| base.write(data));
         output.append(BEGIN_SYNCHRONIZED_OUTPUT);
-        output.append(&self.delete_changed_kitty_images(first_changed, last_changed));
+        if frame_has_images || !self.previous_kitty_image_ids.is_empty() {
+            output.append(&self.delete_changed_kitty_images(first_changed, last_changed));
+        }
         let prev_viewport_bottom = prev_viewport_top as isize + height as isize - 1;
         let move_target_row = if append_start {
             first_changed - 1
@@ -424,7 +436,11 @@ impl Screen for MainScreen {
 
         self.position_hardware_cursor(base, cursor_pos, new_lines.len());
 
-        self.previous_kitty_image_ids = self.collect_kitty_image_ids(&new_lines);
+        self.previous_kitty_image_ids = if frame_has_images {
+            self.collect_kitty_image_ids(&new_lines)
+        } else {
+            BTreeSet::new()
+        };
         self.previous_lines = new_lines;
         self.previous_width = width as isize;
         self.previous_height = height as isize;
@@ -451,12 +467,15 @@ impl MainScreen {
             output.append("\x1b[2J\x1b[H\x1b[3J");
         }
         let mut index = 0usize;
+        let mut frame_has_images = false;
         while index < new_lines.len() {
             if index > 0 {
                 output.append("\r\n");
             }
             let line = &new_lines[index];
-            let image_reserved_rows = if is_image_line(line) {
+            let image = is_image_line(line);
+            frame_has_images |= image;
+            let image_reserved_rows = if image {
                 self.get_kitty_image_reserved_rows(new_lines, index, None)
             } else {
                 1
@@ -487,7 +506,11 @@ impl MainScreen {
         let buffer_length = height.max(new_lines.len());
         self.previous_viewport_top = buffer_length.saturating_sub(height);
         self.position_hardware_cursor(base, cursor_pos, new_lines.len());
-        self.previous_kitty_image_ids = self.collect_kitty_image_ids(new_lines);
+        self.previous_kitty_image_ids = if frame_has_images {
+            self.collect_kitty_image_ids(new_lines)
+        } else {
+            BTreeSet::new()
+        };
         self.previous_lines = new_lines.to_vec();
         self.previous_width = width as isize;
         self.previous_height = height as isize;
