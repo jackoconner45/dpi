@@ -475,7 +475,7 @@ struct Measured {
 }
 
 /// Round count and frames per round for a scenario (and for the calibration workload).
-const ROUNDS: usize = 10;
+const ROUNDS: usize = 20;
 const FRAMES_PER_ROUND: usize = 20;
 /// Frames and calibration iterations run before anything is timed.
 const WARMUP: usize = 8;
