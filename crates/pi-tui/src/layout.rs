@@ -644,6 +644,7 @@ const SCROLLBAR_CELL_HEADROOM: usize = 32;
 /// Replace one cell of a row with a scrollbar glyph, keeping the row's styling.
 fn replace_scrollbar_cell(
     line: &mut String,
+    scratch: &mut String,
     column: usize,
     total_width: usize,
     replacement: &str,
@@ -688,15 +689,6 @@ fn replace_scrollbar_cell(
         // The codes written immediately before the cell belong to it, not to the row: the cell's
         // replacement replays the background they set, exactly as the column slices do.
         let (cell_start, target_prefix) = ansi_code_run_before(line, start_byte);
-        // Every code the target cell started inside must be replayed before the glyph, so the
-        // scrollbar keeps the background the row already had. Without that, the constant is enough
-        // and no string is built for it.
-        let target_style = preserve_target_background.then(|| {
-            format!(
-                "{SCROLLBAR_CELL_RESET}{}",
-                get_active_background_ansi(target_prefix)
-            )
-        });
         // The cell starts where the row's last visible column is, so nothing precedes it that could
         // need padding: measuring the prefix again would only re-scan the row.
         let before_padding = if last_ascii_cell_used {
@@ -706,17 +698,19 @@ fn replace_scrollbar_cell(
         };
         let cell_padding_before = column.saturating_sub(start_col);
         let cell_padding_after = end_col.saturating_sub(column + 1);
-        // The cell and its styling are replaced inside the row: moving the tail is cheaper than
-        // rebuilding the whole row for one glyph, and the row keeps its buffer.
-        let mut inserted = String::with_capacity(
-            replacement.len() + before_padding + cell_padding_before + cell_padding_after + 24,
-        );
-        inserted.extend(std::iter::repeat_n(' ', before_padding));
-        inserted.push_str(target_style.as_deref().unwrap_or(SCROLLBAR_CELL_RESET));
-        inserted.extend(std::iter::repeat_n(' ', cell_padding_before));
-        inserted.push_str(replacement);
-        inserted.extend(std::iter::repeat_n(' ', cell_padding_after));
-        line.replace_range(cell_start..end_byte, &inserted);
+        // The replacement is built in a buffer the caller keeps across rows, then spliced into the
+        // row: moving the tail is cheaper than rebuilding the whole row, and neither step allocates
+        // once the buffer has grown.
+        scratch.clear();
+        scratch.extend(std::iter::repeat_n(' ', before_padding));
+        scratch.push_str(SCROLLBAR_CELL_RESET);
+        if preserve_target_background {
+            scratch.push_str(&get_active_background_ansi(target_prefix));
+        }
+        scratch.extend(std::iter::repeat_n(' ', cell_padding_before));
+        scratch.push_str(replacement);
+        scratch.extend(std::iter::repeat_n(' ', cell_padding_after));
+        line.replace_range(cell_start..end_byte, scratch);
         return;
     }
 
@@ -892,6 +886,8 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
     // The two glyphs are styled once: a track row must not re-run the painter and allocate again.
     let thumb_glyph = thumb_style(if active { "█" } else { "┃" });
     let track_glyph = track_style("│");
+    // One buffer carries every cell's replacement, so the rows share its growth.
+    let mut scratch = String::new();
 
     for offset in 0..geometry.track_height {
         let row = geometry.track_top + offset as isize;
@@ -910,6 +906,7 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
         let mut line = std::mem::take(&mut screen[index]);
         replace_scrollbar_cell(
             &mut line,
+            &mut scratch,
             geometry.column.max(0) as usize,
             total_width,
             replacement,
