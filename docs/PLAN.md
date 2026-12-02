@@ -1,6 +1,11 @@
-# Porting pi-tui to Rust
+# Porting dpi-tui to Rust
 
-`~/rust-pi` is a from-scratch Rust port of `~/pi/packages/tui` (`@earendil-works/pi-tui`, 20.4k LOC
+> **Historical note (2026-12-02).** This document records the state of the port at the date it was
+> written and has only been rebranded for dpi. The current, measured state is
+> [WORKLIST.md](WORKLIST.md); where the two disagree, WORKLIST is right.
+
+
+`~/rust-dpi` is a from-scratch Rust port of `~/pi/packages/tui` (`@dpi/tui`, 20.4k LOC
 of TypeScript). The requirement is not "similar": the port must render byte-identical output.
 
 ## Dependency surface
@@ -9,13 +14,13 @@ The port is a custom library, not a wrapper. The whole workspace has two runtime
 both pure-data Unicode tables:
 
 ```
-pi-tui
-├── pi-tui-marked            (this workspace; zero dependencies)
+dpi-tui
+├── dpi-tui-marked            (this workspace; zero dependencies)
 ├── unicode-segmentation     grapheme and word boundaries (UAX #29)
 └── unicode-width            East Asian width
 ```
 
-`pi-tui-marked` — the `marked` 18 and `marked-cjk-friendly` port — depends on nothing at all: every
+`dpi-tui-marked` — the `marked` 18 and `marked-cjk-friendly` port — depends on nothing at all: every
 scanner whose JavaScript regex used a lookaround or a backreference is hand-written, and its
 character tables are generated from the engine the original runs on. Nothing shells out to Node,
 and no `.ts` file is loaded at runtime; `tools/` is only used to produce oracles, never by the
@@ -38,7 +43,7 @@ So every slice is verified two ways:
 
 1. **Oracle fixtures.** `tools/suites/*.mjs` import the real TypeScript implementation (Node 26
    runs the `.ts` sources directly, no build step) and write its exact output to
-   `crates/pi-tui/tests/fixtures/*.json`. Rust tests assert against those fixtures. A failure means
+   `crates/dpi-tui/tests/fixtures/*.json`. Rust tests assert against those fixtures. A failure means
    the port disagrees with the original, not that a hand-written expectation is stale.
 2. **Cargo tests** for behaviour the oracle cannot express, such as reference cycles or focus
    handling.
@@ -82,7 +87,7 @@ label, a flash, copy-on-release through OSC 52, and a Kitty image cropped as it 
 
 ```
 Cargo.toml                    workspace
-crates/pi-tui/                the library (mirrors packages/tui/src)
+crates/dpi-tui/                the library (mirrors packages/tui/src)
   src/
     lib.rs                    re-exports; module map
     unicode/tables.rs         @generated: classification + CJK script tables from V8's ICU
@@ -115,7 +120,7 @@ crates/pi-tui/                the library (mirrors packages/tui/src)
     wheel_scroll.rs           wheel event to line count, with the injectable platform check
     latex/mod.rs              math rendering
     components/               Text, Box, Editor, SelectList, ...
-crates/pi-tui-marked/         marked 18 + marked-cjk-friendly port
+crates/dpi-tui-marked/         marked 18 + marked-cjk-friendly port
 tools/gen-golden.mjs          fixture generator entry point
 tools/suites/*.mjs            one suite per module
 tools/gen-*-tables.mjs        table generators

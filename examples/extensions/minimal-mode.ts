@@ -16,7 +16,7 @@
  * Then use ctrl+o to toggle between minimal (collapsed) and full (expanded) views.
  */
 
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@dpi/coding-agent";
 import {
 	createBashToolDefinition,
 	createEditToolDefinition,
@@ -26,8 +26,8 @@ import {
 	createReadToolDefinition,
 	createWriteToolDefinition,
 	formatReadLineRange,
-} from "@earendil-works/pi-coding-agent";
-import { Text } from "@earendil-works/pi-tui";
+} from "@dpi/coding-agent";
+import { Text } from "@dpi/tui";
 import { homedir } from "os";
 
 /**

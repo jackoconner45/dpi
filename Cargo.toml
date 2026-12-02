@@ -92,3 +92,10 @@ reqwest = { version = "0.12", default-features = false, features = [
     "http2",
     "stream",
 ] }
+
+# The published binary. `strip` keeps the 300 MB debug build's symbols out of the release archive;
+# `lto = "thin"` buys the cross-crate inlining that matters for the renderer and the QuickJS bridge
+# without the link time a full LTO of 289 crates would cost.
+[profile.release]
+strip = "symbols"
+lto = "thin"

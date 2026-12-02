@@ -1,10 +1,15 @@
 # Test report — Rust port vs the TypeScript original
 
+> **Historical note (2026-12-02).** This document records the state of the port at the date it was
+> written and has only been rebranded for dpi. The current, measured state is
+> [WORKLIST.md](WORKLIST.md); where the two disagree, WORKLIST is right.
+
+
 Live log, written as the testing goal proceeds. Every entry names the command and the result.
 The acceptance bar for this report is `tools/parity/verify-all.sh` plus the manual tmux sessions in
 §3; findings are in §2 with their fix commit and regression check.
 
-Environment: Linux, tmux, `target/debug/pi` (the port), `/home/malachi/pi` run through
+Environment: Linux, tmux, `target/debug/dpi` (the port), `/home/malachi/dpi` run through
 `node packages/coding-agent/src/cli.ts` (the original). Real credential = the user's default
 `commandcode/deepseek/deepseek-v4.1-flash`; the deterministic harnesses use the mock provider on
 127.0.0.1:18080.
@@ -60,7 +65,7 @@ PASS 13   FAIL 0   SKIP 1
   the buffer starts with `!`. The port never installed a border painter, so `Editor` kept
   `theme.borderColor` (`borderMuted`). Under the default `high` thinking level that is a visible
   purple → grey shift on the composer's box.
-- **Fix**: `crates/pi-coding-agent/src/modes/interactive/tui_renderer.rs` installs a border painter
+- **Fix**: `crates/dpi-coding-agent/src/modes/interactive/tui_renderer.rs` installs a border painter
   that reads the live thinking level from the session and a bash-mode flag driven by the editor's
   `on_change`. Commit `9fc02d7`.
 - **Regression check**: `tools/parity/check-colors.sh` compares the *multiset* of SGR sequences for
@@ -133,14 +138,14 @@ PASS 13   FAIL 0   SKIP 1
   `/goal-list` and `/goal-status` output. The TS binary produces the same text; the only frame
   difference is the startup update banner arriving after the command's output in one fast run (the
   port's update check resolved later — a timing artefact, gone with a 30 s wait).
-- **Port-only failure found in the same area**: running the port inside `/home/malachi/pi` failed to
+- **Port-only failure found in the same area**: running the port inside `/home/malachi/dpi` failed to
   load that repo's project extension `prompt-url-widget.ts`:
-  `Could not find export 'hyperlink' in module '@earendil-works/pi-tui'` (TS: no error). Root cause:
-  the port's virtual `pi-tui` module did not export `hyperlink`, which the original has
+  `Could not find export 'hyperlink' in module '@dpi/tui'` (TS: no error). Root cause:
+  the port's virtual `dpi-tui` module did not export `hyperlink`, which the original has
   (`packages/tui/src/terminal-image.ts:811`, signature `(text, url)`, 8192-char URL cap). Fixed in
-  `crates/pi-coding-agent/src/extensions/js/virtual/pi_tui.js`.
+  `crates/dpi-coding-agent/src/extensions/js/virtual/dpi_tui.js`.
 - **Regression check**: `tools/parity/check-project-extensions.sh` loads each extension in
-  `/home/malachi/pi/.pi/extensions` through both binaries and compares their load diagnostics. With
+  `/home/malachi/pi/.dpi/extensions` through both binaries and compares their load diagnostics. With
   the export removed again it prints, for `prompt-url-widget.ts`:
   `ts: <no load error>` / `rs: Error: Failed to load extension … Could not find export 'hyperlink' …`;
   with the fix all four are `IDENTICAL`.

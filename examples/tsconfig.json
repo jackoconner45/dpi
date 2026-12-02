@@ -1,6 +1,6 @@
 // Type-checks the example extensions against the modules extensions see at run time (core/extensions/virtual-modules.ts):
-// "@earendil-works/pi-ai" is the extension view, which adds TypeBox's Type, Static and TSchema to the compat entry (the
-// view imports "@earendil-works/pi-ai/compat", so that path stays the package's own).
+// "@dpi/ai" is the extension view, which adds TypeBox's Type, Static and TSchema to the compat entry (the
+// view imports "@dpi/ai/compat", so that path stays the package's own).
 // The other paths repeat the root tsconfig.json; keep them in sync.
 // Also the test that imports the subagent example: it type-checks only against the extension view.
 {
@@ -94,103 +94,103 @@
 			"@example/shared/*": [
 				"../../chord/test/examples/38-watch-and-rollout/plugins/contracts/*.ts"
 			],
-			"@earendil-works/pi-telemetry": [
+			"@dpi/telemetry": [
 				"../../../packages/telemetry/src/index.ts"
 			],
-			"@earendil-works/pi-telemetry/testing": [
+			"@dpi/telemetry/testing": [
 				"../../../packages/telemetry/src/testing/index.ts"
 			],
-			"@earendil-works/pi-telemetry/render": [
+			"@dpi/telemetry/render": [
 				"../../../packages/telemetry/src/render.ts"
 			],
-			"@earendil-works/pi-codemode": [
+			"@dpi/codemode": [
 				"../../../packages/codemode/src/index.ts"
 			],
-			"@earendil-works/pi-codemode/cloudflare": [
+			"@dpi/codemode/cloudflare": [
 				"../../../packages/codemode/src/cloudflare.ts"
 			],
-			"@earendil-works/pi-codemode/declarations": [
+			"@dpi/codemode/declarations": [
 				"../../../packages/codemode/src/declarations.ts"
 			],
-			"@earendil-works/pi-codemode/portable": [
+			"@dpi/codemode/portable": [
 				"../../../packages/codemode/src/portable.ts"
 			],
-			"@earendil-works/pi-codemode/source": [
+			"@dpi/codemode/source": [
 				"../../../packages/codemode/src/source.ts"
 			],
-			"@earendil-works/pi-codemode/worker": [
+			"@dpi/codemode/worker": [
 				"../../../packages/codemode/src/runtime/worker.ts"
 			],
-			"@earendil-works/pi-schema": [
+			"@dpi/schema": [
 				"../../../packages/schema/src/index.ts"
 			],
-			"@earendil-works/pi-schema/formats": [
+			"@dpi/schema/formats": [
 				"../../../packages/schema/src/formats/index.ts"
 			],
-			"@earendil-works/pi-mcp": [
+			"@dpi/mcp": [
 				"../../../packages/mcp/src/index.ts"
 			],
-			"@earendil-works/pi-mcp/oauth": [
+			"@dpi/mcp/oauth": [
 				"../../../packages/mcp/src/oauth/index.ts"
 			],
-			"@earendil-works/pi-mcp/testing": [
+			"@dpi/mcp/testing": [
 				"../../../packages/mcp/src/testing/index.ts"
 			],
-			"@earendil-works/pi-ai": [
+			"@dpi/ai": [
 				"../../../packages/coding-agent/src/core/extensions/pi-ai-extension-view.ts"
 			],
-			"@earendil-works/pi-ai/oauth": [
+			"@dpi/ai/oauth": [
 				"../../../packages/ai/src/oauth.ts"
 			],
-			"@earendil-works/pi-ai/*": [
+			"@dpi/ai/*": [
 				"../../../packages/ai/src/*.ts",
 				"../../../packages/ai/src/providers/*.ts"
 			],
-			"@earendil-works/pi-ai/dist/*": [
+			"@dpi/ai/dist/*": [
 				"../../../packages/ai/src/*"
 			],
-			"@earendil-works/pi-durable": [
+			"@dpi/durable": [
 				"../../../packages/durable/src/index.ts"
 			],
-			"@earendil-works/pi-durable/testing": [
+			"@dpi/durable/testing": [
 				"../../../packages/durable/src/testing/index.ts"
 			],
-			"@earendil-works/pi-durable/*": [
+			"@dpi/durable/*": [
 				"../../../packages/durable/src/*.ts",
 				"../../../packages/durable/src/*/index.ts",
 				"../../../packages/durable/src/*"
 			],
-			"@earendil-works/pi-env": [
+			"@dpi/env": [
 				"../../../packages/env/src/index.ts"
 			],
-			"@earendil-works/pi-agent-core": [
+			"@dpi/agent-core": [
 				"../../../packages/agent/src/index.ts"
 			],
-			"@earendil-works/pi-coding-agent": [
+			"@dpi/coding-agent": [
 				"../../../packages/coding-agent/src/index.ts"
 			],
-			"@earendil-works/pi-coding-agent/hooks": [
+			"@dpi/coding-agent/hooks": [
 				"../../../packages/coding-agent/src/core/hooks/index.ts"
 			],
-			"@earendil-works/pi-coding-agent/*": [
+			"@dpi/coding-agent/*": [
 				"../../../packages/coding-agent/src/*"
 			],
 			"typebox": [
 				"../../../node_modules/typebox"
 			],
-			"@earendil-works/pi-tui": [
+			"@dpi/tui": [
 				"../../../packages/tui/src/index.ts"
 			],
-			"@earendil-works/pi-tui/*": [
+			"@dpi/tui/*": [
 				"../../../packages/tui/src/*"
 			],
-			"@earendil-works/pi-agent-old": [
+			"@dpi/agent-old": [
 				"../../../packages/agent-old/src/index.ts"
 			],
-			"@earendil-works/pi-agent-old/*": [
+			"@dpi/agent-old/*": [
 				"../../../packages/agent-old/src/*"
 			],
-			"@mariozechner/pi-ai": [
+			"@dpi/ai": [
 				"../../../packages/coding-agent/src/core/extensions/pi-ai-extension-view.ts"
 			]
 		}

@@ -8,8 +8,8 @@
  * Usage: /status-card [message]
  */
 
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { Box, Text } from "@earendil-works/pi-tui";
+import type { ExtensionAPI } from "@dpi/coding-agent";
+import { Box, Text } from "@dpi/tui";
 
 interface StatusCardData {
 	message: string;

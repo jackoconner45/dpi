@@ -933,6 +933,17 @@ pub fn get_package_dir(module_dir: &str) -> String {
             return expand_tilde_path(&value);
         }
     }
+    // An installed release ships its documents beside the executable (`dpi`, `README.md`, `docs/`,
+    // `examples/`), so that directory is the package root. A symlink into `~/.local/bin` is resolved
+    // to the directory the archive was extracted into.
+    if let Ok(exe) = std::env::current_exe() {
+        let exe = std::fs::canonicalize(&exe).unwrap_or(exe);
+        if let Some(dir) = exe.parent() {
+            if dir.join("README.md").is_file() {
+                return dir.to_string_lossy().into_owned();
+            }
+        }
+    }
     let discovered = find_node_package_dir(module_dir);
     // A cargo build has no `package.json` to find. The original's package directory is the one its
     // assets (README, docs, examples) live in; for this port that is the repository the crate is

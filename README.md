@@ -1,77 +1,225 @@
-# rust-pi
+# dpi — Different Pi Agent
 
-A pure-Rust port of [pi](https://github.com/earendil-works/pi). It started with the terminal UI
-framework `@earendil-works/pi-tui`, which is complete, and is working outward through the package
-dependency graph.
+dpi is a coding agent for the terminal, written in Rust. It is a port of [Pi](https://github.com/earendil-works/pi)
+(MIT): the same agent loop, the same differential terminal renderer, the same tools and extension
+model, reimplemented as one native binary. JavaScript extensions run in an embedded QuickJS, not in
+Node, so there is no `node_modules`, no build step and no runtime dependency to install.
 
-The goal is not "similar"; it is the same. The TUI's renderers keep a previous frame and repaint only
-the lines that changed, inside synchronized-output markers, so a one-byte difference changes what the
-next frame draws. Every package is therefore verified against golden values extracted from the
-original TypeScript, which Node runs directly with no build step.
+It keeps its own home — `~/.dpi` — so Pi and dpi can be installed side by side. On the first start
+dpi copies your Pi configuration across (see [Migrating from Pi](#migrating-from-pi)).
 
-## Where to start
+- **One binary.** No Node, no npm, no lifecycle scripts.
+- **The same behaviour.** Every module is verified against golden values recorded from the Pi
+  implementation, so the terminal frames, the provider requests and the session files match.
+- **Extensions in QuickJS.** Extensions are JavaScript (or TypeScript, with its types erased) that
+  import `@dpi/*`.
 
-- `docs/PLAN.md` - the porting approach, the module map, the verification harness, and every place a
-  port necessarily differs from the original.
-- `docs/PACKAGES.md` - the dependency graph, what is ported, and what comes next.
-- `crates/pi-tui/src/lib.rs` - the module map in code.
+## Install
 
-## Building
+dpi is distributed as a prebuilt Linux archive. It needs an x86-64 Linux with glibc, and nothing
+else.
 
-A C compiler is required: `pi-codemode` embeds QuickJS, built from its C sources by `rquickjs`. On
-`x86_64-unknown-linux-gnu` the workspace builds that C for `x86-64-v2` (SSE4.2 and POPCNT, every
-x86-64 CPU since roughly 2009), which makes the data work a codemode script does a few percent
-faster and a numeric loop about twice as fast. `tools/cc-target-flags.sh` explains the measurement
-and how to build for an older CPU (`PI_CC_MARCH=none`) or another level (`PI_CC_MARCH=...`).
-
-## Verifying
-
+```sh
+curl -fL -o dpi.tar.gz \
+  https://github.com/jackoconner45/dpi/releases/download/v1.6.1/dpi-1.6.1-linux-x86_64.tar.gz
+mkdir -p ~/.local/opt ~/.local/bin
+tar -xzf dpi.tar.gz -C ~/.local/opt
+ln -sf ~/.local/opt/dpi/dpi ~/.local/bin/dpi
+dpi --version
 ```
-cargo test
-cargo clippy --all-targets
+
+The archive holds the binary, `README.md`, `docs/` and `examples/`; keep them together, because the
+agent reads its own documentation from beside the executable. A symlink is fine: dpi resolves it.
+
+Put `~/.local/bin` on your `PATH` if it is not already:
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+```
+
+To update, replace the directory and leave `~/.dpi` alone: it holds your configuration and sessions.
+
+```sh
+curl -fL -o dpi.tar.gz \
+  https://github.com/jackoconner45/dpi/releases/latest/download/dpi-linux-x86_64.tar.gz
+tar -xzf dpi.tar.gz -C ~/.local/opt
+```
+
+### From source
+
+A Rust toolchain (1.85 or newer) and a C compiler are needed: the codemode sandbox builds QuickJS
+from its C sources.
+
+```sh
+git clone https://github.com/jackoconner45/dpi
+cd dpi
+cargo build --release
+./target/release/dpi --version
+```
+
+The build target directory is large; `target/debug` alone passes 6 GB. Use `cargo build --release`
+for a binary you intend to run.
+
+## First run
+
+Start dpi in the directory you want it to work in:
+
+```sh
+cd ~/projects/thing
+dpi
+```
+
+Give it a task, then connect a model with `/login` if you have not already. dpi reads:
+
+| Where | What |
+| --- | --- |
+| `~/.dpi/agent/settings.json` | settings: theme, keybindings, default model, tools |
+| `~/.dpi/agent/models.json` | custom providers and models |
+| `~/.dpi/agent/auth.json` | credentials written by `/login` |
+| `~/.dpi/agent/mcp.json` | MCP servers |
+| `~/.dpi/agent/skills/`, `prompts/`, `themes/` | your skills, prompt templates and themes |
+| `~/.dpi/agent/sessions/` | conversation transcripts |
+| `<project>/.dpi/settings.json` | per-project settings, in a trusted project |
+| `AGENTS.md` | project instructions, loaded into the system prompt |
+
+Every path is documented in [docs/settings.md](docs/settings.md) and
+[docs/environment-variables.md](docs/environment-variables.md). `DPI_CODING_AGENT_DIR` moves the
+agent directory; `DPI_OFFLINE=1` (or `--offline`) disables every startup network call.
+
+### Migrating from Pi
+
+If `~/.pi/agent` exists and `~/.dpi/agent` does not, the first dpi start copies your profile:
+settings, models, credentials, MCP servers, trust decisions, `AGENTS.md`, themes, tools, prompts,
+skills, sessions and downloaded binaries. It reads `~/.pi` and never writes to it, and it runs once
+— an existing `~/.dpi` is never touched. What it copied is recorded in
+`~/.dpi/agent/migration.json` and printed before the first screen.
+
+**Extensions are not copied.** Pi's extensions are TypeScript modules written for a Node runtime
+(jiti, `node_modules`, `@earendil-works/pi-*` imports). dpi runs JavaScript in QuickJS and serves
+`@dpi/*`, so those files would not load. Copying them would move a broken configuration into a fresh
+home. Port the ones you need — usually a change to the import specifiers and to anything that
+assumed a Node builtin — into `~/.dpi/agent/extensions/`. See
+[docs/extensions.md](docs/extensions.md) for the API and the runtime's limits.
+
+## Modes
+
+| Command | What it does |
+| --- | --- |
+| `dpi` | the interactive terminal interface |
+| `dpi -p "..."` | one turn, printed to stdout, then exit |
+| `dpi --mode json -p "..."` | the same turn as a JSON event stream |
+| `dpi --mode rpc` | a JSON-RPC loop on stdin/stdout, for editors and other programs |
+| `dpi --export session.jsonl` | render a session to HTML |
+| `dpi --list-models` | print the available models |
+| `dpi auth`, `dpi mcp`, `dpi config`, `dpi install`, `dpi remove`, `dpi update`, `dpi list` | subcommands |
+
+`dpi --help` is the authority for flags. The details live in [docs/cli.md](docs/cli.md),
+[docs/usage.md](docs/usage.md), [docs/rpc.md](docs/rpc.md) and [docs/sdk.md](docs/sdk.md).
+
+Common flags:
+
+```sh
+dpi --model anthropic/claude-sonnet-4-5        # one turn with a specific model
+dpi --models sonnet:high,haiku:low            # models for Ctrl+P cycling
+dpi --tools read,grep,find                    # a read-only session
+dpi --no-extensions -p "why does this fail?"  # nothing loaded, just the model
+```
+
+## Extensions, skills, themes, packages
+
+- **Extensions** are JavaScript modules that export a factory:
+
+  ```js
+  // ~/.dpi/agent/extensions/hello.js
+  import { createBashTool } from "@dpi/coding-agent";
+
+  export default function (dpi) {
+    dpi.registerCommand("hello", {
+      description: "Say hello",
+      handler: async (_args, ctx) => ctx.ui.notify("hello from dpi"),
+    });
+  }
+  ```
+
+  dpi serves `@dpi/ai`, `@dpi/ai/compat`, `@dpi/ai/models`, `@dpi/ai/oauth`,
+  `@dpi/ai/providers/all`, `@dpi/agent-core`, `@dpi/coding-agent`, `@dpi/tui`, a set of `node:`
+  builtins, and a few npm packages (`yaml`, `typebox`, `typescript`). It does not resolve
+  `node_modules`, bare Node builtins without the `node:` prefix, or `.node` addons. The full surface
+  and the limits are in [docs/extensions.md](docs/extensions.md).
+
+- **Skills** are markdown files with front matter in `~/.dpi/agent/skills/` (or a project's
+  `.dpi/skills/`), loaded into the prompt when they match. See [docs/skills.md](docs/skills.md).
+
+- **Prompt templates** and **themes** are markdown and JSON in the same directories, documented in
+  [docs/prompt-templates.md](docs/prompt-templates.md) and [docs/themes.md](docs/themes.md).
+
+- **Packages** bundle extensions, skills, themes and templates and install by name from npm or a git
+  URL: `dpi install <source>`; see [docs/packages.md](docs/packages.md).
+
+- **MCP servers** are configured in `~/.dpi/agent/mcp.json`, and their tools become agent tools. See
+  [docs/mcp.md](docs/mcp.md).
+
+- **Codemode** lets a model write JavaScript that calls your tools in the QuickJS sandbox; see
+  [docs/codemode.md](docs/codemode.md).
+
+## Documentation
+
+The documents live in [docs/](docs/) and are also what the agent itself reads. Start with:
+
+| Document | Contents |
+| --- | --- |
+| [docs/index.md](docs/index.md) | the index |
+| [docs/quickstart.md](docs/quickstart.md) | a first session, step by step |
+| [docs/usage.md](docs/usage.md) | the interactive interface |
+| [docs/cli.md](docs/cli.md) | every command and flag |
+| [docs/configuration.md](docs/configuration.md) | settings, project files, trust |
+| [docs/settings.md](docs/settings.md) | every setting |
+| [docs/environment-variables.md](docs/environment-variables.md) | every variable |
+| [docs/models.md](docs/models.md), [docs/providers.md](docs/providers.md) | models and providers |
+| [docs/extensions.md](docs/extensions.md) | writing extensions |
+| [docs/sessions.md](docs/sessions.md), [docs/session-format.md](docs/session-format.md) | transcripts |
+| [docs/compaction.md](docs/compaction.md) | long conversations |
+| [docs/keybindings.md](docs/keybindings.md), [docs/themes.md](docs/themes.md) | the interface |
+| [docs/security.md](docs/security.md) | what dpi can touch |
+| [docs/containerization.md](docs/containerization.md) | running dpi inside a sandbox |
+
+## What is not ported
+
+dpi is a port, and it says where it differs rather than pretending. The gaps that matter to a user:
+
+- **Cloud credential chains.** Vertex's application default credentials, Anthropic's workload
+  identity federation and Bedrock's SSO/assume-role/instance-profile chain are not implemented.
+  Explicit API keys, OAuth logins and static Bedrock keys work.
+- **Extension-owned interface components.** `ctx.ui.custom` is answered as cancelled, so an
+  extension that draws its own screen does nothing.
+- **Pi's hosted services.** `/share` uploads a gist; the Radius gateway arm, `/bug` upload and the
+  managed self-update against `pi.dev` are not wired.
+- **Node-only extension facilities.** `node_modules` resolution, `.node` addons and CommonJS
+  require of arbitrary packages are absent by design; see the extension document.
+
+The authoritative list, per crate, is in the source: every deviation is stated at the line it
+applies to, and `docs/` records the reasoning.
+
+## Development
+
+```sh
+cargo build --workspace          # build everything
+cargo test --workspace           # unit and oracle tests
 cargo fmt --check
-./tools/check-generated.sh     # generated tables match their generators
-./tools/verify-oracles.sh      # every oracle actually compares
+cargo clippy --workspace --all-targets
+./tools/check-generated.sh       # generated tables match their generators
+./tools/verify-oracles.sh        # every oracle actually compares
 ```
 
-The oracle fixtures are generated, never hand-written:
-`node tools/gen-golden.mjs <suite> <out.json>` regenerates one from the TypeScript implementation,
-and `tools/gen-*-tables.mjs` regenerate the Unicode, LaTeX and case-fold tables.
+The oracles are recorded from the Pi implementation, so a failing oracle means dpi disagrees with
+Pi. `tools/suites/*.mjs` record them, `tools/gen-golden.mjs <suite> <out.json>` regenerates one, and
+`tools/brand.mjs` holds the brand substitution that a recording passes through. The parity harness
+under `tools/parity/` drives both binaries in tmux and diffs frames, stdout and stderr.
 
-## Status
+Two crates are outside this port's scope and are kept as they are: `chord` (an object runtime) and
+the Pi applications built on it. Four tests in `chord` are red for reasons that predate the port.
 
-| Crate | Source package | State |
-| --- | --- | --- |
-| `pi-tui` | `packages/tui` | complete - 415 tests, 15 oracle suites |
-| `pi-tui-marked` | `marked` + `marked-cjk-friendly` | complete - 20 tests |
-| `pi-schema` | `packages/schema` | complete - 94 tests, official JSON-Schema-Test-Suite conformance |
-| `pi-telemetry` | `packages/telemetry` | complete - 29 tests |
-| `pi-mcp` | `packages/mcp` | complete - 134 tests, 38 client cases byte-identical |
-| `pi-ai-core` | `packages/ai` (types + runtime helpers) | complete - 170 tests |
-| `pi-codemode` | `packages/codemode` | complete - 72 tests, QuickJS sandbox |
-| `pi-agent` | `packages/agent` | complete - 32 tests, 61 oracle cases |
-| `pi-ai` | `packages/ai` (providers) | in progress - every adapter except Bedrock and Codex Responses; OAuth flows, the image surface and the catalog refresh are landing |
-| `pi-coding-agent` | `packages/coding-agent` | in progress - every mode runs end to end (interactive, print, JSON, RPC, the CLI subcommands); remaining work is extension-side fidelity and a short list in `crates/pi-coding-agent/docs/STATUS.md` |
-| `pi-env`, `pi-evals` | `packages/env`, `packages/evals` | ported, oracles landing |
-| `chord` | `packages/chord` | foundation, delta, documents |
-| `pi-durable` | `packages/durable` | not ported, and out of scope for this port |
+## Licence
 
-The workspace is 1,071 tests across nine crates and 25 oracle suites, all green and all proven to
-compare. One documented difference remains and is named per scenario rather than left as a failing
-test: the original hands every streaming event a *reference* to its single output object, so a
-recorded `partial` carries state the turn had not reached when the event was pushed. See
-`docs/PACKAGES.md`.
-`packages/tui` is the reference for how the rest is done: every module has an oracle generated by
-running the original TypeScript - the width kernel against all 1.1M code points, the markdown parser
-against 1,062 documents, both renderers against full recorded byte streams -
-and `tools/verify-oracles.sh` proves each fixture is load-bearing by corrupting an expected value
-and requiring the test to fail.
-
-Its only two runtime dependencies are `unicode-segmentation` and `unicode-width`, both pure data
-tables. The clipboard - the original's Node N-API addon - is a trait with a command-backed
-implementation (`wl-paste`/`xclip`, `pbpaste`, `clip`) plus a headless fallback.
-
-`coding-agent`'s remaining extension and dialog work and `chord`'s host/link/store/remote layers are the
-two large pieces
-still open; `apps/p2` and `apps/p3` are React applications built on `chord` and `durable`, so they are
-out of scope for this port. See `docs/PACKAGES.md` for the per-package measurement.
+dpi is MIT, like Pi. The vendored assets keep their own licences: `highlight.js` (BSD-3) under
+`crates/dpi-coding-agent/assets/`, and the Unicode data files under `tools/data/`.

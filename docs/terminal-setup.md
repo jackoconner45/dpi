@@ -1,23 +1,23 @@
 # Configure your terminal
 
-Most modern terminals work with Pi without additional setup. Use this page when modified keys, scrolling, links, images, colors, or input-method editor (IME) positioning do not behave as expected.
+Most modern terminals work with dpi without additional setup. Use this page when modified keys, scrolling, links, images, colors, or input-method editor (IME) positioning do not behave as expected.
 
-Pi uses extended-key protocols so terminals can distinguish combinations such as `Shift+Enter` and `Alt+Enter` from plain `Enter`. Terminal proxies, multiplexers, and built-in IDE terminals can change or discard that information.
+dpi uses extended-key protocols so terminals can distinguish combinations such as `Shift+Enter` and `Alt+Enter` from plain `Enter`. Terminal proxies, multiplexers, and built-in IDE terminals can change or discard that information.
 
 ## Troubleshooting
 
 | Symptom | Start here |
 |---|---|
-| `Shift+Enter` submits instead of inserting a line | Your terminal's section below; for tmux, see [Run Pi in tmux](tmux.md) |
+| `Shift+Enter` submits instead of inserting a line | Your terminal's section below; for tmux, see [Run dpi in tmux](tmux.md) |
 | `Alt+Enter` does not queue a follow-up | [WezTerm](#wezterm), [Alacritty](#alacritty), or [Windows Terminal](#windows-terminal) |
 | Fullscreen scrolling is unusually slow | [iTerm2](#iterm2) |
 | Links work but show no hover preview | [Ghostty](#ghostty) |
 | Inline images or colors are not detected | [Override detected capabilities](#override-detected-capabilities) |
 | An IME candidate window appears in the wrong place | [WezTerm](#wezterm) or [IntelliJ IDEA](#intellij-idea-integrated-terminal) |
-| Modified keys fail only inside tmux | [Run Pi in tmux](tmux.md) |
-| After Pi exits, moving the mouse types text such as `[<35;12;5M` into the shell prompt | [Recover the terminal after Pi was killed](#recover-the-terminal-after-pi-was-killed) |
+| Modified keys fail only inside tmux | [Run dpi in tmux](tmux.md) |
+| After dpi exits, moving the mouse types text such as `[<35;12;5M` into the shell prompt | [Recover the terminal after dpi was killed](#recover-the-terminal-after-dpi-was-killed) |
 
-Use `/hotkeys` to inspect Pi's active shortcuts. See [Keybindings](keybindings.md) to change them.
+Use `/hotkeys` to inspect dpi's active shortcuts. See [Keybindings](keybindings.md) to change them.
 
 ## Kitty
 
@@ -29,7 +29,7 @@ Regular terminal mode works without additional configuration.
 
 ### Fix slow fullscreen scrolling
 
-In fullscreen mode, Pi owns the viewport, so iTerm2 sends mouse-wheel reports instead of scrolling native terminal history. Fast trackpad gestures can then move only about one line at a time.
+In fullscreen mode, dpi owns the viewport, so iTerm2 sends mouse-wheel reports instead of scrolling native terminal history. Fast trackpad gestures can then move only about one line at a time.
 
 To change this behavior:
 
@@ -41,9 +41,9 @@ This is an iTerm2-wide setting and can also change native trackpad scrolling. Th
 
 ## Apple Terminal
 
-Pi enables enhanced key reporting when available. If Terminal.app still sends plain Return or `ESC` + Return for `Shift+Enter`, Pi uses a local macOS modifier fallback and treats it as `Shift+Enter`. `ESC` + Return without Shift held remains `Alt+Enter`.
+dpi enables enhanced key reporting when available. If Terminal.app still sends plain Return or `ESC` + Return for `Shift+Enter`, dpi uses a local macOS modifier fallback and treats it as `Shift+Enter`. `ESC` + Return without Shift held remains `Alt+Enter`.
 
-The fallback works only when Pi runs on the same Mac as Terminal.app. It cannot inspect the local modifier state when Pi runs on another machine over SSH.
+The fallback works only when dpi runs on the same Mac as Terminal.app. It cannot inspect the local modifier state when dpi runs on another machine over SSH.
 
 ## Ghostty
 
@@ -61,11 +61,11 @@ Older Claude Code configurations may contain:
 keybind = shift+enter=text:\n
 ```
 
-This sends a raw linefeed, which Pi cannot distinguish from `Ctrl+J`. Remove the mapping if an older Claude Code installation is the only reason you added it. Pi already binds `Ctrl+J` as a newline alternative, so the mapping may appear to work while still preventing Pi and tmux from receiving a real `Shift+Enter` event.
+This sends a raw linefeed, which dpi cannot distinguish from `Ctrl+J`. Remove the mapping if an older Claude Code installation is the only reason you added it. dpi already binds `Ctrl+J` as a newline alternative, so the mapping may appear to work while still preventing dpi and tmux from receiving a real `Shift+Enter` event.
 
 ### Open links in fullscreen mode
 
-Links remain clickable in fullscreen mode, but Ghostty does not show its normal hover underline or URL preview while Pi captures mouse input. Hold `Shift+Command` on macOS or `Shift+Ctrl` on Linux to use Ghostty's native link handling.
+Links remain clickable in fullscreen mode, but Ghostty does not show its normal hover underline or URL preview while dpi captures mouse input. Hold `Shift+Command` on macOS or `Shift+Ctrl` on Linux to use Ghostty's native link handling.
 
 ## WezTerm
 
@@ -80,7 +80,7 @@ return config
 
 ### Forward Alt+Enter on macOS
 
-WezTerm binds `Option+Enter` to fullscreen by default on macOS. To use it for Pi's follow-up queue, add this entry to your `config.keys` table:
+WezTerm binds `Option+Enter` to fullscreen by default on macOS. To use it for dpi's follow-up queue, add this entry to your `config.keys` table:
 
 ```lua
 {
@@ -107,18 +107,18 @@ return config
 
 ### Position an IME candidate window in WSL
 
-If CJK IME candidates do not follow Pi's text cursor in WSL, show the hardware cursor:
+If CJK IME candidates do not follow dpi's text cursor in WSL, show the hardware cursor:
 
 ```bash
-export PI_HARDWARE_CURSOR=1
-pi
+export DPI_HARDWARE_CURSOR=1
+dpi
 ```
 
-You can instead set `showHardwareCursor` to `true` in Pi settings.
+You can instead set `showHardwareCursor` to `true` in dpi settings.
 
 ## Alacritty
 
-Alacritty normally reports `Shift+Enter`. On macOS, `Option+Enter` can arrive as plain `Enter`. Add this to `~/.config/alacritty/alacritty.toml` to forward it to Pi:
+Alacritty normally reports `Shift+Enter`. On macOS, `Option+Enter` can arrive as plain `Enter`. Add this to `~/.config/alacritty/alacritty.toml` to forward it to dpi:
 
 ```toml
 [[keyboard.bindings]]
@@ -167,11 +167,11 @@ Add these bindings to Zed's `keymap.json`:
 
 ## Windows Terminal
 
-Windows Terminal uses Pi's Windows and WSL shortcut defaults. See [Keybindings](keybindings.md) for the complete list.
+Windows Terminal uses dpi's Windows and WSL shortcut defaults. See [Keybindings](keybindings.md) for the complete list.
 
 ### Forward Shift+Enter
 
-When Pi runs natively on Windows, it checks the local Shift key state and treats plain Return or `ESC` + Return as `Shift+Enter` while Shift is held. This fallback does not work in WSL or over SSH. If `Shift+Enter` still submits, forward it explicitly.
+When dpi runs natively on Windows, it checks the local Shift key state and treats plain Return or `ESC` + Return as `Shift+Enter` while Shift is held. This fallback does not work in WSL or over SSH. If `Shift+Enter` still submits, forward it explicitly.
 
 Open Windows Terminal's `settings.json` with `Ctrl+Shift+,` or **Settings > Open JSON file**. Add this object to its `actions` array:
 
@@ -182,13 +182,13 @@ Open Windows Terminal's `settings.json` with `Ctrl+Shift+,` or **Settings > Open
 }
 ```
 
-Fully close and reopen Windows Terminal, then verify that `Shift+Enter` inserts a new line in Pi.
+Fully close and reopen Windows Terminal, then verify that `Shift+Enter` inserts a new line in dpi.
 
 ### Use Alt+Enter for follow-ups
 
-Windows Terminal binds `Alt+Enter` to fullscreen by default. Pi therefore uses `Ctrl+Q` for follow-ups on Windows and WSL.
+Windows Terminal binds `Alt+Enter` to fullscreen by default. dpi therefore uses `Ctrl+Q` for follow-ups on Windows and WSL.
 
-To use `Alt+Enter` instead, configure Windows Terminal to forward the key and bind `app.message.followUp` to `alt+enter` in Pi's `keybindings.json`. See [Keybindings](keybindings.md#assign-keybindings).
+To use `Alt+Enter` instead, configure Windows Terminal to forward the key and bind `app.message.followUp` to `alt+enter` in dpi's `keybindings.json`. See [Keybindings](keybindings.md#assign-keybindings).
 
 ## xfce4-terminal and Terminator
 
@@ -198,44 +198,44 @@ Use a terminal with modern extended-key support when you need those shortcuts, s
 
 ## IntelliJ IDEA integrated terminal
 
-IntelliJ IDEA's built-in terminal cannot reliably distinguish `Shift+Enter` from plain `Enter`. Use `Ctrl+J` for a newline or run Pi in a terminal with modern extended-key support.
+IntelliJ IDEA's built-in terminal cannot reliably distinguish `Shift+Enter` from plain `Enter`. Use `Ctrl+J` for a newline or run dpi in a terminal with modern extended-key support.
 
 If an IME candidate window does not follow the text cursor, show the hardware cursor:
 
 ```bash
-export PI_HARDWARE_CURSOR=1
-pi
+export DPI_HARDWARE_CURSOR=1
+dpi
 ```
 
 ## Override detected capabilities
 
-Pi automatically detects OSC 8 hyperlinks, inline image protocols, and truecolor support. A terminal proxy or multiplexer can make that detection inaccurate.
+dpi automatically detects OSC 8 hyperlinks, inline image protocols, and truecolor support. A terminal proxy or multiplexer can make that detection inaccurate.
 
 | Capability | Environment variable | Setting |
 |---|---|---|
-| Hyperlinks | `PI_HYPERLINKS=1\|0\|auto` | `terminal.hyperlinks: true\|false\|"auto"` |
-| Inline images | `PI_IMAGE_PROTOCOL=kitty\|iterm2\|none\|auto` | `terminal.images: "kitty"\|"iterm2"\|false\|"auto"` |
-| Truecolor | `PI_TRUE_COLOR=1\|0\|auto` | `terminal.trueColor: true\|false\|"auto"` |
+| Hyperlinks | `DPI_HYPERLINKS=1\|0\|auto` | `terminal.hyperlinks: true\|false\|"auto"` |
+| Inline images | `DPI_IMAGE_PROTOCOL=kitty\|iterm2\|none\|auto` | `terminal.images: "kitty"\|"iterm2"\|false\|"auto"` |
+| Truecolor | `DPI_TRUE_COLOR=1\|0\|auto` | `terminal.trueColor: true\|false\|"auto"` |
 
 Settings take precedence over environment variables. An unset value or `auto` preserves automatic detection.
 
-Only force a capability supported by the complete terminal path. Unsupported escape sequences can corrupt rendering. See [Environment Variables](environment-variables.md#pi-process-configuration) and [Settings](settings.md) for the canonical value definitions.
+Only force a capability supported by the complete terminal path. Unsupported escape sequences can corrupt rendering. See [Environment Variables](environment-variables.md#dpi-process-configuration) and [Settings](settings.md) for the canonical value definitions.
 
-## Recover the terminal after Pi was killed
+## Recover the terminal after dpi was killed
 
-While it runs, Pi switches the terminal to the alternate screen, turns on mouse and focus reporting, and enables extended-key protocols. Pi turns them off when it exits, but it cannot do so when it is killed, for example with `kill -9`, from Task Manager, or when it runs out of memory. The terminal then keeps sending mouse reports and the shell types them into the prompt.
+While it runs, dpi switches the terminal to the alternate screen, turns on mouse and focus reporting, and enables extended-key protocols. dpi turns them off when it exits, but it cannot do so when it is killed, for example with `kill -9`, from Task Manager, or when it runs out of memory. The terminal then keeps sending mouse reports and the shell types them into the prompt.
 
-To recover, run `pi` again and quit it with `Ctrl+D` or `/quit`. A clean exit turns all of these modes off and leaves the alternate screen.
+To recover, run `dpi` again and quit it with `Ctrl+D` or `/quit`. A clean exit turns all of these modes off and leaves the alternate screen.
 
 Keyboard input still reaches the shell, even if you cannot see what you type:
 
 1. Keep the mouse pointer off the terminal pane.
 2. Press `Ctrl+C` to clear the current line.
-3. Type `pi`, press `Enter`, then quit Pi.
+3. Type `dpi`, press `Enter`, then quit dpi.
 
 ## Program status
 
-Pi reports its state with the [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status), so terminals and agent dashboards can show whether it is working, waiting for you, done, or failed:
+dpi reports its state with the [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status), so terminals and agent dashboards can show whether it is working, waiting for you, done, or failed:
 
 | State | When |
 |---|---|
@@ -243,14 +243,14 @@ Pi reports its state with the [Program Status Protocol (OSC 7501)](https://www.s
 | `blocked` | An extension dialog or login waits for you. The message is the dialog title. |
 | `done` | A run finished. The message is the session name. |
 | `error` | A run ended with an error that is not retried. The message is the first line of the error. |
-| `idle` | Pi started, or you cancelled the run. |
+| `idle` | dpi started, or you cancelled the run. |
 
-Reports never contain prompts or model output. Pi sends them only after the terminal answers the protocol's support query; tmux and screen do not forward them. Set `PI_PROGRAM_STATUS=1` to send reports without asking, or `PI_PROGRAM_STATUS=0` to turn them off.
+Reports never contain prompts or model output. dpi sends them only after the terminal answers the protocol's support query; tmux and screen do not forward them. Set `DPI_PROGRAM_STATUS=1` to send reports without asking, or `DPI_PROGRAM_STATUS=0` to turn them off.
 
 ## Program resume
 
-Pi tells the terminal how to bring the session back after the terminal restarts, with the [Program Resume Protocol (OSC 7577)](https://www.superlogical.com/rex/docs/build/program-resume). Terminals that support it set `OSC7577_TOKEN` in the environment; Pi reports only when it is set.
+dpi tells the terminal how to bring the session back after the terminal restarts, with the [Program Resume Protocol (OSC 7577)](https://www.superlogical.com/rex/docs/build/program-resume). Terminals that support it set `OSC7577_TOKEN` in the environment; dpi reports only when it is set.
 
-The command is the one Pi prints when you quit, such as `pi --session <id>`, to run in the session's directory. Pi updates it when you start, resume, or fork a session, and once a new session has its first message. A new session without messages has nothing to resume, so Pi removes the command until then. Quitting with `Ctrl+D`, `Ctrl+C` twice, or `/quit` removes it too; when the terminal itself closes or restarts, Pi keeps it.
+The command is the one dpi prints when you quit, such as `dpi --session <id>`, to run in the session's directory. dpi updates it when you start, resume, or fork a session, and once a new session has its first message. A new session without messages has nothing to resume, so dpi removes the command until then. Quitting with `Ctrl+D`, `Ctrl+C` twice, or `/quit` removes it too; when the terminal itself closes or restarts, dpi keeps it.
 
-Pi removes `OSC7577_TOKEN` from its own environment at startup, so shells, editors, and extension processes it starts cannot replace its command or register commands of their own. Whether and when the terminal resumes a command is up to the terminal.
+dpi removes `OSC7577_TOKEN` from its own environment at startup, so shells, editors, and extension processes it starts cannot replace its command or register commands of their own. Whether and when the terminal resumes a command is up to the terminal.

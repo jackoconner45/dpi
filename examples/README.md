@@ -1,36 +1,39 @@
 # Examples
 
-Example code for the pi-coding-agent SDK, process integration, and extensions.
+These are Pi's examples, kept because they are the reference for the API dpi implements. Their import
+specifiers have been rewritten to `@dpi/*`, which is the namespace this build serves. What runs is
+decided by the extension runtime, not by the example: [Extensions](../docs/extensions.md#the-runtime-this-build-provides)
+is the authoritative table.
 
-## CLI integration
+## What runs
 
-[`rpc-client.ts`](rpc-client.ts) uses the typed `RpcClient` to run Pi in a child process, stream events, and wait for the run to settle.
+| Path | Status | Why |
+| --- | --- | --- |
+| `extensions/*.ts` that import only `@dpi/*` and `node:` builtins | **runs** | the loader erases the types, links `@dpi/*` from the host and answers `node:` builtins |
+| `extensions/doom-overlay/`, `extensions/snake.ts` | **loads, but the screen does not mount** | they draw through `ctx.ui.custom`, which this build answers as cancelled |
+| `extensions/gondolin/` | **does not load** | needs `@earendil-works/gondolin` from `node_modules` and a native VM |
+| `extensions/custom-provider-anthropic/`, `custom-provider-gitlab-duo/` | **does not load** | import npm packages (`@anthropic-ai/sdk`, …) that are not served |
+| `extensions/with-deps/` | **does not load** | demonstrates `node_modules` resolution, which this build does not do |
+| extensions importing `ms`, `fs`, `os`, `child_process` without the `node:` prefix | **does not load** | bare Node builtins do not resolve; `node:fs` etc. do |
+| `sdk/` | **does not run** | it is Pi's TypeScript SDK (`createAgentSession`); dpi has no npm package. See [SDK](../docs/sdk.md) |
+| `rpc-client.ts`, `rpc-extension-ui.ts` | **reference** | they speak the RPC/JSON wire protocol correctly but import `RpcClient` from `@dpi/coding-agent`, which is not published. Use them as the shape of a client for [RPC mode](../docs/rpc.md) |
 
-Build the coding-agent package before running it from a repository checkout:
+Run one directly:
 
-```bash
-node examples/rpc-client.ts "Explain this repository"
+```sh
+dpi -e examples/extensions/confirm-destructive.ts
 ```
 
-## Directories
+## Porting an extension
 
-### [sdk/](sdk/)
-Programmatic usage via `createAgentSession()`. Shows how to customize models, prompts, tools, extensions, and session management.
+1. Change every `@earendil-works/pi-*` import to its `@dpi/*` name (`@dpi/ai`, `@dpi/ai/compat`,
+   `@dpi/ai/models`, `@dpi/ai/oauth`, `@dpi/ai/providers/all`, `@dpi/agent-core`,
+   `@dpi/coding-agent`, `@dpi/tui`).
+2. Prefix Node builtins with `node:`.
+3. Replace npm dependencies with something the host serves (`yaml`, `typebox`, `typescript`), or drop
+   them.
+4. Replace `ctx.ui.custom` with the text dialogs (`select`, `confirm`, `input`, `editor`) or a
+   `registerMessageRenderer`.
 
-### [extensions/](extensions/)
-Example extensions demonstrating:
-- Lifecycle event handlers (tool interception, safety gates, context modifications)
-- Custom tools (todo lists, questions, subagents, output truncation)
-- Commands and keyboard shortcuts
-- Custom UI (footers, headers, editors, overlays)
-- Git integration (checkpoints, auto-commit)
-- System prompt modifications and custom compaction
-- External integrations (SSH, file watchers, system theme sync)
-- Custom providers (Anthropic with custom streaming, GitLab Duo)
-
-## Documentation
-
-- [SDK Examples](sdk/README.md)
-- [CLI Integration](../docs/cli-integration.md)
-- [Extensions Documentation](../docs/extensions.md)
-- [Skills Documentation](../docs/skills.md)
+The rest of the API — events, tools, commands, renderers, state, providers — is what the documents
+under [docs/](../docs/) describe.
