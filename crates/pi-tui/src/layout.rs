@@ -69,7 +69,7 @@ pub struct LayoutBox {
     pub children: Vec<LayoutBox>,
     /// Rendered lines, for a leaf box. Shared with the frame cache, so a box painting cached output
     /// does not copy it.
-    pub lines: Option<Rc<Vec<String>>>,
+    pub lines: Option<RenderedLines>,
     /// Rows to skip into `lines`, so a box shorter than its output shows the part with the cursor.
     pub line_offset: usize,
     /// Painting order; higher layers paint last.
@@ -78,7 +78,7 @@ pub struct LayoutBox {
     pub scroll_view: Option<SharedComponent>,
     /// The child's rendered lines at the scroll content width, before scrolling, for search,
     /// selection and image cropping.
-    pub scroll_content_lines: Option<Rc<Vec<String>>>,
+    pub scroll_content_lines: Option<RenderedLines>,
 }
 
 impl LayoutBox {
@@ -104,12 +104,79 @@ impl LayoutBox {
     }
 }
 
+/// A box's rendered lines: one flat buffer, or the segments it is made of.
+///
+/// A component that only concatenates its children reports segments, so a frame that changed one
+/// part never copies the lines of the parts that stayed the same. Painting and measuring only read
+/// the lines in order, which both shapes answer the same way.
+#[derive(Clone)]
+pub enum RenderedLines {
+    /// One buffer, as a component with its own output produces.
+    Flat(Rc<Vec<String>>),
+    /// A concatenation of shared parts, as a plain container produces.
+    Segmented(Rc<Vec<Rc<Vec<String>>>>),
+}
+
+impl RenderedLines {
+    /// How many lines the box has.
+    #[must_use]
+    pub fn len(&self) -> usize {
+        match self {
+            Self::Flat(lines) => lines.len(),
+            Self::Segmented(segments) => segments.iter().map(|segment| segment.len()).sum(),
+        }
+    }
+
+    /// Whether the box has no lines.
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// One line by index, counting across segments.
+    #[must_use]
+    pub fn get(&self, index: usize) -> Option<&str> {
+        match self {
+            Self::Flat(lines) => lines.get(index).map(String::as_str),
+            Self::Segmented(segments) => {
+                let mut remaining = index;
+                for segment in segments.iter() {
+                    if remaining < segment.len() {
+                        return segment.get(remaining).map(String::as_str);
+                    }
+                    remaining -= segment.len();
+                }
+                None
+            }
+        }
+    }
+
+    /// Every line in order.
+    pub fn iter(&self) -> Box<dyn Iterator<Item = &String> + '_> {
+        match self {
+            Self::Flat(lines) => Box::new(lines.iter()),
+            Self::Segmented(segments) => {
+                Box::new(segments.iter().flat_map(|segment| segment.iter()))
+            }
+        }
+    }
+
+    /// The lines as one buffer, which the search and selection code needs; it copies segments.
+    #[must_use]
+    pub fn to_flat(&self) -> Vec<String> {
+        match self {
+            Self::Flat(lines) => (**lines).clone(),
+            Self::Segmented(segments) => self.iter().cloned().collect(),
+        }
+    }
+}
+
 /// Cache of rendered output, keyed by component identity and width.
 ///
 /// The lines are shared rather than copied: a scroll frame hits this cache once per component, and
 /// the transcript document alone is thousands of lines, so a copy per hit would cost more than the
 /// whole paint.
-pub type LayoutRenderCache = HashMap<usize, HashMap<usize, Rc<Vec<String>>>>;
+pub type LayoutRenderCache = HashMap<usize, HashMap<usize, RenderedLines>>;
 
 /// One laid-out and painted frame.
 pub struct LayoutFrame {
@@ -133,6 +200,15 @@ pub struct ScrollbarGeometry {
     pub max_scroll_top: usize,
 }
 
+/// Render one component into the shape its lines are kept in.
+fn render_lines(component: &SharedComponent, width: usize) -> RenderedLines {
+    let segments = { component.borrow().frame_segments(width) };
+    match segments {
+        Some(segments) => RenderedLines::Segmented(Rc::new(segments)),
+        None => RenderedLines::Flat(component.borrow().render_shared(width)),
+    }
+}
+
 /// Everything a walk needs besides the tree.
 struct LayoutContext<'a> {
     viewport: LayoutViewport,
@@ -144,7 +220,7 @@ struct LayoutContext<'a> {
 
 impl LayoutContext<'_> {
     /// Render a component at a width, reusing earlier output when possible.
-    fn render(&mut self, component: &SharedComponent, width: usize) -> Rc<Vec<String>> {
+    fn render(&mut self, component: &SharedComponent, width: usize) -> RenderedLines {
         let safe_width = width.max(1);
         // Fat pointers cannot be cast to usize directly, so key on the data pointer alone.
         let key = Rc::as_ptr(component).cast::<()>() as usize;
@@ -153,21 +229,23 @@ impl LayoutContext<'_> {
             .get(&key)
             .and_then(|by_width| by_width.get(&safe_width))
         {
-            return Rc::clone(lines);
+            return lines.clone();
         }
         let reused = self
             .reusable
             .and_then(|cache| cache.get(&key))
             .and_then(|by_width| by_width.get(&safe_width))
-            .map(Rc::clone);
+            .cloned();
         let lines = match reused {
             Some(lines) => lines,
-            None => Rc::new(component.borrow().render(safe_width)),
+            // Shared, not copied: a caching component hands back its own buffer, and a plain
+            // container hands back its children's.
+            None => render_lines(component, safe_width),
         };
         self.render_cache
             .entry(key)
             .or_default()
-            .insert(safe_width, Rc::clone(&lines));
+            .insert(safe_width, lines.clone());
         lines
     }
 
@@ -176,7 +254,8 @@ impl LayoutContext<'_> {
     }
 
     fn measure_width(&mut self, component: &SharedComponent, width: usize) -> usize {
-        self.render(component, width)
+        let lines = self.render(component, width);
+        lines
             .iter()
             .map(|line| visible_width(line))
             .max()
@@ -528,10 +607,7 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
             // tallest registered image rather than by row content.
             let min_row = scroll_top.saturating_sub(get_max_kitty_image_rows());
             for image_row in (min_row..scroll_top).rev() {
-                let image_line = content_lines
-                    .get(image_row)
-                    .map(String::as_str)
-                    .unwrap_or("");
+                let image_line = content_lines.get(image_row).unwrap_or("");
                 if !is_image_line(image_line) {
                     continue;
                 }

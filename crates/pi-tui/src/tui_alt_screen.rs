@@ -812,7 +812,7 @@ impl AltScreen {
         let start = scroll_top_of(&scroll_view) as isize + direction as isize;
         let mut row = start;
         while row >= 0 && (row as usize) < lines.len() {
-            if is_prompt_start(&lines[row as usize]) {
+            if lines.get(row as usize).is_some_and(is_prompt_start) {
                 scroll_to_view(&scroll_view, row as f64, false);
                 base.request_view_render();
                 return;
@@ -827,7 +827,7 @@ impl AltScreen {
         let lines = get_scroll_view_box(layout, scroll_view)?
             .scroll_content_lines
             .as_ref()?;
-        Some(lines.get(point.row).cloned().unwrap_or_default())
+        Some(lines.get(point.row).unwrap_or_default().to_string())
     }
 
     // -------------------------------------------------------------------------
@@ -1014,7 +1014,9 @@ impl AltScreen {
 
         let should_reveal = state.selection_mode != AltScreenSearchSelectionMode::Retain;
         let query = state.query.clone();
-        let result = state.index.search(&lines, &query);
+        // The search index compares whole lines, so it works on one buffer; segments are flattened
+        // only while a search is open.
+        let result = state.index.search(&lines.to_flat(), &query);
         state.matches = result.matches;
         if !result.changed && state.selection_mode == AltScreenSearchSelectionMode::Retain {
             return false;
@@ -1800,8 +1802,8 @@ impl AltScreen {
                 let layout = self.current_layout.as_ref()?;
                 get_scroll_view_box(layout, scroll_view)?
                     .scroll_content_lines
-                    .as_deref()
-                    .cloned()?
+                    .as_ref()?
+                    .to_flat()
             }
             None => self.previous_screen.clone(),
         };
