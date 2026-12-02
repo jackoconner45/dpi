@@ -203,9 +203,14 @@ pub struct ScrollbarGeometry {
 
 /// Render one component into the shape its lines are kept in.
 fn render_lines(component: &SharedComponent, width: usize) -> RenderedLines {
-    let segments = { component.borrow().frame_segments(width) };
-    match segments {
-        Some(segments) => RenderedLines::Segmented(Rc::new(segments)),
+    let children = { component.borrow().frame_children() };
+    match children {
+        Some(children) => RenderedLines::Segmented(Rc::new(
+            children
+                .iter()
+                .map(|child| child.borrow().render_shared(width))
+                .collect(),
+        )),
         None => RenderedLines::Flat(component.borrow().render_shared(width)),
     }
 }

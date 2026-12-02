@@ -520,13 +520,8 @@ impl Component for Container {
         lines
     }
 
-    fn frame_segments(&self, width: usize) -> Option<Vec<Rc<Vec<String>>>> {
-        Some(
-            self.children
-                .iter()
-                .map(|child| child.borrow().render_shared(width))
-                .collect(),
-        )
+    fn frame_children(&self) -> Option<Vec<SharedComponent>> {
+        Some(self.children.clone())
     }
 
     fn invalidate(&mut self) {

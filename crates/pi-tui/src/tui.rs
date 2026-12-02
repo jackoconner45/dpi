@@ -1719,18 +1719,7 @@ impl<S: Screen + 'static> TuiBase<S> {
         let mut segments: Vec<Rc<Vec<String>>> = Vec::new();
         for entry in children.iter_mut() {
             let component = Rc::clone(&entry.component);
-            let borrowed = component.borrow();
-            match borrowed.frame_segments(width) {
-                Some(parts) => {
-                    entry.height = parts.iter().map(|part| part.len()).sum();
-                    segments.extend(parts);
-                }
-                None => {
-                    let lines = borrowed.render_shared(width);
-                    entry.height = lines.len();
-                    segments.push(lines);
-                }
-            }
+            entry.height = collect_frame_segments(&component, width, &mut segments);
         }
         segments
     }
@@ -2169,6 +2158,29 @@ fn drop_focused_fake_cursor(line: &str) -> String {
         &line[content_start..content_end],
         &line[content_end..]
     )
+}
+
+/// Push a component's line segments, descending through the containers that only concatenate.
+///
+/// Returns the number of lines the component contributed, which the mouse row mapping needs.
+fn collect_frame_segments(
+    component: &SharedComponent,
+    width: usize,
+    segments: &mut Vec<Rc<Vec<String>>>,
+) -> usize {
+    let children = { component.borrow().frame_children() };
+    match children {
+        Some(children) => children
+            .iter()
+            .map(|child| collect_frame_segments(child, width, segments))
+            .sum(),
+        None => {
+            let lines = component.borrow().render_shared(width);
+            let height = lines.len();
+            segments.push(lines);
+            height
+        }
+    }
 }
 
 /// Whether [`rewrite_line`] has anything to do beyond appending the segment reset.

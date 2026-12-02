@@ -178,14 +178,14 @@ pub trait Component {
         Rc::new(self.render(width))
     }
 
-    /// The frame's line segments, when the component's output is exactly its children's output in
-    /// order.
+    /// The children whose output is exactly this component's output in order, if it only
+    /// concatenates them.
     ///
-    /// A renderer that receives segments compares them by identity between frames, so a frame that
-    /// changes one part never copies the lines of the parts that stayed the same. `None` means the
-    /// output cannot be split that way and must be treated as one block.
-    fn frame_segments(&self, width: usize) -> Option<Vec<Rc<Vec<String>>>> {
-        let _ = width;
+    /// A renderer that receives children compares their rendered lines by identity between frames,
+    /// so a frame that changes one part never copies the lines of the parts that stayed the same, and
+    /// a nested container is descended instead of being concatenated. `None` means the component's
+    /// output cannot be split that way and is rendered as one block.
+    fn frame_children(&self) -> Option<Vec<SharedComponent>> {
         None
     }
 
