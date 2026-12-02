@@ -11,6 +11,7 @@
 // they are debug output, not terminal output.
 
 use std::collections::BTreeSet;
+use std::rc::Rc;
 
 use crate::component::CURSOR_MARKER;
 use crate::terminal::Terminal;
@@ -45,14 +46,14 @@ pub struct MainScreenRenderState {
 #[derive(Debug, Clone, Default)]
 pub struct MainScreen {
     previous_lines: Vec<String>,
-    /// The raw render output `previous_lines` was prepared from.
+    /// The raw render output `previous_lines` was prepared from, as the segments it came in.
     ///
     /// Preparing a line - dropping OSC 133 markers, resolving fake cursors, removing cursor markers
     /// and appending the segment reset - is a pure function of the raw line and the fake-cursor
     /// setting, so a frame whose raw line is unchanged can take the prepared line from last frame
-    /// instead of running the pipeline again. That is what keeps the cost of a frame proportional
-    /// to what actually changed rather than to the length of the transcript.
-    previous_raw: Vec<String>,
+    /// instead of running the pipeline again. Keeping the segments rather than one flat buffer means
+    /// an unchanged segment is recognised by its identity, with no line-by-line comparison at all.
+    previous_raw: Vec<Rc<Vec<String>>>,
     /// Whether the last frame composited overlays. Composed lines are not a function of their raw
     /// line, so the next frame cannot reuse them.
     previous_had_overlays: bool,
@@ -172,14 +173,16 @@ impl Screen for MainScreen {
 
         // Resolve fake cursors before compositing so overlays and line slicing see plain SGR codes,
         // and drop OSC 133 markers: the terminal reads 133;A as a new shell prompt.
-        let raw = base.render(width);
+        let raw = base.render_segments(width);
         let has_overlays = base.has_overlay_entries();
         let show_hardware = base.show_hardware_cursor_setting();
         // A frame may take last frame's prepared lines where its raw line is unchanged: nothing
-        // composed them, and the fake-cursor setting they were prepared with has not moved.
+        // composed them, the fake-cursor setting they were prepared with has not moved, and last
+        // frame held no image, whose block bookkeeping reads the previous lines.
         let reusable = !has_overlays
             && !self.previous_had_overlays
             && !self.previous_raw.is_empty()
+            && self.previous_kitty_image_ids.is_empty()
             && show_hardware == self.previous_show_hardware;
         // Read before the reuse pass moves the lines out of the frame state.
         let had_previous_frame = !self.previous_lines.is_empty();
@@ -189,16 +192,8 @@ impl Screen for MainScreen {
                 self.reuse_prepared_lines(base, &raw, show_hardware, height);
             (lines, cursor_pos, has_images, Some(changed))
         } else {
-            let mut lines = raw.to_vec();
-            base.prepare_lines_in_place(&mut lines);
-            if has_overlays {
-                lines = base.composite_overlays(lines, width, height);
-            }
-            // The cursor marker must be found before the resets normalize the line away.
-            let cursor_pos = base.extract_cursor_position(&mut lines, height);
-            // The reset pass classifies every line, so it also reports whether this frame has
-            // images: a frame without any can skip the kitty bookkeeping entirely.
-            let has_images = base.apply_line_resets_reporting_images(&mut lines);
+            let (lines, cursor_pos, has_images) =
+                self.prepare_frame(base, &raw, width, height, has_overlays, show_hardware);
             (lines, cursor_pos, has_images, None)
         };
         // Recorded before the frame returns, so every early return below leaves the next frame a
@@ -477,44 +472,56 @@ impl Screen for MainScreen {
 impl MainScreen {
     /// Build the frame's prepared lines, taking last frame's line wherever the raw line is unchanged.
     ///
-    /// Returns the lines, the cursor position and whether the frame holds an image line. A prepared
-    /// line is a pure function of its raw line and the fake-cursor setting, so an identical raw line
-    /// keeps its prepared form; the cursor position is read from the raw lines, where the marker
-    /// still is.
+    /// Returns the lines, the cursor position, whether the frame holds an image line, and the first
+    /// and last changed line. Segments are compared by identity first: an unchanged segment is
+    /// moved over as a block, with no line-by-line comparison and no pipeline work. Inside a changed
+    /// segment each line is still compared, so a frame that appends one paragraph only prepares the
+    /// lines that paragraph touched.
     fn reuse_prepared_lines(
         &mut self,
         base: &TuiBase<Self>,
-        raw: &[String],
+        raw: &[Rc<Vec<String>>],
         show_hardware: bool,
         height: usize,
     ) -> (Vec<String>, Option<CursorPos>, bool, (isize, isize)) {
-        // The previous lines stay in place, with the reused strings moved out one by one, so their
-        // count is still the frame's old line count for the repaint arithmetic below.
-        let previous_raw = std::mem::take(&mut self.previous_raw);
-        let mut lines = Vec::with_capacity(raw.len());
-        // An image line that left the frame is not in the reused lines, but the previous frame's ids
-        // still make the bookkeeping run once more, which is what clears them.
-        let mut has_images = !self.previous_kitty_image_ids.is_empty();
+        let previous_parts = std::mem::take(&mut self.previous_raw);
+        let previous = PreviousFrame::new(previous_parts);
+        let mut lines = Vec::with_capacity(previous.len().max(raw.iter().map(|part| part.len()).sum()));
+        // Last frame held no image line (see the caller's reuse condition), so only a line prepared
+        // now can make this frame an image frame.
+        let mut has_images = false;
         let mut first_changed: isize = -1;
         let mut last_changed: isize = -1;
-        for (index, raw_line) in raw.iter().enumerate() {
-            let unchanged = previous_raw
-                .get(index)
-                .is_some_and(|previous| previous == raw_line);
-            if unchanged && index < self.previous_lines.len() {
-                // The prepared string is exactly last frame's, so it cannot have changed.
-                lines.push(std::mem::take(&mut self.previous_lines[index]));
-                continue;
-            }
-            let (prepared, image) = base.prepare_line(raw_line, show_hardware);
-            has_images |= image;
-            if self.previous_lines.get(index) != Some(&prepared) {
-                if first_changed == -1 {
-                    first_changed = index as isize;
+        let mut flat = 0usize;
+        for (part_index, part) in raw.iter().enumerate() {
+            let same_place = previous.part_start(part_index) == Some(flat);
+            let identical = previous
+                .part(part_index)
+                .is_some_and(|previous_part| Rc::ptr_eq(previous_part, part));
+            if identical && same_place {
+                for offset in 0..part.len() {
+                    lines.push(std::mem::take(&mut self.previous_lines[flat + offset]));
                 }
-                last_changed = index as isize;
+            } else {
+                for (offset, raw_line) in part.iter().enumerate() {
+                    let index = flat + offset;
+                    let unchanged = previous.line(index) == Some(raw_line.as_str());
+                    if unchanged && index < self.previous_lines.len() {
+                        lines.push(std::mem::take(&mut self.previous_lines[index]));
+                        continue;
+                    }
+                    let (prepared, image) = base.prepare_line(raw_line, show_hardware);
+                    has_images |= image;
+                    if self.previous_lines.get(index) != Some(&prepared) {
+                        if first_changed == -1 {
+                            first_changed = index as isize;
+                        }
+                        last_changed = index as isize;
+                    }
+                    lines.push(prepared);
+                }
             }
-            lines.push(prepared);
+            flat += part.len();
         }
         // Rows the content no longer fills are changes too, exactly as a line-by-line diff counts
         // them: the new side is empty there.
@@ -526,6 +533,44 @@ impl MainScreen {
         }
         let cursor_pos = cursor_position_in(raw, height);
         (lines, cursor_pos, has_images, (first_changed, last_changed))
+    }
+
+    /// Build the frame's prepared lines from scratch: every line goes through the pipeline.
+    fn prepare_frame(
+        &self,
+        base: &TuiBase<Self>,
+        raw: &[Rc<Vec<String>>],
+        width: usize,
+        height: usize,
+        has_overlays: bool,
+        show_hardware: bool,
+    ) -> (Vec<String>, Option<CursorPos>, bool) {
+        if has_overlays {
+            // Overlays are composited onto plain lines, so this path cannot fuse the reset in.
+            let mut lines: Vec<String> = raw
+                .iter()
+                .flat_map(|part| part.iter().cloned())
+                .collect();
+            base.prepare_lines_in_place(&mut lines);
+            lines = base.composite_overlays(lines, width, height);
+            // The cursor marker must be found before the resets normalize the line away.
+            let cursor_pos = base.extract_cursor_position(&mut lines, height);
+            // The reset pass classifies every line, so it also reports whether this frame has
+            // images: a frame without any can skip the kitty bookkeeping entirely.
+            let has_images = base.apply_line_resets_reporting_images(&mut lines);
+            return (lines, cursor_pos, has_images);
+        }
+        let mut lines = Vec::with_capacity(raw.iter().map(|part| part.len()).sum());
+        let mut has_images = false;
+        for part in raw {
+            for raw_line in part.iter() {
+                let (prepared, image) = base.prepare_line(raw_line, show_hardware);
+                has_images |= image;
+                lines.push(prepared);
+            }
+        }
+        let cursor_pos = cursor_position_in(raw, height);
+        (lines, cursor_pos, has_images)
     }
 
     /// Paint every line, optionally clearing the screen and scrollback first.
@@ -749,18 +794,76 @@ fn diff_lines(previous: &[String], new: &[String]) -> (isize, isize) {
 
 /// The bottom-most cursor marker in the viewport, as `TuiBase::extract_cursor_position` finds it,
 /// without touching the lines.
-fn cursor_position_in(lines: &[String], height: usize) -> Option<CursorPos> {
-    let viewport_top = lines.len().saturating_sub(height);
-    for row in (viewport_top..lines.len()).rev() {
-        let Some(marker) = lines[row].find(CURSOR_MARKER) else {
-            continue;
-        };
-        return Some(CursorPos {
-            row,
-            col: visible_width(&lines[row][..marker]),
-        });
+///
+/// The marker and the fake-cursor markers around it are zero-width, so the column is the same
+/// whether it is measured before or after they are resolved.
+fn cursor_position_in(parts: &[Rc<Vec<String>>], height: usize) -> Option<CursorPos> {
+    let total: usize = parts.iter().map(|part| part.len()).sum();
+    let viewport_top = total.saturating_sub(height);
+    let mut row = total;
+    for part in parts.iter().rev() {
+        for line in part.iter().rev() {
+            row -= 1;
+            if row < viewport_top {
+                return None;
+            }
+            if let Some(marker) = line.find(CURSOR_MARKER) {
+                return Some(CursorPos {
+                    row,
+                    col: visible_width(&line[..marker]),
+                });
+            }
+        }
     }
     None
+}
+
+/// The previous frame's raw segments, addressed by flat line index.
+struct PreviousFrame {
+    parts: Vec<Rc<Vec<String>>>,
+    /// Flat index each segment starts at.
+    starts: Vec<usize>,
+    len: usize,
+}
+
+impl PreviousFrame {
+    fn new(parts: Vec<Rc<Vec<String>>>) -> Self {
+        let mut starts = Vec::with_capacity(parts.len());
+        let mut total = 0usize;
+        for part in &parts {
+            starts.push(total);
+            total += part.len();
+        }
+        Self {
+            parts,
+            starts,
+            len: total,
+        }
+    }
+
+    fn len(&self) -> usize {
+        self.len
+    }
+
+    fn part(&self, index: usize) -> Option<&Rc<Vec<String>>> {
+        self.parts.get(index)
+    }
+
+    fn part_start(&self, index: usize) -> Option<usize> {
+        self.starts.get(index).copied()
+    }
+
+    fn line(&self, index: usize) -> Option<&str> {
+        if index >= self.len {
+            return None;
+        }
+        let part = self
+            .starts
+            .partition_point(|start| *start <= index)
+            .checked_sub(1)?;
+        let start = self.starts[part];
+        self.parts.get(part)?.get(index - start).map(String::as_str)
+    }
 }
 
 /// Line difference between the terminal cursor's screen row and a target row.

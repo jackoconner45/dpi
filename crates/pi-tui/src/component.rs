@@ -169,6 +169,26 @@ pub trait Component {
     /// Drop cached rendering state, e.g. after a theme change.
     fn invalidate(&mut self);
 
+    /// The rendered lines, shared instead of copied when the component already holds them.
+    ///
+    /// A component that caches its output (markdown, text) returns the cache here, so a renderer
+    /// does not copy every line of a long transcript on every frame. The default renders and hands
+    /// back a fresh buffer, which is the same output `render` produces.
+    fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
+        Rc::new(self.render(width))
+    }
+
+    /// The frame's line segments, when the component's output is exactly its children's output in
+    /// order.
+    ///
+    /// A renderer that receives segments compares them by identity between frames, so a frame that
+    /// changes one part never copies the lines of the parts that stayed the same. `None` means the
+    /// output cannot be split that way and must be treated as one block.
+    fn frame_segments(&self, width: usize) -> Option<Vec<Rc<Vec<String>>>> {
+        let _ = width;
+        None
+    }
+
     /// Whether this component can take focus.
     ///
     /// The original detects this with a `"focused" in component` type guard against a separate

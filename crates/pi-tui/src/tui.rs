@@ -1708,6 +1708,33 @@ impl<S: Screen + 'static> TuiBase<S> {
             .map(|layout| Rc::clone(&layout.component))
     }
 
+    /// Render every child as frame segments.
+    ///
+    /// A component whose output is exactly its children's output in order reports segments (see
+    /// [`crate::component::Component::frame_segments`]), so the frame is a list of shared line
+    /// buffers rather than one flat buffer. A renderer comparing segments by identity can skip the
+    /// lines of a part that did not change; the segments concatenated are what `render` returns.
+    pub fn render_segments(&self, width: usize) -> Vec<Rc<Vec<String>>> {
+        let mut children = self.children.borrow_mut();
+        let mut segments: Vec<Rc<Vec<String>>> = Vec::new();
+        for entry in children.iter_mut() {
+            let component = Rc::clone(&entry.component);
+            let borrowed = component.borrow();
+            match borrowed.frame_segments(width) {
+                Some(parts) => {
+                    entry.height = parts.iter().map(|part| part.len()).sum();
+                    segments.extend(parts);
+                }
+                None => {
+                    let lines = borrowed.render_shared(width);
+                    entry.height = lines.len();
+                    segments.push(lines);
+                }
+            }
+        }
+        segments
+    }
+
     /// Render every child to lines.
     ///
     /// The original keeps each child's last lines and reuses the concatenation when nothing changed

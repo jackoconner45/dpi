@@ -117,7 +117,7 @@ struct RenderedBlock {
 struct CachedRender {
     text: String,
     width: usize,
-    lines: Vec<String>,
+    lines: Rc<Vec<String>>,
 }
 
 /// The parsed token tree, keyed by the normalized source it was lexed from.
@@ -1081,15 +1081,16 @@ impl Markdown {
     }
 }
 
-impl Component for Markdown {
-    fn render(&self, width: usize) -> Vec<String> {
+impl Markdown {
+    /// The rendered lines, shared with the cache so a frame does not copy them.
+    fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
         {
             let cached = self.cached.borrow();
             if let Some(cached) = cached.as_ref()
                 && cached.text == self.text
                 && cached.width == width
             {
-                return cached.lines.clone();
+                return Rc::clone(&cached.lines);
             }
         }
 
@@ -1101,13 +1102,14 @@ impl Component for Markdown {
         };
 
         if js_string::trim(&text).is_empty() {
+            let lines = Rc::new(Vec::new());
             *self.blocks.borrow_mut() = None;
             *self.cached.borrow_mut() = Some(CachedRender {
                 text: self.text.clone(),
                 width,
-                lines: Vec::new(),
+                lines: Rc::clone(&lines),
             });
-            return Vec::new();
+            return lines;
         }
 
         // Tabs become three spaces so indentation renders consistently.
@@ -1197,12 +1199,23 @@ impl Component for Markdown {
         } else {
             result
         };
+        let lines = Rc::new(result);
         *self.cached.borrow_mut() = Some(CachedRender {
             text: self.text.clone(),
             width,
-            lines: result.clone(),
+            lines: Rc::clone(&lines),
         });
-        result
+        lines
+    }
+}
+
+impl Component for Markdown {
+    fn render(&self, width: usize) -> Vec<String> {
+        (*Markdown::render_shared(self, width)).clone()
+    }
+
+    fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
+        Markdown::render_shared(self, width)
     }
 
     fn invalidate(&mut self) {

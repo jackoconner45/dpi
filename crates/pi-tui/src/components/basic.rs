@@ -122,7 +122,7 @@ pub struct Text {
 struct CachedText {
     text: String,
     width: usize,
-    lines: Vec<String>,
+    lines: Rc<Vec<String>>,
 }
 
 impl Text {
@@ -173,22 +173,24 @@ impl Text {
     }
 }
 
-impl Component for Text {
-    fn render(&self, width: usize) -> Vec<String> {
+impl Text {
+    /// The wrapped lines, shared with the cache so a frame does not copy them.
+    fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
         if let Some(cache) = self.cache.borrow().as_ref() {
             if cache.text == self.text && cache.width == width {
-                return cache.lines.clone();
+                return Rc::clone(&cache.lines);
             }
         }
 
         // Nothing to draw for blank text, which keeps an empty Text from adding padding.
         if self.text.trim().is_empty() {
+            let lines = Rc::new(Vec::new());
             *self.cache.borrow_mut() = Some(CachedText {
                 text: self.text.clone(),
                 width,
-                lines: Vec::new(),
+                lines: Rc::clone(&lines),
             });
-            return Vec::new();
+            return lines;
         }
 
         let normalized = self.text.replace('\t', "   ");
@@ -231,17 +233,27 @@ impl Component for Text {
             });
         }
 
-        *self.cache.borrow_mut() = Some(CachedText {
-            text: self.text.clone(),
-            width,
-            lines: result.clone(),
-        });
-
-        if result.is_empty() {
+        let lines = Rc::new(if result.is_empty() {
             vec![String::new()]
         } else {
             result
-        }
+        });
+        *self.cache.borrow_mut() = Some(CachedText {
+            text: self.text.clone(),
+            width,
+            lines: Rc::clone(&lines),
+        });
+        lines
+    }
+}
+
+impl Component for Text {
+    fn render(&self, width: usize) -> Vec<String> {
+        (*Text::render_shared(self, width)).clone()
+    }
+
+    fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
+        Text::render_shared(self, width)
     }
 
     fn invalidate(&mut self) {
@@ -496,6 +508,15 @@ impl Component for Container {
             lines.extend(child.borrow().render(width));
         }
         lines
+    }
+
+    fn frame_segments(&self, width: usize) -> Option<Vec<Rc<Vec<String>>>> {
+        Some(
+            self.children
+                .iter()
+                .map(|child| child.borrow().render_shared(width))
+                .collect(),
+        )
     }
 
     fn invalidate(&mut self) {
