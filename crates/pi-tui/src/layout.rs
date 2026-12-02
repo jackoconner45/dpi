@@ -20,7 +20,9 @@ use crate::stack::allocate_stack_sizes;
 use crate::terminal_image::{
     crop_kitty_image_line, get_kitty_image_metadata, get_max_kitty_image_rows, is_image_line,
 };
-use crate::transform::{get_grapheme_cell_range, slice_by_column};
+use crate::transform::{
+    ansi_code_run_before, get_grapheme_cell_range, grapheme_bounds_at, slice_by_column,
+};
 use crate::width::{grapheme_width, graphemes, is_printable_ascii, visible_width};
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -555,6 +557,10 @@ fn paint_box(box_: &LayoutBox, screen: &mut [String], total_width: usize) {
     paint_scrollbar(box_, screen, total_width);
 }
 
+/// Written before a scrollbar glyph: reset SGR and close any hyperlink, so the glyph is not tinted by
+/// whatever the row had open.
+const SCROLLBAR_CELL_RESET: &str = "\x1b[0m\x1b]8;;\x07";
+
 /// Replace one cell of a row with a scrollbar glyph, keeping the row's styling.
 fn replace_scrollbar_cell(
     line: &str,
@@ -567,16 +573,57 @@ fn replace_scrollbar_cell(
         return line.to_string();
     }
 
+    // A row that already fits the screen needs no rebuilding: the pieces around the cell are byte
+    // ranges, so only the cell itself is walked. This is the case for every ordinary scrollbar row.
+    let line_width = visible_width(line);
+    if line_width <= total_width {
+        let bounds = grapheme_bounds_at(line, column);
+        let (start_col, end_col, start_byte, end_byte) = match bounds {
+            Some(bounds) => (
+                bounds.start_col,
+                bounds.end_col,
+                bounds.start_byte,
+                bounds.end_byte,
+            ),
+            None => (column, column + 1, line.len(), line.len()),
+        };
+        // The codes written immediately before the cell belong to it, not to the row: the cell's
+        // replacement replays the background they set, exactly as the column slices do.
+        let (cell_start, target_prefix) = ansi_code_run_before(line, start_byte);
+        // Every code the target cell started inside must be replayed before the glyph, so the
+        // scrollbar keeps the background the row already had.
+        let target_style = if preserve_target_background {
+            format!(
+                "{SCROLLBAR_CELL_RESET}{}",
+                get_active_background_ansi(target_prefix)
+            )
+        } else {
+            SCROLLBAR_CELL_RESET.to_string()
+        };
+        let before = &line[..cell_start];
+        let before_padding = start_col.saturating_sub(visible_width(before));
+        let cell_padding_before = column.saturating_sub(start_col);
+        let cell_padding_after = end_col.saturating_sub(column + 1);
+        let mut result = String::with_capacity(
+            line.len() + replacement.len() + before_padding + cell_padding_before + cell_padding_after + 8,
+        );
+        result.push_str(before);
+        result.extend(std::iter::repeat_n(' ', before_padding));
+        result.push_str(&target_style);
+        result.extend(std::iter::repeat_n(' ', cell_padding_before));
+        result.push_str(replacement);
+        result.extend(std::iter::repeat_n(' ', cell_padding_after));
+        result.push_str(&line[end_byte..]);
+        return result;
+    }
+
+    // A row wider than the screen has to be cut down, so it is walked column by column and only what
+    // fits is emitted.
     let grapheme = get_grapheme_cell_range(line, column);
     let start = grapheme.map(|range| range.0).unwrap_or(column);
     let end = grapheme.map(|range| range.1).unwrap_or(column + 1);
-
-    // One pass over the row instead of three column slices: each slice had to walk the whole line to
-    // find its columns, and a scroll frame replaces this cell on every visible row.
     let mut before = String::with_capacity(line.len());
     let mut after = String::new();
-    // Every code the target cell started inside must be replayed before the glyph, so the scrollbar
-    // keeps the background the row already had.
     let mut target_prefix = String::new();
     let mut collecting_target_codes = true;
     let mut current_col = 0usize;
@@ -633,7 +680,7 @@ fn replace_scrollbar_cell(
     let cell_padding_before = " ".repeat(column.saturating_sub(start));
     let cell_padding_after = " ".repeat(end.saturating_sub(column + 1));
     let target_style = format!(
-        "\x1b[0m\x1b]8;;\x07{}",
+        "{SCROLLBAR_CELL_RESET}{}",
         if preserve_target_background {
             get_active_background_ansi(&target_prefix)
         } else {

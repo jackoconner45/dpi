@@ -1047,6 +1047,23 @@ pub fn normalize_terminal_output(text: &str) -> String {
 /// Returns `None` past the end of the line. Zero-width graphemes never own a column, so a column
 /// always maps to the wide or single-cell grapheme covering it.
 pub fn get_grapheme_cell_range(line: &str, column: usize) -> Option<(usize, usize)> {
+    grapheme_bounds_at(line, column).map(|bounds| (bounds.start_col, bounds.end_col))
+}
+
+/// Where the grapheme covering a visible column sits: its columns and its byte range.
+///
+/// A caller that rewrites the line around that grapheme needs the byte range, because a column is
+/// not a byte offset once the line carries escape sequences.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct GraphemeBounds {
+    pub start_col: usize,
+    pub end_col: usize,
+    pub start_byte: usize,
+    pub end_byte: usize,
+}
+
+/// Byte and cell range of the grapheme covering a column, or `None` past the end of the line.
+pub fn grapheme_bounds_at(line: &str, column: usize) -> Option<GraphemeBounds> {
     let bytes = line.as_bytes();
     let mut current_col = 0usize;
     let mut i = 0usize;
@@ -1065,23 +1082,52 @@ pub fn get_grapheme_cell_range(line: &str, column: usize) -> Option<(usize, usiz
         // Printable ASCII is one cell per character.
         if is_printable_ascii(text) {
             if column >= current_col && column < current_col + text.len() {
-                return Some((column, column + 1));
+                let start_byte = i + (column - current_col);
+                return Some(GraphemeBounds {
+                    start_col: column,
+                    end_col: column + 1,
+                    start_byte,
+                    end_byte: start_byte + 1,
+                });
             }
             current_col += text.len();
             i = text_end;
             continue;
         }
 
+        let mut segment_start = i;
         for segment in graphemes(text) {
             let width = grapheme_width(segment);
             if width > 0 && column >= current_col && column < current_col + width {
-                return Some((current_col, current_col + width));
+                return Some(GraphemeBounds {
+                    start_col: current_col,
+                    end_col: current_col + width,
+                    start_byte: segment_start,
+                    end_byte: segment_start + segment.len(),
+                });
             }
             current_col += width;
+            segment_start += segment.len();
         }
         i = text_end;
     }
     None
+}
+
+/// The run of escape sequences that ends exactly at `end`, as `(start_byte, codes)`.
+///
+/// A cell's styling lives in the codes written immediately before it, so a caller replacing that
+/// cell treats the run as part of the cell: replaying it into the replacement keeps the background
+/// the row already had.
+pub fn ansi_code_run_before(line: &str, end: usize) -> (usize, &str) {
+    let mut start = end;
+    while let Some(offset) = line[..start].rfind('\x1b') {
+        match extract_ansi_code(line, offset) {
+            Some(ansi) if offset + ansi.len == start => start = offset,
+            _ => break,
+        }
+    }
+    (start, &line[start..end])
 }
 
 #[cfg(test)]
