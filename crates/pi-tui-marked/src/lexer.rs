@@ -387,6 +387,13 @@ impl<'a> Lexer<'a> {
     ///
     /// marked hands `start` the source after its first character and clips at that index plus one,
     /// so a construct at the very front still leaves a character for the built-in rule.
+    /// Whether any registered extension could match inline source.
+    pub(crate) fn has_inline_extensions(&self) -> bool {
+        self.extensions
+            .iter()
+            .any(|extension| extension.level() == ExtensionLevel::Inline)
+    }
+
     pub(crate) fn extension_start(&self, src: &str, level: ExtensionLevel) -> Option<usize> {
         let skip = src.chars().next().map_or(0, char::len_utf8);
         let rest = &src[skip..];

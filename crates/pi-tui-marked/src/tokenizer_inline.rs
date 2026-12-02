@@ -30,8 +30,21 @@ impl Lexer<'_> {
     /// loose task item's checkbox is unshifted into it before the scan).
     pub(crate) fn inline_tokens_into(&mut self, src: &str, tokens: &mut Vec<Token>) {
         let chars: Vec<char> = src.chars().collect();
-        let offsets = byte_offsets(&chars);
-        let masked = self.masked_source(&chars);
+        // The byte offsets and the extension cut are only read when inline extensions are registered,
+        // and the mask only decides emphasis, so a source without delimiters skips both passes.
+        let offsets = if self.has_inline_extensions() {
+            byte_offsets(&chars)
+        } else {
+            Vec::new()
+        };
+        let masked = if chars
+            .iter()
+            .any(|&ch| matches!(ch, '*' | '_' | '~'))
+        {
+            self.masked_source(&chars)
+        } else {
+            Vec::new()
+        };
         let mut pos = 0;
         let mut prev: Option<char> = None;
         let mut keep_prev = false;
@@ -50,7 +63,11 @@ impl Lexer<'_> {
             keep_prev = false;
 
             let rest = &chars[pos..];
-            let rest_str = &src[offsets[pos]..];
+            let rest_str = if offsets.is_empty() {
+                ""
+            } else {
+                &src[offsets[pos]..]
+            };
 
             // extensions
             if let Some(token) = self.extension_token(rest_str, tokens, ExtensionLevel::Inline) {
@@ -212,7 +229,11 @@ impl Lexer<'_> {
             }
 
             // text, clipped so it cannot swallow an extension's source
-            let cut = self.inline_text_cut(src, &offsets, pos);
+            let cut = if offsets.is_empty() {
+                usize::MAX
+            } else {
+                self.inline_text_cut(src, &offsets, pos)
+            };
             let slice = &rest[..cut.saturating_sub(pos).clamp(1, rest.len())];
             if let Some(len) = scanners_inline::text(slice, self.options.breaks) {
                 let raw = collect(rest, len);
