@@ -113,9 +113,13 @@ struct RenderedBlock {
 }
 
 /// The ledger of one render, so a repeated render of the same text at the same width is a clone.
+///
+/// The cache is validated by the text's version and the width, not by comparing the text: every
+/// mutator that can change the source bumps the version, and a message's text can be kilobytes, which
+/// would be compared on every frame of a long transcript.
 #[derive(Debug, Clone)]
 struct CachedRender {
-    text: String,
+    version: u64,
     width: usize,
     lines: Rc<Vec<String>>,
 }
@@ -152,6 +156,8 @@ pub struct Markdown {
     options: MarkdownOptions,
     default_style_prefix: RefCell<Option<String>>,
     cached: RefCell<Option<CachedRender>>,
+    /// Bumped whenever the source text changes, so the render cache is validated in constant time.
+    text_version: std::cell::Cell<u64>,
     cached_tokens: RefCell<Option<CachedTokens>>,
     /// The last render's top-level blocks; a streaming message changes only its last one.
     blocks: RefCell<Option<HashMap<String, RenderedBlock>>>,
@@ -176,6 +182,7 @@ impl Markdown {
             options,
             default_style_prefix: RefCell::new(None),
             cached: RefCell::new(None),
+            text_version: std::cell::Cell::new(0),
             cached_tokens: RefCell::new(None),
             blocks: RefCell::new(None),
         }
@@ -184,6 +191,7 @@ impl Markdown {
     /// Replace the source text.
     pub fn set_text(&mut self, text: impl Into<String>) {
         self.text = text.into();
+        self.text_version.set(self.text_version.get().wrapping_add(1));
         self.clear_render_cache();
     }
 
@@ -1087,7 +1095,7 @@ impl Markdown {
         {
             let cached = self.cached.borrow();
             if let Some(cached) = cached.as_ref()
-                && cached.text == self.text
+                && cached.version == self.text_version.get()
                 && cached.width == width
             {
                 return Rc::clone(&cached.lines);
@@ -1105,7 +1113,7 @@ impl Markdown {
             let lines = Rc::new(Vec::new());
             *self.blocks.borrow_mut() = None;
             *self.cached.borrow_mut() = Some(CachedRender {
-                text: self.text.clone(),
+                version: self.text_version.get(),
                 width,
                 lines: Rc::clone(&lines),
             });
@@ -1201,7 +1209,7 @@ impl Markdown {
         };
         let lines = Rc::new(result);
         *self.cached.borrow_mut() = Some(CachedRender {
-            text: self.text.clone(),
+            version: self.text_version.get(),
             width,
             lines: Rc::clone(&lines),
         });

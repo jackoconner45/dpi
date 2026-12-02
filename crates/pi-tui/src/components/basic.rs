@@ -117,10 +117,13 @@ pub struct Text {
     padding_y: usize,
     custom_bg: Option<Styler>,
     cache: RefCell<Option<CachedText>>,
+    /// Bumped whenever anything that shapes the lines changes, so the cache is validated in constant
+    /// time instead of comparing the text on every frame.
+    version: std::cell::Cell<u64>,
 }
 
 struct CachedText {
-    text: String,
+    version: u64,
     width: usize,
     lines: Rc<Vec<String>>,
 }
@@ -139,6 +142,7 @@ impl Text {
             padding_y,
             custom_bg,
             cache: RefCell::new(None),
+            version: std::cell::Cell::new(0),
         }
     }
 
@@ -152,7 +156,7 @@ impl Text {
             return;
         }
         self.text = text;
-        *self.cache.borrow_mut() = None;
+        self.bump_version();
     }
 
     /// The current text.
@@ -163,6 +167,12 @@ impl Text {
     /// Set the background painter.
     pub fn set_custom_bg(&mut self, custom_bg: Option<Styler>) {
         self.custom_bg = custom_bg;
+        self.bump_version();
+    }
+
+    /// Drop the cached lines and note that the next render must rebuild them.
+    fn bump_version(&mut self) {
+        self.version.set(self.version.get().wrapping_add(1));
         *self.cache.borrow_mut() = None;
     }
 
@@ -177,7 +187,7 @@ impl Text {
     /// The wrapped lines, shared with the cache so a frame does not copy them.
     fn render_shared(&self, width: usize) -> Rc<Vec<String>> {
         if let Some(cache) = self.cache.borrow().as_ref() {
-            if cache.text == self.text && cache.width == width {
+            if cache.version == self.version.get() && cache.width == width {
                 return Rc::clone(&cache.lines);
             }
         }
@@ -186,7 +196,7 @@ impl Text {
         if self.text.trim().is_empty() {
             let lines = Rc::new(Vec::new());
             *self.cache.borrow_mut() = Some(CachedText {
-                text: self.text.clone(),
+                version: self.version.get(),
                 width,
                 lines: Rc::clone(&lines),
             });
@@ -239,7 +249,7 @@ impl Text {
             result
         });
         *self.cache.borrow_mut() = Some(CachedText {
-            text: self.text.clone(),
+            version: self.version.get(),
             width,
             lines: Rc::clone(&lines),
         });
