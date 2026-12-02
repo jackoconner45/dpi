@@ -55,6 +55,18 @@
 //! one C dependency in the workspace; `cargo build` now requires `cc`. What it buys is an engine
 //! whose observable behaviour is the original's.
 //!
+//! How this build differs from a plain `rquickjs` build, all of it measured on the codemode
+//! benchmark (`crates/pi-codemode/benches/runtime_bench.rs`) and none of it observable to a script:
+//!
+//! - `-DNDEBUG` (`rquickjs`'s `disable-assertions` feature), which is what quickjs-ng's own CMake
+//!   Release configuration uses. Without it the engine also compiles its dump instrumentation and
+//!   checks a dump flag on every allocation: script throughput 337 ms -> 329 ms.
+//! - `-march=x86-64-v2` on `x86_64-unknown-linux-gnu`, through `tools/cc-target-flags.sh`: 2-4% on
+//!   the data work a script does (objects, sorting, JSON) and about 2x on a tight numeric loop. See
+//!   the script for the measurement and the overrides; `-funroll-loops` was tried and removed.
+//! - the prelude is compiled to bytecode once and loaded per VM (see `bytecode`): startup
+//!   7.2 ms -> 5.8 ms.
+//!
 //! # What matches exactly, and what cannot
 //!
 //! Matches, because it is the same engine and the same prelude text:
@@ -139,6 +151,10 @@
 //! # Modules
 //!
 //! - [`sandbox`](Sandbox): the tool table, the defaults, and one execution's lifecycle.
+//! - `bytecode`: the prelude compiled once per build and loaded per VM, so a fresh VM does not
+//!   re-parse 476 lines of JavaScript on every call. The artefact lives in
+//!   `$HOME/pi/cache/pi-codemode` (one file, ~45 KiB) and is regenerated when it does not load;
+//!   the prelude's *lockdown* still runs in every VM, because that is what the prelude does.
 //! - `vm`: one QuickJS runtime on its own thread, the bridge, jobs, and the stall check.
 //! - `prelude.js`: the original's prelude, byte for byte; it owns the script environment and the
 //!   output/store limits, so the limits live where the script runs.
@@ -158,6 +174,7 @@
 
 #![deny(unsafe_code)]
 
+mod bytecode;
 mod cancel;
 mod js_json;
 mod js_number;

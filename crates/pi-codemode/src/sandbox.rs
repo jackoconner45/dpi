@@ -18,7 +18,7 @@
 // host receives on a tokio unbounded channel, so `run` can `select!` over a message, the deadline and
 // the abort without polling, and a script that prints in a loop is drained at full speed.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
@@ -223,7 +223,7 @@ impl Sandbox {
             interrupts: Arc::new(Interrupts::default()),
             output: Arc::new(Mutex::new(Vec::new())),
             calls: Arc::new(Mutex::new(Vec::new())),
-            pending: Arc::new(Mutex::new(BTreeMap::new())),
+            pending: Arc::new(Mutex::new(HashMap::new())),
             to_vm: None,
             from_vm: None,
             thread: None,
@@ -249,7 +249,7 @@ impl Sandbox {
     }
 
     /// The name-to-handler map a running execution needs. Lookup by name is what a call carries.
-    fn handlers(&self, table: &[Registered]) -> BTreeMap<String, Arc<dyn Tool>> {
+    fn handlers(&self, table: &[Registered]) -> HashMap<String, Arc<dyn Tool>> {
         table
             .iter()
             .map(|entry| (entry.name.clone(), Arc::clone(&entry.tool)))
@@ -363,14 +363,18 @@ struct PendingCall {
 /// The state of one execution.
 struct Execution {
     start: VmStart,
-    tools: Arc<BTreeMap<String, Arc<dyn Tool>>>,
-    globals: Arc<BTreeMap<String, Arc<dyn Tool>>>,
+    /// Name to handler, for the two maps a call is resolved against. Lookup order is never read
+    /// (`ALL_TOOLS` order comes from the sandbox's vectors), so these are hashed rather than sorted.
+    tools: Arc<HashMap<String, Arc<dyn Tool>>>,
+    globals: Arc<HashMap<String, Arc<dyn Tool>>>,
     timeout_ms: u64,
     signal: Option<CancelToken>,
     interrupts: Arc<Interrupts>,
     output: Arc<Mutex<Vec<OutputItem>>>,
     calls: Arc<Mutex<Vec<CallRecord>>>,
-    pending: Arc<Mutex<BTreeMap<u64, PendingCall>>>,
+    /// Keyed by the call id the VM assigned. A hash map because this is looked up and removed on
+    /// every tool call and its order is never read.
+    pending: Arc<Mutex<HashMap<u64, PendingCall>>>,
     to_vm: Option<Sender<HostToVm>>,
     from_vm: Option<FromVm>,
     thread: Option<std::thread::JoinHandle<()>>,
@@ -411,21 +415,29 @@ impl Execution {
         let deadline = tokio::time::Instant::now() + Duration::from_millis(self.timeout_ms);
         let mut from_vm = self.from_vm.take().expect("set above");
         let signal = self.signal.clone();
+        // The deadline and the abort are the same two events for every iteration, so their futures
+        // are built once and polled across iterations. Rebuilding them inside `select!` registered and
+        // dropped a timer entry (and cloned the token) on every message, which a script that makes
+        // many tool calls pays once per call.
+        let expired = tokio::time::sleep_until(deadline);
+        let aborted = async {
+            match signal.clone() {
+                Some(signal) => signal.cancelled().await,
+                None => std::future::pending().await,
+            }
+        };
+        tokio::pin!(expired);
+        tokio::pin!(aborted);
         let result = loop {
             // A tool call and the deadline are independent events, so the loop waits for whichever
             // comes first instead of polling. `recv` is unbounded, so a script that prints in a loop
             // is drained at full speed: the interpreter never blocks on output.
             let message = tokio::select! {
                 message = from_vm.recv() => message,
-                _ = tokio::time::sleep_until(deadline) => {
+                _ = &mut expired => {
                     break self.finish_err(ExecutionError::timeout(self.timeout_ms));
                 }
-                _ = async {
-                    match signal.clone() {
-                        Some(signal) => signal.cancelled().await,
-                        None => std::future::pending().await,
-                    }
-                } => {
+                _ = &mut aborted => {
                     let reason = self
                         .signal
                         .as_ref()

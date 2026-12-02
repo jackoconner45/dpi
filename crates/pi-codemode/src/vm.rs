@@ -33,7 +33,7 @@
 // the model reads.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
@@ -44,16 +44,9 @@ use rquickjs::{Context, Ctx, Function, Object, Runtime, Value};
 use tokio::sync::mpsc::UnboundedSender;
 
 use crate::error::{ExecutionError, error_head, format_stack};
-use crate::limits::{MAX_STACK_SIZE, PRELUDE_FILENAME, SCRIPT_FILENAME};
+use crate::limits::{MAX_STACK_SIZE, SCRIPT_FILENAME};
 use crate::message::{CallTarget, Done, HostToVm, VmStart, VmToHost};
 use crate::output::OutputItem;
-
-/// The prelude, evaluated before the script.
-///
-/// Kept as its own file rather than a Rust string literal so it stays byte-comparable with the
-/// original's `PRELUDE_SOURCE`: the oracle records the original's prelude hash, and a textual
-/// comparison of the two is how that record is kept honest.
-const PRELUDE_SOURCE: &str = include_str!("prelude.js");
 
 /// How the VM is told to stop, polled by the engine's interrupt handler on the interpreter thread.
 ///
@@ -163,7 +156,11 @@ fn interpret(
     poll_interval: Duration,
 ) -> Result<(), String> {
     let finished = Arc::new(AtomicBool::new(false));
-    let bridge = install_bridge(ctx, to_host, &finished)?;
+    // How many calls the script has started and the host has not answered yet. The prelude keeps the
+    // same count in its `pending` map; having it here lets the drain skip asking the prelude whether
+    // the script is stalled whenever the answer is already known to be "no".
+    let outstanding = Arc::new(AtomicUsize::new(0));
+    let bridge = install_bridge(ctx, to_host, &finished, &outstanding)?;
     let api = evaluate_prelude(ctx, start, &bridge)?;
     let settle: Function = api.get("settle").map_err(|error| error.to_string())?;
     let run_script: Function = api.get("run").map_err(|error| error.to_string())?;
@@ -197,7 +194,7 @@ fn interpret(
     }
 
     loop {
-        if let Err(message) = drain(ctx, &stalled, interrupts) {
+        if let Err(message) = drain(ctx, &stalled, &finished, &outstanding, interrupts) {
             let _ = to_host.send(VmToHost::Crash(message));
             return Ok(());
         }
@@ -206,7 +203,7 @@ fn interpret(
         }
         match wait_for_host(from_host, interrupts, poll_interval) {
             Wake::Result { id, ok, payload } => {
-                if let Err(message) = settle_call(ctx, &settle, id, ok, payload) {
+                if let Err(message) = settle_call(ctx, &settle, &outstanding, id, ok, payload) {
                     let _ = to_host.send(VmToHost::Crash(message));
                     return Ok(());
                 }
@@ -250,18 +247,25 @@ fn install_bridge<'js>(
     ctx: &Ctx<'js>,
     to_host: &UnboundedSender<VmToHost>,
     finished: &Arc<AtomicBool>,
+    outstanding: &Arc<AtomicUsize>,
 ) -> Result<Function<'js>, String> {
     let sender = to_host.clone();
     let done = Arc::clone(finished);
+    let in_flight = Arc::clone(outstanding);
     let bridge = Function::new(
         ctx.clone(),
         move |kind: String,
               a: Opt<Coerced<String>>,
               b: Opt<Coerced<String>>,
               c: Opt<Coerced<String>>| {
-            let text = |value: &Opt<Coerced<String>>| value.0.as_ref().map(|inner| inner.0.clone());
+            // The bridge owns the arguments it is given, so each string moves into the message
+            // instead of being cloned out of a borrowed `Option` (three copies per tool call).
+            let a = a.0.map(|inner| inner.0);
+            let b = b.0.map(|inner| inner.0);
+            let c = c.0.map(|inner| inner.0);
+            let text = |value: Option<String>| value.unwrap_or_default();
             let message = match kind.as_str() {
-                "call" | "global" => match (text(&a), text(&b)) {
+                "call" | "global" => match (a, b) {
                     (Some(id), Some(name)) => VmToHost::Call {
                         id: id.parse::<u64>().unwrap_or(0),
                         target: if kind == "call" {
@@ -270,34 +274,37 @@ fn install_bridge<'js>(
                             CallTarget::Global
                         },
                         name,
-                        args: text(&c).filter(|args| args != "undefined"),
+                        args: c.filter(|args| args != "undefined"),
                     },
                     _ => VmToHost::Crash("the bridge received an incomplete call".to_string()),
                 },
                 "output" => {
-                    let kind = text(&a).unwrap_or_default();
-                    let data = text(&b).unwrap_or_default();
+                    let kind = text(a);
+                    let data = text(b);
                     VmToHost::Output(match kind.as_str() {
-                        "image" => OutputItem::image(data, text(&c).unwrap_or_default()),
+                        "image" => OutputItem::image(data, text(c)),
                         "console" => OutputItem::console(data),
                         _ => OutputItem::text(data),
                     })
                 }
                 "done" => {
                     // `a` is the ok flag, `b` the payload or the error text, `c` the store writes.
-                    if text(&a).as_deref() == Some("true") {
+                    if a.as_deref() == Some("true") {
                         VmToHost::Done(Done::Value {
-                            value: text(&b).filter(|value| value != "undefined"),
-                            writes: text(&c).unwrap_or_else(|| "[]".to_string()),
+                            value: b.filter(|value| value != "undefined"),
+                            writes: c.unwrap_or_else(|| "[]".to_string()),
                         })
                     } else {
-                        VmToHost::Done(Done::Error(text(&b).unwrap_or_default()))
+                        VmToHost::Done(Done::Error(text(b)))
                     }
                 }
                 _ => VmToHost::Crash(format!("the bridge received unknown kind {kind:?}")),
             };
             if matches!(message, VmToHost::Done(_)) {
                 done.store(true, Ordering::SeqCst);
+            }
+            if matches!(message, VmToHost::Call { .. }) {
+                in_flight.fetch_add(1, Ordering::SeqCst);
             }
             let _ = sender.send(message);
         },
@@ -318,11 +325,9 @@ fn evaluate_prelude<'js>(
     start: &VmStart,
     bridge: &Function<'js>,
 ) -> Result<Object<'js>, String> {
-    let mut options = EvalOptions::default();
-    options.filename = Some(PRELUDE_FILENAME.to_string());
-    let factory: Function = ctx
-        .eval_with_options(PRELUDE_SOURCE, options)
-        .map_err(|error| format!("Failed to evaluate the prelude: {error}"))?;
+    // Compiled once per process (and cached across processes): the VM still runs the prelude's
+    // lockdown, but does not parse its source again.
+    let factory = crate::bytecode::factory(ctx)?;
     let tools = serde_json::to_string(&start.tools).expect("the tool table serializes");
     let globals = serde_json::to_string(&start.globals).expect("the global table serializes");
     factory
@@ -347,7 +352,13 @@ fn store_snapshot(store: &[(String, String)]) -> String {
 /// One job per `execute_pending_job`, in batches between interrupt checks: `while (true) await null`
 /// queues a job that executes a few opcodes and returns, so the engine's opcode-counted polling would
 /// take a long time to notice. Checking every [`JOBS_PER_POLL`] jobs ends that loop like any other.
-fn drain(ctx: &Ctx<'_>, stalled: &Function<'_>, interrupts: &Interrupts) -> Result<(), String> {
+fn drain(
+    ctx: &Ctx<'_>,
+    stalled: &Function<'_>,
+    finished: &AtomicBool,
+    outstanding: &AtomicUsize,
+    interrupts: &Interrupts,
+) -> Result<(), String> {
     const JOBS_PER_POLL: u64 = 50;
     let mut jobs: u64 = 0;
     while ctx.execute_pending_job() {
@@ -356,8 +367,13 @@ fn drain(ctx: &Ctx<'_>, stalled: &Function<'_>, interrupts: &Interrupts) -> Resu
             return Ok(());
         }
     }
-    // Called with an empty queue too: `stalled()` reports the "waits on a promise that can never
-    // settle" error when no call is pending and the script has not finished.
+    // `stalled()` reports the "waits on a promise that can never settle" error, and its first two
+    // tests are `finished || pending.size > 0` - the same two facts the host already holds. Asking
+    // the prelude only when those do not answer saves one call into the VM per tool round trip,
+    // which is the common case in a script that makes many calls.
+    if finished.load(Ordering::SeqCst) || outstanding.load(Ordering::SeqCst) > 0 {
+        return Ok(());
+    }
     stalled
         .call::<_, bool>(())
         .map(|_| ())
@@ -368,12 +384,16 @@ fn drain(ctx: &Ctx<'_>, stalled: &Function<'_>, interrupts: &Interrupts) -> Resu
 fn settle_call(
     ctx: &Ctx<'_>,
     settle: &Function<'_>,
+    outstanding: &AtomicUsize,
     id: u64,
     ok: bool,
     payload: Option<String>,
 ) -> Result<(), String> {
     match settle.call::<_, ()>((id, ok, payload, Option::<String>::None)) {
-        Ok(()) => Ok(()),
+        Ok(()) => {
+            outstanding.fetch_sub(1, Ordering::SeqCst);
+            Ok(())
+        }
         Err(_) => {
             let value = ctx.catch();
             Err(format!(

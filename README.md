@@ -16,6 +16,14 @@ original TypeScript, which Node runs directly with no build step.
 - `docs/PACKAGES.md` - the dependency graph, what is ported, and what comes next.
 - `crates/pi-tui/src/lib.rs` - the module map in code.
 
+## Building
+
+A C compiler is required: `pi-codemode` embeds QuickJS, built from its C sources by `rquickjs`. On
+`x86_64-unknown-linux-gnu` the workspace builds that C for `x86-64-v2` (SSE4.2 and POPCNT, every
+x86-64 CPU since roughly 2009), which makes the data work a codemode script does a few percent
+faster and a numeric loop about twice as fast. `tools/cc-target-flags.sh` explains the measurement
+and how to build for an older CPU (`PI_CC_MARCH=none`) or another level (`PI_CC_MARCH=...`).
+
 ## Verifying
 
 ```

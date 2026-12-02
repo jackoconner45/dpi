@@ -17,3 +17,10 @@ debug = 2
 
 [profile.dev.package."*"]
 debug = false
+
+# Cargo cannot pass a C flag to one dependency's build script, and the workspace's C dependencies are
+# all safe to build for `x86-64-v2` on this target, so the compiler itself is wrapped instead: see
+# `tools/cc-target-flags.sh` for the measurement (~20% faster script execution) and the overrides.
+# A `CC` set in the environment wins over this, as always.
+[env]
+CC = { value = "tools/cc-target-flags.sh", relative = true }
