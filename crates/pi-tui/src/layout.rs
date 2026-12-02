@@ -12,7 +12,7 @@
 // Deviation: the original caches by object identity (`Map<Component, Map<number, lines>>`). A
 // `SharedComponent` is an `Rc`, so identity is the pointer, and the cache is keyed by that.
 
-use crate::ansi::{extract_ansi_code, get_active_background_ansi};
+use crate::ansi::{ansi_code_len, extract_ansi_code, get_active_background_ansi};
 use crate::component::{Component, SharedComponent};
 use crate::components::scroll_view::{ScrollView, ScrollViewScrollbar};
 use crate::layout_node::{LayoutNode, LayoutViewport, StackAlign};
@@ -21,7 +21,7 @@ use crate::terminal_image::{
     crop_kitty_image_line, get_kitty_image_metadata, get_max_kitty_image_rows, is_image_line,
 };
 use crate::transform::{get_grapheme_cell_range, slice_by_column};
-use crate::width::{graphemes, visible_width};
+use crate::width::{grapheme_width, graphemes, is_printable_ascii, visible_width};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -570,20 +570,64 @@ fn replace_scrollbar_cell(
     let grapheme = get_grapheme_cell_range(line, column);
     let start = grapheme.map(|range| range.0).unwrap_or(column);
     let end = grapheme.map(|range| range.1).unwrap_or(column + 1);
-    let before = slice_by_column(line, 0, start, true);
-    let target = slice_by_column(line, start, end - start, true);
-    let after = slice_by_column(line, end, total_width.saturating_sub(end), true);
 
-    // Every code the target cell started inside must be replayed before the glyph, so the
-    // scrollbar keeps the background the row already had.
+    // One pass over the row instead of three column slices: each slice had to walk the whole line to
+    // find its columns, and a scroll frame replaces this cell on every visible row.
+    let mut before = String::with_capacity(line.len());
+    let mut after = String::new();
+    // Every code the target cell started inside must be replayed before the glyph, so the scrollbar
+    // keeps the background the row already had.
     let mut target_prefix = String::new();
-    let mut target_index = 0usize;
-    while target_index < target.len() {
-        let Some(ansi) = extract_ansi_code(&target, target_index) else {
-            break;
-        };
-        target_prefix.push_str(ansi.code);
-        target_index += ansi.len;
+    let mut collecting_target_codes = true;
+    let mut current_col = 0usize;
+    let mut index = 0usize;
+    let bytes = line.as_bytes();
+    while index < line.len() {
+        if let Some(ansi) = extract_ansi_code(line, index) {
+            if current_col < start {
+                before.push_str(ansi.code);
+            } else if current_col < end {
+                if collecting_target_codes {
+                    target_prefix.push_str(ansi.code);
+                }
+            } else {
+                after.push_str(ansi.code);
+            }
+            index += ansi.len;
+            continue;
+        }
+
+        let mut text_end = index;
+        while text_end < line.len() && ansi_code_len(bytes, text_end) == 0 {
+            text_end += line[text_end..].chars().next().map_or(1, char::len_utf8);
+        }
+        let text = &line[index..text_end];
+        if is_printable_ascii(text) {
+            // One byte is one cell, so the column ranges map straight onto bytes.
+            for byte in text.bytes() {
+                if current_col < start {
+                    before.push(byte as char);
+                } else if current_col < end {
+                    collecting_target_codes = false;
+                } else if current_col < total_width {
+                    after.push(byte as char);
+                }
+                current_col += 1;
+            }
+        } else {
+            for segment in graphemes(text) {
+                let width = grapheme_width(segment);
+                if current_col < start && current_col + width <= start {
+                    before.push_str(segment);
+                } else if current_col >= end && current_col + width <= total_width {
+                    after.push_str(segment);
+                } else if current_col >= start && current_col < end {
+                    collecting_target_codes = false;
+                }
+                current_col += width;
+            }
+        }
+        index = text_end;
     }
     let before_padding = " ".repeat(start.saturating_sub(visible_width(&before)));
     let cell_padding_before = " ".repeat(column.saturating_sub(start));
