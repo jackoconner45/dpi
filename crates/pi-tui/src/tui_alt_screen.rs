@@ -1369,10 +1369,10 @@ impl AltScreen {
             return None;
         }
         let pointer_row = visible_top.max(visible_bottom.min(y));
-        let content_len = box_
+        let content_len: usize = box_
             .scroll_content_lines
             .as_ref()
-            .map(Vec::len)
+            .map(|lines| lines.len())
             .unwrap_or(1);
         let max_content_row = content_len.saturating_sub(1) as isize;
         let scroll_top = scroll_top_of(scroll_view) as isize;
@@ -1800,7 +1800,8 @@ impl AltScreen {
                 let layout = self.current_layout.as_ref()?;
                 get_scroll_view_box(layout, scroll_view)?
                     .scroll_content_lines
-                    .clone()?
+                    .as_deref()
+                    .cloned()?
             }
             None => self.previous_screen.clone(),
         };

@@ -366,8 +366,10 @@ fn user_message(rng: &mut Lcg) -> String {
 struct Transcript {
     container: Rc<RefCell<Container>>,
     streaming: Rc<RefCell<Markdown>>,
-    stream_text: String,
-    rng: Lcg,
+    /// The streaming message's text before the appended paragraph, so every frame renders the same
+    /// document size instead of growing one for the whole run.
+    stream_base: String,
+    stream_append: String,
 }
 
 impl Transcript {
@@ -396,10 +398,12 @@ impl Transcript {
             }
         }
 
-        // The message the streaming scenario appends to.
-        let stream_text = assistant_message(&mut rng);
+        // The message the streaming scenario appends to: a fixed base plus a fixed paragraph, so
+        // each measured frame renders the same document and only the append is new work.
+        let stream_base = assistant_message(&mut rng);
+        let stream_append = format!("{}\n\n", sentence(&mut rng, 14));
         let streaming = Rc::new(RefCell::new(Markdown::new(
-            stream_text.clone(),
+            format!("{stream_base}{stream_append}"),
             1,
             0,
             theme,
@@ -413,8 +417,8 @@ impl Transcript {
         Self {
             container,
             streaming,
-            stream_text,
-            rng,
+            stream_base,
+            stream_append,
         }
     }
 
@@ -422,17 +426,14 @@ impl Transcript {
     fn reset_stream(&mut self) {
         self.streaming
             .borrow_mut()
-            .set_text(self.stream_text.clone());
+            .set_text(self.stream_base.clone());
     }
 
     /// Grow the streaming message by one paragraph, as a token stream does.
     fn append_paragraph(&mut self) {
-        let words = self.rng.range(8, 20);
-        let paragraph = format!("{}\n\n", sentence(&mut self.rng, words));
-        self.stream_text.push_str(&paragraph);
         self.streaming
             .borrow_mut()
-            .set_text(self.stream_text.clone());
+            .set_text(format!("{}{}", self.stream_base, self.stream_append));
     }
 }
 
@@ -509,7 +510,8 @@ const WIDTH: usize = 120;
 const HEIGHT: usize = 40;
 const MESSAGES: usize = 60;
 const WARMUP: usize = 8;
-const ITERATIONS: usize = 80;
+/// Enough samples that a frame which ran while another process had the core cannot set the floor.
+const ITERATIONS: usize = 200;
 
 fn main_main_steady() -> Measured {
     let terminal: SharedCountingTerminal =

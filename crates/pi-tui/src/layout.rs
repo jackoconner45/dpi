@@ -65,8 +65,9 @@ pub struct LayoutBox {
     pub rect: LayoutRect,
     pub clip: LayoutRect,
     pub children: Vec<LayoutBox>,
-    /// Rendered lines, for a leaf box.
-    pub lines: Option<Vec<String>>,
+    /// Rendered lines, for a leaf box. Shared with the frame cache, so a box painting cached output
+    /// does not copy it.
+    pub lines: Option<Rc<Vec<String>>>,
     /// Rows to skip into `lines`, so a box shorter than its output shows the part with the cursor.
     pub line_offset: usize,
     /// Painting order; higher layers paint last.
@@ -75,7 +76,7 @@ pub struct LayoutBox {
     pub scroll_view: Option<SharedComponent>,
     /// The child's rendered lines at the scroll content width, before scrolling, for search,
     /// selection and image cropping.
-    pub scroll_content_lines: Option<Vec<String>>,
+    pub scroll_content_lines: Option<Rc<Vec<String>>>,
 }
 
 impl LayoutBox {
@@ -102,7 +103,11 @@ impl LayoutBox {
 }
 
 /// Cache of rendered output, keyed by component identity and width.
-pub type LayoutRenderCache = HashMap<usize, HashMap<usize, Vec<String>>>;
+///
+/// The lines are shared rather than copied: a scroll frame hits this cache once per component, and
+/// the transcript document alone is thousands of lines, so a copy per hit would cost more than the
+/// whole paint.
+pub type LayoutRenderCache = HashMap<usize, HashMap<usize, Rc<Vec<String>>>>;
 
 /// One laid-out and painted frame.
 pub struct LayoutFrame {
@@ -130,14 +135,14 @@ pub struct ScrollbarGeometry {
 struct LayoutContext<'a> {
     viewport: LayoutViewport,
     render_cache: LayoutRenderCache,
-    /// Output from an earlier frame with unchanged content; copied into the cache when used.
+    /// Output from an earlier frame with unchanged content; shared into the cache when used.
     reusable: Option<&'a LayoutRenderCache>,
     primary_scroll_view: Option<SharedComponent>,
 }
 
 impl LayoutContext<'_> {
     /// Render a component at a width, reusing earlier output when possible.
-    fn render(&mut self, component: &SharedComponent, width: usize) -> Vec<String> {
+    fn render(&mut self, component: &SharedComponent, width: usize) -> Rc<Vec<String>> {
         let safe_width = width.max(1);
         // Fat pointers cannot be cast to usize directly, so key on the data pointer alone.
         let key = Rc::as_ptr(component).cast::<()>() as usize;
@@ -146,21 +151,21 @@ impl LayoutContext<'_> {
             .get(&key)
             .and_then(|by_width| by_width.get(&safe_width))
         {
-            return lines.clone();
+            return Rc::clone(lines);
         }
         let reused = self
             .reusable
             .and_then(|cache| cache.get(&key))
             .and_then(|by_width| by_width.get(&safe_width))
-            .cloned();
+            .map(Rc::clone);
         let lines = match reused {
             Some(lines) => lines,
-            None => component.borrow().render(safe_width),
+            None => Rc::new(component.borrow().render(safe_width)),
         };
         self.render_cache
             .entry(key)
             .or_default()
-            .insert(safe_width, lines.clone());
+            .insert(safe_width, Rc::clone(&lines));
         lines
     }
 
@@ -613,7 +618,7 @@ pub fn get_scrollbar_geometry(
         .children
         .first()
         .map(|child| child.rect.height)
-        .or_else(|| box_.scroll_content_lines.as_ref().map(Vec::len))
+        .or_else(|| box_.scroll_content_lines.as_ref().map(|lines| lines.len()))
         .unwrap_or(0);
     let track_height = box_.rect.height;
     let state = with_scroll_view(scroll_view, |view| {
