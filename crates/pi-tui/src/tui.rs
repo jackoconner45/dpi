@@ -42,7 +42,7 @@ use crate::terminal_colors::{
 use crate::terminal_image::{
     get_image_line_extent, get_max_kitty_image_rows, is_image_line, strip_image_sequences,
 };
-use crate::transform::{normalize_terminal_output, slice_by_column};
+use crate::transform::slice_by_column;
 use crate::width::visible_width;
 
 /// Minimum time between frames, matching `TuiBase.MIN_RENDER_INTERVAL_MS`.
@@ -1862,17 +1862,21 @@ impl<S: Screen + 'static> TuiBase<S> {
     }
 
     /// Append the segment reset to every non-image line after removing cursor markers.
+    ///
+    /// A line with nothing to rewrite - no cursor marker, no tab, no Thai AM vowel - only gains the
+    /// reset, which appends into its own buffer. The original builds a second string through
+    /// `replace` + `normalizeTerminalOutput` + a template; the fused pass below is the same rewrite
+    /// with one allocation, and the cheap test keeps it off the fast path.
     pub fn apply_line_resets(&self, lines: &mut [String]) {
         for line in lines.iter_mut() {
             if is_image_line(line) {
                 continue;
             }
-            // Cursor markers are internal render metadata and must never reach terminal output.
-            *line = format!(
-                "{}{}",
-                normalize_terminal_output(&line.replace(CURSOR_MARKER, "")),
-                SEGMENT_RESET
-            );
+            if line_needs_rewrite(line) {
+                *line = rewrite_line(line);
+            } else {
+                line.push_str(SEGMENT_RESET);
+            }
         }
     }
 
@@ -2057,6 +2061,53 @@ fn drop_focused_fake_cursor(line: &str) -> String {
         &line[content_start..content_end],
         &line[content_end..]
     )
+}
+
+/// Whether [`rewrite_line`] has anything to do beyond appending the segment reset.
+///
+/// Every test here is a cheap scan (the `contains` calls on a one-byte needle compile to a
+/// vectorized search), and the Thai test only runs for a line that is not plain ASCII.
+fn line_needs_rewrite(line: &str) -> bool {
+    line.contains(CURSOR_MARKER)
+        || line.contains('\t')
+        || (!line.is_ascii() && line.contains(['\u{0e33}', '\u{0eb3}']))
+}
+
+/// Remove cursor markers, expand tabs and normalize Thai AM vowels, then append the segment reset.
+///
+/// This is the single-pass equivalent of the original's `replace` + `normalizeTerminalOutput` +
+/// template: escape sequences are copied whole, so a tab inside one stays untouched, exactly as
+/// `normalize_terminal_output` leaves it.
+fn rewrite_line(line: &str) -> String {
+    let mut out = String::with_capacity(line.len() + SEGMENT_RESET.len());
+    let bytes = line.as_bytes();
+    let mut index = 0usize;
+    while index < bytes.len() {
+        if bytes[index] == 0x1b {
+            if line[index..].starts_with(CURSOR_MARKER) {
+                index += CURSOR_MARKER.len();
+                continue;
+            }
+            if let Some(ansi) = crate::ansi::extract_ansi_code(line, index) {
+                out.push_str(ansi.code);
+                index += ansi.len;
+                continue;
+            }
+        }
+        let ch = line[index..]
+            .chars()
+            .next()
+            .expect("index is at a char boundary");
+        match ch {
+            '\t' => out.push_str("   "),
+            '\u{0e33}' => out.push_str("\u{0e4d}\u{0e32}"),
+            '\u{0eb3}' => out.push_str("\u{0ecd}\u{0eb2}"),
+            _ => out.push(ch),
+        }
+        index += ch.len_utf8();
+    }
+    out.push_str(SEGMENT_RESET);
+    out
 }
 
 /// A bounded output writer, mirroring `BoundedTerminalWriter`.
