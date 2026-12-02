@@ -289,10 +289,13 @@ enum FocusRestorePolicy {
     Preserve,
 }
 
-/// A mounted component plus the lines its last render produced.
+/// A mounted component plus the height its last render produced.
+///
+/// The original keeps the child's lines themselves; the renderer only ever reads their count (mouse
+/// rows), so the port stores the count and lets the frame own the lines.
 struct ChildEntry {
     component: SharedComponent,
-    lines: Vec<String>,
+    height: usize,
 }
 
 /// Shared renderer state: the component tree, focus, overlays, and frame scheduling.
@@ -481,7 +484,7 @@ impl<S: Screen + 'static> TuiBase<S> {
     pub fn add_child(&self, component: SharedComponent) {
         self.children.borrow_mut().push(ChildEntry {
             component,
-            lines: Vec::new(),
+            height: 0,
         });
         self.request_render(false);
     }
@@ -1666,7 +1669,7 @@ impl<S: Screen + 'static> TuiBase<S> {
             .children
             .borrow()
             .iter()
-            .map(|entry| (Rc::clone(&entry.component), entry.lines.len()))
+            .map(|entry| (Rc::clone(&entry.component), entry.height))
             .collect();
         for (component, height) in children {
             let height = height as isize;
@@ -1708,14 +1711,17 @@ impl<S: Screen + 'static> TuiBase<S> {
     /// Render every child to lines.
     ///
     /// The original keeps each child's last lines and reuses the concatenation when nothing changed
-    /// (`renderChildLines`); the reuse only avoids copies, so the port concatenates every frame and
-    /// keeps the per-child lines for mouse row mapping.
+    /// (`renderChildLines`); the reuse only avoids copies, so the port concatenates every frame. The
+    /// per-child line count is all the mouse row mapping needs, so no second copy of the lines is
+    /// kept.
     pub fn render(&self, width: usize) -> Vec<String> {
         let mut children = self.children.borrow_mut();
-        let mut lines = Vec::new();
+        // Last frame's total is the best estimate of this one's, so the buffer rarely grows.
+        let estimate: usize = children.iter().map(|entry| entry.height).sum();
+        let mut lines = Vec::with_capacity(estimate.max(16));
         for entry in children.iter_mut() {
             let rendered = entry.component.borrow().render(width);
-            entry.lines = rendered.clone();
+            entry.height = rendered.len();
             lines.extend(rendered);
         }
         lines
@@ -1765,7 +1771,8 @@ impl<S: Screen + 'static> TuiBase<S> {
                     .geometry
                     .resolve(0, term_width, term_height);
             let component = Rc::clone(&self.overlay_stack.borrow()[index].component);
-            let rendered = self.resolve_fake_cursors(&component.borrow().render(sizing.width));
+            let mut rendered = component.borrow().render(sizing.width);
+            self.resolve_fake_cursors_in_place(&mut rendered);
             let mut overlay_lines = rendered;
             if let Some(max_height) = sizing.max_height {
                 overlay_lines.truncate(max_height);
@@ -1842,23 +1849,28 @@ impl<S: Screen + 'static> TuiBase<S> {
     /// Replace fake-cursor markers with reverse video, dropping the focused one when the real
     /// cursor is drawn there instead.
     pub fn resolve_fake_cursors(&self, lines: &[String]) -> Vec<String> {
+        let mut resolved = lines.to_vec();
+        self.resolve_fake_cursors_in_place(&mut resolved);
+        resolved
+    }
+
+    /// [`TuiBase::resolve_fake_cursors`] without the copy: a frame that owns its lines rewrites them
+    /// where they are.
+    pub fn resolve_fake_cursors_in_place(&self, lines: &mut [String]) {
         let show_hardware = self.show_hardware_cursor.get();
-        lines
-            .iter()
-            .map(|line| {
-                if !line.contains(FAKE_CURSOR_START) {
-                    return line.clone();
-                }
-                let resolved = if show_hardware {
-                    drop_focused_fake_cursor(line)
-                } else {
-                    line.clone()
-                };
-                resolved
-                    .replace(FAKE_CURSOR_START, "\x1b[7m")
-                    .replace(FAKE_CURSOR_END, "\x1b[27m")
-            })
-            .collect()
+        for line in lines.iter_mut() {
+            if !line.contains(FAKE_CURSOR_START) {
+                continue;
+            }
+            let resolved = if show_hardware {
+                drop_focused_fake_cursor(line)
+            } else {
+                line.clone()
+            };
+            *line = resolved
+                .replace(FAKE_CURSOR_START, "\x1b[7m")
+                .replace(FAKE_CURSOR_END, "\x1b[27m");
+        }
     }
 
     /// Append the segment reset to every non-image line after removing cursor markers.

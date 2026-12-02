@@ -152,13 +152,13 @@ impl Screen for MainScreen {
         let mut hardware_cursor_row = self.hardware_cursor_row as isize;
 
         // Resolve fake cursors before compositing so overlays and line slicing see plain SGR codes,
-        // and drop OSC 133 markers: the terminal reads 133;A as a new shell prompt.
-        let rendered: Vec<String> = base
-            .render(width)
-            .into_iter()
-            .map(|line| crate::layout::strip_osc133_zone_prefix(&line))
-            .collect();
-        let mut new_lines = base.resolve_fake_cursors(&rendered);
+        // and drop OSC 133 markers: the terminal reads 133;A as a new shell prompt. Both steps run
+        // in place: a frame re-renders the whole tree, so copying every line again is pure cost.
+        let mut new_lines = base.render(width);
+        for line in &mut new_lines {
+            crate::layout::strip_osc133_zone_prefix_in_place(line);
+        }
+        base.resolve_fake_cursors_in_place(&mut new_lines);
 
         if base.has_overlay_entries() {
             new_lines = base.composite_overlays(new_lines, width, height);

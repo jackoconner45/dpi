@@ -54,7 +54,8 @@ use crate::keybindings::get_keybindings;
 use crate::keys::is_key_release;
 use crate::layout::{
     LayoutBox, LayoutFrame, boxes_at, get_scroll_view_box, get_scroll_views_at,
-    get_scrollbar_geometry, render_layout_frame, strip_osc133_zone_prefix, with_scroll_view,
+    get_scrollbar_geometry, render_layout_frame, strip_osc133_zone_prefix_in_place,
+    with_scroll_view,
 };
 use crate::overlay::{OverlayAnchor, OverlayGeometry, OverlayMargin, SizeValue};
 use crate::terminal::Terminal;
@@ -3112,12 +3113,11 @@ impl Screen for AltScreen {
             Some(root) => root.borrow().render(width),
             None => base.render(width),
         };
-        let mut document = base.resolve_fake_cursors(
-            &document_lines
-                .into_iter()
-                .map(|line| strip_osc133_zone_prefix(&line))
-                .collect::<Vec<_>>(),
-        );
+        let mut document = document_lines;
+        for line in &mut document {
+            strip_osc133_zone_prefix_in_place(line);
+        }
+        base.resolve_fake_cursors_in_place(&mut document);
         base.apply_line_resets(&mut document);
         for line in document.iter_mut() {
             if !is_image_line(line) && visible_width(line) > width {
@@ -3207,13 +3207,13 @@ impl Screen for AltScreen {
                 render_layout_frame(&root, width, height, Some(&next_layout.render_cache));
         }
 
-        // Resolve fake cursors before highlighting and compositing, which only track SGR codes.
-        let rendered: Vec<String> = next_layout
-            .lines
-            .iter()
-            .map(|line| strip_osc133_zone_prefix(line))
-            .collect();
-        let mut screen = base.resolve_fake_cursors(&rendered);
+        // Resolve fake cursors before highlighting and compositing, which only track SGR codes. The
+        // layout's lines stay owned by the frame, so this copies them once and rewrites in place.
+        let mut screen = next_layout.lines.clone();
+        for line in &mut screen {
+            strip_osc133_zone_prefix_in_place(line);
+        }
+        base.resolve_fake_cursors_in_place(&mut screen);
         screen = self.apply_search_highlights(screen, &next_layout);
         screen = self.composite_scroll_to_end_indicator(screen, &next_layout, width);
         screen = base.composite_overlays(screen, width, height);

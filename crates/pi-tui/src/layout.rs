@@ -707,8 +707,24 @@ fn paint_scrollbar(box_: &LayoutBox, screen: &mut [String], total_width: usize) 
 /// Shared with the renderers, which must drop them before printing: the terminal reads `133;A` as
 /// a new shell prompt, which ends the program status reported over OSC 7501.
 pub fn strip_osc133_zone_prefix(line: &str) -> String {
+    let prefix_len = osc133_zone_prefix_len(line);
+    line[prefix_len..].to_string()
+}
+
+/// [`strip_osc133_zone_prefix`] without the copy, for a frame that owns its lines.
+///
+/// Almost every line has no marker at all, so the common case is a single prefix test.
+pub fn strip_osc133_zone_prefix_in_place(line: &mut String) {
+    let prefix_len = osc133_zone_prefix_len(line);
+    if prefix_len > 0 {
+        line.replace_range(..prefix_len, "");
+    }
+}
+
+/// Length in bytes of the OSC 133 zone markers a line starts with.
+fn osc133_zone_prefix_len(line: &str) -> usize {
     if !line.starts_with("\x1b]133;") {
-        return line.to_string();
+        return 0;
     }
     let mut rest = line;
     while let Some(tail) = rest.strip_prefix("\x1b]133;") {
@@ -726,7 +742,7 @@ pub fn strip_osc133_zone_prefix(line: &str) -> String {
             break;
         }
     }
-    rest.to_string()
+    line.len() - rest.len()
 }
 
 /// Lay out and paint one frame.
