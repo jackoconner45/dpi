@@ -867,6 +867,12 @@ pub(crate) fn text(src: &[char], breaks: bool) -> Option<usize> {
 /// `breaks` also ` {2,}\n`.
 fn stops_text(src: &[char], index: usize, breaks: bool) -> bool {
     let ch = src[index];
+    // Ordinary prose is scanned with this one comparison per character: a letter or digit that cannot
+    // begin a protocol is neither a delimiter nor a line break, so the run continues. Every other
+    // character falls through to the exact rules below.
+    if ch.is_ascii_alphanumeric() && !matches!(ch, 'h' | 'H' | 'f' | 'F' | 'w') {
+        return false;
+    }
     if matches!(ch, '\\' | '<' | '!' | '[' | '`' | '*' | '~' | '_') {
         return true;
     }

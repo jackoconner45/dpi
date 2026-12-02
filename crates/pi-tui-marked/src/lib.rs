@@ -48,7 +48,7 @@ mod char_tables;
 mod chars;
 mod delimiters;
 mod helpers;
-mod lexer;
+pub mod lexer;
 mod options;
 mod scanners_block;
 mod scanners_inline;

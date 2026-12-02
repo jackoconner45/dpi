@@ -819,7 +819,17 @@ fn lex_bench() -> Measured {
     }
     let plain: f64 = (0..10).map(|_| plain_measure()).fold(f64::INFINITY, f64::min);
     eprintln!("LEXPLAIN us={plain:.1} bytes={}", plain_text.len());
+    // Per-phase cost of one warm lex, averaged over the measured runs only.
+    pi_tui_marked::lexer::lexer_phases::reset_phases();
     let mut samples: Vec<f64> = (0..20).map(|_| measure_run()).collect();
+    let phases = pi_tui_marked::lexer::lexer_phases::read_phases();
+    eprintln!(
+        "LEXPER normalize={}us block={}us inline={}us assign={}us",
+        phases[0] / 20 / 1000,
+        phases[1] / 20 / 1000,
+        phases[2] / 20 / 1000,
+        phases[3] / 20 / 1000
+    );
     samples.sort_by(|a, b| a.partial_cmp(b).expect("no NaN"));
     Measured {
         min_us: samples[0],

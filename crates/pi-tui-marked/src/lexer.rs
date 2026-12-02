@@ -15,6 +15,19 @@
 // final walk moves each drained list into the token that owns the slot.
 
 use crate::options::{ExtensionLevel, Options, Overrides, TokenizerExtension};
+
+thread_local! {
+    pub static PHASES: std::cell::RefCell<[usize; 4]> = const { std::cell::RefCell::new([0; 4]) };
+}
+
+pub mod lexer_phases {
+    pub fn read_phases() -> [usize; 4] {
+        super::PHASES.with(|p| *p.borrow())
+    }
+    pub fn reset_phases() {
+        super::PHASES.with(|p| *p.borrow_mut() = [0; 4]);
+    }
+}
 use crate::tokens::{Token, TokenTree};
 
 /// The parser state marked threads through a document.
@@ -73,9 +86,12 @@ impl<'a> Lexer<'a> {
 
     /// Tokenize a document into its token tree and link definitions.
     pub fn lex(mut self, src: &str) -> TokenTree {
+        let __t0 = std::time::Instant::now();
         let src = normalize_newlines(src);
+        let __t1 = std::time::Instant::now();
         let mut tokens = Vec::new();
         self.block_tokens(&src, &mut tokens, false);
+        let __t2 = std::time::Instant::now();
 
         // `lex()` drains the queue in push order; each scan may read the link table the block pass
         // finished filling.
@@ -86,8 +102,17 @@ impl<'a> Lexer<'a> {
             self.inline_queue[index].tokens = scanned;
         }
 
+        let __t3 = std::time::Instant::now();
         self.assign_inline(&mut tokens);
+        let __t4 = std::time::Instant::now();
         self.tree.tokens = tokens;
+        PHASES.with(|p| {
+            let mut p = p.borrow_mut();
+            p[0] += (__t1 - __t0).as_nanos() as usize;
+            p[1] += (__t2 - __t1).as_nanos() as usize;
+            p[2] += (__t3 - __t2).as_nanos() as usize;
+            p[3] += (__t4 - __t3).as_nanos() as usize;
+        });
         self.tree
     }
 
@@ -414,8 +439,13 @@ fn advance(src: &str, len: usize) -> &str {
 }
 
 /// `other.carriageReturn = /\r\n|\r/g` → `'\n'`.
-fn normalize_newlines(src: &str) -> String {
-    src.replace("\r\n", "\n").replace('\r', "\n")
+fn normalize_newlines(src: &str) -> std::borrow::Cow<'_, str> {
+    // Most sources have no carriage return at all, and a copy of the whole document per lex is real
+    // money on a streamed message.
+    if !src.as_bytes().contains(&b'\r') {
+        return std::borrow::Cow::Borrowed(src);
+    }
+    std::borrow::Cow::Owned(src.replace("\r\n", "\n").replace('\r', "\n"))
 }
 
 /// Tokenize a document with marked's default GFM grammar and no extensions.
