@@ -30,7 +30,7 @@ than fabricating success. Wiring them later means replacing one arm each.
 
 | Feature | Port behaviour | Original | Close by |
 | --- | --- | --- | --- |
-| `/bug` upload | builds the same local bundle, then reports `UPLOAD_UNAVAILABLE` and offers the zip | POSTs to `pi.dev` | pointing `bug_report_upload` at a server |
+| `/bug` upload | builds the same local bundle and uploads it to Pi's endpoint through the ported `bug_report_upload`; when no endpoint answers, or no Radius token is available, it reports `UPLOAD_UNAVAILABLE` and offers the zip | POSTs to `pi.dev` with the same body | no dpi server exists to point at |
 | `/update` self-update of a managed install | refuses instead of running `npm install -g` on a pi.dev-managed tree | `pi.dev/api/installer/releases` | implementing the installer API |
 | `/share` Radius arm | falls through to the gist arm when the gateway is unreachable | `radius` gateway artifacts | a gateway endpoint |
 | radius provider catalogue refresh | static baseline for the default gateway; a custom gateway has no models until refresh is wired | gateway `/models` | wiring `refresh_models` for radius |

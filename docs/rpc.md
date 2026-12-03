@@ -140,7 +140,7 @@ For maintained TypeScript clients, use the checked [RPC client example](../examp
 - [RPC Extension UI](rpc-extension-ui.md): dialogs, notifications, responses, and limitations
 - [Message Types](message-types.md): messages and content blocks used by responses and events
 - [Session File Format](session-format.md): entries returned by session commands
-- [`rpc-types.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/modes/rpc/rpc-types.ts): exported TypeScript protocol definitions
+- [`crates/dpi-coding-agent/src/modes/rpc`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/modes/rpc): exported TypeScript protocol definitions
 - [`examples/rpc-client.ts`](../examples/rpc-client.ts): a client for the protocol, in TypeScript
 
 ## Moved reference anchors

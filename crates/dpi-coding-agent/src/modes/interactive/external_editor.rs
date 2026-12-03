@@ -186,7 +186,7 @@ async fn edit_in_directory(
     // The announcement goes through the guard, which is the original's `process.stdout.write` while
     // the interactive mode may own stdout.
     let notice = format!(
-        "Launching external editor: {}\nPi will resume when the editor exits.\n",
+        "Launching external editor: {}\ndpi will resume when the editor exits.\n",
         options.command
     );
     let _ = crate::output_guard::write_stdout(&notice);

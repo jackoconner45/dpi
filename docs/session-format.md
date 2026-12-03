@@ -32,9 +32,9 @@ Existing sessions are automatically migrated to the current version (v3) when lo
 ## Source Files
 
 Source on GitHub ([dpi](https://github.com/jackoconner45/dpi)):
-- [`packages/coding-agent/src/core/session-manager.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/session-manager.ts) - Session entry types and SessionManager
+- [`crates/dpi-coding-agent/src/core`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/core) - Session entry types and SessionManager
 - [Message Types](message-types.md) - Shared message and content-block reference
-- [`packages/coding-agent/src/core/messages.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/messages.ts) - Extended message types
+- [`crates/dpi-coding-agent/src/core`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/core) - Extended message types
 - [`crates/dpi-ai-core/src`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-ai-core/src) - Base message and content-block types
 - [`crates/dpi-agent/src`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-agent/src) - Extensible `AgentMessage` union
 

@@ -192,8 +192,9 @@ dpi is a port, and it says where it differs rather than pretending. The gaps tha
   Explicit API keys, OAuth logins and static Bedrock keys work.
 - **Extension-owned interface components.** `ctx.ui.custom` is answered as cancelled, so an
   extension that draws its own screen does nothing.
-- **Pi's hosted services.** `/share` uploads a gist; the Radius gateway arm, `/bug` upload and the
-  managed self-update against `pi.dev` are not wired.
+- **Pi's hosted services.** `/share` uploads a gist and `/bug` uploads to Pi's endpoint when it
+  answers; the Radius gateway arm, the managed self-update through Pi's installer API and the
+  Radius dynamic catalogue are not implemented.
 - **Node-only extension facilities.** `node_modules` resolution, `.node` addons and CommonJS
   require of arbitrary packages are absent by design; see the extension document.
 
@@ -216,8 +217,8 @@ Pi. `tools/suites/*.mjs` record them, `tools/gen-golden.mjs <suite> <out.json>` 
 `tools/brand.mjs` holds the brand substitution that a recording passes through. The parity harness
 under `tools/parity/` drives both binaries in tmux and diffs frames, stdout and stderr.
 
-Two crates are outside this port's scope and are kept as they are: `chord` (an object runtime) and
-the Pi applications built on it. Four tests in `chord` are red for reasons that predate the port.
+`chord` (an object runtime) and the Pi applications built on it are outside this port's scope. They
+build and test with the rest of the workspace and are not part of the `dpi` binary.
 
 ## Licence
 

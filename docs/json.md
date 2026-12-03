@@ -215,7 +215,7 @@ type JsonAgentSessionEvent =
     };
 ```
 
-Use the exported `JsonAgentSessionEvent` type from `@dpi/coding-agent`. Its implementation is in [`json-event.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/modes/json-event.ts).
+Use the exported `JsonAgentSessionEvent` type from `@dpi/coding-agent`. Its implementation is in [`crates/dpi-coding-agent/src/modes`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/modes).
 
 ## Example
 

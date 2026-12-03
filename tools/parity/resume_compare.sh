@@ -50,10 +50,10 @@ run rs "$PI_RS_BIN"
 
 strip() { sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1" | sed -E 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<id>/g'; }
 
-if diff -q <(strip "$PARITY_DIR/resume-ts.txt") <(strip "$PARITY_DIR/resume-rs.txt") > /dev/null 2>&1; then
+if diff -q <(strip "$PARITY_DIR/resume-ts.txt" | tools/parity/normalize-brand.sh) <(strip "$PARITY_DIR/resume-rs.txt" | tools/parity/normalize-brand.sh) > /dev/null 2>&1; then
   echo "resume: IDENTICAL"
 else
   echo "resume: DIFF"
-  diff <(strip "$PARITY_DIR/resume-ts.txt") <(strip "$PARITY_DIR/resume-rs.txt") | head -20
+  diff <(strip "$PARITY_DIR/resume-ts.txt" | tools/parity/normalize-brand.sh) <(strip "$PARITY_DIR/resume-rs.txt" | tools/parity/normalize-brand.sh) | head -20
   exit 1
 fi

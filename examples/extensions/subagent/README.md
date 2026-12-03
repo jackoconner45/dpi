@@ -36,18 +36,18 @@ From the repository root, symlink the files:
 ```bash
 # Symlink the extension (must be in a subdirectory with index.ts)
 mkdir -p ~/.dpi/agent/extensions/subagent
-ln -sf "$(pwd)/packages/coding-agent/examples/extensions/subagent/index.ts" ~/.dpi/agent/extensions/subagent/index.ts
-ln -sf "$(pwd)/packages/coding-agent/examples/extensions/subagent/agents.ts" ~/.dpi/agent/extensions/subagent/agents.ts
+ln -sf "$(pwd)/crates/dpi-coding-agent/examples/extensions/subagent/index.ts" ~/.dpi/agent/extensions/subagent/index.ts
+ln -sf "$(pwd)/crates/dpi-coding-agent/examples/extensions/subagent/agents.ts" ~/.dpi/agent/extensions/subagent/agents.ts
 
 # Symlink agents
 mkdir -p ~/.dpi/agent/agents
-for f in packages/coding-agent/examples/extensions/subagent/agents/*.md; do
+for f in crates/dpi-coding-agent/examples/extensions/subagent/agents/*.md; do
   ln -sf "$(pwd)/$f" ~/.dpi/agent/agents/$(basename "$f")
 done
 
 # Symlink workflow prompts
 mkdir -p ~/.dpi/agent/prompts
-for f in packages/coding-agent/examples/extensions/subagent/prompts/*.md; do
+for f in crates/dpi-coding-agent/examples/extensions/subagent/prompts/*.md; do
   ln -sf "$(pwd)/$f" ~/.dpi/agent/prompts/$(basename "$f")
 done
 ```

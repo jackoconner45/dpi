@@ -197,4 +197,4 @@ Dismiss any dialog method. The extension receives `undefined` (for select/input/
 
 See the checked [RPC extension UI client](../examples/rpc-extension-ui.ts) and its [demo extension](../examples/extensions/rpc-demo.ts).
 
-The exported request and response unions are defined in [`rpc-types.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/modes/rpc/rpc-types.ts). See [Extensions](extensions.md#ui-and-modes) for mode-independent extension guidance.
+The exported request and response unions are defined in [`crates/dpi-coding-agent/src/modes/rpc`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/modes/rpc). See [Extensions](extensions.md#ui-and-modes) for mode-independent extension guidance.

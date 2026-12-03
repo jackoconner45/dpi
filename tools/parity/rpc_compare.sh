@@ -45,11 +45,11 @@ normalise() {
 status=0
 compare() {
   local name=$1 a=$2 b=$3
-  if diff -q <(normalise "$a" "$TS_ROOT") <(normalise "$b" "$RS_ROOT") > /dev/null 2>&1; then
+  if diff -q <(normalise "$a" "$TS_ROOT" | tools/parity/normalize-brand.sh) <(normalise "$b" "$RS_ROOT" | tools/parity/normalize-brand.sh) > /dev/null 2>&1; then
     echo "rpc $name: IDENTICAL"
   else
     echo "rpc $name: DIFF"
-    diff <(normalise "$a" "$TS_ROOT") <(normalise "$b" "$RS_ROOT") | head -20
+    diff <(normalise "$a" "$TS_ROOT" | tools/parity/normalize-brand.sh) <(normalise "$b" "$RS_ROOT" | tools/parity/normalize-brand.sh) | head -20
     status=1
   fi
 }

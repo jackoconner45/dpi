@@ -270,7 +270,7 @@ export default async function (dpi: ExtensionAPI) {
 }
 ```
 
-This pattern makes the fetched models available during normal startup and to `dpi --list-models`. For model lists that change while dpi runs, implement `refreshModels` instead; see [dpi.registerProvider()](#piregisterprovidername-config).
+This pattern makes the fetched models available during normal startup and to `dpi --list-models`. For model lists that change while dpi runs, implement `refreshModels` instead; see [dpi.registerProvider()](#dpiregisterprovidername-config).
 
 ### Long-lived resources and shutdown
 
@@ -1646,7 +1646,7 @@ dpi.registerTool({
 
 ### dpi.sendMessage(message, options?)
 
-Inject a custom message into the session. Custom messages participate in LLM context. For durable TUI-only content that should not be sent to the LLM, use [`dpi.appendEntry()`](#piappendentrycustomtype-data) with [`dpi.registerEntryRenderer()`](#piregisterentryrenderercustomtype-renderer).
+Inject a custom message into the session. Custom messages participate in LLM context. For durable TUI-only content that should not be sent to the LLM, use [`dpi.appendEntry()`](#dpiappendentrycustomtype-data) with [`dpi.registerEntryRenderer()`](#dpiregisterentryrenderercustomtype-renderer).
 
 ```typescript
 dpi.sendMessage({
@@ -2193,7 +2193,7 @@ export default function (dpi: ExtensionAPI) {
 }
 ```
 
-Rebuild from `getBranch()`, not from every entry: abandoned branches represent alternative histories. Use [`dpi.appendEntry()`](#piappendentrycustomtype-data) for durable data that should not reach the model.
+Rebuild from `getBranch()`, not from every entry: abandoned branches represent alternative histories. Use [`dpi.appendEntry()`](#dpiappendentrycustomtype-data) for durable data that should not reach the model.
 
 <a id="register-tools"></a>
 
@@ -2399,14 +2399,14 @@ See [examples/extensions/tool-override.ts](../examples/extensions/tool-override.
 **Your implementation must match the exact result shape**, including the `details` type. The UI and session logic depend on these shapes for rendering and state tracking.
 
 Built-in tool implementations:
-- [read.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/read.ts) - `ReadToolDetails`
-- [bash.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/bash.ts) - `BashToolDetails`
-- [powershell.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/powershell.ts) - `PowerShellToolDetails`
-- [edit.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/edit.ts)
-- [write.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/write.ts)
-- [grep.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/grep.ts) - `GrepToolDetails`
-- [find.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/find.ts) - `FindToolDetails`
-- [ls.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/ls.ts) - `LsToolDetails`
+- [read.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/read.rs) - `ReadToolDetails`
+- [bash.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/bash.rs) - `BashToolDetails`
+- [powershell.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/powershell.rs) - `PowerShellToolDetails`
+- [edit.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/edit.rs)
+- [write.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/write.rs)
+- [grep.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/grep.rs) - `GrepToolDetails`
+- [find.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/find.rs) - `FindToolDetails`
+- [ls.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/tools/ls.rs) - `LsToolDetails`
 
 ### Remote Execution
 
@@ -2542,7 +2542,7 @@ export default function (dpi: ExtensionAPI) {
 
 ### Custom Rendering
 
-Tools can provide `renderCall` and `renderResult` for custom TUI display. See [tui.md](tui.md) for the full component API and [tool-execution.ts](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/modes/interactive/components/tool-execution.ts) for how tool rows are composed.
+Tools can provide `renderCall` and `renderResult` for custom TUI display. See [tui.md](tui.md) for the full component API and [tool-execution.ts](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/modes/interactive/components) for how tool rows are composed.
 
 By default, tool output is wrapped in a `Box` that handles background and horizontal padding from the `outputPad` setting. Tool renderers are also used in HTML exports. A defined `renderCall` or `renderResult` must return a `Component`. If a slot renderer is not defined, `tool-execution.ts` uses fallback rendering for that slot.
 

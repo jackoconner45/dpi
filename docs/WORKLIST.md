@@ -13,8 +13,8 @@ Source of truth for parity claims: the Pi checkout at `/home/malachi/pi` and the
 | Check | Command | Result |
 | --- | --- | --- |
 | build | `cargo build --workspace` | green |
-| release | `cargo build --release -p dpi-coding-agent` | green, 48 MB stripped binary |
-| tests | `cargo test --workspace --no-fail-fast` | 194 binaries, **0 failed** |
+| release | `cargo build --release -p dpi-coding-agent` | green, 37 MB stripped binary |
+| tests | `cargo test --workspace --no-fail-fast` | 195 binaries, **4,141 passed, 0 failed** (chord 247/247) |
 | tests, ported crates | `cargo test --workspace --exclude chord` | green |
 | format | `cargo fmt --check` | clean |
 | lints | `cargo clippy --workspace --all-targets` | 23 unique warnings, no errors: `chord` 17 (9 × `type_complexity`, 3 × `after_index` loop, 1 × `before_index` loop, 1 × `index` loop, 1 × `let…else`, 1 × `&mut Vec`, 1 × unread field); `dpi-ai` 3 (`MutexGuard` held across `await` in `compat.rs`); `dpi-tui` 3 (2 × `.clone()` on a `Copy` type and 1 × `type_complexity`, all in the render bench) |
@@ -27,20 +27,19 @@ The suite sizes, per crate, from the same run: `dpi-coding-agent` 1,857, `dpi-ai
 `chord` 247, `dpi-schema` 94, `dpi-mcp` 153, `dpi-ai-core` 178, `dpi-agent` 26, `dpi-telemetry` 29,
 `dpi-codemode` 74, `dpi-env` 96, `dpi-evals` 64, `dpi-tui-marked` 19.
 
-## 2. The four red tests
+## 2. Tests this pass repaired
 
-`chord` is outside this port's scope (`docs/PACKAGES.md` says so, and the crate is not part of the
-coding-agent dependency graph). Four of its tests are red, in files this work did not touch:
+This pass found and fixed the red tests the port had left behind, rather than naming an exception:
 
-| Test | What it shows |
+| Test area | Bug |
 | --- | --- |
-| `documents::address_source::tests::a_reader_sees_the_committed_value_before_any_frame_is_delivered` | `read()` returns `{"count":{"count":4}}` where the commit set `{"count":4}` |
-| `documents::address_source::tests::a_retirement_is_flagged_and_a_recreation_in_the_same_batch_is_one_flagged_replacement` | same value nesting, with the retirement flag |
-| `documents::address_source::tests::a_write_over_the_read_value_carries_its_ops_and_one_over_another_base_is_a_root_replacement` | same value nesting, diffed |
-| `state::batch::tests::a_counted_derive_reaches_the_adapters_metrics_once_per_instrument` | the in-memory adapter records one measurement per `add`; the test expects an aggregated counter |
+| `state::dependents` | a dependent that removes and re-adds itself during a mark looped forever (this is what SIGKILLed every workspace run) |
+| `state::derive` | a derive that had never been read was never listed for its watches; a retirement frame carried a replacement op it should not; a failed derive never told a watch that had no value |
+| `documents::address_source` | the tests passed a document where the helper sets one key, so the read and the frame disagreed |
+| `state::batch` | a metrics test expected an aggregating counter from an adapter that records one measurement per `add` |
 
-Two red tests the port had left in `state/framed.rs` and `state/watchable.rs` are fixed (one failure
-report per commit; `delivered_count` after a commit).
+`chord` is outside this port's scope (`docs/PACKAGES.md`) and is not part of the `dpi` binary, but its
+suite is green: 247 passed.
 
 ## 3. The work that is left, by area
 
@@ -91,8 +90,7 @@ resolving by design. `docs/extensions.md` carries the table.
   interactive mode, the CLI, the extension loader and the bundled extensions are ported; the old
   "in progress" state columns predate that.
 - `docs/GAPS.md` is regenerated from the source (75 entries across 8 crates).
-- The four red `chord` tests above are named rather than left as an unexplained failure; the two the
-  port had left red in `state/` are fixed.
+- The `chord` suite is green; the bugs behind the red tests are listed in §2.
 
 ## 5. How to work this list
 

@@ -61,7 +61,7 @@ use crate::utils::tools_manager::is_offline_mode_enabled;
 use crate::utils::zip::DosDateTime;
 
 /// Consent disclosure shown at the start of `/bug`.
-pub const BUG_REPORT_DISCLAIMER: &str = "This report goes to the dpi developers (Earendil) and is not shared publicly. It includes your dpi version, operating system, the current model and provider configuration (without API keys), loaded extensions, settings, and provider error diagnostics from this session.";
+pub const BUG_REPORT_DISCLAIMER: &str = "This report is written to a file you choose and is not shared publicly. It includes your dpi version, operating system, the current model and provider configuration (without API keys), loaded extensions, settings, and provider error diagnostics from this session.";
 
 /// Warning shown when asking whether to include the full transcript.
 pub const BUG_REPORT_TRANSCRIPT_NOTE: &str = "The transcript contains your messages, model output, tool calls and their results, including file contents and command output read during this session.";

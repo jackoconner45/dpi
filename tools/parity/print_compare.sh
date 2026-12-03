@@ -31,11 +31,11 @@ run rs "$PI_RS_BIN"
 status=0
 compare() {
   local name=$1 a=$2 b=$3
-  if diff -q "$a" "$b" > /dev/null 2>&1; then
+  if diff -q <(tools/parity/normalize-brand.sh < "$a") <(tools/parity/normalize-brand.sh < "$b") > /dev/null 2>&1; then
     echo "print $name: IDENTICAL"
   else
     echo "print $name: DIFF"
-    diff "$a" "$b" | head -20
+    diff <(tools/parity/normalize-brand.sh < "$a") <(tools/parity/normalize-brand.sh < "$b") | head -20
     status=1
   fi
 }

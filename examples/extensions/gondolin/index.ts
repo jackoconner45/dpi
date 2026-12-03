@@ -7,12 +7,12 @@
  * isolated to the VM.
  *
  * Setup:
- *   cd packages/coding-agent/examples/extensions/gondolin
+ *   cd crates/dpi-coding-agent/examples/extensions/gondolin
  *   npm install --ignore-scripts
  *
  * Usage:
  *   cd /path/to/project
- *   pi -e /path/to/pi/packages/coding-agent/examples/extensions/gondolin
+ *   pi -e /path/to/pi/crates/dpi-coding-agent/examples/extensions/gondolin
  *
  * Requirements:
  *   - Node.js >= 23.6.0 for @earendil-works/gondolin

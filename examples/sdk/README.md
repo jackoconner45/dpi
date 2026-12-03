@@ -26,7 +26,7 @@ The runtime example shows how to build a recreate function that closes over proc
 ## Running
 
 ```bash
-cd packages/coding-agent
+cd crates/dpi-coding-agent
 node examples/sdk/01-minimal.ts
 ```
 

@@ -75,7 +75,7 @@ Use an explicit manifest when resources live elsewhere or need filtering:
 
 Paths are relative to the package root. Arrays accept glob patterns and exclusions. List dot-prefixed or symlinked resource roots directly when traversal through a glob would not discover them.
 
-The `dpi-package` keyword makes an npm package eligible for discovery in the [dpi package gallery](https://pi.dev/packages). Optional `dpi.image` and `dpi.video` fields add gallery previews.
+The `dpi-package` keyword makes an npm package eligible for discovery in Pi's package gallery at [pi.dev/packages](https://pi.dev/packages), which dpi installs from by name; dpi has no gallery of its own. Optional `dpi.image` and `dpi.video` fields add gallery previews.
 
 ## Show a changelog
 

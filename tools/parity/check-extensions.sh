@@ -47,6 +47,14 @@ prepare() { # <which> <extra flags...>
   else
     cp tools/parity/extensions/hookprobe.js "$dir/extensions/"
   fi
+  # The original resolves Pi's specifiers; dpi resolves its own and deliberately not Pi's, so the
+  # port's copy of every extension is rewritten to `@dpi/*`. A probe that imports `@earendil-works/
+  # pi-*` therefore still exercises the same code on both sides.
+  if [ "$which" = rs ]; then
+    while IFS= read -r -d '' file; do
+      sed -i -e 's#@earendil-works/pi-#@dpi/#g' -e 's#@mariozechner/pi-#@dpi/#g' "$file"
+    done < <(find "$dir/extensions" -type f \( -name '*.js' -o -name '*.ts' -o -name '*.mjs' \) -print0)
+  fi
 }
 
 run_turn() { # <which> <prompt> [command]
@@ -69,7 +77,19 @@ run_turn() { # <which> <prompt> [command]
     tmux -L "$socket" send-keys -l -t "$session" "$command"; sleep 0.6
     tmux -L "$socket" send-keys -t "$session" Enter; sleep 3
   fi
-  tmux -L "$socket" capture-pane -p -t "$session" > "$PARITY_DIR/ext-$which.txt"
+  # Capture once the frame has stopped changing, as probe.sh does: a fixed sleep captures a
+  # mid-start or mid-stream pane under load, which reads as a diff the port did not cause.
+  local previous="" current="" out="$PARITY_DIR/ext-$which.txt"
+  for _ in $(seq 1 60); do
+    current=$(tmux -L "$socket" capture-pane -p -t "$session" 2>/dev/null)
+    if [ -n "$previous" ] && [ "$current" = "$previous" ]; then
+      printf '%s\n' "$current" > "$out"
+      break
+    fi
+    previous=$current
+    sleep 0.5
+  done
+  if [ ! -s "$out" ]; then printf '%s\n' "$current" > "$out"; fi
   tmux -L "$socket" kill-session -t "$session" 2>/dev/null
 }
 
@@ -93,7 +113,12 @@ if len(rows) < 2:
 def normalise(text):
     text = re.sub(r"/home/malachi/pi/packages/coding-agent", "<PKG>", text)
     text = re.sub(r"/home/malachi/rust-pi", "<PKG>", text)
-    return text
+    # One brand rule set: the same script the frames and fixtures go through.
+    import subprocess
+    result = subprocess.run(
+        ["tools/parity/normalize-brand.sh"], input=text, text=True, capture_output=True
+    )
+    return result.stdout
 tools = [[t["function"]["name"] for t in (r.get("tools") or [])] for r in rows]
 print("tool list:", "IDENTICAL" if tools[0] == tools[1] else f"DIFF {tools[0]} vs {tools[1]}")
 def system(r):
@@ -114,8 +139,8 @@ if [ "$MODE" = render ]; then
   # appended entry through `registerEntryRenderer`. Both rows are compared as text.
   run_turn ts "hi" "/renderprobe"
   run_turn rs "hi" "/renderprobe"
-  if diff <(sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PARITY_DIR/ext-ts.txt") \
-          <(sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PARITY_DIR/ext-rs.txt"); then
+  if diff <(sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PARITY_DIR/ext-ts.txt" | tools/parity/normalize-brand.sh) \
+          <(sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PARITY_DIR/ext-rs.txt" | tools/parity/normalize-brand.sh); then
     echo "extension renderers: IDENTICAL"
   else
     echo "extension renderers: DIFF (left: original, right: port)"
@@ -126,7 +151,7 @@ fi
 
 run_turn ts "TOOLCALL please" "/hookprobe"
 run_turn rs "TOOLCALL please" "/hookprobe"
-if diff "$PARITY_DIR/hook-ts.log" "$PARITY_DIR/hook-rs.log"; then
+if diff <(tools/parity/normalize-brand.sh < "$PARITY_DIR/hook-ts.log") <(tools/parity/normalize-brand.sh < "$PARITY_DIR/hook-rs.log"); then
   echo "hook dispatch: IDENTICAL"
 else
   echo "hook dispatch: DIFF (left: original, right: port)"

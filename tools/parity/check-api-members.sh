@@ -75,7 +75,7 @@ strip() {
       -e 's/[0-9a-f]\{8\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{12\}/<id>/g' "$1"
 }
 
-if diff <(strip "$PARITY_DIR/api-ts.txt") <(strip "$PARITY_DIR/api-rs.txt"); then
+if diff <(strip "$PARITY_DIR/api-ts.txt" | tools/parity/normalize-brand.sh) <(strip "$PARITY_DIR/api-rs.txt" | tools/parity/normalize-brand.sh); then
   echo "api members: IDENTICAL"
 else
   echo "api members: DIFF (left: original, right: port)"

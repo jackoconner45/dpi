@@ -73,11 +73,11 @@ capture() { # <session> <file>
 
 status=0
 compare() { # <label> <a> <b>
-  if diff -q "$2" "$3" > /dev/null 2>&1; then
+  if diff -q <(tools/parity/normalize-brand.sh < "$2") <(tools/parity/normalize-brand.sh < "$3") > /dev/null 2>&1; then
     echo "$1: IDENTICAL"
   else
     echo "$1: DIFF"
-    diff "$2" "$3" | head -12
+    diff <(tools/parity/normalize-brand.sh < "$2") <(tools/parity/normalize-brand.sh < "$3") | head -12
     status=1
   fi
 }

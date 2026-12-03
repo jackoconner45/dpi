@@ -8,7 +8,7 @@ Source definitions:
 
 - [`crates/dpi-ai-core/src`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-ai-core/src) defines provider-facing messages and content blocks.
 - [`crates/dpi-agent/src`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-agent/src) defines the extensible `AgentMessage` union.
-- [`packages/coding-agent/src/core/messages.ts`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/src/core/messages.ts) adds coding-agent message roles.
+- [`crates/dpi-coding-agent/src/core`](https://github.com/jackoconner45/dpi/tree/main/crates/dpi-coding-agent/src/core) adds coding-agent message roles.
 
 ## Content blocks
 

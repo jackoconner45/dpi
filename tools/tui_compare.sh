@@ -621,8 +621,8 @@ compare() { # scenario
         detail="$detail $BIN(no-stack)"
       fi
     done
-    if ! diff -q "$OUT/ts/$scenario.after.row" "$OUT/rs/$scenario.after.row" >/dev/null 2>&1; then
-      diff -u "$OUT/ts/$scenario.after.row" "$OUT/rs/$scenario.after.row" \
+    if ! diff -q <(tools/parity/normalize-brand.sh < "$OUT/ts/$scenario.after.row") <(tools/parity/normalize-brand.sh < "$OUT/rs/$scenario.after.row") >/dev/null 2>&1; then
+      diff -u <(tools/parity/normalize-brand.sh < "$OUT/ts/$scenario.after.row") <(tools/parity/normalize-brand.sh < "$OUT/rs/$scenario.after.row") \
         >"$OUT/diff-$scenario.after.txt" 2>/dev/null
       status=DIFF
       detail="$detail row"
@@ -638,8 +638,8 @@ compare() { # scenario
         detail="$detail $step(ts-empty)"
         continue
       fi
-      if ! diff -q "$a" "$b" >/dev/null 2>&1; then
-        diff -u "$a" "$b" >"$OUT/diff-$scenario.$step.txt" 2>/dev/null
+      if ! diff -q <(tools/parity/normalize-brand.sh < "$a") <(tools/parity/normalize-brand.sh < "$b") >/dev/null 2>&1; then
+        diff -u <(tools/parity/normalize-brand.sh < "$a") <(tools/parity/normalize-brand.sh < "$b") >"$OUT/diff-$scenario.$step.txt" 2>/dev/null
         status=DIFF
         detail="$detail $step"
       fi

@@ -13,10 +13,12 @@ use crate::config::get_bundled_interactive_asset_path;
 use crate::modes::interactive::components::leaves::DynamicBorder;
 use crate::modes::interactive::theme::theme::current_theme;
 
-const BLOG_URL: &str = "https://mariozechner.at/posts/2026-04-08-ive-sold-out/";
+/// The line under the title. dpi is a port, and it says so instead of announcing a company it has
+/// nothing to do with.
+const SUBTITLE: &str = "A Rust port of Pi, with an embedded QuickJS extension runtime.";
 const IMAGE_FILENAME: &str = "clankolas.png";
 
-/// Renders the one-time Earendil announcement banner.
+/// Renders the one-time announcement banner.
 pub struct EarendilAnnouncementComponent {
     container: Container,
 }
@@ -35,20 +37,14 @@ impl EarendilAnnouncementComponent {
             &accent_style,
         )))) as SharedComponent);
         container.add_child(Rc::new(RefCell::new(Text::new(
-            theme.bold(&theme.fg("accent", "dpi has joined Earendil")),
+            theme.bold(&theme.fg("accent", "dpi — Different Pi Agent")),
             1,
             0,
             None,
         ))) as SharedComponent);
         container.add_child(Rc::new(RefCell::new(Spacer::new(1))) as SharedComponent);
         container.add_child(Rc::new(RefCell::new(Text::new(
-            theme.fg("muted", "Read the blog post:"),
-            1,
-            0,
-            None,
-        ))) as SharedComponent);
-        container.add_child(Rc::new(RefCell::new(Text::new(
-            theme.fg("mdLink", BLOG_URL),
+            theme.fg("muted", SUBTITLE),
             1,
             0,
             None,
@@ -111,10 +107,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn renders_announcement_text_and_url() {
+    fn renders_announcement_text() {
         let comp = EarendilAnnouncementComponent::default();
         let text = comp.render(80).join("\n");
-        assert!(text.contains("dpi has joined Earendil"));
-        assert!(text.contains(BLOG_URL));
+        assert!(text.contains("dpi — Different Pi Agent"));
+        assert!(text.contains(SUBTITLE));
     }
 }
