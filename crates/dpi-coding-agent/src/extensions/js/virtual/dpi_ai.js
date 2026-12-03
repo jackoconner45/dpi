@@ -18,11 +18,11 @@
 
 (function () {
 	const R = globalThis.__dpiRuntime;
-	if (!R) throw new Error("virtual/pi_ai.js requires modules.js");
+	if (!R) throw new Error("virtual/dpi_ai.js requires modules.js");
 	const typebox = globalThis.__dpiTypebox || { Type: R.Type, Compile: undefined, Value: undefined };
 	const { Type } = typebox;
 
-	/** `StringEnum`, which pi-ai's extension view builds with TypeBox's `Unsafe`. */
+	/** `StringEnum`, which dpi-ai's extension view builds with TypeBox's `Unsafe`. */
 	function StringEnum(values, options) {
 		const options2 = options || {};
 		return Object.assign(
@@ -192,7 +192,7 @@
 		return stream;
 	}
 
-	/** The api ids pi-ai ships, which is what `hasApi` answers against. */
+	/** The api ids dpi-ai ships, which is what `hasApi` answers against. */
 	const API_IDS = [
 		"anthropic-messages",
 		"openai-completions",
@@ -250,7 +250,7 @@
 		return cost;
 	}
 
-	/** The thinking levels, in the order pi-ai ranks them. */
+	/** The thinking levels, in the order dpi-ai ranks them. */
 	const EXTENDED_THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 	/** `getSupportedThinkingLevels`: `off` for a model that does not reason, else what it maps. */
@@ -420,7 +420,7 @@
 
 	// --- streaming tool-call arguments -------------------------------------------------------
 	//
-	// `ToolCallArgumentsStream` (pi-ai's `utils/streaming-json.ts`): the raw argument text of one
+	// `ToolCallArgumentsStream` (dpi-ai's `utils/streaming-json.ts`): the raw argument text of one
 	// streaming tool call, and the arguments parsed so far. A provider keeps one per call, appends
 	// each `input_json_delta` to it, and shows the partial value it answers; when the call ends it
 	// takes `finish()`'s one full parse instead.
@@ -687,7 +687,7 @@
 	 */
 	function request(kind, model, context, options) {
 		if (!model || typeof model !== "object") {
-			throw new TypeError("pi-ai.stream(model, context, options): model must be an object");
+			throw new TypeError("dpi-ai.stream(model, context, options): model must be an object");
 		}
 		const member = registeredStream(model.api, kind);
 		if (member) {
@@ -698,7 +698,7 @@
 			const answer = hostAnswer(R.host.aiStreamStart(payload));
 			const id = Number(answer);
 			if (!Number.isFinite(id)) {
-				throw new Error("pi-ai.stream: the host did not answer a stream id");
+				throw new Error("dpi-ai.stream: the host did not answer a stream id");
 			}
 			const stream = createAssistantMessageEventStream();
 			stream._hostId = id;
@@ -707,7 +707,7 @@
 		}
 		if (typeof R.host.aiStream !== "function") {
 			throw new Error(
-				"pi-ai.stream is not available in this build: the host has no model transport bound",
+				"dpi-ai.stream is not available in this build: the host has no model transport bound",
 			);
 		}
 		const answer =
@@ -835,7 +835,7 @@
 			return registration;
 		},
 		// The image surface, as an extension reads it
-		generateImages: unavailable("pi-ai.generateImages", "image generation belongs to the host's model runtime"),
+		generateImages: unavailable("dpi-ai.generateImages", "image generation belongs to the host's model runtime"),
 	};
 
 	piAiModule.default = piAiModule;

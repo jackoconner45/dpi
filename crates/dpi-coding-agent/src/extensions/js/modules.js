@@ -2,8 +2,8 @@
 // Node globals those modules need.
 //
 // Pi serves these from memory: `core/extensions/virtual-modules.ts` lists the specifiers `jiti` aliases,
-// and `pi-ai-extension-view.ts` is what `@earendil-works/pi-ai` resolves to for an extension (pi-ai's
-// compat surface plus TypeBox's `Type`, which pi-ai's own entry point no longer re-exports). This file
+// and `dpi-ai-extension-view.ts` is what `@earendil-works/pi-ai` resolves to for an extension (dpi-ai's
+// compat surface plus TypeBox's `Type`, which dpi-ai's own entry point no longer re-exports). This file
 // answers the same specifiers with the subset of that surface the installed extensions use, so a file
 // written for Pi loads here without being edited.
 //
@@ -880,7 +880,7 @@
 		},
 	};
 
-	// pi-ai's own entry point does not export `Type`; the coding agent's extension view does, which is
+	// dpi-ai's own entry point does not export `Type`; the coding agent's extension view does, which is
 	// what this answers. The rest of that view is the provider surface, which no extension here reads.
 	const piAiModule = { Type };
 
@@ -1156,7 +1156,7 @@
 	/**
 	 * Polls the host-fed assistant-message streams, and answers whether one is still waiting.
 	 *
-	 * `virtual/pi_ai.js` owns the streams - it created them for `__host.aiStreamStart` - and this
+	 * `virtual/dpi_ai.js` owns the streams - it created them for `__host.aiStreamStart` - and this
 	 * file owns the pump, so the poll is reached through `__dpiRuntime` for the same reason the watch
 	 * drain is. This is what makes an extension-provided provider stream incrementally: the adapter
 	 * produces on the host's thread, and each pump round delivers what is ready to the extension's

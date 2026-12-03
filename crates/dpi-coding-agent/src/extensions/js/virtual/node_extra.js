@@ -1592,7 +1592,7 @@
 	processObject.platform = processObject.platform || "linux";
 	processObject.arch = processObject.arch || "x64";
 	processObject.argv = processObject.argv || ["node"];
-	processObject.execPath = processObject.execPath || "pi";
+	processObject.execPath = processObject.execPath || "dpi";
 	processObject.version = processObject.version || "v22.0.0";
 	processObject.versions = processObject.versions || { node: "22.0.0" };
 	processObject.nextTick = processObject.nextTick || ((callback, ...args) => queueMicrotask(() => callback(...args)));

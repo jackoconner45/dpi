@@ -5,7 +5,7 @@
 //
 // `visibleWidth`, `truncateToWidth` and `wrapTextWithAnsi` are answered by the renderer's own
 // implementation through `__host.tui`. That is deliberate: a component that measured a string with a
-// second width table would paint the wrong number of columns, and the port's `pi-tui` is already
+// second width table would paint the wrong number of columns, and the port's `dpi-tui` is already
 // verified byte-for-byte against the original's. Everything else here - the component classes, the
 // key table, the fuzzy matcher - is plain JavaScript over those three answers.
 //
@@ -34,7 +34,7 @@
 
 (function () {
 	const R = globalThis.__dpiRuntime;
-	if (!R) throw new Error("virtual/pi_tui.js requires modules.js");
+	if (!R) throw new Error("virtual/dpi_tui.js requires modules.js");
 
 	/** One host call into the renderer's text kernel. */
 	function tui(op, args) {
@@ -638,7 +638,7 @@
 
 	// --- keys -------------------------------------------------------------------------------
 
-	// The identifiers and the matching are `virtual/pi_tui_keys.js`'s: `keys.ts` is a table and a
+	// The identifiers and the matching are `virtual/dpi_tui_keys.js`'s: `keys.ts` is a table and a
 	// parser, and `Key` here is the same object it exports. `CURSOR_MARKER` is `tui.ts`'s zero-width
 	// APC sequence a focused component emits at the cursor position, with the pair that brackets a
 	// cursor the component draws itself.
@@ -1125,7 +1125,7 @@
 		resetThemeCache,
 		// Deliberately not a second renderer: these belong to the mode that owns the screen.
 		renderTerminalImage: R.unavailable(
-			"pi-tui.renderTerminalImage",
+			"dpi-tui.renderTerminalImage",
 			"drawing an image needs the host's terminal image backend",
 		),
 	};

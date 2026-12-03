@@ -259,7 +259,7 @@
 		};
 	};
 
-	// `pi.events`: the extension-to-extension bus. Handlers stay here (a function is not a value the
+	// `dpi.events`: the extension-to-extension bus. Handlers stay here (a function is not a value the
 	// host can hold) and are addressed by token; the host keeps the channel table and hands a message
 	// to every subscriber's thread, which is what makes an emit from one extension reach another.
 	const busHandlers = new Map();
@@ -410,7 +410,7 @@
 	};
 
 	/**
-	 * `pi.registerMessageRenderer(customType, renderer)`.
+	 * `dpi.registerMessageRenderer(customType, renderer)`.
 	 *
 	 * A custom message's row is drawn by the extension's own renderer, which returns a
 	 * `@earendil-works/pi-tui` component. The table lives here so the host can ask for the row for a
@@ -431,7 +431,7 @@
 		note("messageRenderer", customType);
 	};
 
-	/** `pi.registerEntryRenderer(customType, renderer)`, for a session entry's row. */
+	/** `dpi.registerEntryRenderer(customType, renderer)`, for a session entry's row. */
 	api.registerEntryRenderer = function (customType, renderer) {
 		if (typeof customType !== "string" || !customType) {
 			throw new TypeError(
@@ -530,7 +530,7 @@
 	};
 
 	/**
-	 * `pi.sendUserMessage(content, options)`: a user turn.
+	 * `dpi.sendUserMessage(content, options)`: a user turn.
 	 *
 	 * The prompt path, not the transcript path: the session runs this exactly as it runs a typed
 	 * turn, so `deliverAs` steers or follows up behind a running turn. The call returns as soon as
@@ -550,7 +550,7 @@
 		hostJson(__host.setLabel(String(entryId), label === undefined ? "" : String(label)));
 	};
 
-	// `pi.exec(command, args, options)`: Pi's `ExecResult` is `{ stdout, stderr, code, killed, truncated }`.
+	// `dpi.exec(command, args, options)`: Pi's `ExecResult` is `{ stdout, stderr, code, killed, truncated }`.
 	// The host runs the process on this thread and answers it as JSON, so the call is awaited the same way
 	// `execCommand` is.
 	api.exec = function (command, args, options) {
@@ -615,7 +615,7 @@
 		note("virtualModel", definition && definition.id ? definition.id : "");
 	};
 	/**
-	 * `pi.unregisterProvider(name)`: removes a provider this or another extension registered.
+	 * `dpi.unregisterProvider(name)`: removes a provider this or another extension registered.
 	 *
 	 * The removal reaches the same runtime catalog the registration landed in, so its models stop
 	 * being selectable. A name nothing registered is a no-op, as in the original.
@@ -628,11 +628,11 @@
 		delete registrations.providers[name];
 	};
 	/**
-	 * `pi.setModel(model)`: switches the session's model.
+	 * `dpi.setModel(model)`: switches the session's model.
 	 *
 	 * `model` is the object `ctx.model` answers, or the pair a registration composed. The answer is
 	 * the original's: `true` once the session is on that model, `false` when the provider has no auth.
-	 * A synchronous boolean here is awaited exactly like the original's promise - `await pi.setModel(m)`
+	 * A synchronous boolean here is awaited exactly like the original's promise - `await dpi.setModel(m)`
 	 * resolves both - so an extension written against either shape works.
 	 */
 	api.setModel = function (model) {
@@ -642,7 +642,7 @@
 		return Boolean(hostAnswer(__host.setModel(JSON.stringify(model))));
 	};
 	/**
-	 * `pi.unregisterVirtualModel(provider, id)`: drops one virtual model's registration.
+	 * `dpi.unregisterVirtualModel(provider, id)`: drops one virtual model's registration.
 	 *
 	 * The pair is what `registerVirtualModel`'s definition named, because a virtual model's id is
 	 * only unique within its provider.
@@ -656,7 +656,7 @@
 		}
 		hostAnswer(__host.unregisterVirtualModel(provider, id));
 	};
-	// `pi.appendEntry(customType, data)` persists state in the transcript: the session appends the
+	// `dpi.appendEntry(customType, data)` persists state in the transcript: the session appends the
 	// entry and reports it, which is how a later `getEntries()` in this session - and the next
 	// `session_start` - sees it.
 	api.appendEntry = function (customType, data) {
@@ -670,7 +670,7 @@
 	};
 
 	/**
-	 * `pi.sendMessage(message, options)`: an extension-injected message.
+	 * `dpi.sendMessage(message, options)`: an extension-injected message.
 	 *
 	 * The message reaches the transcript as a `custom_message` entry, which is what the original's
 	 * `sendCustomMessage` appends when the agent is idle. `triggerTurn` and `deliverAs` steer a
@@ -1084,7 +1084,7 @@
 		try {
 			const serialize = globalThis.__dpiTuiSerialize;
 			if (typeof serialize !== "function") {
-				return JSON.stringify({ none: true, error: "pi-tui installed no tree serializer" });
+				return JSON.stringify({ none: true, error: "dpi-tui installed no tree serializer" });
 			}
 			return JSON.stringify({ tree: serialize(component, options) });
 		} catch (error) {

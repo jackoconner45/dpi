@@ -24,7 +24,7 @@
 
 (function () {
 	const R = globalThis.__dpiRuntime;
-	if (!R) throw new Error("virtual/pi_coding_agent.js requires modules.js");
+	if (!R) throw new Error("virtual/dpi_coding_agent.js requires modules.js");
 
 	// --- pure helpers -----------------------------------------------------------------------
 
@@ -310,7 +310,7 @@
 	}
 
 	/**
-	 * `CustomEditor`: pi-tui's `Editor` plus the coding agent's app-level keybindings.
+	 * `CustomEditor`: dpi-tui's `Editor` plus the coding agent's app-level keybindings.
 	 *
 	 * The interactive mode's editor is not a bare `Editor`: it routes the app's own actions
 	 * (`app.interrupt`, `app.clear`, ...) and the mode's special handlers (`onEscape`, `onCtrlD`,
@@ -858,7 +858,7 @@
 		BorderedLoader,
 		// The version and the project's config directory, which the host's package facts answer
 		VERSION: R.host.version ? R.host.version() : "0.0.0",
-		CONFIG_DIR_NAME: R.host.configDirName ? R.host.configDirName() : ".pi",
+		CONFIG_DIR_NAME: R.host.configDirName ? R.host.configDirName() : ".dpi",
 		// The truncation rule and the helpers built on it
 		DEFAULT_MAX_LINES,
 		DEFAULT_MAX_BYTES,

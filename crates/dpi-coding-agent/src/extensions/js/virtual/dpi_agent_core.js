@@ -7,13 +7,13 @@
 //
 // The agent loop itself is `pi-agent`'s, in Rust, and a JavaScript extension cannot own a second one.
 // `Agent` here is therefore a thin handle: it records the options it was built with and runs a turn
-// through the host, which is the session's own agent. That is the same conclusion `pi-ai`'s
+// through the host, which is the session's own agent. That is the same conclusion `dpi-ai`'s
 // transport reaches - one loop, one transport, and extensions describe rather than implement.
 "use strict";
 
 (function () {
 	const R = globalThis.__dpiRuntime;
-	if (!R) throw new Error("virtual/pi_agent_core.js requires modules.js");
+	if (!R) throw new Error("virtual/dpi_agent_core.js requires modules.js");
 
 	/** The thinking levels the agent accepts, which is also the order it ranks them in. */
 	const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
