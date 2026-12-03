@@ -254,11 +254,12 @@ class InputDialog implements Component {
 
 async function main() {
 	const extensionPath = join(__dirname, "extensions/rpc-demo.ts");
-	const cliPath = join(__dirname, "../dist/cli.js");
+	// The dpi binary from the release archive or a source build; set DPI_BIN when it is not on PATH.
+	const cliPath = process.env.DPI_BIN ?? "dpi";
 
 	const agent = spawn(
-		"node",
-		[cliPath, "--mode", "rpc", "--no-session", "--no-extensions", "--extension", extensionPath],
+		cliPath,
+		["--mode", "rpc", "--no-session", "--no-extensions", "--extension", extensionPath],
 		{ stdio: ["pipe", "pipe", "pipe"] },
 	);
 

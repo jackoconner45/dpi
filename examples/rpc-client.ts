@@ -13,7 +13,8 @@ const exampleDirectory = dirname(fileURLToPath(import.meta.url));
 const prompt = process.argv.slice(2).join(" ") || "Explain this repository in one paragraph.";
 
 const client = new RpcClient({
-	cliPath: join(exampleDirectory, "../dist/cli.js"),
+	// The dpi binary from the release archive or a source build; set DPI_BIN when it is not on PATH.
+	cliPath: process.env.DPI_BIN ?? "dpi",
 	args: ["--no-session"],
 });
 

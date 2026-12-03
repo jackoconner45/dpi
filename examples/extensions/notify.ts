@@ -1,7 +1,7 @@
 /**
- * Pi Notify Extension
+ * dpi Notify Extension
  *
- * Sends a native terminal notification when Pi agent is done and waiting for input.
+ * Sends a native terminal notification when the dpi agent is done and waiting for input.
  * Supports multiple terminal protocols:
  * - OSC 777: Ghostty, iTerm2, WezTerm, rxvt-unicode
  * - OSC 99: Kitty
@@ -49,9 +49,9 @@ function notify(title: string, body: string): void {
 }
 
 export default function (dpi: ExtensionAPI) {
-	// `agent_end` fires after each low-level run; Pi may still retry, compact,
+	// `agent_end` fires after each low-level run; dpi may still retry, compact,
 	// or continue with queued follow-ups. Notify only after the full run settles.
 	dpi.on("agent_settled", async () => {
-		notify("Pi", "Ready for input");
+		notify("dpi", "Ready for input");
 	});
 }

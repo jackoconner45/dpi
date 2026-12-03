@@ -81,7 +81,7 @@ language the example was written in; the protocol is the interface.
 Subscribe before sending a prompt, so a fast completion cannot land before the listener exists, and
 call `waitForIdle` only while a run is active.
 
-The client requires a path to a runnable dpi CLI. The repository example points at `dist/cli.js`, so the package must be built before that example runs from a checkout.
+The client requires a path to a runnable dpi CLI: the `dpi` binary on `PATH`, or an absolute path to the one you installed. There is no package to build — the example is a client for the protocol, not part of an npm package.
 
 Start with [RPC Protocol](rpc.md), then use [RPC Commands](rpc-commands.md) and [JSON Event Stream](json.md) as the wire references.
 

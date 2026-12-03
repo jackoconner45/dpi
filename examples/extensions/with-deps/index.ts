@@ -1,6 +1,6 @@
 /**
  * Example extension with its own npm dependencies.
- * Tests that jiti resolves modules from the extension's own node_modules.
+ * Tests that the loader resolves modules from node_modules from the extension's own node_modules.
  *
  * Requires: npm install in this directory
  */

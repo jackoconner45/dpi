@@ -136,7 +136,7 @@ For isolation setup and limitations, see [Run dpi in an isolated environment](..
 
 | Extension | Description |
 |-----------|-------------|
-| `with-deps/` | Extension with its own package.json and dependencies (demonstrates jiti module resolution) |
+| `with-deps/` | Extension with its own package.json and dependencies (demonstrates `node_modules` resolution) |
 | `file-trigger.ts` | Watches a trigger file and injects contents into conversation |
 
 ## Writing Extensions

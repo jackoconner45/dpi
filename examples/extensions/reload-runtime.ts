@@ -32,7 +32,7 @@ export default function (dpi: ExtensionAPI) {
 		async execute() {
 			reloadRequested = true;
 			return {
-				content: [{ type: "text", text: "Reload requested. Pi reloads after this response." }],
+				content: [{ type: "text", text: "Reload requested. dpi reloads after this response." }],
 				details: {},
 				terminate: true,
 			};

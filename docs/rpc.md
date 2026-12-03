@@ -131,7 +131,7 @@ process.stdin.close()
 process.wait()
 ```
 
-For maintained TypeScript clients, use the checked [RPC client example](../examples/rpc-client.ts). It requires a built dpi CLI because the repository example points to `dist/cli.js`.
+For a worked client, use the checked [RPC client example](../examples/rpc-client.ts). It needs a runnable dpi CLI (the binary from the release archive or a source build), not a built npm package.
 
 ## Reference
 
