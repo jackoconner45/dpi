@@ -87,8 +87,8 @@ async function choosePlanningModel(request: JevRequest, ctx: ExtensionContext): 
 	return answer?.type === "choice" && (answer.probabilities.complex ?? 0) >= 0.5 ? SOL : TERRA;
 }
 
-export default function (pi: ExtensionAPI) {
-	pi.registerVirtualModel<JevState>({
+export default function (dpi: ExtensionAPI) {
+	dpi.registerVirtualModel<JevState>({
 		provider: "jev",
 		id: "auto",
 		name: "Auto (Jev)",

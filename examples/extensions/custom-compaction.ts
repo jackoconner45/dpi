@@ -17,8 +17,8 @@ import { uuidv7 } from "@dpi/ai";
 import type { ExtensionAPI } from "@dpi/coding-agent";
 import { convertToLlm, serializeConversation } from "@dpi/coding-agent";
 
-export default function (pi: ExtensionAPI) {
-	pi.on("session_before_compact", async (event, ctx) => {
+export default function (dpi: ExtensionAPI) {
+	dpi.on("session_before_compact", async (event, ctx) => {
 		ctx.ui.notify("Custom compaction extension triggered", "info");
 
 		const { preparation, branchEntries: _, signal } = event;

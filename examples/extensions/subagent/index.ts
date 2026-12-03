@@ -1,7 +1,7 @@
 /**
  * Subagent Tool - Delegate tasks to specialized agents
  *
- * Spawns a separate `pi` process for each subagent invocation,
+ * Spawns a separate `dpi` process for each subagent invocation,
  * giving it an isolated context window.
  *
  * Supports three modes:
@@ -606,15 +606,15 @@ const SubagentParams = Type.Object({
 	cwd: Type.Optional(Type.String({ description: "Working directory for the agent process (single mode)" })),
 });
 
-export default function (pi: ExtensionAPI) {
+export default function (dpi: ExtensionAPI) {
 	// Tool execute results cannot set runtime error state directly, so patch it through the result hook.
-	pi.on("tool_result", (event) => {
+	dpi.on("tool_result", (event) => {
 		if (event.toolName !== "subagent") return;
 		const details = event.details as SubagentDetails | undefined;
 		if (details?.isError) return { isError: true };
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		name: "subagent",
 		label: "Subagent",
 		description: [

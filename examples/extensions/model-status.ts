@@ -9,8 +9,8 @@
 
 import type { ExtensionAPI } from "@dpi/coding-agent";
 
-export default function (pi: ExtensionAPI) {
-	pi.on("model_select", async (event, ctx) => {
+export default function (dpi: ExtensionAPI) {
+	dpi.on("model_select", async (event, ctx) => {
 		const { model, previousModel, source } = event;
 
 		// Format model identifiers

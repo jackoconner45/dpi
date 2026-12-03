@@ -7,7 +7,7 @@
  * isolated to the VM.
  *
  * Setup:
- *   cd crates/dpi-coding-agent/examples/extensions/gondolin
+ *   cd examples/extensions/gondolin
  *   npm install --ignore-scripts
  *
  * Usage:
@@ -15,7 +15,7 @@
  *   (reference only; see docs/containerization.md for the supported way to isolate tools)
  *
  * Requirements (none of which this build provides: it is a reference for what a port would do):
- *   - Node.js >= 23.6.0 and the @earendil-works/gondolin npm package, which needs a real VM
+ *   - Node.js >= 23.6.0 and the @earendil-works/gondolin npm package, which drives QEMU through a native module (a `.node` addon dpi cannot load)
  *   - QEMU installed (for example, `brew install qemu` on macOS)
  *   - dpi's loader does not start a native VM, so this example does not load; use containerization
  */
@@ -360,7 +360,7 @@ function createGondolinBashOps(vm: VM, localCwd: string, shellPath: string): Bas
 	};
 }
 
-export default function (pi: ExtensionAPI) {
+export default function (dpi: ExtensionAPI) {
 	const localCwd = process.cwd();
 	const localRead = createReadTool(localCwd);
 	const localWrite = createWriteTool(localCwd);
@@ -405,11 +405,11 @@ export default function (pi: ExtensionAPI) {
 		return vmStarting;
 	}
 
-	pi.on("session_start", async (_event, ctx) => {
+	dpi.on("session_start", async (_event, ctx) => {
 		await ensureVm(ctx);
 	});
 
-	pi.on("session_shutdown", async (_event, ctx) => {
+	dpi.on("session_shutdown", async (_event, ctx) => {
 		const activeVm = vm;
 		vm = undefined;
 		vmStarting = undefined;
@@ -422,7 +422,7 @@ export default function (pi: ExtensionAPI) {
 		}
 	});
 
-	pi.registerCommand("gondolin", {
+	dpi.registerCommand("gondolin", {
 		description: "Show Gondolin VM status",
 		handler: async (_args, ctx) => {
 			const activeVm = await ensureVm(ctx);
@@ -438,7 +438,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localRead,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -449,7 +449,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localWrite,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -460,7 +460,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localEdit,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -471,7 +471,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localBash,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -482,7 +482,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localLs,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -493,7 +493,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localFind,
 		async execute(id, params, signal, onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -504,7 +504,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerTool({
+	dpi.registerTool({
 		...localGrep,
 		async execute(_id, params, signal, _onUpdate, ctx) {
 			const activeVm = await ensureVm(ctx);
@@ -512,12 +512,12 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.on("user_bash", async (_event, ctx) => {
+	dpi.on("user_bash", async (_event, ctx) => {
 		const activeVm = await ensureVm(ctx);
 		return { operations: createGondolinBashOps(activeVm, localCwd, shellPath) };
 	});
 
-	pi.on("before_agent_start", async (event, ctx) => {
+	dpi.on("before_agent_start", async (event, ctx) => {
 		await ensureVm(ctx);
 		const localLine = `Current working directory: ${localCwd}`;
 		const guestLine = `Current working directory: ${GUEST_WORKSPACE} (Gondolin VM; host workspace mounted from ${localCwd})`;

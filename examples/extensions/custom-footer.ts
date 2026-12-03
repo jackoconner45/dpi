@@ -12,10 +12,10 @@ import type { AssistantMessage } from "@dpi/ai";
 import type { ExtensionAPI } from "@dpi/coding-agent";
 import { truncateToWidth, visibleWidth } from "@dpi/tui";
 
-export default function (pi: ExtensionAPI) {
+export default function (dpi: ExtensionAPI) {
 	let enabled = false;
 
-	pi.registerCommand("footer", {
+	dpi.registerCommand("footer", {
 		description: "Toggle custom footer",
 		handler: async (_args, ctx) => {
 			enabled = !enabled;

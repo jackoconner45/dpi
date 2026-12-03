@@ -37,8 +37,8 @@ function buildToolGuidance(options: BuildSystemPromptOptions): string {
 	return rules.join("\n");
 }
 
-export default function promptCustomizer(pi: ExtensionAPI) {
-	pi.on("before_agent_start", (event) => {
+export default function promptCustomizer(dpi: ExtensionAPI) {
+	dpi.on("before_agent_start", (event) => {
 		const guidance = buildToolGuidance(event.systemPromptOptions);
 		if (guidance) {
 			event.systemPromptOptions.sections.tool_guidance = guidance;

@@ -292,7 +292,7 @@ If a wrapper or another package manager provides dpi, set `DPI_SELF_UPDATE_COMMA
 export DPI_SELF_UPDATE_COMMAND="mise use -g npm:{packageName}@{version}"
 ```
 
-`dpi update` runs it only when pi.dev has a newer release, replacing `{packageName}`, `{version}`, and `{installSpec}` (`{packageName}@{version}`) with that release. The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.dpi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "dpi"]`.
+`dpi update` runs it only when the latest GitHub release is newer, replacing `{packageName}`, `{version}`, and `{installSpec}` (`{packageName}@{version}`) with that release. The value is split on spaces. For arguments with spaces, use the `selfUpdateCommand` setting in `~/.dpi/agent/settings.json` instead, an argv array such as `["nix", "profile", "upgrade", "dpi"]`.
 
 ### Aliases and command options
 

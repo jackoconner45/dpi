@@ -8,10 +8,10 @@
 import type { ExtensionAPI } from "@dpi/coding-agent";
 import { Type } from "typebox";
 
-export default function (pi: ExtensionAPI) {
+export default function (dpi: ExtensionAPI) {
 	// Command entrypoint for reload.
 	// Treat reload as terminal for this handler.
-	pi.registerCommand("reload-runtime", {
+	dpi.registerCommand("reload-runtime", {
 		description: "Reload extensions, skills, prompts, themes, and context files",
 		handler: async (_args, ctx) => {
 			await ctx.reload();
@@ -24,7 +24,7 @@ export default function (pi: ExtensionAPI) {
 	// request and ends the run; the agent_settled handler then runs the command above.
 	let reloadRequested = false;
 
-	pi.registerTool({
+	dpi.registerTool({
 		name: "reload_runtime",
 		label: "Reload Runtime",
 		description: "Reload extensions, skills, prompts, themes, and context files",
@@ -39,11 +39,11 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.on("agent_settled", () => {
+	dpi.on("agent_settled", () => {
 		if (!reloadRequested) return;
 		reloadRequested = false;
 		// Sent from agent_settled, the command runs after every settled handler finishes, while
 		// the agent is idle. expandPromptTemplates dispatches it as a command, not as model input.
-		pi.sendUserMessage("/reload-runtime", { expandPromptTemplates: true });
+		dpi.sendUserMessage("/reload-runtime", { expandPromptTemplates: true });
 	});
 }

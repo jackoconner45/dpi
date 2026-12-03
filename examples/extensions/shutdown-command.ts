@@ -2,23 +2,23 @@
  * Shutdown Command Extension
  *
  * Adds a /quit command that allows extensions to trigger clean shutdown.
- * Demonstrates how extensions can use ctx.shutdown() to exit pi cleanly.
+ * Demonstrates how extensions can use ctx.shutdown() to exit dpi cleanly.
  */
 
 import type { ExtensionAPI } from "@dpi/coding-agent";
 import { Type } from "typebox";
 
-export default function (pi: ExtensionAPI) {
-	// Register a /quit command that cleanly exits pi
-	pi.registerCommand("quit", {
-		description: "Exit pi cleanly",
+export default function (dpi: ExtensionAPI) {
+	// Register a /quit command that cleanly exits dpi
+	dpi.registerCommand("quit", {
+		description: "Exit dpi cleanly",
 		handler: async (_args, ctx) => {
 			ctx.shutdown();
 		},
 	});
 
 	// You can also create a tool that shuts down after completing work
-	pi.registerTool({
+	dpi.registerTool({
 		name: "finish_and_exit",
 		label: "Finish and Exit",
 		description: "Complete a task and exit pi",
@@ -37,7 +37,7 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	// You could also create a more complex tool with parameters
-	pi.registerTool({
+	dpi.registerTool({
 		name: "deploy_and_exit",
 		label: "Deploy and Exit",
 		description: "Deploy the application and exit pi",
@@ -48,7 +48,7 @@ export default function (pi: ExtensionAPI) {
 			onUpdate?.({ content: [{ type: "text", text: `Deploying to ${params.environment}...` }], details: {} });
 
 			// Example deployment logic
-			// const result = await pi.exec("npm", ["run", "deploy", params.environment], { signal });
+			// const result = await dpi.exec("npm", ["run", "deploy", params.environment], { signal });
 
 			// On success, request graceful shutdown
 			onUpdate?.({ content: [{ type: "text", text: "Deployment complete, exiting..." }], details: {} });

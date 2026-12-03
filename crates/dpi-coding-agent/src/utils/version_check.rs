@@ -8,7 +8,7 @@
 //
 // ## What is not ported, and why
 //
-// `getLatestPiRelease` issues one HTTPS request to `https://pi.dev/api/latest-version` through
+// `getLatestPiRelease` issues one HTTPS request to a release endpoint through
 // `dpi_ai::http::HttpClient`; `getLatestPiVersion` is the same answer's version string. The request's
 // own rules are the original's `fetchWithRetry`: `DPI_OFFLINE` answers without asking, a non-2xx
 // status is "no answer" without a retry, and only a transport failure is retried.
@@ -316,7 +316,9 @@ pub fn is_newer_package_version(candidate: &str, current: &str) -> bool {
 }
 
 /// Where the update check asks for the latest release.
-pub const LATEST_VERSION_URL: &str = "https://pi.dev/api/latest-version";
+/// dpi has no update service of its own; the check reads this repository's latest GitHub release.
+pub const LATEST_VERSION_URL: &str =
+    "https://api.github.com/repos/jackoconner45/dpi/releases/latest";
 
 /// How [`get_latest_dpi_release`] makes its request.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -438,13 +440,17 @@ async fn fetch_latest_release(
 /// Validates a latest-version response body, the half of `getLatestPiRelease` that does not need a
 /// network.
 ///
-/// The response is `{ "version": string, "packageName"?: string, "note"?: string }`; a version that
-/// is missing, not a string or blank means "no answer", and the two optional members are trimmed and
-/// dropped when blank.
+/// Two shapes are accepted: dpi's own `{ "version": string, "packageName"?: string, "note"?: string }`
+/// and a GitHub release `{ "tag_name": "vX.Y.Z", ... }`. A version that is missing, not a string or
+/// blank means "no answer", and the optional members are trimmed and dropped when blank.
 #[must_use]
 pub fn parse_latest_release(body: &str) -> Option<LatestDpiRelease> {
     let value: serde_json::Value = serde_json::from_str(body).ok()?;
-    let version = value.get("version")?.as_str()?.trim();
+    let github = value.get("tag_name").and_then(serde_json::Value::as_str);
+    let version = match github {
+        Some(tag) => tag.trim().trim_start_matches('v'),
+        None => value.get("version")?.as_str()?.trim(),
+    };
     if version.is_empty() {
         return None;
     }
@@ -458,7 +464,9 @@ pub fn parse_latest_release(body: &str) -> Option<LatestDpiRelease> {
     };
     Some(LatestDpiRelease {
         version: version.to_owned(),
-        package_name: optional_text("packageName"),
+        // A GitHub release names no package; the binary in it is dpi's own.
+        package_name: optional_text("packageName")
+            .or_else(|| github.map(|_| "@dpi/coding-agent".to_owned())),
         note: optional_text("note"),
     })
 }

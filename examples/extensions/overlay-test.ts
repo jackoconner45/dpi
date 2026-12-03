@@ -11,8 +11,8 @@
 import type { ExtensionAPI, ExtensionCommandContext, Theme } from "@dpi/coding-agent";
 import { CURSOR_MARKER, type Focusable, matchesKey, renderFakeCursor, visibleWidth } from "@dpi/tui";
 
-export default function (pi: ExtensionAPI) {
-	pi.registerCommand("overlay-test", {
+export default function (dpi: ExtensionAPI) {
+	dpi.registerCommand("overlay-test", {
 		description: "Test overlay rendering with edge cases",
 		handler: async (_args: string, ctx: ExtensionCommandContext) => {
 			const result = await ctx.ui.custom<{ action: string; query?: string } | undefined>(

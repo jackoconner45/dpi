@@ -10,13 +10,13 @@
  *
  * Usage:
  *   # First install dependencies
- *   cd crates/dpi-coding-agent/examples/extensions/custom-provider && npm install
+ *   cd examples/extensions/custom-provider && npm install
  *
  *   # With OAuth (run /login custom-anthropic first)
- *   dpi -e ./crates/dpi-coding-agent/examples/extensions/custom-provider
+ *   dpi -e ./examples/extensions/custom-provider
  *
  *   # With API key
- *   CUSTOM_ANTHROPIC_API_KEY=sk-ant-... dpi -e ./crates/dpi-coding-agent/examples/extensions/custom-provider
+ *   CUSTOM_ANTHROPIC_API_KEY=sk-ant-... dpi -e ./examples/extensions/custom-provider
  *
  * Then use /model to select custom-anthropic/claude-sonnet-4-5
  */
@@ -574,8 +574,8 @@ function streamCustomAnthropic(
 // Extension Entry Point
 // =============================================================================
 
-export default function (pi: ExtensionAPI) {
-	pi.registerProvider("custom-anthropic", {
+export default function (dpi: ExtensionAPI) {
+	dpi.registerProvider("custom-anthropic", {
 		baseUrl: "https://api.anthropic.com",
 		apiKey: "$CUSTOM_ANTHROPIC_API_KEY",
 		api: "custom-anthropic-api",

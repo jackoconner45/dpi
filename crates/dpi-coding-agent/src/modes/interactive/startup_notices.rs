@@ -26,8 +26,9 @@ use crate::modes::interactive::theme::theme::{Theme, markdown_theme_arc};
 use crate::utils::changelog::{ChangelogEntry, get_new_entries, normalize_changelog_links};
 use crate::utils::version_check::LatestDpiRelease;
 
-/// `https://pi.dev/changelog`, the address the update box points at.
-pub const CHANGELOG_URL: &str = "https://pi.dev/changelog";
+/// The changelog address the update box points at: this repository's changelog.
+pub const CHANGELOG_URL: &str =
+    "https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/CHANGELOG.md";
 
 /// What `getChangelogForDisplay` decided for this run.
 ///
@@ -379,7 +380,7 @@ mod tests {
             .collect();
         let changelog_index = rendered
             .iter()
-            .position(|line| line.contains("Changelog: https://pi.dev/changelog"))
+            .position(|line| line.contains("Changelog: https://github.com/jackoconner45/dpi"))
             .expect("the changelog line");
         assert_eq!(changelog_index, rendered.len() - 2);
         assert_eq!(rendered[rendered.len() - 1], "─".repeat(60));
@@ -414,7 +415,7 @@ mod tests {
         ));
         assert_eq!(
             body,
-            "Update Available\nNew version 1.7.0 is available. Run dpi update\nChangelog: https://pi.dev/changelog"
+            "Update Available\nNew version 1.7.0 is available. Run dpi update\nChangelog: https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/CHANGELOG.md"
         );
     }
 
@@ -423,7 +424,7 @@ mod tests {
         let plain = version_notice_text(&release("1.7.0", None), false, &theme(), "dpi");
         assert!(!plain.contains("\u{1b}]8;;"));
         let linked = version_notice_text(&release("1.7.0", None), true, &theme(), "dpi");
-        assert!(linked.contains("\u{1b}]8;;https://pi.dev/changelog\u{1b}\\"));
+        assert!(linked.contains("\u{1b}]8;;https://github.com/jackoconner45/dpi"));
     }
 
     #[test]
