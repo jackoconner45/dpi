@@ -64,7 +64,7 @@ Ported 63 / partial 24 / missing 7 of the original's 215 modules. Every chat ada
 - **`ctx.ui.custom` components** are answered `cancelled`; `/llama` has no manager UI and the game
   extensions close immediately.
 - **`/bug` and `/share`** run their upload/gist arm on the render thread with no cancel token.
-- **MCP browser sign-in** uses pi-ai's callback server rather than the ported `dpi_mcp::oauth`
+- **MCP browser sign-in** uses dpi-ai's callback server rather than the ported `dpi_mcp::oauth`
   loopback, so it checks no `state` and forwards no `iss`.
 - **`/login`** has no argument completer.
 - **Two prompt-section gaps**: a tool registered during `session_start` is declared but its snippet
@@ -78,9 +78,9 @@ Ported 63 / partial 24 / missing 7 of the original's 215 modules. Every chat ada
 
 ### Extensions
 
-The loader serves `@dpi/*`, `node:` builtins, `yaml`, `typebox`, `typescript` and a `jiti` shim; it
-does not resolve `node_modules`, bare Node builtins, or `.node` addons. Pi-style imports stop
-resolving by design. `docs/extensions.md` carries the table.
+The loader serves `@dpi/*`, `yaml`, `typebox`, `typescript` and a `jiti` shim; it resolves Node
+builtins in both spellings and walks `node_modules` the way Node does, and it cannot load a native
+`.node` addon. Pi-style imports stop resolving by design. `docs/extensions.md` carries the table.
 
 ## 4. Stale claims this pass corrected
 

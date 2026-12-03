@@ -2,7 +2,7 @@
  * GitLab Duo Provider Extension
  *
  * Provides access to GitLab Duo AI models (Claude and GPT) through GitLab's AI Gateway.
- * Delegates to pi-ai's built-in Anthropic and OpenAI streaming implementations.
+ * Delegates to dpi-ai's built-in Anthropic and OpenAI streaming implementations.
  *
  * Usage:
  *   dpi -e ./examples/extensions/custom-provider-gitlab-duo

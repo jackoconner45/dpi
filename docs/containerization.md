@@ -174,15 +174,12 @@ that is what the sections above are for.
 The extension is kept in [examples/extensions/gondolin](../examples/extensions/gondolin) as the
 reference for what a port would have to do.
 
-### Start dpi
+### Running it
 
-Run dpi from the working folder you want mounted:
-
-```bash
-cd /path/to/working-folder
-dpi -e ~/.dpi/agent/extensions/gondolin
-```
-
-The extension mounts the host working folder at `/workspace` in the VM and overrides `read`, `write`, `edit`, `bash`, `grep`, `find`, and `ls`. File changes under `/workspace` write through to the host.
+There is no working invocation under this build: the extension needs a native addon, so
+`dpi -e .../gondolin` fails to load before it can mount anything. The example is kept as the
+reference for the layout and the tools it would override — `read`, `write`, `edit`, `bash`, `grep`,
+`find` and `ls` — not as a command to run. For the same isolation today, use one of the container or
+OpenShell patterns above.
 
 Other extension tools still run on the host unless they explicitly delegate their operations. Review the [Gondolin example](../examples/extensions/gondolin/) before adding tools that could bypass the VM boundary.

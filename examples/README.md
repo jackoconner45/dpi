@@ -11,7 +11,7 @@ is the authoritative table.
 | --- | --- | --- |
 | `extensions/*.ts` that import only `@dpi/*` and `node:` builtins | **runs** | the loader erases the types, links `@dpi/*` from the host and answers `node:` builtins |
 | `extensions/doom-overlay/`, `extensions/snake.ts` | **loads, but the screen does not mount** | they draw through `ctx.ui.custom`, which this build answers as cancelled |
-| `extensions/gondolin/` | **does not load** | needs `@earendil-works/gondolin` from `node_modules` and a native VM |
+| `extensions/gondolin/` | **does not load** | its package drives QEMU through a native `.node` addon, which the QuickJS loader cannot load |
 | `extensions/custom-provider-anthropic/`, `custom-provider-gitlab-duo/` | **does not load** | import npm packages (`@anthropic-ai/sdk`, …) that are not served |
 | `extensions/with-deps/` | **runs** | its `node_modules` dependency is resolved by the loader, which walks `node_modules` the way Node does |
 | extensions importing `fs`, `os`, `child_process` without the `node:` prefix | **runs** | the bare and `node:` spellings are one module, except `test`, `test/reporters`, `sea`, `sqlite` and `quic` |

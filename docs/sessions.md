@@ -75,6 +75,9 @@ Review exported or shared sessions first. They can contain prompts, model respon
 
 ## Report a bug
 
-Run `/bug [description]` to prepare a private report for the dpi developers. You can include the session transcript, omit it, or ask the current model to summarize the problem. Review any transcript or generated summary because it can contain sensitive conversation data.
+Run `/bug [description]` to prepare a private report. dpi builds the same local bundle and uploads it to Pi's endpoint when that endpoint answers; no dpi server exists, so when it does not, `/bug` reports the failure and offers the zip. You can include the session transcript, omit it, or ask the current model to summarize the problem. Review any transcript or generated summary because it can contain sensitive conversation data.
 
-The report includes environment and provider configuration without credential values, plus recorded error diagnostics. Upload it through `radius.pi.dev` or export the same report as a zip to inspect and share yourself. Uploads do not require a login; Radius authentication attributes the report to your account so the developers can follow up. If an upload fails, dpi offers to export the zip.
+The report includes environment and provider configuration without credential values, plus recorded
+error diagnostics. There is no dpi server: the upload targets Pi's `radius.pi.dev` endpoint and only
+works when that endpoint answers. When it does not — offline, refused, or no token — dpi offers to
+export the same report as a zip to inspect and share yourself.

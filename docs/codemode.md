@@ -6,7 +6,7 @@ The `codemode` tool lets the model write a JavaScript script that calls dpi's ot
 
 **Scope in this build.** The sandbox is embedded QuickJS running on a native thread. Three parts of
 Pi's codemode are not ported and the options that select them do nothing: the worker pool (there is
-no `PI_CODEMODE_MAX_WORKERS`; concurrency is unbounded, because a Rust sandbox always has a thread),
+no `DPI_CODEMODE_MAX_WORKERS`; concurrency is unbounded, because a Rust sandbox always has a thread),
 the `remote` and `cloudflare` sandboxes (they exist to move the VM off the caller's thread), and the
 deterministic `start()` run (virtual clock, seeded `Math.random`, UTC, replay across a restart). A
 script stopped by `timeout_ms` stops at the engine's next interrupt check, as it does upstream.
