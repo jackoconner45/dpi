@@ -1,5 +1,5 @@
 /**
- * Syncs pi theme with macOS system appearance (dark/light mode).
+ * Syncs dpi theme with macOS system appearance (dark/light mode).
  *
  * Usage:
  *   dpi -e examples/extensions/mac-system-theme.ts

@@ -8,7 +8,7 @@
  * file changes, giving the model immediate context. During steering the
  * exec call is skipped so the correction reaches the model without delay.
  *
- * Start pi with this extension:
+ * Start dpi with this extension:
  *   dpi -e ./examples/extensions/input-transform-streaming.ts
  */
 import type { ExtensionAPI } from "@dpi/coding-agent";

@@ -27,8 +27,7 @@ use crate::utils::changelog::{ChangelogEntry, get_new_entries, normalize_changel
 use crate::utils::version_check::LatestDpiRelease;
 
 /// The changelog address the update box points at: this repository's changelog.
-pub const CHANGELOG_URL: &str =
-    "https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/CHANGELOG.md";
+pub const CHANGELOG_URL: &str = "https://github.com/jackoconner45/dpi/releases";
 
 /// What `getChangelogForDisplay` decided for this run.
 ///
@@ -380,7 +379,9 @@ mod tests {
             .collect();
         let changelog_index = rendered
             .iter()
-            .position(|line| line.contains("Changelog: https://github.com/jackoconner45/dpi"))
+            .position(|line| {
+                line.contains("Changelog: https://github.com/jackoconner45/dpi/releases")
+            })
             .expect("the changelog line");
         assert_eq!(changelog_index, rendered.len() - 2);
         assert_eq!(rendered[rendered.len() - 1], "─".repeat(60));
@@ -415,7 +416,7 @@ mod tests {
         ));
         assert_eq!(
             body,
-            "Update Available\nNew version 1.7.0 is available. Run dpi update\nChangelog: https://github.com/jackoconner45/dpi/blob/main/crates/dpi-coding-agent/CHANGELOG.md"
+            "Update Available\nNew version 1.7.0 is available. Run dpi update\nChangelog: https://github.com/jackoconner45/dpi/releases"
         );
     }
 
