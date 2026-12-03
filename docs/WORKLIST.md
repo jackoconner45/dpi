@@ -14,13 +14,14 @@ Source of truth for parity claims: the Pi checkout at `/home/malachi/pi` and the
 | --- | --- | --- |
 | build | `cargo build --workspace` | green |
 | release | `cargo build --release -p dpi-coding-agent` | green, 48 MB stripped binary |
-| tests | `cargo test --workspace --no-fail-fast` | 195 binaries, 3,887 passed, **4 failed — all `chord`** |
+| tests | `cargo test --workspace --no-fail-fast` | 194 binaries, **3,894 passed**, 0 failed in the count; the `chord --lib` target is killed (signal 9) after its 4 known failures, listed in §2 |
 | tests, ported crates | `cargo test --workspace --exclude chord` | green |
 | format | `cargo fmt --check` | clean |
-| lints | `cargo clippy --workspace --all-targets` | 27 warnings: 17 `chord`, 7 `dpi-ai` tests, 3 `dpi-tui` bench; no errors |
+| lints | `cargo clippy --workspace --all-targets` | 27 warnings, no errors: 17 `chord`; 7 in `dpi-ai` tests (4 × `type_complexity`, 3 × `MutexGuard` across `await`); 3 in the `dpi-tui` render bench (index loops, `&mut Vec`) |
 | generated tables | `./tools/check-generated.sh` | exit 0, 11 checks |
 | oracles | `./tools/verify-oracles.sh` | "every oracle compares" (50 suites, each proven load-bearing) |
-| brand | `grep -rn '\bpi\b\|PI_\|\.pi\b' crates --include=*.rs` | only provenance comments, Pi's wire ids (`pi-messages`, `pi-decision`, `pi-virtual`), its URLs and third-party package names |
+| brand | `grep -rn '\bpi\b\|PI_\|\.pi\b' crates --include=*.rs` | only provenance comments, Pi's wire ids (`pi-messages`, `pi-decision`, `pi-virtual`), its URLs, third-party package names, and `migration.rs` reading `PI_CODING_AGENT_DIR` to find Pi's profile |
+| parity | `tools/parity/compare.sh help model` | IDENTICAL, with the brand normalizer that maps the original's `pi` to `dpi` before diffing. `prompt` differs in the footer's token counts, which is the streaming-usage difference these docs already record, not the rename |
 
 The suite sizes, per crate, from the same run: `dpi-coding-agent` 1,857, `dpi-ai` 837, `dpi-tui` 427,
 `chord` 247, `dpi-schema` 94, `dpi-mcp` 153, `dpi-ai-core` 178, `dpi-agent` 26, `dpi-telemetry` 29,

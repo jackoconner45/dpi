@@ -151192,7 +151192,7 @@
 				"state": "working",
 				"app": "dpi"
 			},
-			"out": "\u001b]7501;state=working:app=pi\u001b\\"
+			"out": "\u001b]7501;state=working:app=dpi\u001b\\"
 		},
 		{
 			"status": {
@@ -151271,7 +151271,7 @@
 				"app": "dpi",
 				"message": "Allow access to ~/.ssh"
 			},
-			"out": "\u001b]7501;state=blocked:app=pi:kind=auth:msg=QWxsb3cgYWNjZXNzIHRvIH4vLnNzaA==\u001b\\"
+			"out": "\u001b]7501;state=blocked:app=dpi:kind=auth:msg=QWxsb3cgYWNjZXNzIHRvIH4vLnNzaA==\u001b\\"
 		},
 		{
 			"status": {
@@ -151391,7 +151391,7 @@
 				"app": "dpi",
 				"message": "failed: exit 1"
 			},
-			"out": "\u001b]7501;state=error:app=pi:msg=ZmFpbGVkOiBleGl0IDE=\u001b\\"
+			"out": "\u001b]7501;state=error:app=dpi:msg=ZmFpbGVkOiBleGl0IDE=\u001b\\"
 		}
 	],
 	"statusReplies": [

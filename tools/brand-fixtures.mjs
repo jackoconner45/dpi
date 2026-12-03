@@ -40,8 +40,12 @@ function collect(directory) {
 for (const root of roots) collect(root);
 
 const check = process.argv.includes("--check");
+// These suites render the original with dpi's app constants (tools/suites/brand-harness.mjs), so
+// their recording is already branded and the text rules would only re-edit it.
+const NATIVELY_BRANDED = new Set(["coding_agent_cli_args", "coding_agent_bash_execution", "coding_agent_cli_golden"]);
 let drifted = 0;
 for (const { path, suite } of fixtures) {
+	if (NATIVELY_BRANDED.has(suite)) continue;
 	const before = readFileSync(path, "utf8");
 	const after = brandText(before, profileFor(suite));
 	if (before === after) continue;

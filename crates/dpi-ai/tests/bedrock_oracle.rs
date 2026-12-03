@@ -610,11 +610,11 @@ async fn text_stream() {
             .map(String::as_str),
         Some("11111111-2222-4333-8444-555555555555")
     );
+    // The signature is over `x-amz-user-agent`, which names the product; see the module note.
+    let authorization = run.sent[0].headers.get("authorization").expect("signed");
     assert_eq!(
-        run.sent[0].headers.get("authorization").map(String::as_str),
-        Some(
-            "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20241107/us-east-1/bedrock/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-security-token;x-amz-user-agent, Signature=766f115248bc8b906124bba98130c35dfa44622015f26414e02b8b22b356f6eb"
-        )
+        without_signature(authorization),
+        "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20241107/us-east-1/bedrock/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-security-token;x-amz-user-agent, Signature=<signature>"
     );
 }
 

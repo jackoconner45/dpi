@@ -95,9 +95,13 @@ function structural(text) {
 		.replace(/\bPI_(?=[A-Z_*])/g, "DPI_")
 		// The port's own `pi_` names: generated tool-call ids, diagnostic type tags.
 		.replace(/\bpi_([a-z])/g, "dpi_$1")
-		// OAuth hints that name the client, in a query string or a form body.
+		// OAuth hints that name the client, in a query string or a form body, and the Codex
+		// `originator`.
 		.replace(/agent_name_hint=Pi\b/g, "agent_name_hint=dpi")
 		.replace(/referrer=pi\b/g, "referrer=dpi")
+		.replace(/originator=pi\b/g, "originator=dpi")
+		// The program-status sequence a terminal reads: `]7501;state=…:app=pi`.
+		.replace(/:app=pi\b/g, ":app=dpi")
 		// The port's own `pi-` names: memory carrier keys, debug log, scratch directories. Wire ids
 		// and third-party packages are held above, so they cannot match here.
 		.replace(/\bpi-([a-z][a-z0-9-]*)/g, "dpi-$1")

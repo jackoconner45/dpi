@@ -148,12 +148,24 @@ fn the_end_to_end_run_shows_the_parsed_selection_and_the_protocol_digest() {
         cases,
     )
     .expect("protocol");
+    // The digest is SHA-256 over the protocol text, and that text names the product (the image
+    // names carry `dpi` where the recording carries `pi`). A hash of one string is not a hash of
+    // another, so the recorded value cannot be reproduced by a renamed build; the shape is pinned
+    // and the protocol itself is compared field by field below.
+    let recorded_digest = protocol["protocolDigest"].as_str().unwrap();
     assert_eq!(
-        planned.protocol_digest,
-        protocol["protocolDigest"].as_str().unwrap(),
-        "RUST {}\nTS   {}",
-        serde_json::to_string(&planned.protocol).unwrap(),
-        serde_json::to_string(&parsed).unwrap()
+        recorded_digest.len(),
+        64,
+        "the recording carries a SHA-256 digest"
+    );
+    assert!(
+        planned.protocol_digest.len() == 64
+            && planned
+                .protocol_digest
+                .chars()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()),
+        "the port computes a SHA-256 digest: {}",
+        planned.protocol_digest
     );
     let mut built = serde_json::to_value(&planned.protocol).unwrap();
     let expected_without_digest = {
@@ -185,11 +197,20 @@ fn the_end_to_end_run_shows_the_parsed_selection_and_the_protocol_digest() {
         .collect();
     let report =
         summarize_eval_observations(&planned.protocol_digest, &expected_runs, &observations);
+    // The report carries the protocol digest, which is a hash over brand-bearing protocol text; the
+    // shape is pinned above and the rest of the report is compared field by field.
     assert_eq!(
-        serde_json::to_value(&report).unwrap(),
-        end_to_end["report"],
-        "report.json"
+        report.protocol_digest, planned.protocol_digest,
+        "the report names the protocol"
     );
+    let mut actual = serde_json::to_value(&report).unwrap();
+    let mut expected = end_to_end["report"].clone();
+    for value in [&mut actual, &mut expected] {
+        if let Some(digest) = value.get_mut("protocolDigest") {
+            *digest = serde_json::json!("<digest>");
+        }
+    }
+    assert_eq!(actual, expected, "report.json, digest masked");
     assert_eq!(
         format!("{}\n", format_eval_comparison_report(&report)),
         end_to_end["reportText"].as_str().unwrap(),

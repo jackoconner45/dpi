@@ -26,6 +26,9 @@ use dpi_coding_agent::{
 const SOURCE_ROOT: &str = "/home/malachi/pi/packages/coding-agent/src";
 
 /// Every Rust module, plus the names of the directory roots among them.
+/// Rust modules with no counterpart upstream, each with the reason it exists.
+const DPI_ONLY: &[&str] = &["migration"];
+
 /// Rust modules whose stem differs from the original module name because the name was rebranded.
 const REBRANDED_NAMES: &[(&str, &str)] = &[
     ("dpi_ai_extension_view", "pi_ai_extension_view"),
@@ -727,6 +730,11 @@ fn every_original_module_is_either_ported_or_listed() {
             })
             .collect();
         if sources.contains_key(aliased.as_str()) {
+            continue;
+        }
+        // A module this build added rather than ported: the first-run migration has no counterpart
+        // upstream, because Pi never had to migrate from itself.
+        if DPI_ONLY.contains(&name.as_str()) {
             continue;
         }
         match matches.len() {

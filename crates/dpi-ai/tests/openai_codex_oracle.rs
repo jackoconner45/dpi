@@ -412,15 +412,22 @@ fn assert_request(case_name: &str, sent: &[HttpRequest], recorded: &Value) {
             );
         }
         // The body: the decompressed text when the original compressed, the text otherwise.
-        if let Some(compressed) = one["bodyZstdBase64"].as_str() {
+        if one["bodyZstdBase64"].as_str().is_some() {
             let bytes = request.body_bytes.as_ref().unwrap_or_else(|| {
                 panic!("case {case_name}: the port sent an uncompressed body where the original compressed")
             });
             let decompressed =
                 zstd::stream::decode_all(&bytes[..]).expect("the sent body decompresses");
+            // The contract is the decompressed text, which the fixture records beside the compressed
+            // bytes for exactly this reason: two zstd encoders need not agree on the frame, and the
+            // recorded frame also carries the original's product name inside the compressed payload,
+            // where a brand substitution cannot reach it.
+            let recorded = one["bodyDecompressedText"]
+                .as_str()
+                .unwrap_or_else(|| panic!("case {case_name}: no decompressed body recorded"));
             assert_eq!(
                 String::from_utf8(decompressed).expect("utf-8"),
-                decompress(compressed),
+                recorded,
                 "case {case_name}: body, request {index}"
             );
             assert!(

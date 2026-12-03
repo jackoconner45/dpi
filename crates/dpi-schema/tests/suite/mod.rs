@@ -15,7 +15,7 @@ pub fn suite_root() -> PathBuf {
         Ok(path) => PathBuf::from(path),
         Err(_) => PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../../..")
-            .join("dpi/packages/schema/test/fixtures/json-schema-test-suite"),
+            .join("pi/packages/schema/test/fixtures/json-schema-test-suite"),
     }
 }
 

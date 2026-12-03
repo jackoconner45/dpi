@@ -84,7 +84,7 @@ These variables are read by dpi itself:
 | `DPI_OFFLINE` | Disable automatic startup network requests to `pi.dev`, including both latest-version checks and model catalog refreshes |
 | `DPI_SKIP_VERSION_CHECK` | Disable the `pi.dev` latest-version check on interactive start (does not stop model catalog refreshes) |
 | `DPI_SELF_UPDATE_COMMAND` | Command `dpi update` runs to update dpi itself, split on whitespace, with `{packageName}`, `{version}`, and `{installSpec}` placeholders. Takes precedence over the `selfUpdateCommand` setting. See [Custom update command](cli.md#custom-update-command) |
-| `DPI_CODEMODE_MAX_WORKERS` | Maximum codemode workers alive at once across all sessions in the process; default `2`. Each worker's script may use up to 256 MB. Raise it when one process runs several sessions, such as in-process subagents. Further scripts wait for a free worker. See [Codemode](codemode.md) |
+| `DPI_CODEMODE_MAX_WORKERS` | **Not read in this build.** Pi bounds the number of codemode workers alive at once; this build's sandbox is a native thread with no pool, so concurrency is unbounded. See [Codemode](codemode.md) |
 | `DPI_CACHE_RETENTION` | Set to `long` for extended provider prompt caching where supported |
 | `DPI_SHARE_VIEWER_URL` | Override the base URL used by `/share` |
 | `DPI_RADIUS_GATEWAY` | Override the Radius gateway origin used by `/bug` uploads |

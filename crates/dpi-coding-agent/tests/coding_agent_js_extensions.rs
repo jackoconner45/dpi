@@ -672,14 +672,18 @@ fn with_dpi_specifiers(source: &str) -> String {
         .replace("@mariozechner/pi-", "@dpi/")
 }
 
-/// The directory a rewritten copy of the user's extensions lives in, created once per test process.
-fn branded_extensions_root() -> &'static std::path::Path {
-    static ROOT: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
-    ROOT.get_or_init(|| {
-        let root = std::env::temp_dir().join(format!("dpi-extensions-{}", std::process::id()));
-        std::fs::create_dir_all(&root).expect("the scratch directory");
-        root
-    })
+/// A fresh directory for one rewritten copy, so tests running in parallel cannot see a half-copied
+/// tree.
+fn branded_extensions_root() -> std::path::PathBuf {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    let root = std::env::temp_dir().join(format!(
+        "dpi-extensions-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    std::fs::create_dir_all(&root).expect("the scratch directory");
+    root
 }
 
 /// Copies one file, rewriting its specifiers.

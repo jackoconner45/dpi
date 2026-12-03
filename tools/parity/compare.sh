@@ -42,7 +42,18 @@ strip() {
   if [ "${PARITY_KEEP_COLOUR:-0}" = 1 ]; then cat "$1"; else sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$1"; fi | sed -E \
     -e 's/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/<id>/g' \
     -e 's#probe-(ts|rs)-#probe-#g' \
-    -e 's/Pane is dead \(status ([0-9]+), [^)]*\)/Pane is dead (status \1)/'
+    -e 's/Pane is dead \(status ([0-9]+), [^)]*\)/Pane is dead (status \1)/' | brand_normalize
+}
+
+# The original still names itself `pi`; the port names itself `dpi`. One shared rule set maps the
+# original's brand to the port's, exactly as `tools/brand.mjs` maps a recording, so a frame comparison
+# is about behaviour rather than about the name.
+brand_normalize() {
+  node -e 'import("./tools/brand.mjs").then(({brandText}) => {
+    let text = ""; process.stdin.setEncoding("utf8");
+    process.stdin.on("data", (chunk) => { text += chunk; });
+    process.stdin.on("end", () => process.stdout.write(brandText(text, ["words"])));
+  });'
 }
 
 status=0
