@@ -2,7 +2,7 @@
  * Input Transform Example - demonstrates the `input` event for intercepting user input.
  *
  * Start pi with this extension:
- *   pi -e ./examples/extensions/input-transform.ts
+ *   dpi -e ./examples/extensions/input-transform.ts
  *
  * Then type these inside pi:
  *   ?quick What is TypeScript?  → "Respond briefly: What is TypeScript?"

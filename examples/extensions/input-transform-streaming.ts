@@ -9,7 +9,7 @@
  * exec call is skipped so the correction reaches the model without delay.
  *
  * Start pi with this extension:
- *   pi -e ./examples/extensions/input-transform-streaming.ts
+ *   dpi -e ./examples/extensions/input-transform-streaming.ts
  */
 import type { ExtensionAPI } from "@dpi/coding-agent";
 

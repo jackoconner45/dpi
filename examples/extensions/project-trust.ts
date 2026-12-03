@@ -8,7 +8,7 @@
  *
  * Or:
  *
- *   pi -e crates/dpi-coding-agent/examples/extensions/project-trust.ts
+ *   dpi -e crates/dpi-coding-agent/examples/extensions/project-trust.ts
  *
  * Try it in a project containing .pi, AGENTS.md/CLAUDE.md, or .agents/skills.
  */
