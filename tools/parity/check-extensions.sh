@@ -28,6 +28,9 @@ export PARITY_DIR PARITY_SOCKET
 MODE=hooks
 [ "${1:-}" = "--installed" ] && MODE=installed
 [ "${1:-}" = "--render" ] && MODE=render
+# The installed check runs its own provider on its own port, so a mock someone else started (with a
+# different PARITY_LOG) cannot decide whether this check passes.
+INSTALLED_PORT=${PARITY_INSTALLED_PORT:-18081}
 
 mkdir -p "$PARITY_DIR/work" "$PARITY_DIR/agent"
 printf '{"providers":{"mock":{"api":"openai-completions","baseUrl":"http://127.0.0.1:18080/v1","apiKey":"mock-key","models":[{"id":"mock-echo-1","contextWindow":128000,"maxTokens":8192}]}}}' \
@@ -36,12 +39,26 @@ if ! (exec 3<>/dev/tcp/127.0.0.1/18080) 2>/dev/null; then
   python3 tools/parity/mock_openai.py 18080 > "$PARITY_DIR/mock.log" 2>&1 &
   sleep 1
 fi
+if [ "$MODE" = installed ]; then
+  printf '{"providers":{"mock":{"api":"openai-completions","baseUrl":"http://127.0.0.1:%s/v1","apiKey":"mock-key","models":[{"id":"mock-echo-1","contextWindow":128000,"maxTokens":8192}]}}}' \
+    "$INSTALLED_PORT" > "$PARITY_DIR/agent/models-installed.json"
+  if ! (exec 3<>/dev/tcp/127.0.0.1/"$INSTALLED_PORT") 2>/dev/null; then
+    python3 tools/parity/mock_openai.py "$INSTALLED_PORT" > "$PARITY_DIR/mock-installed.log" 2>&1 &
+    INSTALLED_MOCK=$!
+    trap 'kill "$INSTALLED_MOCK" 2>/dev/null' EXIT
+    sleep 1
+  fi
+fi
 
 prepare() { # <which> <extra flags...>
   local which=$1; shift
   local dir=$PARITY_DIR/ext-$which
   rm -rf "$dir"; mkdir -p "$dir/extensions"
-  cp "$PARITY_DIR/agent/models.json" "$dir/models.json"
+  if [ "$MODE" = installed ]; then
+    cp "$PARITY_DIR/agent/models-installed.json" "$dir/models.json"
+  else
+    cp "$PARITY_DIR/agent/models.json" "$dir/models.json"
+  fi
   if [ "$MODE" = installed ]; then
     cp -r "$EXT_DIR/." "$dir/extensions/"
   elif [ "$MODE" = render ]; then
