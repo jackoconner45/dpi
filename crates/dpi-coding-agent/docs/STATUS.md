@@ -9,7 +9,7 @@
 
 Measured live against `/home/malachi/dpi`, not read from older notes:
 
-- `cargo test -p dpi-coding-agent`: green (1,857 tests across 68 binaries).
+- `cargo test -p dpi-coding-agent`: green (1,857 tests).
 - `dpi --help`, every subcommand help (`install`, `remove`, `update`, `list`, `config`, `auth`, `mcp`)
   and `dpi list`: byte-identical.
 - `tools/parity/print_compare.sh`: identical stdout/stderr/exit.
