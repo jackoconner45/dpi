@@ -41,7 +41,7 @@ than fabricating success. Wiring them later means replacing one arm each.
 
 | Difference | Evidence | Reason |
 | --- | --- | --- |
-| The `docs` system-prompt section names the port's own checkout (`/home/malachi/rust-dpi/...`) | `tools/parity/rpc_compare.sh` normalises each side's root | The correct documentation path for the binary that is running; normalised in the harness so the rest of the section is still compared. |
+| The `docs` system-prompt section names the port's own checkout (`/home/malachi/rust-pi/...`) | `tools/parity/rpc_compare.sh` normalises each side's root | The correct documentation path for the binary that is running; normalised in the harness so the rest of the section is still compared. |
 | A compaction card on resume vs a plain info line | fixed in `1fa3fe9`; the card is now constructed | Was a bug, kept here as history of the check. |
 
 ## Open, found by the testing pass (docs/TEST-REPORT.md §2)

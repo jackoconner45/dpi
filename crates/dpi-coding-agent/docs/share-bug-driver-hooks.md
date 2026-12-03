@@ -7,7 +7,7 @@ yet, so both still answer with a "not wired" status line. This page is the patch
 
 - `modes/interactive/session_share.rs`
   - `share_session(&mut SessionShareContext, now_ms)`: the original's `shareSession` - JSONL export with the
-    trailing `pi.share` entry, Radius when a token and an uploader are given, the `gh auth status` refusal,
+    trailing `dpi.share` entry, Radius when a token and an uploader are given, the `gh auth status` refusal,
     the HTML document, `gh gist create`, and the `Share URL: ...\nGist: ...` line.
   - `export_session_html(manager, state, path, theme)`: the original's `session.exportToHtml(path)` over
     `core::export_html`, writing to the path `/share` needs. This is the host hook's implementation.
@@ -306,7 +306,7 @@ are the fields `ExtensionDescription` names.
 Command::BugSummary(hint) => {
     let session = agent.clone();
     let updates = error_sender.clone();
-    let signal = pi_ai_core::CancelToken::new();
+    let signal = dpi_ai_core::CancelToken::new();
     tokio::spawn(async move {
         let result = session
             .summarize_for_bug_report(hint.as_deref(), &signal)

@@ -80,6 +80,6 @@ nothing until it is run against the input that matters.
 ## How to re-check it
 
 ```sh
-cargo test -p pi-tui-marked --test markdown_oracle   # 6,790 comparisons
+cargo test -p dpi-tui-marked --test markdown_oracle   # 6,790 comparisons
 python3 tools/check-fixtures.py                      # the fixture still comes from the original
 ```

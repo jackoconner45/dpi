@@ -27,7 +27,9 @@ The runtime example shows how to build a recreate function that closes over proc
 
 ```bash
 cd crates/dpi-coding-agent
-node examples/sdk/01-minimal.ts
+# These examples are Pi's TypeScript SDK and do not run under dpi: there is no `@dpi/coding-agent`
+# npm package. They are kept as the reference for the API dpi implements in Rust; see ../README.md
+# and ../../docs/sdk.md for the supported surfaces (RPC mode, JSON mode, the Rust crate).
 ```
 
 ## Quick Reference

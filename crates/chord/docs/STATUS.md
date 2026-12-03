@@ -134,7 +134,7 @@ node --conditions=source /home/malachi/rust-pi/tools/suites/chord_documents.mjs 
 `python3 tools/check-fixtures.py` reports `ok chord_documents` (the suite exports `generate()` and is
 registered in `tools/gen-golden.mjs`'s `SUITES` and `SOURCE_CONDITIONS`).
 
-`--conditions=source` is required: `@earendil-works/pi-schema` ships TypeScript only in this checkout,
+`--conditions=source` is required: `@dpi/schema` ships TypeScript only in this checkout,
 so a plain `import` fails on its missing `dist/`.
 
 ### What the oracle caught
@@ -200,7 +200,7 @@ In rough dependency order. Line counts are the original's.
 | `src/jobs`, `src/registries` | ~2,600 | persisted jobs, registries |
 | `src/sync`, `src/telemetry-ingest`, `src/telemetry-sqlite` | ~3,000 | sync protocol, telemetry sinks |
 | `src/node` | ~12,000 | Node-only: plugins, HTTP, workers, app kit. Likely out of scope for a single-threaded port |
-| `src/react`, `src/tui`, `src/web`, `src/surfaces` | ~6,000 | UI bindings; the port has `pi-tui` but no React |
+| `src/react`, `src/tui`, `src/web`, `src/surfaces` | ~6,000 | UI bindings; the port has `dpi-tui` but no React |
 
 Also not ported from `delta`: the wire `encode`/`decode` with its path dictionary, and `diffRevisions`.
 The ops and the applier are done; the codec is not.
@@ -320,14 +320,14 @@ follow the plan's order.
   needs no weak handle. `cache.rs` states the rule; do not add a module-level strong cache.
 - String order that reaches a fingerprint or a wire text compares UTF-16 code units
   (`data::compare_strings`), not UTF-8 bytes: the two disagree for astral characters.
-- Object property order is JavaScript's (array indexes first, ascending). `pi_schema::Value` implements
+- Object property order is JavaScript's (array indexes first, ascending). `dpi_schema::Value` implements
   it; `serde_json`'s map does not. A fixture whose result depends on property order therefore carries
   the order explicitly - as ordered pairs, or as `JSON.stringify` text that the test parses with
-  `pi_schema::json::parse` (which is what the tracker fixture does for every value and every op list) -
+  `dpi_schema::json::parse` (which is what the tracker fixture does for every value and every op list) -
   rather than relying on the JSON reader. Do not enable
   `serde_json`'s `preserve_order` to fix an order-sensitive comparison: cargo unifies features across a
   workspace, so it silently changes `serde_json`'s map for every other crate (it broke
-  `pi-mcp/src/js_json.rs`'s test within one build).
+  `dpi-mcp/src/js_json.rs`'s test within one build).
 - No async runtime and no timers. A deadline is a value the host drives; a microtask is a `deliver()`
   the owner calls. `watch.rs` explains its version of this.
 - Add the module to `lib.rs` in the same change, and give it a test.

@@ -3,7 +3,7 @@
 // `parseEvalCli` is fully ported. The CLI's pure identity/digest pieces (`containerPath`,
 // `normalizeDiscoveredFile`, `compareDiscovery`, `artifactRunId`, protocol construction, SHA-256
 // protocol digest) are ported, and `run_eval_cli` reproduces `main`'s flow against the ported
-// `crate::docker` functions. It cannot work against a rust-dpi checkout as-is because the Docker
+// `crate::docker` functions. It cannot work against a rust-pi checkout as-is because the Docker
 // images and `evals/**/*.docs.eval.ts` scripts are TypeScript/pi artifacts of `packages/evals`
 // (see docs/GAPS.md); nothing here shells out except `docker` itself.
 

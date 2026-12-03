@@ -13,8 +13,8 @@ differences that decide whether an extension loads:
 | Topic | What this build does |
 | --- | --- |
 | Import specifiers | `@dpi/ai`, `@dpi/ai/compat`, `@dpi/ai/models`, `@dpi/ai/oauth`, `@dpi/ai/providers/all`, `@dpi/agent-core`, `@dpi/coding-agent`, `@dpi/tui`. Pi's `@earendil-works/pi-*` specifiers **do not resolve**; change the specifiers to port an extension. |
-| Node builtins | Only the `node:`-prefixed names resolve (`node:fs`, `node:path`, `node:child_process`, ...). A bare `fs`, `os` or `child_process` does not. |
-| `node_modules` | Not resolved. A few packages are served directly: `yaml`, `typebox` (and `@sinclair/typebox`), `typescript`, and a `jiti` shim. An extension that needs anything else does not load. |
+| Node builtins | Both spellings resolve, as in Node: `fs` and `node:fs` are one module, `path` and `node:path` likewise. Only `test`, `test/reporters`, `sea`, `sqlite` and `quic` require the `node:` prefix. |
+| `node_modules` | Resolved the way Node does: the loader walks up from the importing file looking for `node_modules/<name>`, honours the package's `exports`/`main`, and falls back to `index.js`/`index.ts`. `yaml`, `typebox` (and `@sinclair/typebox`), `typescript` and a `jiti` shim are answered directly, without a package on disk. |
 | Native addons | `.node` binaries cannot be loaded. |
 | TypeScript | `.ts` files are parsed and their type-only syntax is erased by `oxc` before linking, so a type annotation or an `interface` costs nothing and needs no build. TypeScript *semantics* that emit code (parameter properties, `enum`, `namespace`) are refused by the eraser rather than compiled. |
 | `ctx.ui.custom` components | Not implemented: every non-text dialog is answered as cancelled, so an extension that draws its own screen (snake, space-invaders, a modal editor) closes immediately. `select`, `confirm`, `input`, `editor` and `notify` work. |
@@ -186,11 +186,15 @@ Settings also accept built-in extensions as `builtin:<name>` entries; see [Setti
 | `@dpi/ai/compat`, `/models`, `/oauth`, `/providers/all` | Provider construction, built-in APIs, and OAuth helpers |
 | `@dpi/tui` | TUI components for custom rendering |
 
-dpi maps these imports to its own copies, so extensions share dpi's classes and registries. The legacy `@mariozechner/*` and `@sinclair/typebox` names do **not** resolve in this build: only the `@dpi/*` names and `@sinclair/typebox` do (`typebox` is also served directly).
+dpi maps these imports to its own copies, so extensions share dpi's classes and registries. The legacy
+`@mariozechner/*` names do **not** resolve; `@dpi/*` does, and `typebox`/`@sinclair/typebox` are served
+directly.
 
-**npm dependencies are not resolved at run time.** There is no `node_modules` walk: an extension that does `import { z } from "zod"` fails to link, whether or not a `package.json` and an `npm install` sit beside it. The packages this build answers are `@dpi/*`, the `node:` builtins, `yaml`, `typebox`/`@sinclair/typebox`, `typescript` and a `jiti` shim; see [The runtime this build provides](#the-runtime-this-build-provides). An extension that needs another package has to inline what it uses, or the extension does not load.
-
-For distributed dpi packages installed with `dpi install` (npm or git), `dependencies` still describe what the package needs, and the package manager fetches them, but a dpi extension cannot import from them. Do not list the host-provided packages in `dependencies`. See [Declare dependencies](packages.md#declare-dependencies).
+**npm dependencies resolve from `node_modules`,** walked from the importing file upwards, so a
+`package.json` plus `npm install` beside your extension is enough for `import { z } from "zod"` to
+link. The packages listed in the table above are answered by the host even when no copy is installed;
+everything else must exist on disk. Do not list host-provided packages in `dependencies`. See
+[Declare dependencies](packages.md#declare-dependencies).
 
 ### Tool parameter schemas and TypeBox
 
@@ -318,9 +322,8 @@ Defer background resource startup until `session_start` or the command/tool/even
 }
 ```
 
-Relative imports between your own files work. A relative import is the only way to share code: there is no
-`node_modules` resolution, and `npm install` does not make a package importable (see
-[Available imports](#available-imports)).
+Relative imports between your own files work, and an installed package resolves from `node_modules`
+(see [Available imports](#available-imports)).
 
 <a id="extension-events"></a>
 

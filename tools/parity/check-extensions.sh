@@ -21,6 +21,8 @@ PARITY_SOCKET=${PARITY_SOCKET:-parity}
 PI_TS_ENTRY=${PI_TS_ENTRY:-/home/malachi/pi/packages/coding-agent/src/cli.ts}
 PI_RS_BIN=${PI_RS_BIN:-$(pwd)/target/debug/dpi}
 EXT_DIR=${EXT_DIR:-$HOME/.pi/agent/extensions}
+# Where the mock records request bodies: the same file this script reads back below.
+export PARITY_LOG=${PARITY_LOG:-$PARITY_DIR/requests.jsonl}
 export PARITY_DIR PARITY_SOCKET
 
 MODE=hooks

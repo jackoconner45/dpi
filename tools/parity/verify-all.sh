@@ -17,6 +17,10 @@ QUICK=0
 
 export PARITY_DIR=${PARITY_DIR:-$HOME/.hermes/cache/scratch/parity}
 export PARITY_SOCKET=${PARITY_SOCKET:-parity}
+# The mock appends every request body to $PARITY_LOG and the installed-extensions check reads
+# $PARITY_DIR/requests.jsonl; without this export the two disagree whenever PARITY_DIR is overridden
+# (the default log path is /tmp/parity/requests.jsonl).
+export PARITY_LOG=${PARITY_LOG:-$PARITY_DIR/requests.jsonl}
 mkdir -p "$PARITY_DIR"
 
 pass=0

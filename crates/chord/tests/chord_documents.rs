@@ -11,8 +11,8 @@
 //
 // Regenerate (from `packages/chord`, whose `node_modules` resolves `@earendil-works/pi-schema`):
 //
-//   node --conditions=source /home/malachi/rust-dpi/tools/suites/chord_documents.mjs \
-//     > /home/malachi/rust-dpi/crates/chord/tests/fixtures/chord_documents.json
+//   node --conditions=source /home/malachi/rust-pi/tools/suites/chord_documents.mjs \
+//     > /home/malachi/rust-pi/crates/chord/tests/fixtures/chord_documents.json
 
 use std::cell::RefCell;
 use std::collections::HashMap;

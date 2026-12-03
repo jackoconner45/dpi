@@ -5,7 +5,7 @@
 > [WORKLIST.md](WORKLIST.md); where the two disagree, WORKLIST is right.
 
 
-`~/rust-dpi` is a from-scratch Rust port of `~/pi/packages/tui` (`@dpi/tui`, 20.4k LOC
+`~/rust-pi` is a from-scratch Rust port of `~/pi/packages/tui` (`@dpi/tui`, 20.4k LOC
 of TypeScript). The requirement is not "similar": the port must render byte-identical output.
 
 ## Dependency surface

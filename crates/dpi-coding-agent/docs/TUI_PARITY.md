@@ -5,13 +5,13 @@ keystrokes, captures the pane at fixed checkpoints and diffs the frames after no
 paths and ids that legitimately differ. This file records what it finds.
 
 Original: `node /home/malachi/pi/packages/coding-agent/src/cli.ts` (v1.6.1, run from source with
-Node's type stripping — the repo has no `dist/bundle/cli.js`). Port: `target/debug/pi`.
+Node's type stripping — the repo has no `dist/bundle/cli.js`). Port: `target/debug/dpi`.
 
 ## Running it
 
 ```sh
 cd /home/malachi/rust-pi
-cargo build -p pi-coding-agent
+cargo build -p dpi-coding-agent
 tools/tui_compare.sh                 # every scenario; exit 1 if any frame differs
 tools/tui_compare.sh settings tree   # named scenarios
 tools/tui_compare.sh --list
@@ -21,7 +21,7 @@ Frames and diffs land in `/tmp/tui-compare` (`OUT=...` overrides): `<scenario>.<
 raw pane, `.norm` the normalised copy, `diff-<scenario>.<step>.txt` the unified diff, `.snapshot` a
 frame kept for the record but not diffed.
 
-Each binary runs in its own agent directory (`PI_CODING_AGENT_DIR`), with no extensions, skills,
+Each binary runs in its own agent directory (`DPI_CODING_AGENT_DIR`), with no extensions, skills,
 MCP servers, prompt templates or context files, against a mock OpenAI-compatible provider embedded
 in the script (`--offline` keeps the startup network checks out of the picture). The mock streams
 SSE; `TOOLCALL` produces a `read` tool call, `BOOM` an HTTP 402, `SLOW` a response long enough to
@@ -112,7 +112,7 @@ scenario 12.
 ```
 
 The notify line is `ctx.ui.notify(.., "info")` (under a blank line, one column of padding, dim);
-the `[zzprobe]` block is `pi.sendMessage({ display: true })`, drawn as `CustomMessageComponent`
+the `[zzprobe]` block is `dpi.sendMessage({ display: true })`, drawn as `CustomMessageComponent`
 does. Neither pane contains `MOCK_REPLY: /zzprobe`, and `/tmp/tui-compare/requests.jsonl` holds no
 request mentioning `zzprobe` — the command never reached the model. Typing `/zzpro` instead shows
 the palette row:
@@ -196,7 +196,7 @@ already answers) and in the interactive host:
   either — it forwards the line to `prompt()`, which tries `_tryExecuteExtensionCommand` before
   anything else. The port's `SessionCore::prompt` already did that; it just never found the command.
 * The handler's output now renders: `ctx.ui.notify` becomes a `showStatus`/`showWarning`/`showError`
-  line (`Entry::ExtensionStatus`/`Warning`/`Error`), and `pi.sendMessage({ display: true })` is drawn
+  line (`Entry::ExtensionStatus`/`Warning`/`Error`), and `dpi.sendMessage({ display: true })` is drawn
   from the store on `entry_appended` as `[customType]` + body (`Entry::CustomMessage`). Before this,
   a notification collapsed into a plain `Info` line with no spacer and an injected message was
   invisible.

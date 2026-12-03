@@ -17,7 +17,7 @@ tools/parity/extensions/renderprobe.js  the extension the renderer check loads
 ## Running it
 
 ```bash
-cargo build -p pi-coding-agent
+cargo build -p dpi-coding-agent
 python3 tools/parity/mock_openai.py 18080 &        # or let compare.sh start it
 tools/parity/probe.sh ts prompt                    # original only
 tools/parity/compare.sh                            # all twelve scenarios, both binaries
@@ -26,8 +26,8 @@ tools/parity/check-extensions.sh --installed       # your own extensions: tool l
 tools/parity/check-extensions.sh --render          # registerMessageRenderer/registerEntryRenderer
 ```
 
-`PI_TS_ENTRY` (default `~/pi/packages/coding-agent/src/cli.ts`) and `PI_RS_BIN` (default
-`target/debug/pi`) select the binaries; `PARITY_DIR` (default `/tmp/parity`) holds the scratch agent
+`DPI_TS_ENTRY` (default `~/pi/packages/coding-agent/src/cli.ts`) and `DPI_RS_BIN` (default
+`target/debug/dpi`) select the binaries; `PARITY_DIR` (default `/tmp/parity`) holds the scratch agent
 directories, captured frames and the request log.
 
 ## What the harness proves, and how
@@ -55,7 +55,7 @@ real extension set. Both modes are exact comparisons with no normalisation beyon
 
 ## Current state
 
-- `cargo test -p pi-coding-agent --no-fail-fast`: green.
+- `cargo test -p dpi-coding-agent --no-fail-fast`: green.
 - `tools/parity/compare.sh`: all twelve scenarios identical on a quiet machine. `prompt` and `scroll`
   can report DIFF under load: node starts and streams slower than the Rust binary, and a frame
   captured mid-stream differs by construction. Re-run a DIFF scenario before treating it as real.
@@ -68,7 +68,7 @@ real extension set. Both modes are exact comparisons with no normalisation beyon
 An extension's components are JavaScript closures in its own VM, so the host cannot mount them. The
 bridge runs the renderer on the extension's thread (`Request::UiRender` → the prelude's
 `__runRenderer`), the renderer answers the *shape* of its component tree as JSON, and
-`components/extension_render_tree.rs` rebuilds it as `pi_tui` components - so a row re-renders at
+`components/extension_render_tree.rs` rebuilds it as `dpi_tui` components - so a row re-renders at
 whatever width the transcript is drawn at.
 
 - `registerMessageRenderer`: a `custom_message` entry stores the tree beside its text, and the row is
@@ -114,9 +114,9 @@ Both adapter halves now exist in `core/cache_warmer.rs`:
   new `SessionStore::append_usage` seam (implemented by both hosts over
   `SessionManager::append_usage`) and `WarmUsageEntry::from_entry`, which reads the billed cost back
   out of `usage.cost.total` in the entry the store just wrote.
-- `StreamWarmStreamer` implements `CacheWarmStreamer` over `Arc<dyn pi_agent::StreamFn>`, converting
-  the refresh `Context` with `pi_ai_core::normalize_context` and taking the terminal event from
-  `pi_ai::stream::collect_events`.
+- `StreamWarmStreamer` implements `CacheWarmStreamer` over `Arc<dyn dpi_agent::StreamFn>`, converting
+  the refresh `Context` with `dpi_ai_core::normalize_context` and taking the terminal event from
+  `dpi_ai::stream::collect_events`.
 
 One fidelity gap to know about: `RequestHooks` has no slot on `StreamFn` - that seam takes only the
 model, the transcript and the options - so a refresh cannot be cancelled mid-request in the port. The

@@ -13,8 +13,8 @@ is the authoritative table.
 | `extensions/doom-overlay/`, `extensions/snake.ts` | **loads, but the screen does not mount** | they draw through `ctx.ui.custom`, which this build answers as cancelled |
 | `extensions/gondolin/` | **does not load** | needs `@earendil-works/gondolin` from `node_modules` and a native VM |
 | `extensions/custom-provider-anthropic/`, `custom-provider-gitlab-duo/` | **does not load** | import npm packages (`@anthropic-ai/sdk`, …) that are not served |
-| `extensions/with-deps/` | **does not load** | demonstrates `node_modules` resolution, which this build does not do |
-| extensions importing `ms`, `fs`, `os`, `child_process` without the `node:` prefix | **does not load** | bare Node builtins do not resolve; `node:fs` etc. do |
+| `extensions/with-deps/` | **runs** | its `node_modules` dependency is resolved by the loader, which walks `node_modules` the way Node does |
+| extensions importing `fs`, `os`, `child_process` without the `node:` prefix | **runs** | the bare and `node:` spellings are one module, except `test`, `test/reporters`, `sea`, `sqlite` and `quic` |
 | `sdk/` | **does not run** | it is Pi's TypeScript SDK (`createAgentSession`); dpi has no npm package. See [SDK](../docs/sdk.md) |
 | `rpc-client.ts`, `rpc-extension-ui.ts` | **reference** | they speak the RPC/JSON wire protocol correctly but import `RpcClient` from `@dpi/coding-agent`, which is not published. Use them as the shape of a client for [RPC mode](../docs/rpc.md) |
 
@@ -30,8 +30,8 @@ dpi -e examples/extensions/confirm-destructive.ts
    `@dpi/ai/models`, `@dpi/ai/oauth`, `@dpi/ai/providers/all`, `@dpi/agent-core`,
    `@dpi/coding-agent`, `@dpi/tui`).
 2. Prefix Node builtins with `node:`.
-3. Replace npm dependencies with something the host serves (`yaml`, `typebox`, `typescript`), or drop
-   them.
+3. Leave npm dependencies alone: they resolve from `node_modules`, which the loader walks, or switch
+   to something the host serves (`yaml`, `typebox`, `typescript`).
 4. Replace `ctx.ui.custom` with the text dialogs (`select`, `confirm`, `input`, `editor`) or a
    `registerMessageRenderer`.
 

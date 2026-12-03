@@ -29,22 +29,22 @@ Ordered by what a user hits first. `docs/STATUS.md` says where the port stands o
   `core/models_store.rs`, `core/provider_composer.rs`, `core/remote_catalog_provider.rs` - ported and
   oracle-tested, each previously named as unported in a comment elsewhere (those comments were
   corrected).
-- `pi-ai`'s dispatch facade (`models_facade::stream`, `generate_images`) and the provider bridges, which
+- `dpi-ai`'s dispatch facade (`models_facade::stream`, `generate_images`) and the provider bridges, which
   the sessions' transport uses.
 
 ---
 
 ## 1. Providers and the model catalog
 
-### 1.1 `pi-ai`'s built-in provider catalog - **done**
+### 1.1 `dpi-ai`'s built-in provider catalog - **done**
 
-- `crates/pi-ai/src/providers_all.rs` builds all 43 providers from `providers_all_generated.rs` (the
+- `crates/dpi-ai/src/providers_all.rs` builds all 43 providers from `providers_all_generated.rs` (the
   table: id, name, base URL, headers, api-key env vars, OAuth flow, api ids, single-api-or-map) and
   `providers_data/*.json` (one provider's models, copied from the original's own objects).
   `tools/gen-provider-catalog.mjs` derives both from `packages/ai/src/providers/all.ts` and
   `env-api-keys.ts`; `tools/check-generated.sh` fails on drift.
 - Auth is the original's: `EnvApiKeyAuth` for the standard providers, and
-  `crates/pi-ai/src/provider_auth_builtin.rs` for the four that differ (Anthropic's
+  `crates/dpi-ai/src/provider_auth_builtin.rs` for the four that differ (Anthropic's
   `ANTHROPIC_AUTH_TOKEN` header and federation env, Bedrock's AWS chain, Vertex's ADC, Cloudflare's
   account and gateway ids); the nine OAuth providers construct their existing flows.
 - Both hosts register the catalog (`cli/session_builder.rs`, `modes/interactive/tui_renderer.rs`), so
@@ -63,18 +63,18 @@ Ordered by what a user hits first. `docs/STATUS.md` says where the port stands o
 
 ### 1.3 `ModelRegistry::stream`/`stream_simple`/`complete` refuse - **M**
 
-- Port: `crates/pi-coding-agent/src/core/model_registry.rs:290` (`stream`), `:305` (`stream_simple`),
+- Port: `crates/dpi-coding-agent/src/core/model_registry.rs:290` (`stream`), `:305` (`stream_simple`),
   `:321` (`complete`) return `Err(STREAM_UNAVAILABLE)`.
 - Original: `packages/coding-agent/src/core/model-registry.ts:134` delegates to
   `runtime.stream/streamSimple/complete`.
-- Why it is now a wiring gap: `pi-ai` has the assembly - `crates/pi-ai/src/models_facade.rs:214`
+- Why it is now a wiring gap: `dpi-ai` has the assembly - `crates/dpi-ai/src/models_facade.rs:214`
   (`stream`) - and both hosts already build its `FacadeDeps` for the session's own transport
   (`cli/session_builder.rs`'s `provider_stream`).
 - Effect: an extension calling `ctx.modelRegistry.complete()` gets a refusal; nothing in the CLI does.
 - Files: `core/model_registry.rs` (hold a `FacadeDeps`, or a closure that builds one),
   `cli/session_builder.rs`, `modes/interactive/tui_renderer.rs`.
 - The refusal string also needs rewording: `STREAM_UNAVAILABLE` (`core/model_registry.rs:63`) says
-  `pi-ai`'s assembly "is not ported", and the test at `core/model_registry.rs:555` asserts that
+  `dpi-ai`'s assembly "is not ported", and the test at `core/model_registry.rs:555` asserts that
   substring, so the two change together.
 
 ### 1.4 `ModelRegistry::generate_images` refuses - **S**
@@ -82,22 +82,22 @@ Ordered by what a user hits first. `docs/STATUS.md` says where the port stands o
 - Port: `core/model_registry.rs:408` returns `Err(IMAGES_UNAVAILABLE)`.
 - Original: `packages/coding-agent/src/core/model-registry.ts:182` delegates to
   `runtime.generateImages`.
-- Available: `crates/pi-ai/src/models_facade.rs:347` (`generate_images`) with
+- Available: `crates/dpi-ai/src/models_facade.rs:347` (`generate_images`) with
   `images::api_registry::RegistryImages` as the `ImagesDispatch`.
 - Files: `core/model_registry.rs` (the provider lookup the neighbouring methods already do).
 
-### 1.5 `ModelRegistry::classify` refuses, and `pi-ai` has no classifier dispatch - **M**
+### 1.5 `ModelRegistry::classify` refuses, and `dpi-ai` has no classifier dispatch - **M**
 
 - Port: `core/model_registry.rs:394` returns `Err(CLASSIFY_UNAVAILABLE)`.
 - Original: `packages/coding-agent/src/core/model-registry.ts:178` delegates to
   `runtime.classify` (`packages/coding-agent/src/core/model-runtime.ts:862`).
-- Missing on both sides: `pi-ai` has per-api classifier implementations (`pi_decision.rs:619`,
+- Missing on both sides: `dpi-ai` has per-api classifier implementations (`dpi_decision.rs:619`,
   `typesafe_system_one.rs:89`, `llama_cpp_classify.rs:482`, `openai_decisions.rs:375`,
   `cloudflare_workers_ai_system_one.rs:133`) but no registry that picks one from a model's api - the
   piece `models_facade` would call.
 - Callers: codemode's `models.classify` namespace (`packages/coding-agent/src/extensions/codemode/execute.ts:868`)
   and the llama provider's decision classifier. Both are downstream of 2.2, so this can follow it.
-- Files: `crates/pi-ai` (a `ClassifierDispatch` beside `images::api_registry`),
+- Files: `crates/dpi-ai` (a `ClassifierDispatch` beside `images::api_registry`),
   `core/model_registry.rs`.
 
 ### 1.6 `get_available_of_type` answers empty for image and classifier models - **S**
@@ -115,7 +115,7 @@ Ordered by what a user hits first. `docs/STATUS.md` says where the port stands o
 - `core/remote_catalog_provider.rs`'s `with_remote_catalog(provider, stored, generatedAt)` computes
   the merged catalog the original's two getters answer -
   `mergeModels(provider.getAllModels(), remoteModels(store, generatedAt).filter(provider))` - and
-  rebuilds the `Provider` through `pi-ai`'s new `Provider::with_models` (the api implementations are
+  rebuilds the `Provider` through `dpi-ai`'s new `Provider::with_models` (the api implementations are
   shared, so the provider still streams). `with_personalized_catalog` is `withPersonalizedCatalog`'s
   restore half: a saved list replaces the catalog, an empty one leaves the built-in list.
 - `core/model_runtime.rs`'s `decorate_builtin` applies them on every rebuild, which is when the
@@ -146,11 +146,11 @@ Ordered by what a user hits first. `docs/STATUS.md` says where the port stands o
 ### 1.9 The interactive mode's catalog refresh is excluded for one missing type - **S**
 
 - Port: `src/lib.rs:159` lists `modes/interactive/model-catalog-refresh` as `Reason::AiDispatch`;
-  `pi-ai` has no `ModelsRefreshResult`, which that module imports
+  `dpi-ai` has no `ModelsRefreshResult`, which that module imports
   (`packages/coding-agent/src/modes/interactive/model-catalog-refresh.ts:1`).
 - The runtime's own refresh exists (`core/model_runtime.rs` `refresh`), so what is missing is the race
   against the abort signal and the message it reports.
-- Files: `crates/pi-ai` (the result type), `modes/interactive/model_catalog_refresh.rs` (new),
+- Files: `crates/dpi-ai` (the result type), `modes/interactive/model_catalog_refresh.rs` (new),
   `src/lib.rs`, the renderer's startup.
 
 ---
@@ -170,7 +170,7 @@ original `POST /responses?api-version=v1`, port `POST /responses`; after the fix
 plain entry point for a caller that preflights a plain request, so no other adapter changes behaviour
 (`WireProfile::default()` is what the plain path passed before).
 `tests/provider_bridges_wire.rs::azure_sends_the_deployment_and_api_version` went from failing to
-passing; the rest of `pi-ai`'s suite is unchanged.
+passing; the rest of `dpi-ai`'s suite is unchanged.
 
 ## 2. The built-in extensions
 
@@ -222,7 +222,7 @@ Remaining in this area: `BuiltinActions`' `send_message`, `send_user_message`, `
   elsewhere, so it starts MCP but does not yet add `McpExtension` to its runner - `/mcp` and
   `session_shutdown` reach the extension in print/RPC runs only. The OAuth sign-in pieces the module
   docs list (`sign-in`, `callback`, `loopback`, `discovery`, `client-settings`, `auth-provider`) are
-  carried by `pi-mcp/src/oauth/{flow,provider}.rs` plus `pi-ai`'s loopback server; `pi mcp login`
+  carried by `dpi-mcp/src/oauth/{flow,provider}.rs` plus `dpi-ai`'s loopback server; `dpi mcp login`
   completes a full authorization-code + PKCE flow against a local OAuth server in this port.
 
 ### 2.4 `ctx.getMcpServers()` answers an empty list - **S** (blocked on `extensions/js/**`)
@@ -282,7 +282,7 @@ function the extension host cannot carry`). A compiled extension can supply a ro
 - Original: `sendMessage` appends a custom message
   (`packages/coding-agent/src/core/extensions/loader.ts:405`); `registerMessageRenderer` and
   `registerEntryRenderer` (`loader.ts:332`, `:366`) register renderers the TUI draws, so they matter
-  only with 3.6. `sendMessage` is useful immediately (the `pi.sendMessage` in the docs).
+  only with 3.6. `sendMessage` is useful immediately (the `dpi.sendMessage` in the docs).
 - Files: `extensions/js/prelude.js`, `extensions/js/api.rs` (a queued request like `command`),
   `core/extensions/runtime_binding.rs`, `core/agent_session/agent_session.rs` (append a custom
   message).
@@ -332,7 +332,7 @@ assembles the abort/failure/preamble/footer forms; `navigation.rs` passes the re
 ### 4.3 `/export` and RPC `export_html` are wired - **done**
 
 `core/session_exporter.rs` holds `FileSessionExporter`; both hosts install it (`cli/session_builder.rs`,
-`modes/interactive/tui_renderer.rs`), so `/export` and the RPC command write the document `pi --export`
+`modes/interactive/tui_renderer.rs`), so `/export` and the RPC command write the document `dpi --export`
 writes. A session with no file yet (the original writes one only once there is a conversation) is
 rendered from the store's entries instead; the header is the one field the `SessionStore` seam does
 not carry, so that document says `"header": null`.
@@ -398,7 +398,7 @@ one pane against the tail of the other. Both panes contain the banner **and** th
 (`core/slash_commands.rs::BUILTIN_ROWS` mirrors the original's `BUILTIN_SLASH_COMMANDS`, which has none).
 `help: IDENTICAL` from `tui_compare.sh` therefore means parity, not a fix.
 
-What the detour did produce, and keeps: two tests in `crates/pi-tui/src/components/editor.rs` pinning the
+What the detour did produce, and keeps: two tests in `crates/dpi-tui/src/components/editor.rs` pinning the
 resolution rule that the earlier fix depends on - `confirming_slash_help_runs_the_command_not_a_skill_that
 _contains_the_word` and `confirming_an_exact_typed_name_ignores_a_skill_row_listed_first` - each verified to
 fail when the resolution is reverted to "use the highlighted row".
@@ -409,7 +409,7 @@ fail when the resolution is reverted to "use the highlighted row".
 parallel run with `External editor failed: Text file busy (os error 26)`. Not the temp-directory collision it
 looked like: a test writes `editor.sh` and execs it, and a concurrent `Command::spawn` on another thread
 forks while that file is still open for writing, so the forked child holds the descriptor and the `exec`
-fails. Each scratch base is now per test (`pi-coding-agent-editor-<pid>-<test name>`), and the fixture runs
+fails. Each scratch base is now per test (`dpi-coding-agent-editor-<pid>-<test name>`), and the fixture runs
 as `/bin/sh <script>` so the exec target is never a file being written. 25 runs of the editor tests and 20
 full runs of the 1098-test binary: no failures.
 
@@ -418,7 +418,7 @@ full runs of the 1098-test binary: no failures.
 What the terminal holds after a prompt and `/quit`, both binaries at 110x36 in the same agent dir:
 
 - original: leaves the session id and
-  `To resume this session:` / `pi --session 01a22683-d67d-7361-9632-a0202f447f68`, then exits 0.
+  `To resume this session:` / `dpi --session 01a22683-d67d-7361-9632-a0202f447f68`, then exits 0.
 - port: a blank screen. No resume line at all (51 lines of pane difference, all of them this).
 
 The printing code exists (`tui_renderer.rs:4746-4763`, `format_resume_command` in
@@ -435,7 +435,7 @@ which one probe answers.
 That is the `FullscreenExitOutput::ResumeHint` path: `exit_preserves_screen(fullscreen, resume_hint)` is
 already `true` in the port (`tui_renderer.rs`, tested by `renderer_mode_tests`), so the screen is preserved
 - but nothing prints the hint itself. Find where the original writes `To resume this session:` plus the
-`pi --session <id>` line (it is part of `stopInteractiveTui`'s resume-hint branch,
+`dpi --session <id>` line (it is part of `stopInteractiveTui`'s resume-hint branch,
 `interactive-mode.ts:1011-1018`) and print it in the port's exit path, through the same `ProgramResumeReporter`
 seam the CLI already has (`modes/interactive/program_resume_reporter.rs`).
 
@@ -444,7 +444,7 @@ seam the CLI already has (`modes/interactive/program_resume_reporter.rs`).
 `/export` typed into the TUI made the port die with
 
 ```
-thread 'main' panicked at crates/pi-tui/src/tui.rs:385: RefCell already mutably borrowed
+thread 'main' panicked at crates/dpi-tui/src/tui.rs:385: RefCell already mutably borrowed
   AltScreen::handle_viewport_input -> AltScreen::size -> TuiBase::columns -> terminal.borrow
   <- poll_terminal_input -> tick -> deliver_event -> forward_input
 ```
@@ -532,8 +532,8 @@ cannot abort (the port's existing `BorderedLoader` limitation).
 
 - Port: `modes/interactive/tui_renderer.rs:1720` - "the port's renderer runs the regular layout only;
   fullscreen is not ported", and the settings menu is told `TuiMode::Regular` whatever the setting says.
-- Original: the `fullscreen` setting switches `pi-tui`'s alternate-screen layout; `pi-tui` has it
-  (`crates/pi-tui/src/tui_alt_screen.rs`).
+- Original: the `fullscreen` setting switches `dpi-tui`'s alternate-screen layout; `dpi-tui` has it
+  (`crates/dpi-tui/src/tui_alt_screen.rs`).
 - Files: `modes/interactive/tui_renderer.rs` (layout choice at startup and on a settings change),
   `modes/interactive/components/settings_menu.rs` (report the real mode).
 - Sized after reading both sides: this is bigger than the one-line setting it looks like. The original's
@@ -542,7 +542,7 @@ cannot abort (the port's existing `BorderedLoader` limitation).
   set through `tui.setLayoutRoot`), `stopInteractiveTui` (whether the alternate screen is preserved or
   the transcript is dumped on exit, `FullscreenExitOutput`), and it carries its own
   `fullscreenCopyOnSelect` / `fullscreenWheelScrollLines` settings (`interactive-mode.ts:550`,
-  `:739`, `:1006`, `:1011`). `pi-tui` has the pieces (`crates/pi-tui/src/tui_alt_screen.rs`:
+  `:739`, `:1006`, `:1011`). `dpi-tui` has the pieces (`crates/dpi-tui/src/tui_alt_screen.rs`:
   `AltScreen`, `alt_screen_with_options`, `set_layout_root`, `set_mouse_enabled`,
   `alt_screen_is_active`), so the work is a mode switch in the renderer plus the layout root and the
   exit behaviour, and the settings menu reporting the real mode. Verify by running both binaries with
@@ -584,10 +584,10 @@ cannot abort (the port's existing `BorderedLoader` limitation).
 
 ## 7. The CLI
 
-### 7.1 `pi auth login` runs the real flow - **done**
+### 7.1 `dpi auth login` runs the real flow - **done**
 
 `cli/stdin_login_terminal.rs` supplies the `LoginTerminal` a process runs on its own stdin: questions
-read a line, secrets read stdin in raw mode through `pi_tui::raw_mode` (so nothing echoes) and restore
+read a line, secrets read stdin in raw mode through `dpi_tui::raw_mode` (so nothing echoes) and restore
 it on `finish`, and `interactive` is the original's `process.stdin.isTTY`. `entry.rs` installs it with
 a device id from `SettingsManager::get_or_create_device_id` (new: the `deviceId` key, created and
 persisted the first time, as `settings-manager.ts:1091` does). The auth runtime now carries the built-in
@@ -600,17 +600,17 @@ now runs the real OAuth or API-key login.
 ### 7.2 The latest-release lookup - **done, one message short**
 
 `utils/version_check.rs` now issues the request the module doc said was unported:
-`get_latest_pi_release` / `get_latest_pi_version` over `pi_ai::http::HttpClient`, with the original's
-`fetchWithRetry` rules (`PI_OFFLINE` answers without asking, a non-2xx status is "no answer" and is not
+`get_latest_pi_release` / `get_latest_pi_version` over `dpi_ai::http::HttpClient`, with the original's
+`fetchWithRetry` rules (`DPI_OFFLINE` answers without asking, a non-2xx status is "no answer" and is not
 retried, a transport failure is retried twice, the default 10 s deadline) and its two headers.
-`entry.rs` looks the release up for `pi update` and hands it to the package command, so self-update
-runs instead of always reporting "Could not determine latest pi version".
+`entry.rs` looks the release up for `dpi update` and hands it to the package command, so self-update
+runs instead of always reporting "Could not determine latest dpi version".
 
-Verified against the original: with `PI_OFFLINE=1` and with the network unreachable, `pi update` output
+Verified against the original: with `DPI_OFFLINE=1` and with the network unreachable, `dpi update` output
 and exit code are byte-identical. Five tests with a scripted client cover a release body, a refused
-status, the retry budget, the single attempt without `retry`, and `PI_OFFLINE`.
+status, the retry budget, the single attempt without `retry`, and `DPI_OFFLINE`.
 
-Still short: `getSelfUpdatePlan` throws `Could not determine latest pi version: <cause>` when the
+Still short: `getSelfUpdatePlan` throws `Could not determine latest dpi version: <cause>` when the
 lookup *throws*; the port's seam carries `Option<LatestPiRelease>`, so a transport failure and an
 unhelpful answer both read as the period-terminated sentence.
 
@@ -684,12 +684,12 @@ Recorded rather than edited, because a `const` or a message is code and its test
   core/provider-composer.ts, which is not ported". Composition is ported (`core/provider_composer.rs`,
   `ConfigComposer`); the real condition is "this caller supplied no composer", which is what
   `PassthroughComposer` means.
-- `core/model_registry.rs:63`, `:66`, `:70` - the three refusal strings name `pi-ai` pieces that now
+- `core/model_registry.rs:63`, `:66`, `:70` - the three refusal strings name `dpi-ai` pieces that now
   exist (1.3-1.5). `core/model_registry.rs:555` asserts two of their substrings.
 - `core/agent_session_services.rs:397` - the error a caller sees when it passes no `resource_loader`:
   "core/resource-loader.ts is not ported ...". The module is ported; the message should say the caller
   must supply the sendable view of its loader.
-- `extensions/js/api.rs:1012` - a diagnostic reason that still says `needs pi-ai's Models facade`.
+- `extensions/js/api.rs:1012` - a diagnostic reason that still says `needs dpi-ai's Models facade`.
 
 ---
 
@@ -713,5 +713,5 @@ Recorded rather than edited, because a `const` or a message is code and its test
    port's worst kind of dishonesty: a message saying "not ported" about code that is. The `read` tool's
    images (6.1) and prompt images (6.2) are done.
 The provider catalog (1.1, 1.2) is no longer on this list: both hosts register all 43 providers from
-`pi-ai`'s generated table, so a fresh install with a credential lists the shipped catalog and
+`dpi-ai`'s generated table, so a fresh install with a credential lists the shipped catalog and
 `--model provider/id` resolves the original's endpoint, limits, price and modalities.

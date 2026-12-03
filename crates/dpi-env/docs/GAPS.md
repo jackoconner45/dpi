@@ -1,6 +1,6 @@
-# pi-env port: gaps and deviations
+# dpi-env port: gaps and deviations
 
-`packages/env` is fully ported. `@earendil-works/pi-durable` is excluded; its `env` contract is re-created in
+`packages/env` is fully ported. `@dpi/durable` is excluded; its `env` contract is re-created in
 `src/durable`. Known reductions / differences from the TypeScript original, stated explicitly (nothing is silently
 dropped).
 
@@ -13,7 +13,7 @@ dropped).
   `startsWithBom`, `LineScanner`, `NodeWatchOptions` are re-created in `src/durable` with identical names/semantics.
 - **`NodeExecutionEnv` re-created as `LocalNodeExecutionEnv`.** pi-durable is excluded, but `LocalExecutionEnv`
   extends `NodeExecutionEnv`; `src/local` re-creates a local `ExecutionEnv`. `LocalExecutionEnv` delegates to it and
-  adds `listFiles` over a daemon. Reductions vs pi-durable `NodeExecutionEnv` (not pi-env exports):
+  adds `listFiles` over a daemon. Reductions vs pi-durable `NodeExecutionEnv` (not dpi-env exports):
   - `watch` returns `not_supported` (pi-durable's `NodeFileWatcher`, `node-watch.ts`, is not re-created; remote
     watching via `RemoteWatcher`/`RemoteExecutionEnv` is complete).
   - `exec` does not implement `ShellSpillOptions` spill; `spill` is accepted but not honored. Output `window`
@@ -23,7 +23,7 @@ dropped).
   - Local `mtimeMs` etc. via `std::fs::Metadata`. `remove` maps Node `rm` semantics approximately.
 - **`Context`.** `chord::Context`, not pi-durable's `Context`. `context.abortSignal` → `context.abort_signal()`.
 - **`toFileError`.** Not a `packages/env` index export, but ported + tested. `error instanceof FileError → error`
-  becomes passthrough; `error instanceof RemoteError` mapping preserved. Rust has no `unknown` error type; pi-env's
+  becomes passthrough; `error instanceof RemoteError` mapping preserved. Rust has no `unknown` error type; dpi-env's
   own operations return `RemoteError`/`FileError`, and `to_file_error_unknown` covers arbitrary messages.
   `FileError.cause` is `Option<String>` (underlying message) rather than `Option<Error>`, so `FileError` can be `Clone`.
 
@@ -32,15 +32,15 @@ dropped).
 - **`Result`.** pi-durable `Result`/`ok`/`err` → `std::result::Result` + `durable::ok`/`durable::err`.
 - **`string | Uint8Array`.** `writeFile`/`appendFile` content → `FileContent::{Text,Bytes}`.
 - **`string | readonly string[]`.** `exec` command → `ShellCommand::{Shell,Argv}`.
-- **Optional fields** `undefined` → `Option`; omitted-vs-`null` JSON distinction where pi-env relies on it is preserved
-  (only `Some` fields are sent; pi-env never sends `null` where original omits).
+- **Optional fields** `undefined` → `Option`; omitted-vs-`null` JSON distinction where dpi-env relies on it is preserved
+  (only `Some` fields are sent; dpi-env never sends `null` where original omits).
 - **`async_trait(?Send)`.** `chord::Context` is `Rc`, not `Send`. `Connection` itself is `Send + Sync`.
 - **Callbacks.** `onChange`/`onOutput`/`onEvent`/`onLog`/`onStdout` → `Arc<dyn Fn... + Send + Sync>` (events arrive on
   a background reader task). `onEvent` uses `FnMut`. 
 - **`OnOutput` context.** pi-durable `onOutput(text, context, info)`; `chord::Context` is not `Send`, so `&Context`
   cannot be passed through `Connection`'s background dispatch. `OnOutput = Arc<dyn Fn(&str, ShellOutputInfo)...>`.
 - **`AbortSignal`.** `Context` cancellation uses `chord::AbortSignal`. `Connection::request` takes a `Send`
-  `cancellation::Cancellation` (a re-created `AbortController`/`AbortSignal`, like pi-mcp), bridged from chord via
+  `cancellation::Cancellation` (a re-created `AbortController`/`AbortSignal`, like dpi-mcp), bridged from chord via
   `Cancellation::from_chord`. `RequestOptions.signal` → `RequestOptions.cancellation`.
 - **Concurrency simplified to identical results.** `READ_DEPTH`/`WRITE_DEPTH` parallel reads/writes in
   `RemoteExecutionEnv` produce the same output as sequential; ported sequentially. Short-read handling preserved.
@@ -58,11 +58,11 @@ dropped).
 ## ssh / daemon binary
 
 - **Shipped daemon binaries not embedded.** `packages/env/daemon` is a separate Rust crate (NOT `packages/env`, and
-  not part of this port's target); it is not built. `packaged_daemon` computes `bin/pi-env-<platform>-<arch>/pi-env`
+  not part of this port's target); it is not built. `packaged_daemon` computes `bin/dpi-env-<platform>-<arch>/dpi-env`
   under `CARGO_MANIFEST_DIR`, and `local_daemon` picks the host; callers must place the binary there or pass `binary`.
-  `deploy_daemon` requires `binary` to exist (`No pi-env daemon...`). `packagedDaemon`'s original `packageRoot`
+  `deploy_daemon` requires `binary` to exist (`No dpi-env daemon...`). `packagedDaemon`'s original `packageRoot`
   (`new URL("..", import.meta.url)`) → `CARGO_MANIFEST_DIR`.
-- **`node:path` `posix`/`win32`.** pi-env's `remotePath` needs Node `path.posix`/`path.win32` on a host-independent
+- **`node:path` `posix`/`win32`.** dpi-env's `remotePath` needs Node `path.posix`/`path.win32` on a host-independent
   basis. `src/node_path` reproduces Node `resolve`/`join`/`normalize`/`basename`/`dirname`/`isAbsolute`; rare
   exotic win32 UNC / `=C:` per-drive cases are best-effort. `=C:` env fallback in win32 `resolve` reads
   `std::env::var("=C:...")` instead of the daemon-reported `driveCwds` inside `node_path` (`RemoteExecutionEnv`
@@ -78,7 +78,7 @@ dropped).
 - **`localDaemon`.** `process.platform`→`std::env::consts::OS`, `process.arch`→`std::env::consts::ARCH`.
 - **`NodeExecutionEnv`-style local `exec`.** `RemoteExecutionEnv.exec` (remote, complete incl. `spill`/`window`
   passthrough + `onOutput` + `callback_error` + `shell_unavailable`/`spawn_error`/`timeout`/`aborted` mapping) is
-  faithful; `LocalNodeExecutionEnv.exec` (my local re-creation, not a pi-env export) is reduced (no spill).
+  faithful; `LocalNodeExecutionEnv.exec` (my local re-creation, not a dpi-env export) is reduced (no spill).
 
 ## `Connection`
 
@@ -124,7 +124,7 @@ dropped).
 
 ## pi-durable contract re-creation notes
 
-- `FileSystem.listFiles` optional → my `ExecutionEnv::list_files` required (returns `not_supported`); pi-env only calls
+- `FileSystem.listFiles` optional → my `ExecutionEnv::list_files` required (returns `not_supported`); dpi-env only calls
   it on remote/daemon.
 - `LineScanner` constructor throws `RangeError` → `Result<_, LineScanRangeError>`. `endLine = Infinity` → `u64::MAX`.
 - `StreamDecoder.decode(bytes?)` → `decode(&[u8])` + `decode_end()`. `rangeDecoder`→`range_decoder`. `startsWithBom`.
@@ -138,7 +138,7 @@ dropped).
 
 ## Verification reductions
 
-- Not run against a real `pi-env` daemon binary (daemon crate excluded/not built); unit + framing + pure-function
+- Not run against a real `dpi-env` daemon binary (daemon crate excluded/not built); unit + framing + pure-function
   tests only. `docs/protocol.md` semantics implemented from source.
 
 ## Ordering

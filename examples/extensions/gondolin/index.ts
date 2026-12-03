@@ -12,11 +12,12 @@
  *
  * Usage:
  *   cd /path/to/project
- *   dpi -e /path/to/pi/crates/dpi-coding-agent/examples/extensions/gondolin
+ *   (reference only; see docs/containerization.md for the supported way to isolate tools)
  *
- * Requirements:
- *   - Node.js >= 23.6.0 for @earendil-works/gondolin
+ * Requirements (none of which this build provides: it is a reference for what a port would do):
+ *   - Node.js >= 23.6.0 and the @earendil-works/gondolin npm package, which needs a real VM
  *   - QEMU installed (for example, `brew install qemu` on macOS)
+ *   - dpi's loader does not start a native VM, so this example does not load; use containerization
  */
 
 import path from "node:path";

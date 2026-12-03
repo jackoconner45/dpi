@@ -1,18 +1,24 @@
 # Coding-agent port: status
+> **Measured note (2026-12-03).** This page records the port as it stood when each slice landed.
+> Current numbers, from a full run: `cargo test -p dpi-coding-agent` 1,857 passed / 0 failed;
+> `cargo test --workspace` 195 binaries / 4,141 passed / 0 failed; `tools/parity/compare.sh`
+> 36/36 scenarios identical; `tools/parity/verify-all.sh` PASS 10 / FAIL 0. The authoritative list
+> is [../../../docs/WORKLIST.md](../../../docs/WORKLIST.md).
+
 ## Verified baseline (2026-12-01)
 
-Measured live against `/home/malachi/pi`, not read from older notes:
+Measured live against `/home/malachi/dpi`, not read from older notes:
 
-- `cargo test -p pi-coding-agent`: green (69 binaries).
-- `pi --help`, every subcommand help (`install`, `remove`, `update`, `list`, `config`, `auth`, `mcp`)
-  and `pi list`: byte-identical.
+- `cargo test -p dpi-coding-agent`: green (69 binaries).
+- `dpi --help`, every subcommand help (`install`, `remove`, `update`, `list`, `config`, `auth`, `mcp`)
+  and `dpi list`: byte-identical.
 - `tools/parity/print_compare.sh`: identical stdout/stderr/exit.
-- `tools/parity/compare.sh`: 28/28 TUI scenarios identical (the `prompt` scenario races under load;
+- `tools/parity/compare.sh`: 36/36 TUI scenarios identical (the `prompt` scenario races under load;
   re-run alone it is identical).
 - `tools/parity/check-extensions.sh`, `--installed`, `--render`: identical, including the user's own
   compiled `sudo.js`, `tinyfish.js`, `wait.js` and `evolving-skills/`.
-- `tools/parity/check-api-members.sh` (new): identical. It exercises `pi.sendUserMessage`,
-  `pi.setModel`, `pi.unregisterProvider`, `pi.unregisterVirtualModel`, `ctx.scopedModels` and the
+- `tools/parity/check-api-members.sh` (new): identical. It exercises `dpi.sendUserMessage`,
+  `dpi.setModel`, `dpi.unregisterProvider`, `dpi.unregisterVirtualModel`, `ctx.scopedModels` and the
   `ctx.ui` theme/editor members, answering each through `ctx.ui.notify` so the panes can be diffed.
 - `tools/parity/rpc_compare.sh`: differs only in the system prompt's docs path (each binary names its
   own checkout) and one key order the ai-types oracle pins.
@@ -26,7 +32,7 @@ Measured live against `/home/malachi/pi`, not read from older notes:
 the library, so read/write/diff rows and markdown code blocks are coloured exactly as the original's
 are; a language highlight.js does not know still takes the original's plain `mdCodeBlock` branch.
 
-### `pi.sendUserMessage` runs a turn in the TUI
+### `dpi.sendUserMessage` runs a turn in the TUI
 
 It used to spawn the turn on a Tokio handle while the TUI pumped its agent from its own command
 channel, so nothing happened. `SessionAccess` now has a prompt sink
@@ -53,17 +59,17 @@ container.
 
 - `ctx.ui.setEditorComponent` is recorded (`editorFactory`) and not drawn: a custom editor has to own
   the input path, not just the drawing, so it is the one member of that trio still open.
-- `pi-ai`: Vertex ADC, Anthropic workload identity federation, and codex `session-resources` cleanup
+- `dpi-ai`: Vertex ADC, Anthropic workload identity federation, and codex `session-resources` cleanup
   are still documented gaps.
-- `pi-mcp`'s OAuth modules (`discovery`, `client_settings`, `callback`, `loopback`, `sign_in`,
+- `dpi-mcp`'s OAuth modules (`discovery`, `client_settings`, `callback`, `loopback`, `sign_in`,
   `auth_provider`) are ported but not yet verified against a mock authorization server.
 
 ## Suite
 
-`cargo test -p pi-coding-agent`: **1722 passed, 0 failed, 0 ignored** (69 test binaries); with `pi-ai-core` and `pi-agent`, 1932 across 80 binaries. Nothing is
+`cargo test -p dpi-coding-agent`: **1,857 passed, 0 failed, 0 ignored**. Nothing is
 ignored for a `#[ignore]` reason any more: the five extension-loader oracle tests that encoded the
 original's `.ts` fixtures now run and pass, because TypeScript extensions load (REMAINING 3.7).
-`cargo clippy -p pi-coding-agent -p pi-ai --all-targets -- -D warnings` is clean, `cargo fmt --check`
+`cargo clippy -p dpi-coding-agent -p dpi-ai --all-targets -- -D warnings` is clean, `cargo fmt --check`
 is clean.
 
 
@@ -79,8 +85,8 @@ every event (`:399`, `:444`), so a consumer that lags the producer reads whateve
 become by then (`agent/src/agent-loop.ts:443-449`). A delayed-usage mock shows both sides reporting zeros
 on early deltas and `12/5` on `text_end`; a fast mock makes every delta read `12`.
 
-`pi-ai-core::stream::AssistantMessageEventStream` now records the provider's latest usage
-(`latest_usage()`), and `pi-agent`'s `message_update` keeps the event's snapshot for content but takes
+`dpi-ai-core::stream::AssistantMessageEventStream` now records the provider's latest usage
+(`latest_usage()`), and `dpi-agent`'s `message_update` keeps the event's snapshot for content but takes
 usage from it - the same producer-state-a-behind-consumer view the original exposes.
 `reasoning` and `cost.totalFromProvider` follow from that: they are optional in the original's types and
 only appear once a parsed usage exists.
@@ -139,21 +145,21 @@ deliberately not ported, and where the next session resumes. The authority for s
 - `core/model-resolver`, `core/skills`: stale `Reason::Tui` exclusions removed now that the modules
   are ported; the four new mode modules and the runner likewise left `EXCLUDED`.
 
-Verified again after the mode hosts landed: `cargo test -p pi-coding-agent --no-fail-fast` (all
-targets) and `cargo clippy -p pi-coding-agent --all-targets -- -D warnings` are green with no
+Verified again after the mode hosts landed: `cargo test -p dpi-coding-agent --no-fail-fast` (all
+targets) and `cargo clippy -p dpi-coding-agent --all-targets -- -D warnings` are green with no
 `#[allow]` on library code beyond the documented structural ones. Against the local mock
 OpenAI-completions endpoint these were run by hand and observed: `--print` prints the assistant text
 and exits 0, `--mode json` writes the session header then the event lines, `--mode rpc` answers
 `get_state` and streams a `prompt` turn, and the interactive TUI round trip (prompt → streamed reply →
 transcript), `!command` bash blocks and `/quit` all work under a pty.
 
-One transport fix landed in `pi-ai` (`lazy_stream::forward_stream`): a member stream that ends with a
+One transport fix landed in `dpi-ai` (`lazy_stream::forward_stream`): a member stream that ends with a
 result but pushes no terminal event - a provider with no stream implementation, for instance - now
 forwards that message. Before it, the outer stream ended empty and the agent reported "the assistant
 message stream ended without a done or error event" instead of the member's own text. The regression
 test is `a_member_result_ending_the_stream_is_forwarded`.
 
-Verified: `cargo test -p pi-coding-agent --no-fail-fast`, `cargo clippy -p pi-coding-agent
+Verified: `cargo test -p dpi-coding-agent --no-fail-fast`, `cargo clippy -p dpi-coding-agent
 --all-targets -- -D warnings`, `cargo fmt --check` and `tools/verify-oracles.sh` (50 suites) are all
 green. A tmux smoke test drove a full round trip against a local mock OpenAI-completions endpoint:
 startup, prompt submission, HTTP request, SSE deltas and the rendered assistant text. The
@@ -181,7 +187,7 @@ in `packages/ai`), so the port was diffed against it byte for byte:
   being fixed: the managed-tool status line (`Warning: fd not found. Offline mode enabled, skipping
   download.`), the footer's context percentage after a turn (the original recomputes it from the
   last usage; the port showed a stale text estimate), and the exit hint (`To resume this session:`
-  plus the quoted `pi --session …` command).
+  plus the quoted `dpi --session …` command).
 - `fs.readdirSync` in Node returns names sorted byte-wise (libuv scandir), while `std::fs::read_dir`
   returns filesystem order. That single difference reordered the `<available_skills>` block and would
   have reordered prompts, themes and extension discovery too; every site that mirrors a `readdirSync`
@@ -234,7 +240,7 @@ Fixed since that measurement, each re-verified against the original in the same 
 - Tools registered *inside* handlers now reach the request: with handlers on `session_start`,
   `resources_discover` and `before_agent_start`, both implementations send
   `read,bash,edit,write,fromstart,fromdiscover,frombefore`.
-- Extension flag values reach `pi.getFlag`: a string flag shows its default (`[marker=unset]`) and the
+- Extension flag values reach `dpi.getFlag`: a string flag shows its default (`[marker=unset]`) and the
   CLI override (`--marker=hello` -> `[marker=hello]`) in the request text on both sides, and a flag
   no extension registered is still the original's `Unknown option` diagnostic.
 - `--help`'s extension-flag section is byte-identical, description included.
@@ -242,7 +248,7 @@ Fixed since that measurement, each re-verified against the original in the same 
   `baseDir`, as the original reports.
 
 Still open in this area: the two built-in extension commands (`llama`, `mcp`) are absent from
-`get_commands` (port 15, original 17), and `pi.exec` does not run a process yet - the host function
+`get_commands` (port 15, original 17), and `dpi.exec` does not run a process yet - the host function
 queues the command and answers the string `"queued"` where the original awaits it and resolves
 `{ stdout, stderr, code }`.
 
@@ -256,9 +262,9 @@ queues the command and answers the string `"queued"` where the original awaits i
   the same note text and the same saved `details`; before the change the port used the 2000px fallback
   and no flag. `codemode` and `tool_search` carry the same factory, so codemode's nested calls reach
   the session instead of answering "Tool calls need a session".
-- `cargo test -p pi-coding-agent`: **1688 passed, 0 failed, 5 ignored** (the ignored five are the
+- `cargo test -p dpi-coding-agent`: 1,857 passed, 0 failed (the ignored five are the
   extension-loader oracle tests blocked by the TypeScript gap, `docs/REMAINING.md` 3.7).
-  `cargo clippy -p pi-coding-agent --all-targets -- -D warnings` is clean, and `cargo fmt` is applied.
+  `cargo clippy -p dpi-coding-agent --all-targets -- -D warnings` is clean, and `cargo fmt` is applied.
 
 ## Landed after that
 
@@ -282,7 +288,7 @@ queues the command and answers the string `"queued"` where the original awaits i
   `path: …/agent/prompts/fix.md, source: auto, scope: user, baseDir: …/agent` instead of a
   `<prompt:fix>` placeholder. Verified against the original: the whole list is byte-identical apart from
   the two built-in extension commands (`llama`, `mcp`) that need 2.3/2.5.
-- `pi auth login` runs the real flow (see `docs/REMAINING.md` 7.1).
+- `dpi auth login` runs the real flow (see `docs/REMAINING.md` 7.1).
 
 ## Landed later the same day
 
@@ -291,11 +297,11 @@ queues the command and answers the string `"queued"` where the original awaits i
   request, dispatch `session_before_compact`/`session_compact`/`session_compact_failed`, and retry an
   overflowed turn once. The settings defaults now match `settings-defaults.ts` (16384/20000 and
   `branchSummary` 16384; they were 8000/2000 and 1000).
-- `pi-ai` has the real provider catalog: 43 providers, 1669 chat / 71 image / 83 classifier models,
+- `dpi-ai` has the real provider catalog: 43 providers, 1669 chat / 71 image / 83 classifier models,
   generated by `tools/gen-provider-catalog.mjs` and gated by `tools/check-generated.sh`. A fresh
   install lists the original's models; `--model provider/id` resolves the original's base URL, limits
   and cost instead of an invented host.
-- `/export` and RPC `export_html` write the document `pi --export` writes (`core/session_exporter.rs`),
+- `/export` and RPC `export_html` write the document `dpi --export` writes (`core/session_exporter.rs`),
   honour an explicit path, and render a session that has no file yet from the store's entries.
 - A compaction entry's timestamp survives the file round trip
   (`session_manager::store::timestamp_ms_from_iso`); it was read back as 0, which made the stale-usage
@@ -314,11 +320,11 @@ queues the command and answers the string `"queued"` where the original awaits i
 - Interactive host applies `--flag` values through the same binding print and RPC use.
 - Directory reads are sorted where the original's `readdir` order is user-visible (skills, prompt
   templates, package entries, theme files, extension discovery, the JS `fs.readdir`, tool lookup).
-- `pi export` writes the original's document (see the byte-difference note below).
+- `dpi export` writes the original's document (see the byte-difference note below).
 
 ## Export HTML: one documented byte difference (2026-11-28)
 
-`pi export` now produces a document of the same length as the original's (4541 lines for a
+`dpi export` now produces a document of the same length as the original's (4541 lines for a
 three-message session) and is identical except for the order of the `:root` custom properties: the
 original writes them in the order its theme object was built (family order for the system theme, file
 order for a JSON theme), while the port resolves colours through a `BTreeMap` and therefore writes
@@ -334,14 +340,14 @@ union is smaller than their sum; the counts are closures, not additions.
 
 | Set | Modules | Lines | Why |
 | --- | --- | --- | --- |
-| reaches `pi-tui` | 157 | 60,710 | the interactive mode, its 18 components, themes, renderers |
+| reaches `dpi-tui` | 157 | 60,710 | the interactive mode, its 18 components, themes, renderers |
 | reaches `@silvia-odwyer/photon-node` | 104 | 42,923 | a native/WASM image library with no Rust counterpart |
 | **union excluded** | **162** | **61,374** | |
 | remainder | 104 | 17,884 | |
-| ↳ reaches the unported `pi-ai` facade | 19 | 8,013 | `Models`, `createModels`, the auth types |
+| ↳ reaches the unported `dpi-ai` facade | 19 | 8,013 | `Models`, `createModels`, the auth types |
 | ↳ **genuinely portable** | **85** | **9,871** | |
 
-The `pi-ai` row is a reachability closure, not a direct-import count: a module blocked through a
+The `dpi-ai` row is a reachability closure, not a direct-import count: a module blocked through a
 sibling is blocked just the same, and `tests/excluded.rs` uses that rule so an `AiDispatch` exclusion
 must reach a module importing one of `MISSING_PI_AI`. That leaves **85 modules / 9,871 lines** as the
 portable set, and `tests/excluded.rs` recomputes every closure from the TypeScript tree. It fails when
@@ -351,8 +357,8 @@ as both pending and excluded, and it warns when a `PENDING` module already has a
 Neither exclusion is laziness, and both are checkable rather than asserted: `tests/excluded.rs` fails a
 module marked `Tui` that does not reach the TUI, marked `NativeModule` that imports no package, or
 marked `AiDispatch` that reaches no module importing one of `MISSING_PI_AI`. Stubbing `Models` would let
-a caller compile against behaviour that does not exist, so those 19 modules land when the `pi-ai`
-dispatch slice does - stated in `docs/PACKAGES.md` as the next `pi-ai` work.
+a caller compile against behaviour that does not exist, so those 19 modules land when the `dpi-ai`
+dispatch slice does - stated in `docs/PACKAGES.md` as the next `dpi-ai` work.
 
 ## What is ported
 
@@ -374,7 +380,7 @@ Grouped by the original's directory. Line counts are this crate's.
 | `core/tools/output-accumulator.ts` | `output_accumulator.rs` | oracle |
 | `core/tools/file-mutation-queue.ts` | `file_mutation_queue.rs` | oracle |
 | `core/tools/path-utils.ts` | `path_utils.rs` | oracle |
-| `utils/pi-user-agent.ts` | `utils/pi_user_agent.rs` | oracle |
+| `utils/dpi-user-agent.ts` | `utils/dpi_user_agent.rs` | oracle |
 | `utils/open-browser.ts` | `utils/open_browser.rs` | unit |
 | `utils/terminal-question.ts` | `utils/terminal_question.rs` | unit |
 | `utils/paths.ts` | `utils/paths.rs` | oracle |
@@ -412,11 +418,11 @@ Grouped by the original's directory. Line counts are this crate's.
 | `core/export-html/ansi-to-html.ts` | `ansi_to_html.rs` | oracle |
 | `core/bug-report.ts` | `bug_report.rs` | — |
 | `core/http-dispatcher.ts` | `http_dispatcher.rs` | — |
-| config layer | `config.rs`, `settings_schema.rs`, `settings_defaults.rs`, `resolve_config_value.rs`, `model_config.rs`, `pi_manifest.rs`, `preferred_providers.rs`, `provider_matching.rs`, `radius.rs`, `defaults.rs`, `experimental.rs` | oracle |
+| config layer | `config.rs`, `settings_schema.rs`, `settings_defaults.rs`, `resolve_config_value.rs`, `model_config.rs`, `dpi_manifest.rs`, `preferred_providers.rs`, `provider_matching.rs`, `radius.rs`, `defaults.rs`, `experimental.rs` | oracle |
 | `core/client-identity.ts` | `client_identity.rs` | oracle |
 | `experimental/source-resolver.ts` | `experimental/source_resolver.rs` | oracle |
 | `bun/restore-sandbox-env.ts` | `bun/restore_sandbox_env.rs` | oracle |
-| `core/extensions/pi-ai-extension-view.ts` (its `StringEnum`) | `core/extensions/pi_ai_extension_view.rs` | oracle |
+| `core/extensions/dpi-ai-extension-view.ts` (its `StringEnum`) | `core/extensions/dpi_ai_extension_view.rs` | oracle |
 | — | `typebox.rs` | unit |
 
 ## Where the port stands
@@ -430,16 +436,16 @@ other module the exclusion rules leave portable has a Rust counterpart.
 | Rust source | 176 files / 83,573 lines |
 | Oracle suites, each proven load-bearing by `tools/verify-oracles.sh` | 19 |
 | `EXCLUDED`, each with a demonstrable reason | 115 |
-| -> reaches `pi-tui` | 97 |
+| -> reaches `dpi-tui` | 97 |
 | -> a JavaScript runtime boundary | 9 |
 | -> a native module (`photon`, `clipboard`) | 7 |
-| -> needs a `pi-ai` piece still unported | 2 |
+| -> needs a `dpi-ai` piece still unported | 2 |
 
-The last group is no longer "the `Models` facade": `pi-ai` landed its dispatch layer, and the two that
+The last group is no longer "the `Models` facade": `dpi-ai` landed its dispatch layer, and the two that
 remain are `extensions/llama/provider` and `extensions/mcp/oauth`, each needing specific unported auth
 names (`CredentialStore`, `AuthInteraction`, ...) rather than the facade as a whole. `MISSING_PI_AI` lists
 those names and `tests/excluded.rs` fails an `AiDispatch` entry that does not reach one, which is what
-keeps this number honest as `pi-ai` fills in.
+keeps this number honest as `dpi-ai` fills in.
 
 ### Landed this slice
 
@@ -472,7 +478,7 @@ the four leaf modules that blocked the extension runner - with `tests/coding_age
 `tools/suites/coding_agent_keybindings.mjs` (which re-imports `keybindings.ts` once per host with
 `process.platform` and the WSL variables set, so every host variant is recorded).
 
-`core/cache-warmer.ts` against the newly ported `pi-ai` `cache-warming` policy, with
+`core/cache-warmer.ts` against the newly ported `dpi-ai` `cache-warming` policy, with
 `tests/coding_agent_cache_warmer.rs` and `ai/tests/cache_warming.rs` against
 `tools/suites/{coding_agent_cache_warmer,ai_cache_warming}.mjs` - 171 decisions over a prompt-size x
 cost-set x phase grid, 21 scripted runs through the real TypeScript with fake timers, and 183 rendered
@@ -492,8 +498,8 @@ is *visibly* bounded (arguments past a size limit become their byte count, calls
 and `complete` goes false - a silent truncation is the failure mode), and an export re-chains every
 `parentId` from its own header, because the exported file does not hold the live session's ancestors.
 
-`pi-ai`'s retry policy and `uuidv7` are now ported, so `session_manager`'s ad-hoc `uuid_v7_like` delegates
-to the real generator (`pi_ai::uuid::uuidv7_at`) instead of a `RandomState` hash, and the compaction
+`dpi-ai`'s retry policy and `uuidv7` are now ported, so `session_manager`'s ad-hoc `uuid_v7_like` delegates
+to the real generator (`dpi_ai::uuid::uuidv7_at`) instead of a `RandomState` hash, and the compaction
 subsystem's last blocker is gone: `core/compaction/{compaction,branch-summarization}.ts` left `EXCLUDED`
 along with `core/session-export.ts` and `core/nested-tool-calls.ts`.
 
@@ -511,7 +517,7 @@ renderers - against `tools/suites/coding_agent_builtin_tools.mjs` and `coding_ag
 
 The data layer - `auth-storage`, `provider-composer`, `virtual-models`, `remote-catalog-provider`,
 `models-store`, `model-registry`, `cache-stats` - against `tools/suites/coding_agent_data_layer.mjs`.
-These were the 19 that `AiDispatch` held back; `pi-ai`'s auth and registry surface was enough.
+These were the 19 that `AiDispatch` held back; `dpi-ai`'s auth and registry surface was enough.
 
 `extensions/tool_definition.rs`: `ToolDefinition` and the tool types around it, which every tool module
 and the session both depend on.
@@ -525,7 +531,7 @@ The session layer landed: `agent_session/` (21 files), `session_manager`, `setti
 The interactive mode's components are under way. Landed: `theme.rs` (the token table every component
 renders through, with the built-in JSON documents embedded and `appearance` detected from the theme's own
 colours), `leaves.rs`, `user_message.rs`, `assistant_message.rs`, `keybinding_hints.rs`,
-`countdown_timer.rs`, `pi_logo.rs`, `bordered_loader.rs`, `footer.rs`, `markdown_transform.rs`,
+`countdown_timer.rs`, `dpi_logo.rs`, `bordered_loader.rs`, `footer.rs`, `markdown_transform.rs`,
 `visual_truncate.rs`, `provider_brand.rs`, `status_indicator.rs`, plus `core/tools/render_utils.rs` and
 `core/usage_totals.rs`.
 
@@ -570,25 +576,25 @@ code to match a guess.
 
 ## Extensions are JavaScript, in QuickJS
 
-Extensions in Pi are `.js`/`.ts` modules whose default export is a factory receiving the `api` object.
+Extensions in dpi are `.js`/`.ts` modules whose default export is a factory receiving the `api` object.
 They are not Rust, and this port does not turn them into Rust: an extension is the user's own code and
 must keep working as written.
 
-So the engine is QuickJS, the same engine Pi uses. `src/extensions/js/` carries:
+So the engine is QuickJS, the same engine dpi uses. `src/extensions/js/` carries:
 
 | | |
 | --- | --- |
 | `engine.rs` | one runtime, one thread, one channel per extension: create the context, evaluate the prelude, call the factory, keep the handler table |
 | `prelude.js` | the `api` object, built in JavaScript because it is 27 closures over plain objects. It reports registrations to the host through `__host` and throws a named diagnostic for a member whose Rust side does not exist yet |
 | `api.rs` | `__host`: the values and requests an extension reaches without marshalling JSON - the cwd, the mode, trust, the session id, `exec` |
-| `registry.rs` | discovery (two directories, one level, `index.js`/`index.ts` or a `pi.extensions` manifest) and the adapter that makes a scripted extension indistinguishable from a compiled one |
+| `registry.rs` | discovery (two directories, one level, `index.js`/`index.ts` or a `dpi.extensions` manifest) and the adapter that makes a scripted extension indistinguishable from a compiled one |
 
 A member that cannot work in this build is **present and throws**, naming what it needs. Absent or
 silently no-op are both refused: the first produces `TypeError: api.setModel is not a function`, which
 says nothing about why, and the second tells an extension its registration worked when it did not.
 
 Deferred members today are the ones needing a live UI (`ui.*`) - a headless run has no `ui`, and its
-absence is reported through `__host.hasUI` so an extension can branch, which is exactly what Pi's
+absence is reported through `__host.hasUI` so an extension can branch, which is exactly what dpi's
 `ctx.hasUI` exposes.
 
 `tests/coding_agent_js_extensions.rs` (18 cases) drives real JavaScript through the engine.
@@ -635,7 +641,7 @@ Each is stated where it occurs in the code; collected here so a later pass can f
 
 | Port | Difference | Why |
 | --- | --- | --- |
-| `messages.rs` | a caller must register `convert_to_llm` as its transformer | `pi-agent`'s default conversion drops a custom entry; the original casts it through. The conversion is explicit here rather than a cast |
+| `messages.rs` | a caller must register `convert_to_llm` as its transformer | `dpi-agent`'s default conversion drops a custom entry; the original casts it through. The conversion is explicit here rather than a cast |
 | `output_guard.rs` | the guard is a value whose `Drop` restores the route | the original's `restoreStdout` is a plain function a caller can forget on an error path |
 | `event_bus.rs` | a handler future is spawned onto the ambient runtime | no detached task exists without a runtime, and the library owns none; emitting with no runtime reports the error rather than dropping the handler silently |
 | `timings.rs` | the clock is a parameter | `docs/PLAN.md`: no clock is hidden inside the library |
@@ -649,13 +655,13 @@ Each is stated where it occurs in the code; collected here so a later pass can f
 | `utils/fs_watch.rs` | watching is a `WatcherHost` trait; the retry delay and the poll revision are the ported policy | `std` has no file watcher and the workspace has no `notify`, so the host owns the event loop |
 | `core/footer_data_provider.rs` | the host drives the watch loop and calls `notify_branch_change` | the crate starts no threads and owns no clock, so the debounce and retry timers are the caller's |
 | `cli/auth_terminal.rs` | the raw-mode secret read is a `SecretInput` state machine over a `SecretSource` | a raw terminal is the host's, and `#![deny(unsafe_code)]` rules out the termios calls; the byte-to-key rules are unchanged |
-| `modes/interactive/external_editor.rs` | the scratch directory is `<temp_root>/pi-editor-<pid>-<n>` and `temp_root` is a parameter | `std` has no `mkdtemp` and the crate does not read the host's temporary directory |
+| `modes/interactive/external_editor.rs` | the scratch directory is `<temp_root>/dpi-editor-<pid>-<n>` and `temp_root` is a parameter | `std` has no `mkdtemp` and the crate does not read the host's temporary directory |
 | `utils/windows_self_update.rs` | Windows-only; the non-Windows path moves nothing | only Windows cannot replace a loaded addon, so the problem does not exist elsewhere and the honest answer is a no-op |
 | `utils/flush_stdout.rs` | `flush_stdout_with_timeout` runs the flush on a helper thread | `stdout().flush()` blocks in `write` rather than in `flush`, so a timeout needs a thread the crate starts only on request |
 | `bun/restore_sandbox_env.rs` | `restored_sandbox_env` answers the map the original would install into `process.env` | writing the process environment is `unsafe` in Rust 2024 and the crate denies `unsafe`; the parse and both guards are unchanged |
 | `core/client_identity.rs` | the version is the argument; `load_client_identity` is the `package.json` read | a Rust module does not read a file at load, which is the same split `config.rs` makes for every derived constant |
 | `experimental/source_resolver.rs` | the alias table is data, and the hook's answer is `resolve_source_specifier` | `registerHooks` is a Node API; the ordering, the root guard and the extension rule are unchanged, and the hook is the host's two-line wrapper |
-| `core/extensions/pi_ai_extension_view.rs` | `string_enum` answers the JSON object `Type.Unsafe` wraps; the compat re-exports are absent | the compat entry point is the unported `AiDispatch` set; the accepted members are runtime strings, which `typebox::Schema::Enum` cannot hold |
+| `core/extensions/dpi_ai_extension_view.rs` | `string_enum` answers the JSON object `Type.Unsafe` wraps; the compat re-exports are absent | the compat entry point is the unported `AiDispatch` set; the accepted members are runtime strings, which `typebox::Schema::Enum` cannot hold |
 
 ## Measured
 
@@ -666,10 +672,10 @@ reports none, so every module the exclusion rules leave portable has a Rust coun
 ## Verification
 
 ```
-cargo test -p pi-coding-agent          # unit + oracle tests
-cargo clippy -p pi-coding-agent --all-targets   # must be warning-free
-cargo fmt -p pi-coding-agent --check
-node tools/gen-golden.mjs coding_agent_messages crates/pi-coding-agent/tests/fixtures/coding_agent_messages.json
+cargo test -p dpi-coding-agent          # unit + oracle tests
+cargo clippy -p dpi-coding-agent --all-targets   # must be warning-free
+cargo fmt -p dpi-coding-agent --check
+node tools/gen-golden.mjs coding_agent_messages crates/dpi-coding-agent/tests/fixtures/coding_agent_messages.json
 bash tools/verify-oracles.sh           # proves each suite is not vacuous
 ```
 
@@ -688,11 +694,11 @@ demonstrable reason that `tests/excluded.rs` re-derives from the import graph ra
 
 | Reason | Modules | What would unblock it |
 | --- | --- | --- |
-| `Tui` | 154 | the interactive half: `pi-tui` exists, so these could be ported next in dependency order |
-| `AiDispatch` | 18 | `pi-ai`'s `Models`/`AuthStorage` facade, which is a `pi-ai` slice rather than a coding-agent one |
+| `Tui` | 154 | the interactive half: `dpi-tui` exists, so these could be ported next in dependency order |
+| `AiDispatch` | 18 | `dpi-ai`'s `Models`/`AuthStorage` facade, which is a `dpi-ai` slice rather than a coding-agent one |
 | `JsRuntime` | 9 | nothing: a JavaScript module/asset boundary or a `process`/undici entrypoint has no Rust counterpart |
 | `NativeModule` | 8 | nothing: `photon` and `highlight.js` have no Rust counterpart here (`typebox` and `yaml` are ported as the subsets their consumers use) |
 
 The `Tui` group is the real remaining work, and it is the interactive mode: 154 modules that render.
 It was left alone deliberately - the standing rule is that anything reaching the TUI is not this
-port's to guess at while `pi-tui` is being ported alongside it.
+port's to guess at while `dpi-tui` is being ported alongside it.

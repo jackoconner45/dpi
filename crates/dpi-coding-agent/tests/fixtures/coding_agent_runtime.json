@@ -336,7 +336,7 @@
 			{
 				"specifier": "typebox",
 				"resolved": null,
-				"error": "Cannot find package 'typebox' imported from /home/malachi/rust-dpi/tools/suites/coding_agent_runtime.mjs"
+				"error": "Cannot find package 'typebox' imported from /home/malachi/rust-pi/tools/suites/coding_agent_runtime.mjs"
 			},
 			{
 				"specifier": "node:fs",

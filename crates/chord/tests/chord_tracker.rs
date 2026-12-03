@@ -10,8 +10,8 @@
 //
 // Regenerate (from `packages/chord`, whose `node_modules` resolves `@earendil-works/pi-schema`):
 //
-//   node --conditions=source /home/malachi/rust-dpi/tools/suites/chord_tracker.mjs \
-//     > /home/malachi/rust-dpi/crates/chord/tests/fixtures/chord_tracker.json
+//   node --conditions=source /home/malachi/rust-pi/tools/suites/chord_tracker.mjs \
+//     > /home/malachi/rust-pi/crates/chord/tests/fixtures/chord_tracker.json
 
 use chord::delta::{Draft, Op, Prepared, Seg, Tracker, TrackerError};
 use chord::json::JsonValue;

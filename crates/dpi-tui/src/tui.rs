@@ -1109,6 +1109,14 @@ impl<S: Screen + 'static> TuiBase<S> {
             let input_this = Rc::downgrade(this);
             let resize_this = Rc::downgrade(this);
             let base = this.borrow();
+            // Cache the size before the read loop takes the terminal mutably. The loop's input
+            // callback runs while that borrow is alive, and an uncached size would borrow the
+            // terminal again inside the callback (`RefCell already mutably borrowed`).
+            {
+                let terminal = base.terminal.borrow();
+                base.cached_size
+                    .set(Some((terminal.columns(), terminal.rows())));
+            }
             base.terminal.borrow_mut().start(
                 Box::new(move |data: &str| {
                     if let Some(this) = input_this.upgrade() {

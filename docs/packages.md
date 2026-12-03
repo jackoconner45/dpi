@@ -102,11 +102,11 @@ Use version headings in the same format as dpi's changelog, such as `## [1.2.0]`
 Put runtime packages imported by extensions in `dependencies`. The package manager fetches them when
 it installs an npm or git source, so the tree on disk is complete.
 
-**This build does not resolve them at run time.** Extensions are linked by the QuickJS module loader,
-which answers a fixed set of specifiers (the `@dpi/*` surface, `node:` builtins, `yaml`, `typebox`,
-`typescript`) and never walks `node_modules`. A package whose extension imports anything else
-installs, then fails to load with "is not a module this build serves". See
-[Extensions](extensions.md#the-runtime-this-build-provides) for the list.
+**This build resolves them at run time** from `node_modules`: the QuickJS module loader walks up from
+the importing file, the way Node does, so an installed package's extensions import their own
+dependencies normally. The `@dpi/*` surface, `yaml`, `typebox`/`@sinclair/typebox` and `typescript`
+are answered by the host instead and must not be bundled. See
+[Extensions](extensions.md#the-runtime-this-build-provides).
 
 dpi supplies these packages to extensions and skills:
 
