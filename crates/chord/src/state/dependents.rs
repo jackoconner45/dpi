@@ -225,6 +225,11 @@ impl Dependents {
     /// The original's `#tell`: a list's iteration while there is a list, else the single dependent and
     /// whatever replaced it meanwhile.
     fn walk(&self, tell: &mut dyn FnMut(&Rc<dyn Dependent>)) {
+        // "One removed and added again is one new entry, told again at the end" - and once more, not
+        // forever: a dependent that re-adds itself on every tell would otherwise keep the walk
+        // running. The count is per walk, keyed by identity, so a second removal and re-add is the
+        // last time that dependent is told.
+        let mut told: Vec<(*const (), u8)> = Vec::new();
         loop {
             if self.storage.borrow().several.is_some() {
                 self.walk_list(tell);
@@ -237,6 +242,16 @@ impl Dependents {
                     None => return,
                 }
             };
+            let at = identity(&only);
+            let count = told
+                .iter_mut()
+                .find(|(seen, _)| *seen == at)
+                .map(|(_, count)| count);
+            match count {
+                Some(count) if *count >= 2 => return,
+                Some(count) => *count += 1,
+                None => told.push((at, 1)),
+            }
             tell(&only);
             let (made, first_is_the_one_told) = {
                 let storage = self.storage.borrow();

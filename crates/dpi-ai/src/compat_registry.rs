@@ -309,7 +309,6 @@ pub(crate) fn test_lock() -> &'static std::sync::Mutex<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::OnceLock;
 
     fn empty_streams() -> Arc<ProviderStreams> {
         let member: crate::provider_registry::StreamMember = Arc::new(|_, _, _| {

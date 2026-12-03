@@ -66,6 +66,8 @@ pub struct Derive {
     /// The value its watches had, kept from its first marking in a batch to that batch's frame:
     /// `None` while the current batch did not list it, `Some(None)` when they had no value.
     framed: RefCell<Option<Option<JsonValue>>>,
+    /// The failure the watches already heard, so a recompute that fails the same way is silent.
+    last_failure: RefCell<Option<Rc<str>>>,
     /// Whether a source's document was retired in the current batch while this derive is watched (rule
     /// 21).
     retired: Cell<bool>,
@@ -94,6 +96,7 @@ impl Derive {
             sources: RefCell::new(Vec::new()),
             state: RefCell::new(DeriveState::Dirty),
             framed: RefCell::new(None),
+            last_failure: RefCell::new(None),
             retired: Cell::new(false),
             report: RefCell::new(None),
             failing: Cell::new(false),
@@ -251,9 +254,12 @@ impl Dependent for Derive {
     /// value before the batch.
     fn invalidate(&self) {
         let state = self.state.borrow().clone();
-        if matches!(state, DeriveState::Dirty | DeriveState::Detached(_)) {
+        if matches!(state, DeriveState::Detached(_)) {
             return;
         }
+        // A watched derive that has no frame for this batch is listed even when it is already dirty:
+        // a derive that has never been read is dirty from birth and still owes its watches the frame
+        // its first read produces.
         if self.source.watched() && self.framed.borrow().is_none() {
             let had = match &state {
                 DeriveState::Clean(value) => Some(value.clone()),
@@ -261,6 +267,9 @@ impl Dependent for Derive {
             };
             *self.framed.borrow_mut() = Some(had);
             self.source.batch().changed(self.this());
+        }
+        if matches!(state, DeriveState::Dirty) {
+            return;
         }
         *self.state.borrow_mut() = DeriveState::Dirty;
         self.source.dependents().invalidate();
@@ -290,11 +299,18 @@ impl Delivered for Derive {
         let before = self.framed.borrow_mut().take();
         let retired = self.retired.get();
         let after = match self.value() {
-            Ok(value) => value,
+            Ok(value) => {
+                *self.last_failure.borrow_mut() = None;
+                value
+            }
             Err(error) => {
-                // Still failed since the last call: nothing new for the watches.
-                if matches!(before, Some(Some(_))) {
-                    self.source.fail_watches(Rc::from(error.message()), context);
+                // One failure call per distinct failure, whether or not the watches had a value: a
+                // watch opened on a derive that never computed still has to hear why.
+                let message = Rc::from(error.message());
+                let repeat = self.last_failure.borrow().as_ref() == Some(&message);
+                if !repeat {
+                    *self.last_failure.borrow_mut() = Some(Rc::clone(&message));
+                    self.source.fail_watches(message, context);
                 }
                 return;
             }
@@ -308,6 +324,9 @@ impl Delivered for Derive {
                     ops = diff_revisions(&before, &after);
                 }
             }
+            // A retirement is the frame's whole content: the watches learn the document went away,
+            // and with no base value there is no op to report against.
+            Some(None) if retired => {}
             Some(None) => ops = vec![Op::Replace(after.clone())],
             None => return,
         }

@@ -83,13 +83,6 @@ fn decode_base64(text: &str) -> Vec<u8> {
     bytes
 }
 
-fn decompress(text: &str) -> String {
-    let compressed = decode_base64(text);
-    let decompressed =
-        zstd::stream::decode_all(&compressed[..]).expect("the recorded body decompresses");
-    String::from_utf8(decompressed).expect("the recorded body is JSON text")
-}
-
 /// What one attempt answered, as the fixture recorded it.
 struct ScriptedResponse {
     status: u16,

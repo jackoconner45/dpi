@@ -186,11 +186,11 @@ Settings also accept built-in extensions as `builtin:<name>` entries; see [Setti
 | `@dpi/ai/compat`, `/models`, `/oauth`, `/providers/all` | Provider construction, built-in APIs, and OAuth helpers |
 | `@dpi/tui` | TUI components for custom rendering |
 
-dpi maps these imports to its own copies, so extensions share dpi's classes and registries. The legacy `@mariozechner/*` and `@sinclair/typebox` names map to the same modules.
+dpi maps these imports to its own copies, so extensions share dpi's classes and registries. The legacy `@mariozechner/*` and `@sinclair/typebox` names do **not** resolve in this build: only the `@dpi/*` names and `@sinclair/typebox` do (`typebox` is also served directly).
 
-npm dependencies work too. Add a `package.json` next to your extension (or in a parent directory), run `npm install`, and imports from `node_modules/` are resolved automatically.
+**npm dependencies are not resolved at run time.** There is no `node_modules` walk: an extension that does `import { z } from "zod"` fails to link, whether or not a `package.json` and an `npm install` sit beside it. The packages this build answers are `@dpi/*`, the `node:` builtins, `yaml`, `typebox`/`@sinclair/typebox`, `typescript` and a `jiti` shim; see [The runtime this build provides](#the-runtime-this-build-provides). An extension that needs another package has to inline what it uses, or the extension does not load.
 
-For distributed dpi packages installed with `dpi install` (npm or git), runtime deps must be in `dependencies`; `devDependencies` are not installed. Do not list the host-provided packages above in `dependencies`. See [Declare dependencies](packages.md#declare-dependencies).
+For distributed dpi packages installed with `dpi install` (npm or git), `dependencies` still describe what the package needs, and the package manager fetches them, but a dpi extension cannot import from them. Do not list the host-provided packages in `dependencies`. See [Declare dependencies](packages.md#declare-dependencies).
 
 ### Tool parameter schemas and TypeBox
 
@@ -297,33 +297,30 @@ Defer background resource startup until `session_start` or the command/tool/even
     └── utils.ts        # Helper module
 ```
 
-**Package with dependencies** - for extensions that need npm packages:
+**Package with several modules** - for an extension that ships more than one file:
 
 ```
 ~/.dpi/agent/extensions/
 └── my-extension/
-    ├── package.json    # Declares dependencies and entry points
-    ├── package-lock.json
-    ├── node_modules/   # After npm install
+    ├── package.json    # Declares the entry points, and the sources it is built from
     └── src/
-        └── index.ts
+        ├── index.ts    # Entry point
+        └── tools.ts    # Imported by index.ts with a relative path
 ```
 
 ```json
 // package.json
 {
   "name": "my-extension",
-  "dependencies": {
-    "zod": "^3.0.0",
-    "chalk": "^5.0.0"
-  },
   "dpi": {
     "extensions": ["./src/index.ts"]
   }
 }
 ```
 
-Run `npm install` in the extension directory, then imports from `node_modules/` work automatically.
+Relative imports between your own files work. A relative import is the only way to share code: there is no
+`node_modules` resolution, and `npm install` does not make a package importable (see
+[Available imports](#available-imports)).
 
 <a id="extension-events"></a>
 
@@ -3142,7 +3139,7 @@ const result = await ctx.ui.custom<string | null>(
 
 A focused visible overlay can reclaim input after temporary non-overlay custom UI closes. If you intentionally want another component to keep input while the overlay stays visible, call `handle.unfocus({ target })`. Passing `{ target: null }` releases the overlay without focusing another component.
 
-See [`OverlayOptions` and `OverlayHandle`](https://github.com/jackoconner45/dpi/blob/main/packages/tui/src/tui.ts) for the full API and [overlay-qa-tests.ts](../examples/extensions/overlay-qa-tests.ts) for examples.
+See [`OverlayOptions` and `OverlayHandle`](https://github.com/jackoconner45/dpi/blob/main/crates/dpi-tui/src/tui.rs) for the full API and [overlay-qa-tests.ts](../examples/extensions/overlay-qa-tests.ts) for examples.
 
 ### Custom Editor
 

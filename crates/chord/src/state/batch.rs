@@ -613,12 +613,16 @@ mod tests {
             batch.count("chord.derive.computes");
         }
         batch.count("chord.derive.diffs");
+        // The adapter is a recorder: one measurement per `add`, not a running total per instrument.
+        // Three counts and one diff reach it as four measurements, and the counts sum to three.
         let recorded = adapter.get_metrics();
-        let computes = recorded
+        let computes: Vec<f64> = recorded
             .iter()
-            .find(|metric| metric.name == "chord.derive.computes")
-            .expect("counted");
-        assert_eq!(computes.value, 3.0);
-        assert_eq!(recorded.len(), 2);
+            .filter(|metric| metric.name == "chord.derive.computes")
+            .map(|metric| metric.value)
+            .collect();
+        assert_eq!(computes.len(), 3, "one measurement per count");
+        assert_eq!(computes.iter().sum::<f64>(), 3.0);
+        assert_eq!(recorded.len(), 4);
     }
 }

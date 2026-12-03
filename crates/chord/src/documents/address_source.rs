@@ -208,13 +208,13 @@ mod tests {
         JsonValue::object([(Rc::from("count"), JsonValue::number(count))])
     }
 
-    /// A prepared change of `value` over `base` with one `s` op.
-    fn prepared(base: JsonValue, value: JsonValue) -> Prepared {
+    /// A prepared change of the document's `count` to `count` over `base`, with one `s` op.
+    fn prepared(base: JsonValue, count: f64) -> Prepared {
         let mut tracker = Tracker::track(base);
         let mut change = tracker.begin_change();
         change
             .draft()
-            .set(&[Seg::Key("count".to_string())], value)
+            .set(&[Seg::Key("count".to_string())], JsonValue::number(count))
             .expect("set");
         change.prepare().expect("prepared")
     }
@@ -229,7 +229,7 @@ mod tests {
         let (batch, source, watch, frames) = watched(object(0.0));
         batch.commit(&background_context(), || {
             let before = object(0.0);
-            let written = prepared(before.clone(), object(1.0));
+            let written = prepared(before.clone(), 1.0);
             source.written(&this(&source), &before, &written);
         });
         watch.deliver();
@@ -237,7 +237,7 @@ mod tests {
         // the document read `{count:1}`.
         let before = object(1.0);
         batch.commit(&background_context(), || {
-            let written = prepared(object(7.0), object(2.0));
+            let written = prepared(object(7.0), 2.0);
             source.written(&this(&source), &before, &written);
         });
         watch.deliver();
@@ -261,14 +261,14 @@ mod tests {
         // root replacement and the flag survives.
         batch.commit(&background_context(), || {
             source.retired(&this(&source), initial.clone());
-            let written = prepared(initial.clone(), object(5.0));
+            let written = prepared(initial.clone(), 5.0);
             source.written(&this(&source), &initial, &written);
         });
         watch.deliver();
         // The next change after the delivered frame is a normal write again.
         batch.commit(&background_context(), || {
             let before = object(5.0);
-            let written = prepared(before.clone(), object(6.0));
+            let written = prepared(before.clone(), 6.0);
             source.written(&this(&source), &before, &written);
         });
         watch.deliver();
@@ -295,7 +295,7 @@ mod tests {
         assert!(!source.watched());
         batch.commit(&background_context(), || {
             let before = object(0.0);
-            let written = prepared(before.clone(), object(1.0));
+            let written = prepared(before.clone(), 1.0);
             source.written(&this(&source), &before, &written);
         });
         // Nothing listed, so the commit delivers nothing and the ops are never kept.
@@ -333,7 +333,7 @@ mod tests {
         let source = AddressSource::new(Rc::clone(&batch), object(0.0));
         batch.commit(&background_context(), || {
             let before = object(0.0);
-            let written = prepared(before.clone(), object(4.0));
+            let written = prepared(before.clone(), 4.0);
             source.written(&this(&source), &before, &written);
             // The adoption sets the value the frame will carry; a derive read here sees it.
             assert_eq!(source.read().expect("value"), object(4.0));
