@@ -196,6 +196,13 @@ function words(text) {
 		urls.push(url);
 		return `\u0001${urls.length - 1}\u0001`;
 	});
+	// The workspace checkout's own directory name (`rust-pi`) is a path, not a brand token. The word
+	// rule below would see `pi` after the hyphen and rewrite the recorded path to `rust-dpi`.
+	const checkouts = [];
+	out = out.replace(/rust-pi(?=[/\\.\s"'`])/g, (name) => {
+		checkouts.push(name);
+		return `\u0007${checkouts.length - 1}\u0007`;
+	});
 	// A path segment `pi` is the original checkout, not the product's name.
 	const paths = [];
 	out = out.replace(/(?:~|\/)[A-Za-z0-9._-]*\/[Pp]i(?=\/)/g, (path) => {
@@ -217,6 +224,7 @@ function words(text) {
 	out = out.replace(/\u0002(\d+)\u0002/g, (_, index) => latex[Number(index)]);
 	out = out.replace(/\u0005(\d+)\u0005/g, (_, index) => paths[Number(index)]);
 	out = out.replace(/\u0006(\d+)\u0006/g, (_, index) => properties[Number(index)]);
+	out = out.replace(/\u0007(\d+)\u0007/g, (_, index) => checkouts[Number(index)]);
 	out = out.replace(/\u0001(\d+)\u0001/g, (_, index) => urls[Number(index)]);
 	return releaseEscapes(releaseHeld(out));
 }

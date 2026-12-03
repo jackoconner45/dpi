@@ -165,11 +165,11 @@ Commands inside the VM inherit the host process environment. Provider keys suppl
 Gondolin requires Node.js 23.6 or newer and QEMU installed through your operating-system package
 manager.
 
-**This extension does not run under dpi.** It imports `node:child_process`, `node:net` and the
-Gondolin npm package from `node_modules`; dpi runs extensions in QuickJS and resolves neither bare
-Node builtins without the `node:` prefix nor `node_modules` (see [Extensions](extensions.md)). Use it
-with Pi, or run dpi inside a container for the same boundary — that is what the sections above are
-for.
+**This extension does not run under dpi.** Its imports are fine — dpi resolves `node:` builtins and
+walks `node_modules` like Node does — but the Gondolin npm package drives QEMU through a native
+`.node` addon, and dpi's QuickJS loader cannot load a native addon (see
+[Extensions](extensions.md)). Use it with Pi, or run dpi inside a container for the same boundary —
+that is what the sections above are for.
 
 The extension is kept in [examples/extensions/gondolin](../examples/extensions/gondolin) as the
 reference for what a port would have to do.

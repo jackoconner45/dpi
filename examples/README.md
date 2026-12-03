@@ -29,7 +29,8 @@ dpi -e examples/extensions/confirm-destructive.ts
 1. Change every `@earendil-works/pi-*` import to its `@dpi/*` name (`@dpi/ai`, `@dpi/ai/compat`,
    `@dpi/ai/models`, `@dpi/ai/oauth`, `@dpi/ai/providers/all`, `@dpi/agent-core`,
    `@dpi/coding-agent`, `@dpi/tui`).
-2. Prefix Node builtins with `node:`.
+2. Node builtins work in both spellings (`fs` and `node:fs`); only `test`, `test/reporters`, `sea`,
+   `sqlite` and `quic` need the `node:` prefix.
 3. Leave npm dependencies alone: they resolve from `node_modules`, which the loader walks, or switch
    to something the host serves (`yaml`, `typebox`, `typescript`).
 4. Replace `ctx.ui.custom` with the text dialogs (`select`, `confirm`, `input`, `editor`) or a
